@@ -30,3 +30,20 @@ function applyBrand(config,brand={}){
  if(/^[- A-Za-z0-9_]{1,56}$/.test(brand.font||''))out.font=brand.font.trim()
  return out
 }
+
+// Tasteful remix: the same seed always gives the same mix. Random numbers are drawn in a fixed
+// order, so locking one part (motion, finish, camera) never changes the others.
+const remixPalette=['#a886ff','#7fd8be','#ff9c69','#91bdff','#ff84af','#d6ed87','#ffd166','#5ad1e6','#c9b7fa','#ff7a6b','#86dcec','#e8c39e']
+function remixConfig(config,seed,lock={}){
+ let r=(seed>>>0)||1
+ const rnd=()=>(r=(Math.imul(r,1664525)+1013904223)>>>0)/4294967296,pick=a=>a[Math.floor(rnd()*a.length)],range=(a,b)=>a+rnd()*(b-a)
+ const id=config.id,mesh=usesMesh(id),quiet=quietUses.includes(metadata(id).use),out={...config}
+ const motion={physics:quiet?pick([0,1]):pick([0,1,2,3,4,6,7]),blend:Math.round(quiet?range(4,14):range(25,70)),speed:Math.round(range(.7,1.4)*10)/10,reverse:rnd()<.2,detail:Math.round(range(35,80))}
+ const roll=rnd(),surface={tint:pick(remixPalette),material:quiet||roll<.55?0:roll<.9?1:2}
+ const solid={material:0,finish:1+Math.floor(rnd()*40),angle:Math.floor(rnd()*180),grain:Math.round(range(25,75)),sheen:Math.round(range(35,80))}
+ const camera={rig:1+Math.floor(rnd()*5),travel:Math.round(range(30,70))}
+ if(!lock.motion){Object.assign(out,motion);if(mesh)out.physics=config.physics}
+ if(!lock.finish){Object.assign(out,surface);if(mesh&&!isCloud(id))Object.assign(out,solid)}
+ if(mesh&&!lock.camera)Object.assign(out,camera)
+ return out
+}

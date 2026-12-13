@@ -195,6 +195,11 @@ $('rig').onchange=()=>apply({rig:+$('rig').value})
 function remix(){
  const seed=Math.max(1,Math.min(999999999,Math.trunc(+$('seed').value)||1))
  $('seed').value=seed
+ if(typeof remixConfig==='function'){
+  const next=remixConfig(state,seed,{motion:$('lockMotion').checked,finish:$('lockFinish').checked,camera:$('lockCamera').checked}),change={}
+  for(const k of Object.keys(next))if(k!=='id'&&JSON.stringify(next[k])!==JSON.stringify(state[k]))change[k]=next[k]
+  apply(change);notify('Mix '+seed);return
+ }
  let r=seed
  const random=n=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return Math.floor(n*r/4294967296)}
  const motion={physics:random(8),blend:40+random(61),speed:(6+random(11))/10,reverse:!!random(2)}
