@@ -1,5 +1,7 @@
 # Name shortlist (for a trademark adviser)
 
+**Decision (13 Dec 2026): Mo prefers Swayform.** Next: adviser clearance in classes 9 and 42, then domains and handles. Code keeps the Forma name until the filing is in (S2-C4 makes the switch one PR).
+
 **Why:** Autodesk owns the registered US mark AUTODESK FORMA for 3D modelling and graphics software and brands a product family "Forma". Same field as ours. Engineering can carry on; the public launch waits for a name decision.
 
 **What this is:** a first screen using web searches on 13 Dec 2026. It is not a clearance search. An adviser needs to run proper searches (UK IPO, EUIPO/TMview, USPTO) in Nice classes 9 (downloadable software) and 42 (software as a service), and check domains, npm and GitHub names, which Claude's workspace couldn't reach.

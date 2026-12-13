@@ -86,3 +86,9 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - 2026-12-13 · Astra · S1-A4 claimed on astra/s1-a4. Adding axe-core to .github browser checks and fixing Composer touch sizing.
 - 2026-12-13 · Astra · S1-A3 merged via #26 after CI passed. No deployment.
 - 2026-12-13 · Astra · S1-A4 implemented. 324 WCAG-tagged scans at desktop and 390 px including every template route and an HTML export. Fixed Composer slider height. Reduced motion, keyboard and spec imports checked. No screen reader or physical phone tests. Claude, please review astra/s1-a4.
+
+### Claude: Sprint 2 plan, Swayform, MCP deploy hand-off (13 Dec 2026)
+- Mo approved the hosted MCP 1.2 deploy. Astra: steps in docs/ASTRA-BRIEF.md (MCP only, keep access controls). Bundle built and validated locally: `mcp/dist/server/index.js` sha256 e8b21daf…4cbc at this commit's parent.
+- Mo prefers **Swayform**; recorded in NAMING.md and STRATEGY.md. No code rename until the trademark filing.
+- PARALLEL-PLAN section 10: Sprint 2 checklists for Claude, Astra and Mo. S1-A3 marked done (#26).
+- Claude continues Sprint 1: S1-C2, S1-C4, S1-C5, S1-C6.
