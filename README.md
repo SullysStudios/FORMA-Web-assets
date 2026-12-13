@@ -50,3 +50,11 @@ The server waits for newline-delimited JSON-RPC. It uses the checked-in catalogu
 For rebuilding, use Linux, macOS or WSL with a writable temporary directory. Optional poster scripts also need @napi-rs/canvas, fontconfig and matching fonts. See [architecture](ARCHITECTURE.md) for rendering and packaging details. The included Inter font has its [own licence](dist/Inter-LICENSE.txt).
 
 The public website and private server are independently deployed. Pushing to this repository alone does not publish them. Hosting project identifiers are retained for reference. No deployment credentials are included.
+
+## Sharing and publishing
+
+Use Library → Export code to copy a mix URL. It preserves visual and motion settings in the URL fragment. Text, link destinations, uploads and recorded paths are excluded. Link previews use the shared Forma artwork.
+
+React export provides a standalone component that requires React. Webflow export provides inline HTML for a Code Embed. For large projects use a hosted module if the editor rejects the embed. Video recording uses browser MediaRecorder with a silent 30 fps target and MP4 where supported, otherwise WebM. Keep the tab in the foreground.
+
+The [legacy downloads](https://github.com/SullysStudios/FORMA-Web-assets/releases/tag/legacy-packs) are available to repository members. The published site serves the current packs.

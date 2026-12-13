@@ -23,3 +23,19 @@ const request={jsonrpc:'2.0',id:1,method:'tools/list'}
 const out=execFileSync(process.execPath,['mcp/scripts/local.mjs'],{input:JSON.stringify(request)+'\n',encoding:'utf8'})
 assert.equal(JSON.parse(out).result.tools.length,6)
 console.log('Four site entry points, 130 catalogue entries, renderer parity and local MCP passed.')
+const js=name=>readFileSync('dist/'+name+'.js','utf8')
+const tools=js('tools')
+const source=['presets','components','forma'].map(js).join('\n')+'\n'+
+ tools.slice(0,tools.indexOf('function encodeFile'))+
+ tools.slice(tools.indexOf('function mountTemplate'),tools.indexOf('function current'))+
+ tools.slice(tools.indexOf('function reactCode'),tools.indexOf('const mixKeys'))
+const {setup,reactCode,output}=new Function(source+'\nreturn {setup,reactCode,output}')()
+for(const {id} of web.templates){
+ const config=setup(id)
+ const react=reactCode(config,true)
+ assert(react.includes('effect.destroy()'))
+ await import('data:text/javascript;base64,'+Buffer.from(react.replace('from "react"','from "data:text/javascript,export const createElement=0,useEffect=0,useRef=0"')).toString('base64'))
+ const embed=output(config,'embed',true)
+ new Function(embed.split('<script>')[1].split('</script>')[0])
+}
+console.log('React module syntax and embed scripts passed for all '+web.templates.length+' templates.')

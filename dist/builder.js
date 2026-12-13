@@ -41,8 +41,69 @@ function branded(page){
  return p
 }
 function data(){return {title:$('titleB').value,sync:$('sync').checked,accent:$('accent').value,bg:$('baseB').value,pages}}
-function save(){
- try{localStorage.setItem(storageKey,JSON.stringify(data()));note(pages.length+(pages.length===1?' section':' sections')+' · Saved on this device');return true}
+const past=[],future=[]
+let previous=null,editing=null
+$('titleB').insertAdjacentHTML('beforebegin',`
+<div class="rowB"><button id="undoB" title="Undo (Ctrl or Cmd Z)">Undo</button><button id="redoB" title="Redo (Ctrl or Cmd Shift Z)">Redo</button></div>
+<button id="previewB">Preview page ↗</button>`)
+const preview=document.createElement('dialog')
+preview.innerHTML=`<style>
+#previewDialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:none;background:#17171d;color:white}
+#previewDialog[open]{display:flex;flex-direction:column}
+#previewDialog .controls{display:flex;align-items:center;gap:8px;padding:12px 3%;flex-wrap:wrap;background:#0c0c10;font-size:14px}
+#previewDialog button{padding:8px 12px;border-radius:9px;border:1px solid #ffffff38}
+#previewDialog button[aria-pressed=true]{background:#c2a5ff;color:#151019}
+#previewDialog iframe{margin:auto;display:block;border:none;height:100%;background:#09090c}
+#previewDialog .viewport{flex:1;min-height:0;overflow:auto}
+body:has(#previewDialog[open]){overflow:hidden}
+</style><div class="controls"><button data-width="100%">Fit</button><button data-width="390px">Phone</button><button data-width="768px">Tablet</button><button data-width="1440px">Desktop</button><output></output><button id="exitB" style="margin-left:auto">Close</button></div>
+<div class="viewport"><iframe sandbox="allow-scripts" title="Exported page"></iframe></div>`
+preview.id='previewDialog'
+preview.setAttribute('aria-label','Responsive page preview')
+document.body.append(preview)
+const screenB=preview.querySelector('iframe'),sizes=preview.querySelectorAll('[data-width]')
+for(const button of sizes)button.onclick=()=>{
+ screenB.style.width=button.dataset.width
+ for(const choice of sizes)choice.setAttribute('aria-pressed',choice===button)
+}
+sizes[0].click()
+new ResizeObserver(()=>{preview.querySelector('output').textContent=screenB.clientWidth+' × '+screenB.clientHeight}).observe(screenB)
+$('exitB').onclick=()=>preview.close()
+preview.onclose=()=>{screenB.removeAttribute('srcdoc');render()}
+$('previewB').onclick=()=>withExportFont(()=>{
+ const html=pageHTML()
+ players.forEach(p=>p.destroy());players=[]
+ screenB.srcdoc=html
+ preview.showModal()
+})
+function historyStep(from,to){
+ if(!from.length)return
+ to.push(previous)
+ previous=from.pop();editing=null
+ restore(JSON.parse(previous));render()
+}
+$('undoB').onclick=()=>historyStep(past,future)
+$('redoB').onclick=()=>historyStep(future,past)
+document.addEventListener('keydown',e=>{
+ if(preview.open||e.target.matches('input,textarea,select,[contenteditable]')||!(e.metaKey||e.ctrlKey)||e.altKey)return
+ const key=e.key.toLowerCase()
+ if(key!=='z'&&key!=='y')return
+ e.preventDefault()
+ $(e.shiftKey||key==='y'?'redoB':'undoB').click()
+})
+document.addEventListener('focusout',()=>{editing=null})
+function save(event){
+ const next=JSON.stringify(data())
+ const field=event?.type==='input'?event.target:null
+ if(previous!==next){
+  if(previous&&(!field||editing!==field))past.push(previous)
+  editing=field;future.length=0
+  while(past.length>30||past.length>1&&past.reduce((n,x)=>n+x.length,0)>12000000)past.shift()
+  previous=next
+ }
+ $('undoB').disabled=!past.length;$('redoB').disabled=!future.length
+ $('previewB').disabled=!pages.length
+ try{localStorage.setItem(storageKey,next);note(pages.length+(pages.length===1?' section':' sections')+' · Saved on this device');return true}
  catch{note('Storage full. Save JSON before leaving.');return false}
 }
 function restore(d){
@@ -68,7 +129,7 @@ function render(focus){
   const lead=p.layers.find(l=>l.cfg?.id>=112&&l.cfg.id<=117)
   if(lead){
    const url=document.createElement('input');url.placeholder='Button link · https://… or #section-3';url.setAttribute('aria-label','Button link');url.value=lead.cfg.urls[0]||''
-   url.oninput=()=>{const ok=fileURL(url.value);url.setCustomValidity(ok?'':'Use https:// or a section link');if(ok){lead.cfg.urls=[url.value];save()}else url.reportValidity()}
+   url.oninput=e=>{const ok=fileURL(url.value);url.setCustomValidity(ok?'':'Use https:// or a section link');if(ok){lead.cfg.urls=[url.value];save(e)}else url.reportValidity()}
    bar.append(url)
   }
   btn('Remove',()=>{pages.splice(i,1);render()})
@@ -84,10 +145,10 @@ function download(name,content,type){
  const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a')
  a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)
 }
-$('htmlB').onclick=()=>{
- const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(data().title)+'</title><style>body{margin:0;background:#09090c}'+fontCSS+'</style><body>'+pages.map((p,i)=>'<section id="section-'+(i+1)+'" aria-label="'+escapeText(p.name)+'">'+portable(branded(p),'embed')+'</section>').join('\n')+'</body></html>'
- download('forma-page.html',html,'text/html')
+function pageHTML(){
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(data().title)+'</title><style>body{margin:0;background:#09090c}'+fontCSS+'</style><body>'+pages.map((p,i)=>'<section id="section-'+(i+1)+'" aria-label="'+escapeText(p.name)+'">'+portable(branded(p),'embed')+'</section>').join('\n')+'</body></html>'
 }
+$('htmlB').onclick=()=>withExportFont(()=>download('forma-page.html',pageHTML(),'text/html'))
 $('jsonB').onclick=()=>download('forma-page.json',serial(data()),'application/json')
 $('loadB').onclick=()=>$('fileB').click()
 $('fileB').onchange=async e=>{

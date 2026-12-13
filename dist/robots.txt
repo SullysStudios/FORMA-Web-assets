@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/sitemap.xml

@@ -319,7 +319,7 @@ document.addEventListener('click',e=>{
  undo:()=>historyStep(past,future),redo:()=>historyStep(future,past),restart:()=>{runtime.seek(0);play(true);inspector(false)},toggle:()=>{play(!playing);inspector(false)},key:newkey,
  desktop:()=>{phone=false;render()},phone:()=>{phone=true;render()},background:()=>{select(-1,'design');panel('edit')},grid:()=>{guides=!guides;b.classList.toggle('on',guides);runtime.highlight(sel,guides)},
  expand:()=>{const v=document.body.classList.toggle('focus');b.innerHTML=icon(v?'shrink':'expand')},
- projects,preview,export:exportMenu,rename:()=>{
+ projects,preview:()=>withExportFont(preview),export:()=>withExportFont(exportMenu),rename:()=>{
  popup('Rename scene','<form id="renameForm"><input aria-label="Scene name" required maxlength="60" value="'+esc(P.name)+'"><button class="primary">Save name</button></form>')
  $('renameForm').onsubmit=e=>{e.preventDefault();before();P.name=e.target.elements[0].value.trim()||'Untitled';$('name').textContent=P.name;shelf();dialog.close()}
  }}

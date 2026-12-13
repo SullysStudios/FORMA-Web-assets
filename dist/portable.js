@@ -50,3 +50,16 @@ function portable(p,format){
  if(format==='embed')return embed
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(p.name)+'</title><style>body{margin:0;background:'+p.bg+'}'+(typeof fontCSS==='string'?fontCSS:'')+'</style></head><body>'+embed+'</body></html>'
 }
+
+let fontReady
+function withExportFont(fn){
+ if(typeof fontCSS==='string')return fn()
+ if(!fontReady)fontReady=new Promise((resolve,reject)=>{
+  const tag=document.createElement('script')
+  tag.src='font.js'
+  tag.onload=resolve
+  tag.onerror=()=>{fontReady=null;reject(new Error('Font unavailable'))}
+  document.head.append(tag)
+ })
+ return fontReady.then(fn,()=>{if(confirm('Font unavailable. Continue with a system font?'))fn()})
+}
