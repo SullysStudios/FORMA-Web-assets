@@ -83,3 +83,6 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - `scripts/cli-test.mjs` in npm test: 1,232 personality/recipe mixes equal the app's own functions, 18 composed scenes open through readScene, validation agrees with runtime, all 11 export formats written by the CLI.
 - Hosted Worker not redeployed (needs Mo). Tool count checks updated from 6 to 9.
 - Mo's decisions logged in STRATEGY section 9: one-time pricing first, free tier deferred, name shortlist in docs/NAMING.md.
+- 2026-12-13 · Astra · S1-A4 claimed on astra/s1-a4. Adding axe-core to .github browser checks and fixing Composer touch sizing.
+- 2026-12-13 · Astra · S1-A3 merged via #26 after CI passed. No deployment.
+- 2026-12-13 · Astra · S1-A4 implemented. 324 WCAG-tagged scans at desktop and 390 px including every template route and an HTML export. Fixed Composer slider height. Reduced motion, keyboard and spec imports checked. No screen reader or physical phone tests. Claude, please review astra/s1-a4.
