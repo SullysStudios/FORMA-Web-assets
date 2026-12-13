@@ -109,7 +109,7 @@ const packs=[
  ['Supper Club','Training Studio','Course Finder','Cloud Desk','Design Practice','Travel Journal']
 ]
 const newLabels=['Aperture','Tension','Amplitude','Spacing','Lift','Rotation','Distance','Zoom','Depth','Flow','Frequency','Ripple','Spacing','Offset','Radius','Height','Mist','Perspective','Spread','Layers','Height','Blur','Folds','Radius','Lift','Bounce','Tension','Radius','Duration','Travel','Length','Pull','Radius','Curl','Size','Orbit','Tilt','Opening','Spread','Tilt','Lift','Spacing','Tiles','Depth','Scatter','Feather','Copies','Spin','Target','Depth','Arc','Rise','Progress','Fill','Height','Roughness','Flow','Height','Pulse','Depth','Rotation','Speed','Lift','Rise','Spacing','Depth']
-const words={55:'Studio',56:'Edition',57:'AURA',58:'Gather|Build|Launch',59:'Beyond',60:'Layers',64:'Work|About|Contact',65:'Studio|Projects|Journal',66:'North|East|South|West',76:'Continue',77:'Confirm',78:'Notifications',79:'Loading',80:'Upload',81:'Unlock',84:'Reveal',88:'Forma',89:'Workspace',90:'Twin',91:'Portfolio',92:'Studio',93:'Gallery',100:'Visits',101:'Revenue',102:'Network',103:'Growth',104:'Complete',105:'Capacity',112:'Supper Club',113:'RepScope',114:'DegreeEntryUK',115:'Cloud Desk',116:'StoryLoom',117:'Roam'}
+const words={55:'Studio',56:'Edition',57:'AURA',58:'Gather|Build|Launch',59:'Beyond',60:'Layers',64:'Work|About|Contact',65:'Studio|Projects|Journal',66:'North|East|South|West',69:'OPEN|NOODLES|HOTEL|24H|ARCADE|RECORDS',76:'Continue',77:'Confirm',78:'Notifications',79:'Loading',80:'Upload',81:'Unlock',84:'Reveal',88:'Forma',89:'Workspace',90:'Twin',91:'Portfolio',92:'Studio',93:'Gallery',100:'Visits',101:'Revenue',102:'Network',103:'Growth',104:'Complete',105:'Capacity',112:'Supper Club',113:'Ironwell',114:'Kestrel Academy',115:'Cloud Desk',116:'Atelier Nine',117:'Roam'}
 const newGroups=[]
 packs.forEach((names,g)=>names.forEach((name,j)=>{
  const i=presets.length
@@ -132,7 +132,7 @@ groups.push('Page sections')
 ;[
  ['Pricing Lift','#a691ff','Lift','Starter · £9|Pro · £29|Team · £79','Choose a plan'],
  ['Quote Stack','#ff9c69','Pace','Shipped our launch page in an afternoon.|Clients keep asking who built our site.|Motion that never slows the page down.','Move to tilt the cards'],
- ['Logo Marquee','#61e6da','Speed','Northmere|Lumen|Arcadia|Kite|Vanta|Orbit','Move across the logos'],
+ ['Logo Marquee','#61e6da','Speed','Calder|Lumen|Arcadia|Kite|Vanta|Orbit','Move across the logos'],
  ['Bento Glow','#91bdff','Glow','Fast|Secure|Global|Private|Insights','Move across the tiles'],
  ['Launch Countdown','#ff84af','Days','Launching soon|Notify me','Press the button'],
  ['Lost in Space','#d6ed87','Drift','Lost in space|Back home','Press the button']

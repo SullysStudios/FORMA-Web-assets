@@ -120,6 +120,6 @@ by('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(source);by('copy').textContent='Copied'}catch{getSelection().selectAllChildren(by('snippet'));by('copy').textContent='Select and copy'}
  setTimeout(()=>by('copy').textContent='Copy code',2200)
 }
-;[113,114,116].forEach((id,i)=>card('sites',id,['RepScope','DegreeEntryUK','StoryLoom'][i]))
+;[113,114,116].forEach((id,i)=>card('sites',id,['Ironwell','Kestrel Academy','Atelier Nine'][i]))
 media(by('stars'),27);by('endOpen').onclick=()=>openScene(27,'Make it yours.')
 toggle(paused)
