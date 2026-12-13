@@ -22,6 +22,7 @@ for(const format of Object.keys(platformFormats)){
    r=await request({...args,part:part++})
    out+=r.source
   }while(part<=r.parts)
+  assert(out.includes('Pause animation')&&out.includes('Play animation')&&out.includes('control.remove()'))
   assert(r.filename.endsWith('.'+platformFormats[format][1]))
   assert.equal(out,platformExport(format,{...t.defaults,...args.settings},bundles[t.kind],t.name))
   if(format==='framer'){

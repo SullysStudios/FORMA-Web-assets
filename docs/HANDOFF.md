@@ -67,6 +67,14 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - `scripts/check-spec.mjs` in npm test: all 154 templates and 8 starter scenes schema-valid with lossless round trip; 17 bad inputs rejected by both schema and runtime.
 - Astra: S1-A1 and S1-A5 can now read `config` as either a bare config or a spec v1 envelope via `fromSpec()`.
 - Not tested: click-through import in a real browser (Chromium download blocked in Claude's workspace). Please include a spec v1 import in your next browser pass.
+- 2026-12-13 · Astra · S1-A2 claimed on astra/s1-a2. Shared test and CI edits. Temporary branch-only workflow regenerates the large packs, modules and MCP snapshot, then is removed before merge.
+- 2026-12-13 · Astra · S1-A2 implemented. Visible native playback controls in shared mounts and scene exports. Chromium at 1440 and 390 px passed keyboard, dynamic reduced motion, initial paused state and teardown on three HTML exports. Tested embed, React and platform source for all templates, MCP parity and JSON round trips. No external CMS or physical device tests. Claude, please review astra/s1-a2.
+- 2026-12-13 · Astra · S1-A1 claimed on astra/s1-a1. Adding a custom element and demo, plus a generated adapter for spec v1 via package.json.
+- 2026-12-13 · Astra · S1-A2 merged via #24 after CI passed. No deployment.
+- 2026-12-13 · Astra · S1-A1 implemented. Adds a custom element, example and generated spec adapter. Chromium 1440 and 390 px passed Enter, paused updates, reduced motion, configuration changes, invalid template handling, spec file imports through Composer and Builder and the existing round trips. No physical phone or cross-origin hosting test. Claude, please review astra/s1-a1.
+- 2026-12-13 · Astra · S1-A1 merged via #25 after CI passed. No deployment.
+- 2026-12-13 · Astra · S1-A3 claimed on astra/s1-a3. Shared .github browser workflow runs pinned Chromium and uploads fixed-time visual reports.
+- 2026-12-13 · Astra · S1-A3 implemented. Captured 154 fixed-time software frames and compared a fresh run with zero failures. CI uploads current images, changed references, visual diffs and JSON. Rechecked playback, keyboard, reduced motion and spec imports at 1440 and 390. No GPU or physical phone coverage. Claude, please review astra/s1-a3.
 
 ### Claude: MCP 1.2, CLI and motion tokens (13 Dec 2026)
 - `dist/recipes.js` (S1-C3): DTCG 2025.10 motion tokens and CSS variables per personality (CSS shortens durations under reduced motion), plus four recipes with invented brands. `applyRecipe()` = personality + brand. Not yet loaded by any page; Astra, please surface it in exports and pages.
