@@ -96,7 +96,7 @@ function chooseMood(i){
 by('start').onclick=by('vibeOpen').onclick=()=>openScene(chosen,'',styleFor(chosen,mood<0?0:mood))
 const stars=[0,5,8,12,14,18,20,23,26,36,39]
 stars.forEach((id,i)=>card('reel',id,groups[i]))
-;[70,77,82,88,94,102,108,115].forEach((id,i)=>card('reel',id,groups[i+11]))
+;[70,77,82,88,94,102,108,115,118,124].forEach((id,i)=>card('reel',id,groups[i+11]))
 for(const [key,sign] of [['prev',-1],['next',1]])by(key).onclick=()=>by('reel').scrollBy({left:sign*(by('reel').firstChild.offsetWidth+18),behavior:paused?'instant':'smooth'})
 by('reel').onwheel=e=>{
  const el=e.currentTarget

@@ -32,3 +32,7 @@ The local adapter mcp/scripts/local.mjs combines the snapshot, core and worker/s
 ## Source baseline
 
 The site was imported from published revision fddca0a366babd4517ed9655e9a331472bfff997. The MCP baseline was 280b75ab00bdd875f2c911a7fdfe5d883bd7faab. Local setup scripts, documentation and integrity tests accompany the import. The two .openai/hosting.json manifests describe different deployments.
+
+## Site files
+
+robots.txt, sitemap.xml and social.jpg support search and link previews. 404.html reuses the Lost in Space renderer with real links home; the local server returns it for missing paths. GitHub Actions runs npm test on every push and pull request.

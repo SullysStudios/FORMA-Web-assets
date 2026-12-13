@@ -142,3 +142,4 @@ nav #guide{display:none}
 #videoCanvas{display:block;max-width:100%;max-height:38vh;margin:10px auto;background:#131317}
 #inside .actions{flex-wrap:wrap}
 #saveV[hidden]{display:none!important}#saveV{display:inline-flex;align-items:center}#videoCanvas{aspect-ratio:auto;height:auto}#inside #ratioV,#inside #timeV{margin:6px 0}
+@media(max-width:680px){#sendScene{width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}#sendScene span{display:none}.stage .sceneTitle{max-width:calc(100% - 196px)}.sceneTitle h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}}
