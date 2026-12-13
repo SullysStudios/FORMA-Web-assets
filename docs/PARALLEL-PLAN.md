@@ -31,7 +31,7 @@ Shared, small edits only, note in HANDOFF: ARCHITECTURE.md, AGENTS.md, README.md
 - `main` is the integration branch. Branch from the latest `main`: `claude/<topic>` or `astra/<topic>`.
 - Keep pull requests small: one checklist item or one closely related group. Rebase on `main` before asking for merge.
 - Mo (the owner) merges. Pushing and merging do not deploy the site or the MCP server. Deployment is a separate step and needs Mo's explicit go-ahead.
-- **Starting point:** Claude's work is stacked on three branches: `catalogue/page-sections` (PR #1), `site/improvements` and `quality/forma-grade`. Merge them into `main` in that order before Astra starts, so both agents begin from the same code.
+- **Starting point:** Claude's work is three stacked pull requests: `catalogue/page-sections` (#1, base `main`), `site/improvements` (base #1) and `quality/forma-grade` (base `site/improvements`). Each already contains the latest `main`, including Astra's mix links, video, React and Webflow export. Merge them in that order; GitHub retargets each base to `main` as the one below merges. After that, both agents branch from `main`.
 
 ## 4. Coordination
 
@@ -83,10 +83,10 @@ scripts/pages.cjs reads dist/registry.json and writes dist/t/<slug>.html, one pa
 - [ ] A3 Scroll-driven camera paths for 3D templates (motion = 3)
 - [ ] A4 Request and build six new 3D templates through rule 1: product pedestal, bottle, sneaker, phone, abstract sculpture, crystal
 - [ ] A5 Library UI for tokens.js: personality picker, brand panel (after C6 lands)
-- [ ] A6 Exports: React, Vue, Svelte, Webflow embed, Framer code component, WordPress block, Shopify section, in tools.js and mcp/worker/core.js
-- [ ] A7 GIF and figure-eight loop export alongside the existing video export
+- [~] Astra A6 Exports: React and Webflow done on `main`. Still to do: Vue, Svelte, Framer code component, WordPress block, Shopify section, and the same formats in mcp/worker/core.js
+- [ ] A7 GIF and figure-eight loop export alongside Astra's video recorder (MP4/WebM is done on `main`)
 - [ ] A8 scripts/pages.cjs: one SEO landing page per template in dist/t/, linked from the Library, listed in the sitemap
-- [ ] A9 Public gallery page of shared mixes, built on the existing share links
+- [ ] A9 Public gallery page of shared mixes, built on Astra's mix links (`#slug?params`)
 - [ ] A10 Composer: easing curve editor and scroll scrubbing on the timeline
 - [ ] A11 Accessibility sweep of all pages: focus order, labels, contrast, reduced motion
 - [ ] A12 Forma Grade scoring recorded for every 3D template
