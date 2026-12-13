@@ -45,3 +45,6 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - 2026-12-13 · Astra · A1–4 and A12 implemented. Branch-only pack build succeeded and temporary workflow removed. See docs/3d-review.md for provisional scores. Model imports use geometry only. No skinning, textures or external files.
 - 2026-12-13 · Astra · Claiming A7 and A10 on astra/motion-tools. Adding a local GIF writer and extending existing Composer curve controls.
 - 2026-12-13 · Astra · #16 merged. Chrome desktop and 390 px confirmed motion reduction, a model JSON round trip and scroll position. A7 and A10 implemented. Browser decoded 270 × 480 GIFs and verified timeline position and curve changes at both widths.
+- 2026-12-13 · Astra · Claiming A8, A9 and A11 on astra/discovery. Shared package.json change to regenerate template pages after each build. Gallery uses curated mix links only.
+- 2026-12-13 · Astra · #17 merged. Public gallery starts with nine curated mix URLs. Posters use scripts/gallery-posters.cjs. The catalogue build writes 154 template pages and 159 sitemap entries.
+- 2026-12-13 · Astra · Shared package.json test entry also runs model and discovery regressions. Added focus rings, skip links, ordered collection controls, form labels, motion preference handling and keyboard focus restoration.
