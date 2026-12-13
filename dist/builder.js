@@ -157,7 +157,7 @@ $('jsonB').onclick=()=>download('forma-page.json',serial(data()),'application/js
 $('loadB').onclick=()=>$('fileB').click()
 $('fileB').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
- try{const d=JSON.parse(await file.text());if(d.version===3)pages.push(readScene(d));else if(!pages.length||confirm('Replace the current page with this file?'))restore(d);render()}
+ try{let d=JSON.parse(await file.text());if(d.spec&&fromSpec(d).kind==='scene')d=d.scene;if(d.version===3)pages.push(readScene(d));else if(!pages.length||confirm('Replace the current page with this file?'))restore(d);render()}
  catch{note('Choose a valid Forma page or scene JSON file.')}
  e.target.value=''
 }
