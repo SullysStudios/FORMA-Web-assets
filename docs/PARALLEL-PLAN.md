@@ -73,7 +73,7 @@ scripts/pages.cjs reads dist/registry.json and writes dist/t/<slug>.html, one pa
 - [ ] C8 Industry kits with invented brands only (no owner brands): clinic, property, restaurant, legal, music, charity (one collection, 6 IDs)
 - [ ] C9 Art-style collection: Brutalist, Swiss, Y2K, risograph, glass, Islamic geometric (6 IDs)
 - [ ] C10 Physics collection: cloth, fluid, soft body, flocking, magnetic field, ropes (6 IDs, 2D canvas)
-- [ ] C11 Append Astra's requested 3D presets and assign their IDs (ongoing)
+- [x] C11 Append Astra's requested 3D presets: 130–135, with first-pass geometry by Claude while Astra was offline
 - [ ] C12 Full Forma Grade scoring (0–2 per area) recorded for every 2D template
 
 ## 7. Astra 6.3's checklist: 3D, site and exports

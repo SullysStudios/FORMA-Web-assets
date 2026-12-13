@@ -30,7 +30,7 @@ export const preset={
   "paused": false
 };
 export function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}
-function usesMesh(id){return id===51||id<5||(id>=29&&id<=44)}
+function usesMesh(id){return id===51||id<5||(id>=29&&id<=44)||(id>=130&&id<=135)}
 function samplePath(track,t){
  let n=track.length-1,d=Math.max(.001,track[n][0]),s=((t%d)+d)%d,i=1
  while(i<n&&track[i][0]<s)i++
