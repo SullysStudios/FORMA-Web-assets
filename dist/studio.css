@@ -171,3 +171,6 @@ nav #guide{display:none}
 @media(min-width:681px) and (max-width:900px){#stylePanel{grid-template-columns:1fr 1fr}#brandKit{border-top:none;padding-top:0}}
 @media(max-width:360px){aside .head{padding-inline:10px}#editTabs button{font-size:.78rem}#stylePanel{padding:14px}}
 #brandKit input[aria-invalid=true]{outline:2px solid #ffac91;outline-offset:2px}
+#modelTools small{display:block;color:#bbb9c8;margin-top:6px;line-height:1.4}
+#modelTools[hidden],#removeModel[hidden]{display:none}
+#removeModel{color:#dbcbff}
