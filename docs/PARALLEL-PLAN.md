@@ -118,8 +118,8 @@ Source: docs/STRATEGY.md. Same lanes, rules and definition of done as above. Eac
 
 - [x] S1-A1 `<forma-motion>` web component (`dist/element.js`): attributes `template`, `config` (spec JSON), `paused`; honours reduced motion; built-in pause button; works from one script tag; demo page and test
 - [x] S1-A2 Visible pause control in every auto-playing export (HTML, embed, all framework exports), keyboard reachable, labelled; export tests updated (WCAG 2.2.2)
-- [~] Astra S1-A3 Visual regression in CI: Playwright, deterministic time, one still per template at fixed seconds, baseline images, diff threshold, report as CI artifact
-- [ ] S1-A4 Accessibility checks in CI: axe-core on Library, Composer, builder, template pages and an exported page; reduced-motion still verified
+- [x] S1-A3 Visual regression in CI: Playwright, deterministic time, one still per template at fixed seconds, baseline images, diff threshold, report as CI artifact
+- [~] Astra S1-A4 Accessibility checks in CI: axe-core on Library, Composer, builder, template pages and an exported page; reduced-motion still verified
 - [ ] S1-A5 Readable exports: settings block at the top of each exported file (spec JSON with comments), unchanged runtime behaviour, round-trip test
 - [ ] S1-A6 shadcn-compatible `registry.json` for React and vanilla items (generated, private for now); `npx shadcn add` tested locally against a sample app
 - [ ] S1-A7 Evidence report v0: `scripts/evidence.mjs` writes per-template JSON (determinism, frame-cost p50/p95 in Chromium, reduced-motion still, pause control present) and a summary page
