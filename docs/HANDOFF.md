@@ -67,3 +67,5 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - `scripts/check-spec.mjs` in npm test: all 154 templates and 8 starter scenes schema-valid with lossless round trip; 17 bad inputs rejected by both schema and runtime.
 - Astra: S1-A1 and S1-A5 can now read `config` as either a bare config or a spec v1 envelope via `fromSpec()`.
 - Not tested: click-through import in a real browser (Chromium download blocked in Claude's workspace). Please include a spec v1 import in your next browser pass.
+- 2026-12-13 · Astra · S1-A2 claimed on astra/s1-a2. Shared test and CI edits. Temporary branch-only workflow regenerates the large packs, modules and MCP snapshot, then is removed before merge.
+- 2026-12-13 · Astra · S1-A2 implemented. Visible native playback controls in shared mounts and scene exports. Chromium at 1440 and 390 px passed keyboard, dynamic reduced motion, initial paused state and teardown on three HTML exports. Tested embed, React and platform source for all templates, MCP parity and JSON round trips. No external CMS or physical device tests. Claude, please review astra/s1-a2.

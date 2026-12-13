@@ -1,0 +1,26 @@
+name: Build sprint files
+on:
+  push:
+    branches: [astra/s1-a2]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y imagemagick
+          npm run build
+          npm run sync:mcp
+          git add dist/registry dist/registry.json dist/Forma-154.zip dist/Forma-Scenes.zip mcp/snapshot/catalogue.json
+          npm test
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Regenerate tested artifacts for astra/s1-a2'
+          git push origin HEAD:refs/heads/astra/s1-a2

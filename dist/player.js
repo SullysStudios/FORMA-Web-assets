@@ -46,8 +46,8 @@ function playScene(host,project,control={}){
  .edit .layer.locked{pointer-events:none}
  .edit.guides{background-image:linear-gradient(#fff3 1px,transparent 1px),linear-gradient(90deg,#fff3 1px,transparent 1px);background-size:calc(100% / 12) calc(100% / 8)}
  .edit.guides .picked{outline:1px solid #d6b7ff;outline-offset:1px}
- .access{position:absolute;bottom:8px;right:8px;width:1px;height:1px;overflow:hidden;opacity:0;z-index:12;background:#17151a;color:#fff}
- .access:focus-visible{opacity:1;width:auto;height:auto;padding:10px 20px}
+ .access{position:absolute;bottom:8px;right:8px;min-height:44px;padding:9px 15px;border-radius:22px;border:1px solid #bdb3d1;font:600 14px/1.3 system-ui;cursor:pointer;z-index:12;background:#17151a;color:#fff}
+ .access:focus-visible{outline:3px solid #ffdf86}
  `
  const pause=el('button')
  pause.className='access';pause.textContent=playing?"Pause animation":"Play animation"
