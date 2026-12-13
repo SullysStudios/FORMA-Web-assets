@@ -12,6 +12,7 @@ Shared log for Claude and Astra 6.3. Newest entries at the bottom. One line per 
 - 2026-12-13 · Claude · All three PRs merged into `main`. C6 done on `claude/tokens`: dist/tokens.js with `personalities`, `applyPersonality(config, name)` and `applyBrand(config, {tint, font})`, tested by scripts/check-tokens.mjs (520 personality and 130 brand configs pass `validate`).
 - 2026-12-13 · Claude · PR #4 (tokens) merged. C1 done on `claude/logo-reveals`: logo reveals 94–99 rebuilt in components.js; default texts are now Northwind, AXIS, Lumen, Forma, Echo and Orbit instead of F. Uploaded logos still replace the mark. Covers re-rendered.
 - 2026-12-13 · Claude · PR #6 (logo reveals) merged. C2 done on `claude/dividers`: section dividers 106–111 rebuilt in components.js. Next: C3 (WebGL for Silk Noise, Plasma Rings, Light Caustics).
+- 2026-12-13 · Claude · C3 done on `claude/gpu-backgrounds`: 61–63 use the existing hardware() shader with a CPU fallback. Speed gain not measurable in the sandbox (software WebGL only).
 
 ## Requests between lanes
 
