@@ -56,7 +56,7 @@ const finishNames=['Original',...finishGroups.flatMap(g=>g.slice(1))]
 const rigs=['Original','Push in','Turntable','Crane','Figure eight','Barrel roll']
 
 // Stable IDs keep saved presets and existing external links valid.
-function usesMesh(id){return id===51||id<5||(id>=29&&id<=44)}
+function usesMesh(id){return id===51||id<5||(id>=29&&id<=44)||(id>=130&&id<=135)}
 function isCloud(id){return id===2||(id>=39&&id<=44)}
 presets.push(
  ['Mobius Fold','#ddafff',0,1,61,'Width'],
@@ -123,7 +123,7 @@ function metadata(id){
  const colour=r>g&&r>b?(g>b?'orange':'pink'):g>b?'green':r>g?'purple':'blue'
  const light=!usesMesh(id)&&![6,12,20,21,22,27,61,62,63,94,96,102].includes(id)
  const mood=category(id)===9?'Luxury Product':category(id)===12?'Playful':colour==='orange'||colour==='pink'?'Bold Launch':colour==='purple'?'Luxury Product':'Calm SaaS'
- const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page','section','content'][category(id)]
+ const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page','section','content','product'][category(id)]
  return {colour,mood,use,light,tags:[name,groups[category(id)],mood,colour,use,words[id]||'',light?'mobile safe':'adaptive'].join(' ').toLowerCase()}
 }
 
@@ -155,4 +155,20 @@ groups.push('Content blocks')
  const i=presets.length
  presets.push([name,tint,0,0,58,label,text])
  newGroups[i]=20;words[i]=text;tips.push(tip)
+})
+
+// Studio objects: 3D product and sculpture templates requested by Astra (A4).
+// Geometry lives in forma.js as case 130–135; until then make() falls back to the default mesh.
+groups.push('Studio objects')
+;[
+ ['Product Pedestal','#c9b7fa','Step height','Drag to orbit the plinth'],
+ ['Studio Bottle','#78d6b6','Shoulder curve','Turn the bottle'],
+ ['Airflow Sneaker','#ff885e','Sole relief','Rotate to inspect the tread'],
+ ['Glass Phone','#95b5ff','Edge radius','Tilt the screen'],
+ ['Folded Continuum','#de9ee4','Fold depth','Orbit the folds'],
+ ['Prism Crystal','#86dcec','Facets','Rotate the facets']
+].forEach(([name,tint,label,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,60,label])
+ newGroups[i]=21;tips.push(tip)
 })
