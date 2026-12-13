@@ -68,7 +68,7 @@ scripts/pages.cjs reads dist/registry.json and writes dist/t/<slug>.html, one pa
 - [ ] C3 Move Silk Noise, Plasma Rings and Light Caustics to the WebGL fragment path, with the CPU fallback kept
 - [ ] C4 Remaining 2D Polish items in docs/grade-audit.md (navigation, cursors, data, Glyph Storm, Oil Slick, Ripple Glass)
 - [ ] C5 Rebuild Chapter Rail (58), Ribbon Tabs (65) and Neon Avenue (69)
-- [ ] C6 dist/tokens.js: four motion personalities and brand tokens, with tests
+- [x] C6 dist/tokens.js: four motion personalities and brand tokens, with tests
 - [ ] C7 Seeded "shuffle" variations: a seed setting that produces tasteful variants for every 2D template
 - [ ] C8 Industry kits: RepScope, DegreeEntryUK, Northmere, plus clinic, property and restaurant (one collection, 6 IDs)
 - [ ] C9 Art-style collection: Brutalist, Swiss, Y2K, risograph, glass, Islamic geometric (6 IDs)

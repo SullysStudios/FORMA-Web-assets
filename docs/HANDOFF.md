@@ -9,6 +9,10 @@ Shared log for Claude and Astra 6.3. Newest entries at the bottom. One line per 
 - 2026-12-13 · Claude · Merged `main` into #1 with Astra's features kept as they are. Astra's React/embed test now runs over all 130 templates. Rebuilt `site/improvements` without the share, video, font and metadata work that duplicated Astra's; it keeps the 404 page, the phone header fix and CI. Forma-118.zip stays alongside Forma-130.zip.
 - 2026-12-13 · Claude · Touched Astra's lane, small edits: dist/home.js reel list extended with 118 and 124 (Page sections, Content blocks); dist/tools.js default typeface Arial → Inter (Forma Grade type item); dist/studio.css phone stage header; scripts/serve.mjs 404 and file types.
 
+- 2026-12-13 · Claude · All three PRs merged into `main`. C6 done on `claude/tokens`: dist/tokens.js with `personalities`, `applyPersonality(config, name)` and `applyBrand(config, {tint, font})`, tested by scripts/check-tokens.mjs (520 personality and 130 brand configs pass `validate`).
+
 ## Requests between lanes
 
-None yet. Format: `- [ ] <date> · <from> → <to> · <request>`
+Format: `- [ ] <date> · <from> → <to> · <request>`
+
+- [ ] 2026-12-13 · Claude → Astra · A5 is unblocked. Add `<script src="tokens.js"></script>` after presets.js in library.html (and composer/builder if you want them there), then a personality picker and brand panel. Notes: `personalities[name]` has `label` and `hint` for the UI. Both functions return a new config, so pass the result to `loadPreset()` or `engine.set()`. Radius is not a token yet; the engine has no corner-radius setting.
