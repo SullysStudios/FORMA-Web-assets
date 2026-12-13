@@ -46,6 +46,12 @@ for(const [k,v] of Object.entries({density:5,finish:41,tint:'red',frameCap:20,sp
 }
 assert.deepEqual(call('validate_file',{file:'nope'}).valid,false)
 assert(call('validate_file',{file:JSON.stringify({id:2})}).errors.length)
+// Essentials through MCP.
+const found=call('search_essentials',{});assert.equal(found.total,32)
+for(const e of found.results){const g=call('get_essential',{name:e.slug});assert(g.source.includes('prefers-reduced-motion'),e.slug)}
+assert.equal(call('search_essentials',{group:'Loading'}).total,4)
+assert(call('get_essential',{name:'Toast notifications',format:'split'}).files['toast.js'])
+assert(refused('get_essential',{name:'nope'}))
 // Tokens follow the DTCG 2025.10 shapes; CSS respects reduced motion.
 const dtcg=JSON.parse(call('get_motion_tokens',{}).source)
 for(const p of Object.values(dtcg.motion)){
@@ -70,8 +76,11 @@ try{
  execFileSync('bash',['-c','echo \'{"id":2,"density":3}\' > bad.json'],{cwd:dir})
  assert.equal(sh('validate','bad.json').status,1)
  assert.equal(sh('tokens','--format','css','--out','m.css').status,0)
+ assert.equal(sh('add','toast','--out','ess').status,0);assert(readFileSync(dir+'/ess/toast.html','utf8').includes('fxToast'))
+ assert.equal(sh('add','tab-indicator','--format','split','--out','ess').status,0);for(const x of ['html','css','js'])assert(existsSync(dir+'/ess/tab-indicator.'+x),x)
+ assert.match(sh('essentials','password').stdout,/password-strength/)
  assert.notEqual(sh('add','no-such-template').status,0)
  const out=execFileSync(process.execPath,[cli,'mcp'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'})
- assert.equal(JSON.parse(out).result.tools.length,9)
+ assert.equal(JSON.parse(out).result.tools.length,11)
  console.log('MCP and CLI: '+n+' personality and recipe mixes match the app, 18 composed scenes open, validation agrees with runtime, 11 CLI export formats written.')
 }finally{rmSync(dir,{recursive:true})}

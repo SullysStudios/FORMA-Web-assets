@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../dist'),out=path.join(root,'t')
 const {templates}=JSON.parse(fs.readFileSync(path.join(root,'registry.json'),'utf8'))
 const base=new URL('./',fs.readFileSync(path.join(root,'index.html'),'utf8').match(/property="og:url" content="([^"]+)"/)[1]).href
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const urls=['','library.html','builder.html','composer.html','gallery.html']
+const urls=['','library.html','essentials.html','builder.html','composer.html','gallery.html']
 fs.mkdirSync(out,{recursive:true})
 for(const item of templates){
  const {id,slug,name,group,colour,mood,use,thumbnail,defaults}=item

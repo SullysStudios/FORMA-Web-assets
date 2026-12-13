@@ -92,3 +92,13 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - Mo prefers **Swayform**; recorded in NAMING.md and STRATEGY.md. No code rename until the trademark filing.
 - PARALLEL-PLAN section 10: Sprint 2 checklists for Claude, Astra and Mo. S1-A3 marked done (#26).
 - Claude continues Sprint 1: S1-C2, S1-C4, S1-C5, S1-C6.
+
+### Claude: Catalogue v2, Essentials v1 (13 Dec 2026)
+- Mo: the catalogue must be useful, not just impressive. Astra is away, so Claude covers both lanes for now.
+- `dist/essentials.js`: 32 working DOM components in 8 groups, scoped `fx-` classes, shared `--fx-*` variables, reduced motion through both the media query and `<html data-motion="reduce">`. `essentialSource()` gives a paste-ready block.
+- `dist/essentials.html` and `dist/essentials-page.js`: live gallery with Feel (motion personalities), Accent and Surface controls, the real motion switch, search and group filters, copy, download, view code and gzip sizes. Linked from the home page and Library; in the sitemap.
+- `dist/recipes.js`: spring curves added to motion tokens (DTCG and CSS).
+- MCP 1.3.0: `search_essentials`, `get_essential` (snippet or split). CLI: `forma essentials`, `forma add <essential>` (`--format split`).
+- Tests: `scripts/check-essentials.mjs` in npm test; `scripts/essentials-browser.cjs` in the browser workflow (interactions at 1440 and 390 px, reduced motion, dark surface, each snippet standalone with axe WCAG 2.2 AA). `scripts/axe.cjs` now scans `/essentials.html`.
+- Roadmap in docs/CATALOGUE-V2.md; checklist in PARALLEL-PLAN section 11.
+- Hosted MCP still at 1.1 (deploy pending; needs host access).

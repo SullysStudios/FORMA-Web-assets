@@ -21,7 +21,7 @@ for(const page of ['index','composer','library','builder']){
 }
 const request={jsonrpc:'2.0',id:1,method:'tools/list'}
 const out=execFileSync(process.execPath,['mcp/scripts/local.mjs'],{input:JSON.stringify(request)+'\n',encoding:'utf8'})
-assert.equal(JSON.parse(out).result.tools.length,9)
+assert.equal(JSON.parse(out).result.tools.length,11)
 console.log('Four site entry points, 154 catalogue entries, renderer parity and local MCP passed.')
 const js=name=>readFileSync('dist/'+name+'.js','utf8')
 const tools=js('tools')
