@@ -21,7 +21,7 @@ function render(id,time){
 }
 // Pass a start ID to redraw only newer templates, e.g. node scripts/studies.cjs 118
 for(const id of only||Array.from({length:presets.length},(_,i)=>i).filter(i=>i>=Math.max(51,+process.argv[2]||51))){
- const capture={6:2.95,8:.34,9:.34,10:.34,18:3.2}
+ const capture={6:2.95,8:.34,9:.34,10:.34,18:3.2,78:2.3,80:2.0,96:2.9}
  const buf=render(id,capture[id]??(id>=51?1.15:id>=48?.34:id===47?.38:id===29||id===34||id===35?.17:1.17))
  assert(!buf.equals(render(id,id>=94&&id<=99?2.72:3.85)),presets[id][0])
  fs.writeFileSync(id+'.webp',buf)

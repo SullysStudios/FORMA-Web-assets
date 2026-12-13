@@ -181,7 +181,7 @@ function run(name,args){
    const title=norm(t.name),group=norm(t.group),tags=norm([t.tags,t.detailLabel,t.interaction,t.solid?'3d material surface sculpture':'',t.kind==='mesh'?'3d':'',t.defaults.text?'text':'',t.defaults.motion===3?'scroll':'',t.name==='Magnetic CTA'?'button':''].join(' '))
    const score=(title===q?100:0)+terms.reduce((sum,w)=>sum+(title.includes(w)?8:group.includes(w)?6:tags.includes(w)?2:0),0)
    return {t,score}
-  }).filter(x=>!q||x.score).sort((a,b)=>b.score-a.score)
+  }).filter(x=>!x.t.retired&&(!q||x.score)).sort((a,b)=>b.score-a.score)
   const start=args.offset||0
   return reply({total:ranked.length,groups:[...new Set(templates.map(t=>t.group))],results:ranked.slice(start,start+(args.limit||10)).map(x=>summary(x.t))})
  }

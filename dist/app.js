@@ -122,7 +122,7 @@ function tile(i){
 groups.forEach((name,i)=>{
  let button=document.createElement('button')
  button.innerHTML=icon(['cube','type','transitions','cursor','product','scroll','waves','nav','mountains','palette','wand','waves','cursor','mouse','monitor','star','gauge','layers','grid','sections','list'][i]||'cube')+name
- button.onclick=()=>{if(group!==i)choose(presets.findIndex((v,j)=>category(j)===i))}
+ button.onclick=()=>{if(group!==i)choose(presets.findIndex((v,j)=>category(j)===i&&!retired.has(j)))}
  button.dataset.category=i
  $('categories').append(button)
 })
@@ -133,14 +133,14 @@ function renderTiles(){
  let index=category(state.id)
  if(index===group)return
  group=index;$('tiles').replaceChildren();$('tiles').classList.toggle('three',group!==0&&group!==9)
- presets.forEach((v,i)=>{if(category(i)===group)$('tiles').append(tile(i))})
+ presets.forEach((v,i)=>{if(category(i)===group&&!retired.has(i))$('tiles').append(tile(i))})
  $('collection').textContent=groups[group];document.querySelector('.count').textContent=$('tiles').childElementCount
  Array.from($('categories').children).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.category===group))
  const bar=$('categories'),b=bar.querySelector('[data-category="'+group+'"]');bar.scrollLeft=b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2
 }
 function centreTile(){let el=$('tiles').querySelector('[aria-pressed=true]');if(el)$('tiles').scrollLeft=el.offsetLeft-$('tiles').offsetLeft-($('tiles').clientWidth-el.offsetWidth)/2}
 $('browse').onclick=()=>{
- modal('Browse all '+presets.length+' templates','<div class="row"><button id="downloadAll">Download all '+presets.length+'</button></div><input id="query" type="search" placeholder="Search by name, mood, colour or use" aria-label="Search templates"><div id="results"></div>',true)
+ modal('Browse all '+liveCount()+' templates','<div class="row"><button id="downloadAll">Download all '+presets.length+'</button></div><input id="query" type="search" placeholder="Search by name, mood, colour or use" aria-label="Search templates"><div id="results"></div>',true)
  const filters=document.createElement('div');filters.className='filters'
  $('query').after(filters)
  const meta=presets.map((_,i)=>metadata(i))
@@ -156,7 +156,7 @@ $('browse').onclick=()=>{
   const q=$('query').value.toLowerCase().trim().split(/\s+/)
   $('results').replaceChildren()
   meta.forEach((m,i)=>{
-   if(!q.every(t=>m.tags.includes(t))||($('lightOnly').checked&&!m.light)||selects.some((el,j)=>el.value&&m[fields[j]]!==el.value))return
+   if(m.retired||!q.every(t=>m.tags.includes(t))||($('lightOnly').checked&&!m.light)||selects.some((el,j)=>el.value&&m[fields[j]]!==el.value))return
    const item=tile(i),info=document.createElement('small')
    info.textContent=m.use+' · '+m.colour+(m.light?' · Mobile-safe':'')
    item.title=m.tags;item.append(info);$('results').append(item)
@@ -327,7 +327,7 @@ function list(){
 $('saved').onclick=list
 let motionChoice=null,styleReady=false
 mount();renderTiles();sync();centreTile()
-{const b=$('browse');if(b){b.querySelector('span').textContent='Browse all '+presets.length;b.ariaLabel=b.title='Browse all '+presets.length+' templates'}}
+{const b=$('browse');if(b){b.querySelector('span').textContent='Browse all '+liveCount();b.ariaLabel=b.title='Browse all '+liveCount()+' templates'}}
 
 // Store the motion fields before the first choice so mesh blend never compounds.
 function motionValues({speed,damping,physics,blend}){return {speed,damping,physics,blend}}
