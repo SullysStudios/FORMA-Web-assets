@@ -114,8 +114,8 @@ Source: docs/STRATEGY.md. Same lanes, rules and definition of done as above. Eac
 
 ### Astra 6.3: site, exports, quality evidence
 
-- [ ] S1-A1 `<forma-motion>` web component (`dist/element.js`): attributes `template`, `config` (spec JSON), `paused`; honours reduced motion; built-in pause button; works from one script tag; demo page and test
-- [~] Astra S1-A2 Visible pause control in every auto-playing export (HTML, embed, all framework exports), keyboard reachable, labelled; export tests updated (WCAG 2.2.2)
+- [~] Astra S1-A1 `<forma-motion>` web component (`dist/element.js`): attributes `template`, `config` (spec JSON), `paused`; honours reduced motion; built-in pause button; works from one script tag; demo page and test
+- [x] S1-A2 Visible pause control in every auto-playing export (HTML, embed, all framework exports), keyboard reachable, labelled; export tests updated (WCAG 2.2.2)
 - [ ] S1-A3 Visual regression in CI: Playwright, deterministic time, one still per template at fixed seconds, baseline images, diff threshold, report as CI artifact
 - [ ] S1-A4 Accessibility checks in CI: axe-core on Library, Composer, builder, template pages and an exported page; reduced-motion still verified
 - [ ] S1-A5 Readable exports: settings block at the top of each exported file (spec JSON with comments), unchanged runtime behaviour, round-trip test
