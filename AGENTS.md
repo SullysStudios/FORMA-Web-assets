@@ -9,3 +9,4 @@
 - Keep the website public and the hosted MCP private unless the owner explicitly requests a change. GitHub and deployment are separate operations.
 - Two agents (Claude and Astra 6.3) work in parallel. Follow docs/PARALLEL-PLAN.md for file ownership, ID allocation and generated-file rules, and log progress in docs/HANDOFF.md.
 - Follow docs/DELIVERY.md for the delivery process: sprints, SDLC gates, Definition of Ready and Done, two-key review and release steps.
+- Strategy and Sprint 1 scope: docs/STRATEGY.md and docs/ASTRA-BRIEF.md

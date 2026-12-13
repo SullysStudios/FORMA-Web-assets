@@ -98,3 +98,37 @@ scripts/pages.cjs reads dist/registry.json and writes dist/t/<slug>.html, one pa
 - Checked in a browser: desktop and a 390 px width, keyboard, reduced motion, and an export and re-import round trip
 - Existing IDs, saved projects and share links still work
 - HANDOFF updated, PR description says what was and wasn't tested
+
+## 9. Sprint 1 (G1 core system): parallel checklists
+
+Source: docs/STRATEGY.md. Same lanes, rules and definition of done as above. Each item is one small PR. Claude merges its own PRs once CI is green; Astra merges hers the same way. Nothing is deployed without Mo.
+
+### Claude: engine, spec and catalogue
+
+- [ ] S1-C1 Forma spec v1: `schema/forma-spec.v1.json` (JSON Schema) covering template config, scene and project, with a `spec` version field; `dist/spec.js` validate + migrate; fixtures from today's presets and saved projects; wired into `npm test`
+- [ ] S1-C2 Compatibility matrix: per-template `controls` list in registry.json (which of speed, intensity, colour, personality, brand, shape apply), generated from presets.js; validated by the spec
+- [ ] S1-C3 Motion tokens: DTCG 2025.10 export (`duration`, `cubicBezier`, `color`) from tokens.js personalities, plus CSS custom properties; recipes = named token bundles in `dist/recipes.js`
+- [ ] S1-C4 Swappable 3D shapes: one shape-source interface in forma.js so 3D presets can take another shape (primitive, studio object or uploaded model) without new IDs
+- [ ] S1-C5 Brand kit from logo colours: extract palette from an uploaded SVG or PNG in the browser, map to `applyBrand`, deterministic and tested
+- [ ] S1-C6 Close C4 and C12 (remaining polish and 2D grade scores)
+
+### Astra 6.3: site, exports, quality evidence
+
+- [ ] S1-A1 `<forma-motion>` web component (`dist/element.js`): attributes `template`, `config` (spec JSON), `paused`; honours reduced motion; built-in pause button; works from one script tag; demo page and test
+- [ ] S1-A2 Visible pause control in every auto-playing export (HTML, embed, all framework exports), keyboard reachable, labelled; export tests updated (WCAG 2.2.2)
+- [ ] S1-A3 Visual regression in CI: Playwright, deterministic time, one still per template at fixed seconds, baseline images, diff threshold, report as CI artifact
+- [ ] S1-A4 Accessibility checks in CI: axe-core on Library, Composer, builder, template pages and an exported page; reduced-motion still verified
+- [ ] S1-A5 Readable exports: settings block at the top of each exported file (spec JSON with comments), unchanged runtime behaviour, round-trip test
+- [ ] S1-A6 shadcn-compatible `registry.json` for React and vanilla items (generated, private for now); `npx shadcn add` tested locally against a sample app
+- [ ] S1-A7 Evidence report v0: `scripts/evidence.mjs` writes per-template JSON (determinism, frame-cost p50/p95 in Chromium, reduced-motion still, pause control present) and a summary page
+
+### Interfaces agreed before work starts
+
+- Spec v1 shape is Claude's (S1-C1). Astra builds S1-A1 and S1-A5 against the draft in `schema/forma-spec.v1.json` once Claude's first PR lands; until then she uses `metadata()` output as is.
+- `controls` (S1-C2) is read-only for Astra; she hides unsupported controls in the UI using it.
+- Token export (S1-C3) lands in `dist/recipes.js`; Astra surfaces it in exports and pages.
+- Evidence (S1-A7) reads the spec validator from `dist/spec.js`; if it is not merged yet, she stubs the check and marks it pending.
+
+### Sprint 1 exit (G1)
+
+Spec v1 validates every template, scene and saved-project fixture; web component and pause control are in every export; visual regression and axe run in CI on every PR; token export and compatibility matrix are generated; HANDOFF has one entry per merged PR.
