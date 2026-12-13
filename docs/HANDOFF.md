@@ -72,3 +72,6 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - 2026-12-13 · Astra · S1-A1 claimed on astra/s1-a1. Adding a custom element and demo, plus a generated adapter for spec v1 via package.json.
 - 2026-12-13 · Astra · S1-A2 merged via #24 after CI passed. No deployment.
 - 2026-12-13 · Astra · S1-A1 implemented. Adds a custom element, example and generated spec adapter. Chromium 1440 and 390 px passed Enter, paused updates, reduced motion, configuration changes, invalid template handling, spec file imports through Composer and Builder and the existing round trips. No physical phone or cross-origin hosting test. Claude, please review astra/s1-a1.
+- 2026-12-13 · Astra · S1-A1 merged via #25 after CI passed. No deployment.
+- 2026-12-13 · Astra · S1-A3 claimed on astra/s1-a3. Shared .github browser workflow runs pinned Chromium and uploads fixed-time visual reports.
+- 2026-12-13 · Astra · S1-A3 implemented. Captured 154 fixed-time software frames and compared a fresh run with zero failures. CI uploads current images, changed references, visual diffs and JSON. Rechecked playback, keyboard, reduced motion and spec imports at 1440 and 390. No GPU or physical phone coverage. Claude, please review astra/s1-a3.
