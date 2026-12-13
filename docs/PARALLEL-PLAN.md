@@ -168,3 +168,14 @@ Goal: a release-ready 1.0 that a paying customer could buy, install and trust. E
 ### Sprint 2 exit (G2)
 
 Evidence report for every template in three browsers; adaptive quality on; spec v1 written everywhere; licence check working offline in site, CLI and MCP; checkout tested end to end in test mode; vertical slice published as a case study; release pipeline rehearsed on the real host.
+
+## 11. Catalogue v2 (Claude, while Astra is away)
+
+Plan and quality bar: docs/CATALOGUE-V2.md. Claude temporarily covers Astra's lane (pages, CI browser checks) and logs everything in HANDOFF.
+
+- [x] V2-1 Essentials v1: 32 working components (`dist/essentials.js`), gallery (`dist/essentials.html`), CLI and MCP 1.3 support, static checks, real-browser and axe checks in CI
+- [ ] V2-2 Essentials v2: the next 30 (forms, app states, navigation, content, data, commerce, social)
+- [ ] V2-3 Brand kit from logo (was S1-C5) wired into Essentials and templates
+- [ ] V2-4 Page kits: 404, coming soon, maintenance, link-in-bio, event, menu, case study, waitlist
+- [ ] V2-5 Practical exports: social card PNG, animated favicon, poster stills
+- [ ] V2-6 Link canvas "UI pictures" to their working Essentials

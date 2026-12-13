@@ -21,7 +21,7 @@ try{
  assert.equal(localOut.length,8)
  for(const [i,r] of requests.filter(v=>v.id).entries())assert.deepEqual(localOut[i].result,await invoke(r))
  assert.equal((await send(requests[1])).status,202)
- assert.equal((await invoke(call('tools/list'))).tools.length,9)
+ assert.equal((await invoke(call('tools/list'))).tools.length,11)
  assert((await invoke(call('server/discover'))).supportedVersions.includes('2026-07-28'))
  const {results}=await get('search_templates',{limit:154})
  assert.equal(results.length,154)

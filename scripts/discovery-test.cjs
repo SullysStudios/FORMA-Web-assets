@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict')
 process.chdir(__dirname+'/../dist')
 const read=p=>fs.readFileSync(p,'utf8'),catalogue=JSON.parse(read('registry.json')).templates
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]))
-assert.equal(urls.length,catalogue.length+5)
+assert.equal(urls.length,catalogue.length+6)
 assert.equal(new Set(urls.map(u=>u.href)).size,urls.length)
 for(const url of urls)assert(fs.existsSync(url.pathname.slice(1)||'index.html'),url.href)
 for(const item of catalogue){
