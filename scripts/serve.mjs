@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises'
 import {extname,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 const root=fileURLToPath(new URL('../dist/',import.meta.url))
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.webp':'image/webp','.zip':'application/zip'}
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.webp':'image/webp','.zip':'application/zip','.jpg':'image/jpeg','.png':'image/png','.xml':'application/xml','.txt':'text/plain; charset=utf-8'}
 const port=Number(process.env.PORT||4173)
 createServer(async(req,res)=>{
  try{
@@ -13,5 +13,5 @@ createServer(async(req,res)=>{
   const body=await readFile(file)
   res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Content-Length':body.length})
   res.end(req.method==='HEAD'?undefined:body)
- }catch{res.writeHead(404);res.end('Not found')}
+ }catch{const page=await readFile(resolve(root,'404.html')).catch(()=>null);res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});res.end(page||'Not found')}
 }).listen(port,'127.0.0.1',()=>console.log('Forma at http://127.0.0.1:'+port))
