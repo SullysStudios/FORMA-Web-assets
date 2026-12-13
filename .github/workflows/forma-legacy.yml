@@ -17,7 +17,7 @@ jobs:
         run: |
           set -eu
           for n in 29 51; do
-            gh api -H "Accept: application/vnd.github.raw+json" "repos/$GITHUB_REPOSITORY/contents/dist/Forma-$n.zip?ref=b321ef269ab12a657d7682fe8ba909f0da52cf66" > "Forma-$n.zip"
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/dist/Forma-$n.zip?ref=b321ef269ab12a657d7682fe8ba909f0da52cf66" > "Forma-$n.zip"
           done
           echo '5645999c24153c4ca0e7cb42c3bcce36b9ae25b2a404e5f9303646c26ccbc681  Forma-29.zip' | sha256sum -c -
           echo '6fbd33de413a5b286569697602acd34ba87c7ffc3c91b7202bf0d7b32cfbe726  Forma-51.zip' | sha256sum -c -
