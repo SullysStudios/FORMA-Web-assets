@@ -27,7 +27,7 @@ add('get_template','Inspect a template','Get default values, supported controls,
 add('preview_template','Preview a template','Return a static image of the original template and its live gallery link. Custom settings are not rendered.',{template},['template'])
 add('mix_template','Mix a preset','Make an editable Forma JSON preset with validated overrides. No changes to saved projects.',mix,['template'])
 add('generate_variations','Generate variations','Generate reproducible settings for one template. Supplied settings stay locked. Pass a result to export_component.',{...mix,seed:num(1,999999999),count:num(1,8)},['template'])
-add('export_component','Export a component','Generate a ready-to-save website component. Use preset for Forma import, module for local JavaScript, html for a standalone page, embed for inline HTML or react for a React component with a companion module. Join source parts in order without separators.',{...mix,format:choice(['preset','module','html','embed','react']),part:num(1,20)},['template','format'])
+add('export_component','Export a component','Generate a ready-to-save website component. Use preset for Forma import, module for local JavaScript, html for a standalone page, embed for inline HTML or react for a React component with a companion module. Vue, Svelte, Framer, Webflow, WordPress and Shopify exports include their renderer. Join source parts in order without separators.',{...mix,format:choice(['preset','module','html','embed','react',...Object.keys(platformFormats)]),part:num(1,20)},['template','format'])
 function check(s,v,path='arguments'){
  const fail=reason=>{throw Error(path+' '+reason)}
  if(s.type==='object'){
@@ -86,9 +86,15 @@ function output(t,preset,format,part){
   src='"use client";\nimport { useEffect, useRef } from "react";\nimport { mount } from "./'+t.slug+'.mjs";\nexport default function FormaMotion(){\n const canvas=useRef(null);\n useEffect(()=>{const view=mount(canvas.current,'+opts+');return ()=>view.destroy()},[]);\n return <div style={{height:"'+(scroll?'300vh':'auto')+'"}}><div style={{position:"'+(scroll?'sticky':'relative')+'",top:0,height:"'+(scroll?'100dvh':'65vh')+'"}}><canvas ref={canvas} aria-label="'+t.name+'"/></div></div>\n}\n'
   filename+='.jsx';extra.companion={file:t.slug+'.mjs',download:home+t.module}
  }
+ if(Object.hasOwn(platformFormats,format)){
+  src=platformExport(format,o,runtime,t.name)
+  const [,extension,usage]=platformFormats[format]
+  filename+='.'+extension
+  extra.instructions=usage
+ }
  const parts=Math.ceil(src.length/12000)
  if(part>parts)throw Error('There are only '+parts+' parts.')
- return {filename,part,parts,...extra,source:src.slice((part-1)*12000,part*12000),usage:format==='module'?catalogue.usage:format==='preset'?'Import the JSON in Forma under Studio tools.':'Keep essential headings and navigation in HTML. Review links before publishing.'}
+ return {filename,part,parts,...extra,source:src.slice((part-1)*12000,part*12000),usage:extra.instructions|| (format==='module'?catalogue.usage:format==='preset'?'Import the JSON in Forma under Studio tools.':'Keep essential headings and navigation in HTML. Review links before publishing.')}
 }
 const textBlock=v=>({type:'text',text:typeof v==='string'?v:JSON.stringify(v)})
 function run(name,args){

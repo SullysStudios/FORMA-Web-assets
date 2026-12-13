@@ -74,24 +74,37 @@ function output(c,format='embed',bg=true){
 function current(){if(recording)stopRecording();let c=engine.state();delete c.restart;return c}
 $('export').onclick=()=>{
  let c=current(),format='embed',bg=true
- modal('Export '+presets[c.id][0],'<div class="tabs" id="formats"><button>Embed</button><button>HTML</button><button>Module</button><button>Preset</button><button>React</button><button>Webflow</button></div><div class="row" id="bgrow"><label for="bg">Include background</label><button id="bg" role="switch" aria-label="Include background"></button></div><p id="note"></p><textarea id="code" aria-label="Exported code" spellcheck="false" readonly></textarea><div class="actions"><button class="action" id="copy">Copy code</button><button class="primary" id="download">Download HTML</button></div>')
+ modal('Export '+presets[c.id][0],'<div class="tabs" id="formats"><button>Embed</button><button>HTML</button><button>Module</button><button>Preset</button><button>React</button></div><div class="row" id="bgrow"><label for="bg">Include background</label><button id="bg" role="switch" aria-label="Include background"></button></div><p id="note"></p><textarea id="code" aria-label="Exported code" spellcheck="false" readonly></textarea><div class="actions"><button class="action" id="copy">Copy code</button><button class="primary" id="download">Download HTML</button></div>')
  const still=document.createElement('button')
  still.className='action';still.textContent='Download PNG poster'
  still.onclick=async()=>{const a=document.createElement('a'),blob=await engine.poster();if(!blob){still.textContent='Try again';return}a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  $('inside').append(still)
  addExtras(c)
- let formats=['embed','html','module','json','react','webflow']
+ const formats=['embed','html','module','json','react',...Object.keys(platformFormats)]
+ for(const [name] of Object.values(platformFormats)){
+  const button=document.createElement('button')
+  button.textContent=name
+  $('formats').append(button)
+ }
+ $('note').setAttribute('aria-live','polite')
  function update(){
   let i=formats.indexOf(format)
   Array.from($('formats').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
   $('bgrow').hidden=i===2||i===3;$('bg').setAttribute('aria-checked',bg)
-  $('code').value=format==='react'?reactCode(c,bg):output(c,format==='webflow'?'embed':format,bg);$('copy').textContent='Copy code';$('download').textContent=['Download HTML','Download HTML','Download JS','Download JSON','Download JSX','Download embed'][i]
-  $('note').textContent=['Paste into a page that allows inline scripts.','Open this complete page directly in a browser.','Import mount and call mount(canvas) in a sized container. Use .set() for live settings and .destroy() on unmount.'+(c.motion===3?' Set the outer wrapper to 300vh and the inner one to sticky, top 0.':''),'Import this editable preset from Studio tools on another device.','Save as FormaMotion.jsx and render <FormaMotion />. React is the only dependency.','Paste into a Webflow Code Embed. Test on a published staging page.'+($('code').value.length>50000?' Large embed. Host the module separately if the editor rejects it.':'')][i]+(c.paused?' This version starts paused.':'')+(c.images.some(Boolean)?' Your images are embedded.':'')
+  const platform=platformFormats[format]
+  if(platform){
+   const runtime=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
+   $('code').value=platformExport(format,c,runtime,presets[c.id][0],bg)
+  }else $('code').value=format==='react'?reactCode(c,bg):output(c,format,bg)
+  $('copy').textContent='Copy code'
+  $('download').textContent=platform?'Download .'+platform[1]:['Download HTML','Download HTML','Download JS','Download JSON','Download JSX'][i]
+  const help=platform?platform[2]:['Paste into a page that allows inline scripts.','Open this complete page directly in a browser.','Import mount and call mount(canvas) in a sized container. Call .destroy() on unmount.'+(c.motion===3?' Set the outer wrapper to 300vh and the inner one to sticky, top 0.':''),'Import this editable preset from Studio tools on another device.','Save as FormaMotion.jsx and render <FormaMotion />. React is the only dependency.'][i]
+  $('note').textContent=help+(format==='webflow'&&$('code').value.length>50000?' Large embed. Host the module separately if the editor rejects it.':'')+(c.paused?' This version starts paused.':'')+(c.images.some(Boolean)?' Your images are embedded.':'')
  }
  Array.from($('formats').children).forEach((b,j)=>b.onclick=()=>{format=formats[j];update()})
  $('bg').onclick=()=>{bg=!bg;update()};update()
  $('copy').onclick=async()=>{let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
- $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download='forma-'+slug(presets[c.id][0])+(format==='react'?'.jsx':format==='webflow'?'.txt':format==='json'?'.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Forma'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):'forma-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 }
 function validate(c){
  if(!c||!Number.isInteger(c.id)||!presets[c.id])throw Error()
