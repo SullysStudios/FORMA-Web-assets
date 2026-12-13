@@ -7,3 +7,4 @@
 - For presentation changes run npm test and check the affected pages in a browser. Test keyboard navigation, reduced motion, responsive layouts and download actions. Do not treat mobile complexity tags as measured device benchmarks.
 - Keep user uploads local. Validate URLs and imported scene data. Escape user text in generated HTML and script contexts. Never commit credentials, browser drafts or personal screenshots.
 - Keep the website public and the hosted MCP private unless the owner explicitly requests a change. GitHub and deployment are separate operations.
+- Two agents (Claude and Astra 6.3) work in parallel. Follow docs/PARALLEL-PLAN.md for file ownership, ID allocation and generated-file rules, and log progress in docs/HANDOFF.md.

@@ -137,7 +137,10 @@ function Studio(canvas,config,signal={}){
    if(!photo(i,-A/2,-B/2,A,B)){
     let alt=i%2
     c.fillStyle=gradient(0,-B/2,0,B/2,alt?[dark,'#30335e',k]:[k,'#ffe9c6','#f69068']);c.fillRect(-A/2,-B/2,A,B)
-    disc((alt?-1:1)*A*.25,-B*.18,B*.155,alt?'#fff9ee':'#fff9dd')
+    const sx=(alt?-1:1)*A*.33,sy=-B*.24,sr=B*.105
+    if(alt)for(let j=0;j<26;j++)disc((rnd(j+i*7)-.5)*A,(rnd(j*3+i)-.75)*B*.7,.6+1.3*rnd(j+31),'#ffffff'+(j%3?'66':'aa'))
+    {const bloom=c.createRadialGradient(sx,sy,sr*.6,sx,sy,sr*3.2);bloom.addColorStop(0,alt?'#fff3dd55':'#fff2c466');bloom.addColorStop(1,'#fff0');c.fillStyle=bloom;c.fillRect(-A/2,-B/2,A,B)}
+    disc(sx,sy,sr,alt?'#fff9ee':'#fff9dd')
     for(let j=0;j<5;j++){
      let pts=[[-A/2,B/2]]
      for(let a=-A/2;a<=A/2+5;a+=4)pts.push([a,B*(.035+j*.077+.092*S(a*.008+j*3+i)+.04*C(a*.021+j+i)+.025*S(a*.04+j))])
@@ -222,7 +225,7 @@ function Studio(canvas,config,signal={}){
     if(id===74)for(let j=0;j<60;j++){let pts=[];for(let i=-w/2;i<w/2+7;i+=6)pts.push([i,5*j-150+(66+f*89)*S(i*.005+j*.05+t*.55)+36*C(i*.01+t)]);path(pts,k,1.4)}
    }else if(id<=81){
     const q=down?.9:1+(.03+.04*f)*(active?1:loop)
-    c.scale(q,q);const on=!!light
+    c.scale(q*1.45,q*1.45);const on=manual?!!light:fract(t*.22)>.6
     if(id===79){arc(0,0,54+f*45,0,T,soft,12);arc(0,0,54+f*45,3*t,3*t+1+4*u,k,12);type(text,0,148,28,pale,310)}
     else{
      if(id===76)glow(X*.21,Y*.3,145+loop*81,k+'99')
@@ -236,12 +239,12 @@ function Studio(canvas,config,signal={}){
      hotspot(0,0,0,W,106)
     }
    }else if(id<=87){
-    const trail=historyPoints.length&&active?historyPoints:Array.from({length:42},(_,i)=>[250*S(t-i*.045),126*C(t*1.6-i*.081)])
+    const trail=historyPoints.length&&active?historyPoints:Array.from({length:42},(_,i)=>[300*S(t-i*.045),150*C(t*1.6-i*.081)])
     if(id===84){type(text,0,0,156,soft,790);c.save();disc(X,Y,83+f*147,k);c.clip();type(text,0,0,156,dark,790);c.restore()}
     if(id===83)for(let i=0;i<13;i++){let a=i*2.4,r=74+131*S(i+t*.77);glow(X*f+r*C(a),Y*f+r*S(a),85,k)}
-    if(id===87)for(let j=0;j<22;j++){let a=j*T/22+t;disc(X+(38+f*111)*C(a),Y+(38+f*111)*S(a),6+4*C(3*a+t),k)}
-    if(id===85)for(let i=1;i<trail.length;i++){let a=trail[i-1],b=trail[i];path([a,b],k,(1-i/trail.length)*50*(.8+f*.5*S(i*.5+t)))}
-    if(id===82||id===86)trail.forEach(([x,y],i)=>{let s=(1-i/trail.length)*(14+f*18);c.globalAlpha=1-i/trail.length;if(id===82)disc(x,y,s,i?k:pale);else box(Math.round(x/28)*28,Math.round(y/28)*28,s,s,3,k)})
+    if(id===87)for(let j=0;j<22;j++){let a=j*T/22+t;disc(X+(60+f*120)*C(a),Y+(60+f*120)*S(a),9+5*C(3*a+t),k)}
+    if(id===85)for(let i=1;i<trail.length;i++){let a=trail[i-1],b=trail[i];path([a,b],k,(1-i/trail.length)*70*(.8+f*.5*S(i*.5+t)))}
+    if(id===82||id===86)trail.forEach(([x,y],i)=>{let s=(1-i/trail.length)*(22+f*24);c.globalAlpha=1-i/trail.length;if(id===82)disc(x,y,s,i?k:pale);else box(Math.round(x/34)*34-s/2,Math.round(y/34)*34-s/2,s+6,s+6,4,k)})
    }else if(id<=93){
     function device(dx,dy,a,b,angle,zoom){
      c.save();c.translate(dx,dy);c.rotate(angle);c.scale(zoom,zoom)
@@ -627,7 +630,7 @@ function Studio(canvas,config,signal={}){
    }
    type(text,0,146,42,pale,278);c.fillStyle=gradient(-260+a*600,0,160+a*600,200,['#fff0','#fff4','#fff0']);c.fillRect(-166,-204,332,408)
   }else if(id===16){
-   let d=(active?clamp(x*.58+.5):f)*810-405
+   let d=(active?clamp(x*.58+.5):clamp(f+.12*S(t*.8)))*810-405
    box(-405,-190,810,380,25,null,pale);c.clip();scene(1,0,0,810,380);c.save();c.beginPath();c.rect(-405,-190,d+405,380);c.clip();scene(0,0,0,810,380);c.restore()
    for(let j=0;j<2;j++)type(words[j]||'',j?295:-295,139,24,pale,180)
    path([[d,-190],[d,190]],pale,3);disc(d,0,26,pale);type('Ⅱ',d,0,18,dark)
@@ -722,7 +725,7 @@ function Studio(canvas,config,signal={}){
    c.globalCompositeOperation='lighter'
    for(let i=1;i<1300;i++){
     let a=rnd(i)*T+t*.052,l=fract(rnd(i+733)+t*.19),r=(14+l*l*771)*(.6+.6*rnd(i*43)),X=mx*.46,Y=my*.5
-    let h=r*(1+.21*f*l);c.globalAlpha=.12+l*.87
+    let h=r*(1+(.06+.21*f)*l);c.globalAlpha=.12+l*.87
     path([[X+r*C(a),Y+r*S(a)],[X+h*C(a),Y+h*S(a)]],i%4?k:pale,.37+2*l*l)
    }
   }else if(id===28){
@@ -771,7 +774,7 @@ function Studio(canvas,config,signal={}){
  function activate(i){
   if(!o.interactive)return
   if((o.id>=8&&o.id<=10)||(o.id>=48&&o.id<=50)){if(!manual)flip=clamp(.5+.68*S(time*1.1-.36));manual=true;light=flip>.5?0:1;if(o.paused)flip=light;dirty=true}
-  if(i!=null&&o.id>=76&&o.id<=81){light=1-light;dirty=true}
+  if(i!=null&&o.id>=76&&o.id<=81){if(!manual)light=fract(time*.22)>.6?1:0;manual=true;light=1-light;dirty=true}
   if(i!=null&&(o.id===118||o.id===124)){chosen=i;dirty=true}
   if(i==null)return
   let label=frames()[i],url=o.urls?.[i]||''
