@@ -18,3 +18,4 @@ header{gap:3px;padding:0 7px}header button,header a,header .edge{padding:0 6px;m
 @media(max-width:410px){header{gap:1px}header button,header a,header .edge{padding-inline:5px}#name{max-width:19vw}#transport{gap:1px}#clock{margin:0 3px}}
 @media(max-width:359px){#redo{display:none}#name{max-width:16vw}#driver{max-width:62px}}
 #curvePlot{width:100%;height:auto;background:#111116;border-radius:10px;touch-action:none;cursor:crosshair}#curvePlot circle{cursor:grab;stroke:#2c2141;stroke-width:2}#curveCSS{font-family:monospace;color:#d1bafa;user-select:text}
+#scrubTime{flex:none;display:block;width:calc(100% - 24px);margin:1px 12px;height:18px;accent-color:#c7aaff;cursor:ew-resize}#scrubTime:focus-visible{outline:2px solid #dabfff}#curvePreset{width:100%;margin:5px 0}

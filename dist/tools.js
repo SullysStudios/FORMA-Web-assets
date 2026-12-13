@@ -317,7 +317,7 @@ window.addEventListener('hashchange',readMix)
 readMix()
 function addExtras(c){
  const box=document.createElement('div')
- box.innerHTML='<div class="actions"><button class="action" id="mixLink">Copy mix link</button><button class="action" id="videoOpen">Record video</button></div><input id="mixAddress" aria-label="Mix URL" readonly><small>Links share style and motion only. Text, URLs, recordings and uploads stay private.</small>'
+ box.innerHTML='<div class="actions"><button class="action" id="mixLink">Copy mix link</button><button class="action" id="videoOpen">Video or GIF</button></div><input id="mixAddress" aria-label="Mix URL" readonly><small>Links share style and motion only. Text, URLs, recordings and uploads stay private.</small>'
  $('inside').append(box)
  $('mixAddress').value=mixURL(c)
  $('mixLink').onclick=async e=>{
@@ -330,16 +330,17 @@ function addExtras(c){
 function videoMenu(config){
  const formats=['video/mp4;codecs=avc1.42E028','video/mp4','video/webm;codecs=vp9','video/webm']
  const mime=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&formats.find(m=>MediaRecorder.isTypeSupported(m))
- if(!mime)return modal('Video export','<p>This browser cannot record a canvas. Try another browser or export HTML.</p>')
- const ext=mime.includes('mp4')?'mp4':'webm'
- modal('Record video','<p>Silent clip · 30 fps target · Keep this tab visible.</p><label>Canvas<select id="ratioV"><option value="1080,1920">Vertical · 9:16</option><option value="1080,1080">Square · 1:1</option><option value="1920,1080">Landscape · 16:9</option></select></label><label>Length (seconds)<select id="timeV"><option>3</option><option selected>6</option><option>10</option><option>15</option><option>30</option></select></label><canvas id="videoCanvas"></canvas><div class="actions"><button class="primary" id="startV">Record '+ext.toUpperCase()+'</button><a class="action" id="saveV" hidden>Download '+ext.toUpperCase()+'</a></div><p role="status" id="statusV"></p>')
+
+ const ext=mime?.includes('mp4')?'mp4':'webm'
+ modal('Export motion','<label>Format<select id="outputV">'+(mime?'<option value="video">'+ext.toUpperCase()+' · 30 fps target</option>':'')+'<option value="gif">Animated GIF · 480 px · 12 fps</option></select></label><label>Playback<select id="loopV"><option value="normal">Original</option><option value="eight">Figure eight · seamless return</option></select></label><p>Keep this tab visible. GIFs use a reduced colour palette.</p><label>Canvas<select id="ratioV"><option value="1080,1920">Vertical · 9:16</option><option value="1080,1080">Square · 1:1</option><option value="1920,1080">Landscape · 16:9</option></select></label><label>Length (seconds)<select id="timeV"><option>3</option><option selected>6</option><option>10</option><option>15</option><option>30</option></select></label><canvas id="videoCanvas"></canvas><div class="actions"><button class="primary" id="startV">Record '+ext.toUpperCase()+'</button><a class="action" id="saveV" hidden>Download '+ext.toUpperCase()+'</a></div><p role="status" id="statusV"></p>')
  const view=$('videoCanvas'),ctx=view.getContext('2d'),ratio=$('ratioV'),duration=$('timeV'),button=$('startV'),save=$('saveV'),status=$('statusV'),source=document.createElement('canvas')
- const mesh=usesMesh(config.id)
+ const mesh=usesMesh(config.id),format=$('outputV'),loop=$('loopV'),gif=()=>format.value==='gif'
  let renderer,stream,recorder,url,raf,start=0,closed=false,failed=false
  source.style.cssText='position:fixed;left:-10000px;top:0;pointer-events:none'
  document.body.append(source)
  function size(){
-  const [w,h]=ratio.value.split(',').map(Number)
+  let [w,h]=ratio.value.split(',').map(Number)
+  if(gif()){const scale=480/Math.max(w,h);w=Math.round(w*scale);h=Math.round(h*scale)}
   view.width=w;view.height=h;view.style.width='auto'
   source.style.width=w+'px';source.style.height=h+'px'
   if(renderer)renderer.resize()
@@ -348,23 +349,30 @@ function videoMenu(config){
  renderer=(mesh?Forma:Studio)(source,{...config,quality:1/Math.min(devicePixelRatio,2),paused:false,interactive:false,frameCap:0},{clock:true,force:true,preview:true,sample:samplePath})
  function paint(t){
   const progress=Math.min(1,t/+duration.value),now=performance.now()
-  if(mesh)renderer.seek(config.motion===3?progress*10:t,now)
-  else renderer.seek(t,progress,now)
+  const eight=loop.value==='eight',angle=progress*Math.PI*2
+  const phase=eight?(1-Math.cos(angle))/2:progress
+  const time=eight?phase*duration.value/Math.PI:t
+  if(mesh)renderer.seek(config.motion===3?phase*10:time,now)
+  else renderer.seek(time,phase,now)
   ctx.fillStyle='#131317';ctx.fillRect(0,0,view.width,view.height)
-  ctx.drawImage(source,0,0,view.width,view.height)
+  const w=view.width,h=view.height
+  if(eight)ctx.drawImage(source,w*(.055*Math.sin(angle)-.06),h*(.035*Math.sin(2*angle)-.06),1.12*w,1.12*h)
+  else ctx.drawImage(source,0,0,w,h)
  }
  function reset(){
   if(url)URL.revokeObjectURL(url)
   url=null;save.hidden=true;save.removeAttribute('href')
-  status.textContent=ext==='webm'?'MP4 unavailable in this browser. Recording WebM instead.':''
+  button.textContent=gif()?'Create GIF':'Record '+ext.toUpperCase()
+  save.textContent=gif()?'Download GIF':'Download '+ext.toUpperCase()
+  status.textContent=!gif()&&ext==='webm'?'MP4 unavailable in this browser. Recording WebM instead.':''
   size();paint(0)
  }
- ratio.onchange=duration.onchange=reset
+ format.onchange=loop.onchange=ratio.onchange=duration.onchange=reset
  reset()
  function unlock(){
   stream?.getTracks().forEach(t=>t.stop())
-  ratio.disabled=duration.disabled=button.disabled=false
-  button.textContent='Record '+ext.toUpperCase();recorder=null
+  format.disabled=loop.disabled=ratio.disabled=duration.disabled=button.disabled=false
+  button.textContent=gif()?'Create GIF':'Record '+ext.toUpperCase();recorder=null
  }
  function stop(){
   cancelAnimationFrame(raf)
@@ -376,7 +384,31 @@ function videoMenu(config){
   if(t>=+duration.value)stop()
   else raf=requestAnimationFrame(tick)
  }
+ let rendering=false
+ function makeGIF(){
+  reset()
+  const writer=gifWriter(view.width,view.height),frames=12*Number(duration.value)
+  rendering=true;button.textContent='Cancel'
+  format.disabled=loop.disabled=ratio.disabled=duration.disabled=true
+  let i=0
+  function advance(){
+   if(closed||!rendering)return
+   try{
+    paint(i/12)
+    writer.frame(ctx.getImageData(0,0,view.width,view.height).data,Math.round(100*(i+1)/12)-Math.round(100*i/12))
+    status.textContent='Encoding frame '+(++i)+' of '+frames
+    if(i<frames){raf=requestAnimationFrame(advance);return}
+    const clip=writer.finish()
+    save.href=url=URL.createObjectURL(clip);save.download=slug(presets[config.id][0])+'.gif'
+    save.hidden=false;status.textContent='Ready · '+(clip.size/1e6).toFixed(2)+' MB'
+   }catch{status.textContent='GIF failed. Try a shorter clip.'}
+   rendering=false;unlock()
+  }
+  advance()
+ }
  button.onclick=()=>{
+  if(rendering){rendering=false;cancelAnimationFrame(raf);unlock();reset();return}
+  if(gif())return makeGIF()
   if(recorder)return stop()
   try{
    reset();failed=false
@@ -394,7 +426,7 @@ function videoMenu(config){
     save.download=slug(presets[config.id][0])+'.'+ext
     save.hidden=false;status.textContent='Ready · '+(clip.size/1e6).toFixed(2)+' MB'
    }
-   recorder.start();start=performance.now();ratio.disabled=duration.disabled=true
+   recorder.start();start=performance.now();format.disabled=loop.disabled=ratio.disabled=duration.disabled=true
    button.textContent='Stop';raf=requestAnimationFrame(tick)
   }catch{unlock();status.textContent='This device could not start recording.'}
  }

@@ -43,3 +43,5 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - 2026-12-13 · Astra · #9 merged. Owner authorises CI-gated merges. Claiming A1–4 and A12 on astra/studio-3d. Using Claude's 130–135 and keeping IDs stable. A2 uses a local single-file model importer.
 - 2026-12-13 · Astra · Shared .github touch on astra/studio-3d only. The 154 pack exceeds the GitHub connector request limit. A temporary push workflow builds, tests and commits only the generated pack on this branch. Remove the workflow before integration.
 - 2026-12-13 · Astra · A1–4 and A12 implemented. Branch-only pack build succeeded and temporary workflow removed. See docs/3d-review.md for provisional scores. Model imports use geometry only. No skinning, textures or external files.
+- 2026-12-13 · Astra · Claiming A7 and A10 on astra/motion-tools. Adding a local GIF writer and extending existing Composer curve controls.
+- 2026-12-13 · Astra · #16 merged. Chrome desktop and 390 px confirmed motion reduction, a model JSON round trip and scroll position. A7 and A10 implemented. Browser decoded 270 × 480 GIFs and verified timeline position and curve changes at both widths.
