@@ -70,12 +70,12 @@ sizes[0].click()
 new ResizeObserver(()=>{preview.querySelector('output').textContent=screenB.clientWidth+' × '+screenB.clientHeight}).observe(screenB)
 $('exitB').onclick=()=>preview.close()
 preview.onclose=()=>{screenB.removeAttribute('srcdoc');render()}
-$('previewB').onclick=()=>{
+$('previewB').onclick=()=>withExportFont(()=>{
  const html=pageHTML()
  players.forEach(p=>p.destroy());players=[]
  screenB.srcdoc=html
  preview.showModal()
-}
+})
 function historyStep(from,to){
  if(!from.length)return
  to.push(previous)
@@ -148,7 +148,7 @@ function download(name,content,type){
 function pageHTML(){
  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(data().title)+'</title><style>body{margin:0;background:#09090c}'+fontCSS+'</style><body>'+pages.map((p,i)=>'<section id="section-'+(i+1)+'" aria-label="'+escapeText(p.name)+'">'+portable(branded(p),'embed')+'</section>').join('\n')+'</body></html>'
 }
-$('htmlB').onclick=()=>download('forma-page.html',pageHTML(),'text/html')
+$('htmlB').onclick=()=>withExportFont(()=>download('forma-page.html',pageHTML(),'text/html'))
 $('jsonB').onclick=()=>download('forma-page.json',serial(data()),'application/json')
 $('loadB').onclick=()=>$('fileB').click()
 $('fileB').onchange=async e=>{

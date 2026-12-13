@@ -74,23 +74,24 @@ function output(c,format='embed',bg=true){
 function current(){if(recording)stopRecording();let c=engine.state();delete c.restart;return c}
 $('export').onclick=()=>{
  let c=current(),format='embed',bg=true
- modal('Export '+presets[c.id][0],'<div class="tabs" id="formats"><button>Embed</button><button>HTML</button><button>Module</button><button>Preset</button></div><div class="row" id="bgrow"><label for="bg">Include background</label><button id="bg" role="switch" aria-label="Include background"></button></div><p id="note"></p><textarea id="code" aria-label="Exported code" spellcheck="false" readonly></textarea><div class="actions"><button class="action" id="copy">Copy code</button><button class="primary" id="download">Download HTML</button></div>')
+ modal('Export '+presets[c.id][0],'<div class="tabs" id="formats"><button>Embed</button><button>HTML</button><button>Module</button><button>Preset</button><button>React</button><button>Webflow</button></div><div class="row" id="bgrow"><label for="bg">Include background</label><button id="bg" role="switch" aria-label="Include background"></button></div><p id="note"></p><textarea id="code" aria-label="Exported code" spellcheck="false" readonly></textarea><div class="actions"><button class="action" id="copy">Copy code</button><button class="primary" id="download">Download HTML</button></div>')
  const still=document.createElement('button')
  still.className='action';still.textContent='Download PNG poster'
  still.onclick=async()=>{const a=document.createElement('a'),blob=await engine.poster();if(!blob){still.textContent='Try again';return}a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  $('inside').append(still)
- let formats=['embed','html','module','json']
+ addExtras(c)
+ let formats=['embed','html','module','json','react','webflow']
  function update(){
   let i=formats.indexOf(format)
   Array.from($('formats').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-  $('bgrow').hidden=i>1;$('bg').setAttribute('aria-checked',bg)
-  $('code').value=output(c,format,bg);$('copy').textContent='Copy code';$('download').textContent=['Download HTML','Download HTML','Download JS','Download JSON'][i]
-  $('note').textContent=['Paste into a page that allows inline scripts.','Open this complete page directly in a browser.','Import mount and call mount(canvas) in a sized container. Use .set() for live settings and .destroy() on unmount.'+(c.motion===3?' Set the outer wrapper to 300vh and the inner one to sticky, top 0.':''),'Import this editable preset from Studio tools on another device.'][i]+(c.paused?' This version starts paused.':'')+(c.images.some(Boolean)?' Your images are embedded.':'')
+  $('bgrow').hidden=i===2||i===3;$('bg').setAttribute('aria-checked',bg)
+  $('code').value=format==='react'?reactCode(c,bg):output(c,format==='webflow'?'embed':format,bg);$('copy').textContent='Copy code';$('download').textContent=['Download HTML','Download HTML','Download JS','Download JSON','Download JSX','Download embed'][i]
+  $('note').textContent=['Paste into a page that allows inline scripts.','Open this complete page directly in a browser.','Import mount and call mount(canvas) in a sized container. Use .set() for live settings and .destroy() on unmount.'+(c.motion===3?' Set the outer wrapper to 300vh and the inner one to sticky, top 0.':''),'Import this editable preset from Studio tools on another device.','Save as FormaMotion.jsx and render <FormaMotion />. React is the only dependency.','Paste into a Webflow Code Embed. Test on a published staging page.'+($('code').value.length>50000?' Large embed. Host the module separately if the editor rejects it.':'')][i]+(c.paused?' This version starts paused.':'')+(c.images.some(Boolean)?' Your images are embedded.':'')
  }
  Array.from($('formats').children).forEach((b,j)=>b.onclick=()=>{format=formats[j];update()})
  $('bg').onclick=()=>{bg=!bg;update()};update()
  $('copy').onclick=async()=>{let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
- $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download='forma-'+slug(presets[c.id][0])+(format==='json'?'.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download='forma-'+slug(presets[c.id][0])+(format==='react'?'.jsx':format==='webflow'?'.txt':format==='json'?'.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 }
 function validate(c){
  if(!c||!Number.isInteger(c.id)||!presets[c.id])throw Error()
@@ -256,3 +257,138 @@ function downloadPack(){
 }
 
 $('sendScene').onclick=()=>{try{sessionStorage.setItem('forma-transfer',JSON.stringify(current()));location.href='composer.html'}catch{alert('This effect is too large to transfer. Export a JSON preset and import it from the composer.')}}
+
+function reactCode(c,bg){
+ const outer=c.motion===3?{height:'300vh',position:'relative'}:{position:'relative'}
+ const inner=c.motion===3?{height:'100dvh',position:'sticky',top:0}:{height:'clamp(320px,60vh,840px)'}
+ if(bg)inner.background='radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317'
+ return `"use client";
+import { createElement, useEffect, useRef } from "react";
+${output(c,'module',false)}
+export default function FormaMotion(){
+ const host=useRef(null)
+ useEffect(()=>{
+  const canvas=document.createElement("canvas")
+  canvas.setAttribute("aria-label",${serial(c.text||presets[c.id][0])})
+  host.current.appendChild(canvas)
+  const effect=mount(canvas)
+  return ()=>{ effect.destroy();canvas.remove() }
+ },[])
+ return createElement("div",{style:${serial(outer)}},createElement("div",{ref:host,style:${serial(inner)}}))
+}`
+}
+const mixKeys=['tint','material','speed','motion','physics','blend','scale','detail','finish','density','radius','grain','angle','sheen','rig','travel','damping','reverse','interactive']
+function mixURL(c){
+ const url=new URL('library.html',location.href),params=new URLSearchParams()
+ for(const key of mixKeys)params.set(key,String(c[key]))
+ url.hash=slug(presets[c.id][0])+'?'+params.toString()
+ return url.href
+}
+function readMix(){
+ const [name,q]=location.hash.slice(1).split('?')
+ if(!q)return
+ const id=presets.findIndex(([n])=>slug(n)===name)
+ if(id<0)return
+ const config=defaults(id),params=new URLSearchParams(q)
+ try{
+  for(const key of mixKeys)if(params.has(key)){
+   const v=params.get(key)
+   config[key]=typeof config[key]==='number'?Number(v):typeof config[key]==='boolean'?v==='true':v
+  }
+  loadPreset(validate(config))
+  history.replaceState(null,'',mixURL(config))
+ }catch{notify('Invalid mix. Using the original template.')}
+}
+window.addEventListener('hashchange',readMix)
+readMix()
+function addExtras(c){
+ const box=document.createElement('div')
+ box.innerHTML='<div class="actions"><button class="action" id="mixLink">Copy mix link</button><button class="action" id="videoOpen">Record video</button></div><input id="mixAddress" aria-label="Mix URL" readonly><small>Links share style and motion only. Text, URLs, recordings and uploads stay private.</small>'
+ $('inside').append(box)
+ $('mixAddress').value=mixURL(c)
+ $('mixLink').onclick=async e=>{
+  const b=e.currentTarget,url=mixURL(c)
+  try{await navigator.clipboard.writeText(url);b.textContent='Link copied'}catch{$('mixAddress').select();b.textContent='Select and copy'}
+ }
+ $('videoOpen').onclick=()=>videoMenu(c)
+}
+
+function videoMenu(config){
+ const formats=['video/mp4;codecs=avc1.42E028','video/mp4','video/webm;codecs=vp9','video/webm']
+ const mime=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&formats.find(m=>MediaRecorder.isTypeSupported(m))
+ if(!mime)return modal('Video export','<p>This browser cannot record a canvas. Try another browser or export HTML.</p>')
+ const ext=mime.includes('mp4')?'mp4':'webm'
+ modal('Record video','<p>Silent clip · 30 fps target · Keep this tab visible.</p><label>Canvas<select id="ratioV"><option value="1080,1920">Vertical · 9:16</option><option value="1080,1080">Square · 1:1</option><option value="1920,1080">Landscape · 16:9</option></select></label><label>Length (seconds)<select id="timeV"><option>3</option><option selected>6</option><option>10</option><option>15</option><option>30</option></select></label><canvas id="videoCanvas"></canvas><div class="actions"><button class="primary" id="startV">Record '+ext.toUpperCase()+'</button><a class="action" id="saveV" hidden>Download '+ext.toUpperCase()+'</a></div><p role="status" id="statusV"></p>')
+ const view=$('videoCanvas'),ctx=view.getContext('2d'),ratio=$('ratioV'),duration=$('timeV'),button=$('startV'),save=$('saveV'),status=$('statusV'),source=document.createElement('canvas')
+ const mesh=usesMesh(config.id)
+ let renderer,stream,recorder,url,raf,start=0,closed=false,failed=false
+ source.style.cssText='position:fixed;left:-10000px;top:0;pointer-events:none'
+ document.body.append(source)
+ function size(){
+  const [w,h]=ratio.value.split(',').map(Number)
+  view.width=w;view.height=h;view.style.width='auto'
+  source.style.width=w+'px';source.style.height=h+'px'
+  if(renderer)renderer.resize()
+ }
+ size()
+ renderer=(mesh?Forma:Studio)(source,{...config,quality:1/Math.min(devicePixelRatio,2),paused:false,interactive:false,frameCap:0},{clock:true,force:true,preview:true,sample:samplePath})
+ function paint(t){
+  const progress=Math.min(1,t/+duration.value),now=performance.now()
+  if(mesh)renderer.seek(config.motion===3?progress*10:t,now)
+  else renderer.seek(t,progress,now)
+  ctx.fillStyle='#131317';ctx.fillRect(0,0,view.width,view.height)
+  ctx.drawImage(source,0,0,view.width,view.height)
+ }
+ function reset(){
+  if(url)URL.revokeObjectURL(url)
+  url=null;save.hidden=true;save.removeAttribute('href')
+  status.textContent=ext==='webm'?'MP4 unavailable in this browser. Recording WebM instead.':''
+  size();paint(0)
+ }
+ ratio.onchange=duration.onchange=reset
+ reset()
+ function unlock(){
+  stream?.getTracks().forEach(t=>t.stop())
+  ratio.disabled=duration.disabled=button.disabled=false
+  button.textContent='Record '+ext.toUpperCase();recorder=null
+ }
+ function stop(){
+  cancelAnimationFrame(raf)
+  if(recorder?.state==='recording'){button.disabled=true;recorder.stop()}
+ }
+ function tick(now){
+  const t=Math.max(0,(now-start)/1000)
+  paint(t);status.textContent='Recording '+t.toFixed(1)+' / '+duration.value+' s'
+  if(t>=+duration.value)stop()
+  else raf=requestAnimationFrame(tick)
+ }
+ button.onclick=()=>{
+  if(recorder)return stop()
+  try{
+   reset();failed=false
+   stream=view.captureStream(30)
+   const parts=[]
+   recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:10000000})
+   recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+   recorder.onerror=()=>{failed=true;cancelAnimationFrame(raf)}
+   recorder.onstop=()=>{
+    unlock()
+    if(closed)return
+    if(failed||!parts.length){status.textContent='Recording failed. Keep the tab visible and try again.';return}
+    const clip=new Blob(parts,{type:mime})
+    save.href=url=URL.createObjectURL(clip)
+    save.download=slug(presets[config.id][0])+'.'+ext
+    save.hidden=false;status.textContent='Ready · '+(clip.size/1e6).toFixed(2)+' MB'
+   }
+   recorder.start();start=performance.now();ratio.disabled=duration.disabled=true
+   button.textContent='Stop';raf=requestAnimationFrame(tick)
+  }catch{unlock();status.textContent='This device could not start recording.'}
+ }
+ function hidden(){if(document.hidden&&recorder){failed=true;stop()}}
+ document.addEventListener('visibilitychange',hidden)
+ $('dialog').addEventListener('close',()=>{
+  closed=true;stop();document.removeEventListener('visibilitychange',hidden)
+  if(url)URL.revokeObjectURL(url)
+  renderer.destroy();source.remove()
+ },{once:true})
+}
