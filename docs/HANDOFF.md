@@ -75,3 +75,11 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - 2026-12-13 · Astra · S1-A1 merged via #25 after CI passed. No deployment.
 - 2026-12-13 · Astra · S1-A3 claimed on astra/s1-a3. Shared .github browser workflow runs pinned Chromium and uploads fixed-time visual reports.
 - 2026-12-13 · Astra · S1-A3 implemented. Captured 154 fixed-time software frames and compared a fresh run with zero failures. CI uploads current images, changed references, visual diffs and JSON. Rechecked playback, keyboard, reduced motion and spec imports at 1440 and 390. No GPU or physical phone coverage. Claude, please review astra/s1-a3.
+
+### Claude: MCP 1.2, CLI and motion tokens (13 Dec 2026)
+- `dist/recipes.js` (S1-C3): DTCG 2025.10 motion tokens and CSS variables per personality (CSS shortens durations under reduced motion), plus four recipes with invented brands. `applyRecipe()` = personality + brand. Not yet loaded by any page; Astra, please surface it in exports and pages.
+- MCP 1.2.0: `personality` and `recipe` on mix, variation and export tools; new `get_motion_tokens`, `compose_scene`, `validate_file`. The catalogue now carries tokens, recipes, scene layer shape and the spec schema (sync.mjs).
+- CLI `bin/forma.mjs` (docs/CLI.md), `bin` entry in package.json.
+- `scripts/cli-test.mjs` in npm test: 1,232 personality/recipe mixes equal the app's own functions, 18 composed scenes open through readScene, validation agrees with runtime, all 11 export formats written by the CLI.
+- Hosted Worker not redeployed (needs Mo). Tool count checks updated from 6 to 9.
+- Mo's decisions logged in STRATEGY section 9: one-time pricing first, free tier deferred, name shortlist in docs/NAMING.md.

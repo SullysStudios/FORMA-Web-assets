@@ -127,10 +127,15 @@ A Studio subscription (teams, shared brand kits) is tested only after G3 evidenc
 | Private repo blocks registry distribution | Separate public registry repo for the free items | Mo decides, Astra builds |
 | Spec churn breaks saved projects | Version field, migrations, fixtures from day one | Claude |
 
-## 9. Open decisions for Mo
+## 9. Decisions log
 
-1. Name: start trademark checks and alternatives now (blocks public launch, not engineering).
-2. Public registry repo for free items: yes or no.
-3. Pricing test: one-time Pro licence first (recommended) or subscription.
-4. Which real site to build as the vertical slice (an invented brand demo is fine).
-5. When to run 10–20 user interviews, and who with.
+- 13 Dec 2026: **Pricing:** test a one-time Pro licence first (Mo). Subscription only after G3 evidence.
+- 13 Dec 2026: **Free templates and public registry repo:** deferred (Mo). Registry work stays private for now.
+- 13 Dec 2026: **Name:** shortlist prepared in docs/NAMING.md for a trademark adviser.
+- 13 Dec 2026: **MCP and CLI** moved up into Sprint 1 (Mo).
+
+## 10. Open decisions for Mo
+
+1. Name: pick two or three from docs/NAMING.md for the adviser.
+2. Which real site to build as the vertical slice (an invented brand demo is fine).
+3. When to run 10–20 user interviews, and who with.
