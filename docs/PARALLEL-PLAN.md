@@ -84,11 +84,11 @@ scripts/pages.cjs reads dist/registry.json and writes dist/t/<slug>.html, one pa
 - [x] A4 Request and build six new 3D templates through rule 1: product pedestal, bottle, sneaker, phone, abstract sculpture, crystal
 - [x] A5 Library UI for tokens.js: personality picker, brand panel (after C6 lands)
 - [x] A6 Library and MCP exports for React, Vue, Svelte, Webflow, Framer, WordPress and Shopify (PR #5)
-- [~] Astra A7 GIF and figure-eight loop export alongside Astra's video recorder (MP4/WebM is done on `main`)
-- [ ] A8 scripts/pages.cjs: one SEO landing page per template in dist/t/, linked from the Library, listed in the sitemap
-- [ ] A9 Public gallery page of shared mixes, built on Astra's mix links (`#slug?params`)
-- [~] Astra A10 Composer: easing curve editor and scroll scrubbing on the timeline
-- [ ] A11 Accessibility sweep of all pages: focus order, labels, contrast, reduced motion
+- [x] A7 GIF and figure-eight loop export alongside Astra's video recorder (MP4/WebM is done on `main`)
+- [~] Astra A8 scripts/pages.cjs: one SEO landing page per template in dist/t/, linked from the Library, listed in the sitemap
+- [~] Astra A9 Public gallery page of shared mixes, built on Astra's mix links (`#slug?params`)
+- [x] A10 Composer: easing curve editor and scroll scrubbing on the timeline
+- [~] Astra A11 Accessibility sweep of all pages: focus order, labels, contrast, reduced motion
 - [x] A12 Forma Grade scoring recorded for every 3D template
 
 ## 8. Definition of done (both agents)
