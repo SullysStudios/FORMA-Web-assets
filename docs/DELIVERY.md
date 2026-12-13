@@ -56,7 +56,7 @@ Two tracks run side by side every sprint.
 | 3D, site pages, exports, MCP, accessibility | Informed | Reviews | Owns |
 | Architecture affecting both lanes | Informed | Agree via ADR | Agree via ADR |
 
-**Two-key review:** from Sprint 1, every pull request is reviewed by the other agent before merge, using the checklist in section 8. Each agent stays responsible for merging its own lane.
+**Two-key review (starts Sprint 1, not before):** every pull request is reviewed by the other agent before merge, using the checklist in section 8. Each agent stays responsible for merging its own lane.
 
 **Architecture decisions** are recorded as short ADRs in docs/adr/: context, decision, consequences, date. The first ADRs record existing decisions (no build step, append-only IDs, analytic physics, pure token functions) so new contributors learn why.
 
@@ -71,7 +71,7 @@ Every story passes through these phases. A gate failure sends the story back, no
 | 3. Requirements | Confirmed problem | User story, acceptance criteria, non-functional needs | Definition of Ready | Lane owner |
 | 4. Design | Ready story | Sketch, interface contract, ADR if cross-lane, threat and privacy check | Design note reviewed by the other agent | Lane owner |
 | 5. Build | Approved design | Branch, small commits, tests written alongside code | Local tests and lint pass | Lane owner |
-| 6. Verify | Pull request open | CI, browser matrix, visual diff, accessibility, performance, Forma Grade | Definition of Done | Reviewer agent |
+| 6. Verify | Pull request open | CI, browser checks, Forma Grade; visual diff, axe-core and performance once their Sprint 1 jobs exist | Definition of Done | Reviewer agent |
 | 7. Release | Merged to main | Preview refresh, changelog, release candidate tag | Mo approves production | Claude |
 | 8. Operate | Live | Monitor errors, vitals, exports; support | No regression for 7 days | Both |
 | 9. Learn | Data in | Compare against the outcome target | Keep, iterate or remove | Mo |
@@ -84,8 +84,9 @@ Every story passes through these phases. A gate failure sends the story back, no
 
 **Definition of Done**
 - Meets every acceptance criterion and Forma Grade for anything visible.
-- CI green: unit, contract, export, determinism, visual diff, accessibility and performance checks.
-- Browser-checked in Chromium, Firefox and WebKit at 1440 px and 390 px, keyboard-only, and with reduced motion.
+- CI green on the checks that exist. Today that is the registry, export, platform, MCP, tokens, model and discovery suites. Visual diff, axe-core, the Firefox and WebKit matrix and performance budgets are **planned for Sprint 1** and join this list as each lands.
+- Browser-checked at 1440 px and 390 px, keyboard-only, and with reduced motion. Chromium is required now; Firefox and WebKit become required when the Sprint 1 matrix exists.
+- Release steps follow docs/RELEASE-CHECKLIST.md.
 - Existing IDs, saved projects, share links and imports still work.
 - Reviewed by the other agent; docs and changelog updated; merged; visible in the preview.
 
@@ -255,8 +256,8 @@ Decisions for Mo; proposals only.
 - [ ] Backlog and board created, with labels for lane, epic, type and size (Claude)
 - [ ] PR template, review checklist, ADR folder with the first four ADRs (Claude)
 - [ ] CHANGELOG.md from merged PRs; version 1.0.0-rc.1 tagged (Claude)
-- [ ] #18 reviewed and merged: template pages, gallery, accessibility (Astra)
-- [ ] Deploy checklist and rollback test written (Astra)
+- [x] #18 reviewed and merged: template pages, gallery, accessibility (Astra)
+- [x] Deploy checklist and rollback rehearsal: docs/RELEASE-CHECKLIST.md (Astra, #21)
 
 **Sprint 1: ship 1.0**
 - [ ] Playwright Chromium, Firefox and WebKit matrix in CI (Astra)
