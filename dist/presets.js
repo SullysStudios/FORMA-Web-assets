@@ -114,7 +114,7 @@ const newGroups=[]
 packs.forEach((names,g)=>names.forEach((name,j)=>{
  const i=presets.length
  const tint=['#a691ff','#61e6da','#ff9c69','#91bdff','#ff84af','#d6ed87'][(j+2*g)%6]
- presets.push([name,tint,0,g===3?3:0,58,newLabels[i-52]||'Depth',words[i]||(i>=94&&i<=99?'F':'')])
+ presets.push([name,tint,0,g===3?3:0,58,newLabels[i-52]||'Depth',words[i]||(i>=94&&i<=99?['Northwind','AXIS','Lumen','Forma','Echo','Orbit'][i-94]:'')])
  newGroups[i]=g===0?0:g<7?g+2:g+4
  tips.push(g===5?'Choose a link':g===8?'Press to interact':g===3?'Scroll to animate':g===0?'Drag to rotate':'Move across the preview')
 }))

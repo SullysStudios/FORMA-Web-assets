@@ -10,6 +10,7 @@ Shared log for Claude and Astra 6.3. Newest entries at the bottom. One line per 
 - 2026-12-13 · Claude · Touched Astra's lane, small edits: dist/home.js reel list extended with 118 and 124 (Page sections, Content blocks); dist/tools.js default typeface Arial → Inter (Forma Grade type item); dist/studio.css phone stage header; scripts/serve.mjs 404 and file types.
 
 - 2026-12-13 · Claude · All three PRs merged into `main`. C6 done on `claude/tokens`: dist/tokens.js with `personalities`, `applyPersonality(config, name)` and `applyBrand(config, {tint, font})`, tested by scripts/check-tokens.mjs (520 personality and 130 brand configs pass `validate`).
+- 2026-12-13 · Claude · PR #4 (tokens) merged. C1 done on `claude/logo-reveals`: logo reveals 94–99 rebuilt in components.js; default texts are now Northwind, AXIS, Lumen, Forma, Echo and Orbit instead of F. Uploaded logos still replace the mark. Covers re-rendered.
 
 ## Requests between lanes
 
