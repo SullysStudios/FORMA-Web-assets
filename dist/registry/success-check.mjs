@@ -379,10 +379,30 @@ function Studio(canvas,config,signal={}){
     if(id===105)for(let i=0;i<160;i++)disc(i%20*32-304,floor(i/20)*32-132,11,i<160*q?k:soft)
     type(text,0,232,33,pale,650)
    }else if(id<=111){
-    const pts=[[-w/2,h/2]]
-    for(let j=0;j<=200;j++){let a=j/200,x=(a-.5)*w,y=[S(9*a+t),rnd(j)*.34+S(6*a+t)*.37,S(14*a+t)+.29*C(24*a-t),abs(fract(a*4+t*.12)-.5)*3-1,exp(-((a-u)**2)*240)*S(91*a+t),sqrt(1-(fract(8*a+t*.18)*2-1)**2)][id-106]
-     pts.push([x,y*(37+f*84)])}
-    pts.push([w/2,h/2]);path(pts,k,1,true)
+    // Section dividers: two translucent back layers for depth, then a solid front with a soft
+    // upward shadow and a lit edge. edge() returns roughly -1..1 for position a across the width.
+    const A=34+f*80,vn=x=>{const i=floor(x),q=ease(fract(x));return rnd(i)*(1-q)+rnd(i+1)*q}
+    function edge(a,L){
+     const s=t*(1-.22*L),ph=L*1.7
+     if(id===106)return .7*S(9*a+s+ph)+.3*S(17*a-s*1.3+ph)
+     if(id===107)return vn(a*13+L*5+s*.06)*1.25+vn(a*44+L*9)*.42+vn(a*140+L*3)*.16-.92
+     if(id===108){let y=.5*S(5*a+s*.8+ph)+.22*S(11*a-s+ph);for(let d=0;d<4;d++){const c0=fract(.13+d*.27+L*.11),drip=fract(s*.16+d*.31);y+=exp(-(((a-c0)*34)**2))*(.4+1.3*ease(drip))}return y}
+     if(id===109)return (abs(fract(a*5+L*.5+s*.04)-.5)*4-1)*.95
+     if(id===110){const q=floor(a*64)/64;let env=.18;for(let d=0;d<3;d++)env+=exp(-(((q-fract(s*.07+d/3+L*.1))*8)**2));return .3-env*(.35+.65*vn(q*24+s*3+L*7))*1.25}
+     return .35-sqrt(max(0,1-(fract(8*a+s*.04+L*.5)*2-1)**2))
+    }
+    const shape=L=>{const pts=[];for(let j=0;j<=360;j++){const a=j/360;pts.push([(a-.5)*w,edge(a,L)*A-(2-L)*A*.32])}return pts}
+    for(const L of [0,1]){const pts=shape(L);path([[-w/2,h/2],...pts,[w/2,h/2]],k+(L?'6b':'33'),1,true)}
+    const front=shape(2),body=[[-w/2,h/2],...front,[w/2,h/2]]
+    c.save();c.shadowColor='#00000080';c.shadowBlur=28;c.shadowOffsetY=-8
+    path(body,k,1,true);c.restore()
+    if(id===109){
+     c.save();c.beginPath();body.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.clip()
+     for(let j=0;j<360;j+=1){const a0=front[j],a1=front[j+1];if(!a1)break;const up=a1[1]<a0[1];c.fillStyle=up?'#ffffff1f':'#00000033';c.fillRect(a0[0],min(a0[1],a1[1])-2,a1[0]-a0[0]+.6,A*2.6)}
+     c.restore()
+    }
+    if(id===107)path(front.map(([x,y])=>[x,y-3]),'#fffdf5e0',5)
+    path(front,id===107?'#ffffff70':'#ffffff4d',id===107?1.4:2)
    }else if(id<=117){
     const i=id-112
     box(-440,-216,880,432,26,'#191921','#ffffff38')
