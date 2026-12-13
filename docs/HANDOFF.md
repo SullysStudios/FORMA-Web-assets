@@ -102,3 +102,10 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - Tests: `scripts/check-essentials.mjs` in npm test; `scripts/essentials-browser.cjs` in the browser workflow (interactions at 1440 and 390 px, reduced motion, dark surface, each snippet standalone with axe WCAG 2.2 AA). `scripts/axe.cjs` now scans `/essentials.html`.
 - Roadmap in docs/CATALOGUE-V2.md; checklist in PARALLEL-PLAN section 11.
 - Hosted MCP still at 1.1 (deploy pending; needs host access).
+
+### Claude: Fix list batch 1 (13 Dec 2026)
+- Mo's decisions: retire safely, Essentials-style working components for UI categories, Brand Templates as full animated sites, fix list first.
+- Retired (hidden from Library, Builder, MCP search and sitemap; saved projects and old links still open): Oil Slick (21), Ripple Glass (22), Polar Haze (73). `retired` and `liveCount()` in presets.js; `retired` flag in the registry.
+- Rebuilt: Spring Toggle (78, a knob with a face, squash and stretch, spring landing, sparks), Orbit Loader (79, portal planet, melting ring with drips, 3D moons with trails), Progress Pill (80, fills completely with a liquid edge, then bounce, check, shine and confetti), Slide Confirm (81, nudge hint, hesitation drag, confirm bounce, check draw, confetti, spring back). Clicks replay each timeline (`switchAt`).
+- Logo Dissolve (96): dust dissolve along a wind front. 970 per-tile image copies per frame down to 2; 16.1 to 3.4 ms per frame at 390 px, 3x DPR, 4x CPU throttle (headless Chromium, forced raster).
+- Covers regenerated for 78–81 and 96; visual baselines updated after review (frames-64, frames-96 only).

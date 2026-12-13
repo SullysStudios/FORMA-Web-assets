@@ -6,6 +6,8 @@ const presets=[
  ['Orbital Core','#659dff',0,1,64,'Tilt']
 ]
 const groups=['3D objects','Typography','Transitions','Interactions','Products','Scroll','Shaders','Navigation','Environments','Sculptures','Particles']
+// Retired templates stay loadable for saved projects and old links, but are hidden from listings.
+const retired=new Set([21,22,73]),liveCount=()=>presets.length-retired.size
 const category=i=>i>=51?newGroups[i]:i>=48?2:i>=45?1:i>=39?10:i>=29?9:i<5?0:1+Math.floor((i-5)/3)
 presets.push(
  ['Liquid Type','#b699ff',0,0,48,'Ripple','Forma'],
@@ -124,7 +126,7 @@ function metadata(id){
  const light=!usesMesh(id)&&![6,12,20,21,22,27,61,62,63,94,96,102].includes(id)
  const mood=category(id)===9?'Luxury Product':category(id)===12?'Playful':colour==='orange'||colour==='pink'?'Bold Launch':colour==='purple'?'Luxury Product':'Calm SaaS'
  const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page','section','content','product','landing page','style','physics'][category(id)]
- return {colour,mood,use,light,tags:[name,groups[category(id)],mood,colour,use,words[id]||'',light?'mobile safe':'adaptive'].join(' ').toLowerCase()}
+ return {colour,mood,use,light,retired:retired.has(id),tags:[name,groups[category(id)],mood,colour,use,words[id]||'',light?'mobile safe':'adaptive'].join(' ').toLowerCase()}
 }
 
 // Page sections. Appended after the industry kits so earlier IDs stay stable.

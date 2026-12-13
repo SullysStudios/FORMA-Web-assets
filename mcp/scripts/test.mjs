@@ -23,9 +23,11 @@ try{
  assert.equal((await send(requests[1])).status,202)
  assert.equal((await invoke(call('tools/list'))).tools.length,11)
  assert((await invoke(call('server/discover'))).supportedVersions.includes('2026-07-28'))
- const {results}=await get('search_templates',{limit:154})
- assert.equal(results.length,154)
- for(const {slug:template} of results){
+ const all=JSON.parse(fs.readFileSync(new URL('../snapshot/catalogue.json',import.meta.url),'utf8')).templates
+ const {results}=await get('search_templates',{limit:all.length})
+ assert.equal(results.length,all.filter(t=>!t.retired).length)
+ assert(results.every(r=>!all.find(t=>t.slug===r.slug).retired))
+ for(const {slug:template} of all){
   const t=await get('get_template',{template})
   const pic=await invoke(tool('preview_template',{template}))
   assert.equal(Buffer.from(pic.content[1].data,'base64').readUInt16BE(),0xffd8)

@@ -4,7 +4,7 @@ let pages=[],players=[]
 const note=s=>$('saved').textContent=s
 groups.forEach((group,i)=>{
  const options=document.createElement('optgroup');options.label=group
- presets.forEach(([name],id)=>{if(category(id)===i)options.append(new Option(name,id))})
+ presets.forEach(([name],id)=>{if(category(id)===i&&!retired.has(id))options.append(new Option(name,id))})
  $('pick').append(options)
 })
 kits.forEach(([id],i)=>$('kit').add(new Option(['Restaurant','Fitness','Education','SaaS','Creative studio','Travel'][i]+' · '+presets[id][0],i)))
