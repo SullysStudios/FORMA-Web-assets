@@ -26,7 +26,8 @@ First pass over all 130 templates against [the standard](FORMA-GRADE.md). Grades
 - [x] Silk Noise, Plasma Rings and Light Caustics render through the WebGL shader at 820 × 490 (was 240 × 144 on the CPU); the CPU path remains as a fallback
 - [x] Rebuilt Chapter Rail (58: depth cards and progress rail), Ribbon Tabs (65: segmented tabs with sliding indicator and content panel, click and keyboard) and Neon Avenue (69: neon street with signs and wet-road reflections)
 - [x] Owner brand names removed from defaults: kits now Ironwell, Kestrel Academy and Atelier Nine; Logo Marquee uses Calder
-- [ ] Remaining Polish items below
+- [x] Polish batch: Glyph Storm depth, Magnetic CTA scale, Oil Slick softened, Ripple Glass angular refraction, larger Orbit Menu and Globe Links labels, Orbit Type back letters recede, Ripple Touch centred, Floating Label clear of the art, Spotlight Reveal base tone, device screen text below the sun, Growth Line area and value, Dot Ledger wave and percentage
+- [ ] Remaining: Elastic Mesh shading, Rolling Fog colour, Compass Dial labels, 3D items in Astra's lane (Ripple Disc colour, Firefly Drift density)
 
 ## Automated findings
 

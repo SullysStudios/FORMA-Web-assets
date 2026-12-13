@@ -86,9 +86,9 @@ function Studio(canvas,config,signal={}){
     a=exp(-abs(w)*5.)*(1.+.29*sin(42.*u+v*13.+t));b=.76*exp(-abs(w-.18*sin(t+u*6.))*6.);l=.06+.15*exp(-r*3.);
    }else if(id<21.5){
     float w=sin(u*4.+2.*cos(v*3.+t)+t*.35)+cos(v*5.+1.6*sin(u*4.-t*.8))+.38*sin(r*9.-t);
-    a=.48+.48*sin(w*(3.+f*5.)+t);b=.35+.36*cos(w*(4.+f*4.)+t);l=.73*fourth(cos(w*(6.+f*4.)+t));
+    a=.48+.48*sin(w*(3.+f*5.)+t);b=.35+.36*cos(w*(4.+f*4.)+t);l=.42*fourth(cos(w*(6.+f*4.)+t));
    }else{
-    float w=r*(16.+f*34.)-t*3.+sin(4.*v+t)+sin(3.*u-t)*.36;
+    float w=r*(16.+f*34.)-t*3.+sin(4.*v+t)+sin(3.*u-t)*.36+.55*sin(atan(v,u)*6.+t*.7);
     a=.47+.31*sin(w);b=.49*fourth(cos(w-.24));l=.45*fourth(cos(w*.5+.45));
    }
    vec3 outColor=tint*a+tint.gbr*b*(m>.5?.25:.66)+l*.6667;
@@ -178,7 +178,7 @@ function Studio(canvas,config,signal={}){
    }
    if(id<=54){
     if(id===54){
-     for(let i=0;i<13;i++){let q=fract(t*.45+i/13);c.globalAlpha=1-q;arc(X,Y,5+q*(230+280*f),0,T,i%3?k:pale,1+6*(1-q))}
+     for(let i=0;i<13;i++){let q=fract(t*.45+i/13);c.globalAlpha=1-q;arc(active?X:X*.3,active?Y:Y*.3,5+q*(230+280*f),0,T,i%3?k:pale,1+6*(1-q))}
     }else for(let i=-6;i<=6;i++)for(let j=-3;j<=3;j++){
      let x=i*66,y=j*66,r=hypot(X-x,Y-y),a=exp(-r/(60+165*f))
      c.save();c.translate(x+(X-x)*a*.43,y+(Y-y)*a*.43)
@@ -188,7 +188,7 @@ function Studio(canvas,config,signal={}){
     }
    }else if(id<=57){
     if(id===55)for(let i of [-2,2,-1,1,0]){c.save();c.translate(i*(80+49*f+25*u),i*i*13);c.rotate(i*(.09+.17*u)+X*.00018);sheet(abs(i)%2,233,322);c.restore()}
-    if(id===56){c.rotate(X*.0004);sheet(0,570,362);box(X*.4-125,Y*f-36,250,72,36,pale);type(text,X*.4,Y*f,32,dark,215)}
+    if(id===56){c.rotate(X*.0004);sheet(0,570,362);box(X*.4-125,110+Y*f*.2-36,250,72,36,pale);type(text,X*.4,110+Y*f*.2,32,dark,215)}
     if(id===57)for(let d of Array.from({length:6},(_,i)=>i*T/6+t*(.24+f)).sort((a,b)=>C(a)-C(b))){
      c.save();c.translate(305*S(d),67*C(d));let s=.77+.26*C(d);c.scale(s,s);box(-105,-152,210,304,22,gradient(-100,-150,100,150,[k,C(d)>0?pale:dark,k]));type(text,0,0,40,dark,180);c.restore()
     }
@@ -307,7 +307,7 @@ function Studio(canvas,config,signal={}){
     }
    }else if(id<=87){
     const trail=historyPoints.length&&active?historyPoints:Array.from({length:42},(_,i)=>[300*S(t-i*.045),150*C(t*1.6-i*.081)])
-    if(id===84){type(text,0,0,156,soft,790);c.save();disc(X,Y,83+f*147,k);c.clip();type(text,0,0,156,dark,790);c.restore()}
+    if(id===84){type(text,0,0,156,'#ffffff1f',790);c.save();disc(X,Y,83+f*147,k);c.clip();type(text,0,0,156,dark,790);c.restore()}
     if(id===83)for(let i=0;i<13;i++){let a=i*2.4,r=74+131*S(i+t*.77);glow(X*f+r*C(a),Y*f+r*S(a),85,k)}
     if(id===87)for(let j=0;j<22;j++){let a=j*T/22+t;disc(X+(60+f*120)*C(a),Y+(60+f*120)*S(a),9+5*C(3*a+t),k)}
     if(id===85)for(let i=1;i<trail.length;i++){let a=trail[i-1],b=trail[i];path([a,b],k,(1-i/trail.length)*70*(.8+f*.5*S(i*.5+t)))}
@@ -319,7 +319,7 @@ function Studio(canvas,config,signal={}){
      c.transform(C(yaw),S(yaw)*S(tilt),0,C(tilt),0,0)
      for(let i=14;i>=0;i--)box(-a/2+i*Math.tan(yaw),-b/2-i*Math.tan(tilt)/C(yaw),a,b,min(a,b)*.095,i?chrome:'#101014')
      c.save();box(10-a/2,10-b/2,a-20,b-20,min(a,b)*.065);c.clip()
-     if(!photo(0,10-a/2,10-b/2,a-20,b-20)){scene(1,0,0,a-20,b-20);type(text,0,-b*.2,min(55,a*.17),pale,a*.84)}
+     if(!photo(0,10-a/2,10-b/2,a-20,b-20)){scene(1,0,0,a-20,b-20);type(text,0,b*.24,min(55,a*.17),pale,a*.84)}
      c.restore();if(a<b)box(-31,-b/2+15,62,13,8,dark)
      if(id===89||id===92){if(id===92)box(-40,b/2,80,66,5,chrome);box(-a*.57,b/2+(id===92?59:0),a*1.14,18,8,chrome)}
      c.restore()
@@ -408,9 +408,9 @@ function Studio(canvas,config,signal={}){
      for(let j=0;j<1000;j++){let y=j/500-1,r=sqrt(1-y*y),a=j*2.4+t*.6;if(C(a)>0)disc(183*r*S(a),y*183,1.75,k)}
      for(let j=0;j<4;j++){let a=j*1.6+t*.45,b=a+2.23;const line=[];for(let i=0;i<=60;i++){let u=i/60,r=174+105*f*S(u*PI);line.push([r*S(a+(b-a)*u),r*C(a+(b-a)*u)])}path(line,pale,2);disc(...line[floor(fract(t*.43+j*.2)*60)],6,k)}
     }
-    if(id===103){let pts=[];for(let i=0;i<=100;i++)pts.push([7*i-350,115-i*2.2+f*79*C(i*.19+t)]);path(pts,k,6);disc(...pts[floor(100*u)],12,pale)}
+    if(id===103){let pts=[];for(let i=0;i<=100;i++)pts.push([7*i-350,115-i*2.2+f*79*C(i*.19+t)]);for(let g=0;g<4;g++)path([[-350,140-g*70],[350,140-g*70]],'#ffffff12',1);c.globalAlpha=.9;path([[-350,170],...pts,[350,170]],gradient(0,-120,0,170,[k+'55',k+'00']),1,true);c.globalAlpha=1;path(pts,k,6);const pk=pts[floor(100*u)];glow(pk[0],pk[1],40,k+'66');disc(...pk,12,pale);type('+'+Math.round(12+u*36)+'%',pk[0],pk[1]-40,22,pale,120,800)}
     if(id===104){arc(0,0,150,0,T,soft,26);arc(0,0,150,-PI/2,-PI/2+q*T,k,26);type(Math.round(q*100)+'%',0,0,78,pale,235)}
-    if(id===105)for(let i=0;i<160;i++)disc(i%20*32-304,floor(i/20)*32-132,11,i<160*q?k:soft)
+    if(id===105){const n=floor(160*q);for(let i=0;i<160;i++){const lead=abs(i-n)<3;disc(i%20*32-304,floor(i/20)*32-132,lead?13:11,i<n?k:i<n+3?k+'88':'#ffffff14')}type(Math.round(q*100)+'%',0,-190,40,pale,200,800)}
     type(text,0,232,33,pale,650)
    }else if(id<=111){
     // Section dividers: two translucent back layers for depth, then a solid front with a soft
@@ -717,8 +717,8 @@ function Studio(canvas,config,signal={}){
     let a=clamp(.5+.6*S(t*1.6),0,1)**6
     for(let [X,Y,q] of particles){
      let dx=X-mx,dy=Y-my,r=hypot(dx,dy)||1,D=active?max(0,145-r)*.95:0
-     c.fillStyle=q<.26&&m===0?pale:k;c.globalAlpha=.45+.55*q
-     let b=m===2?1.8:3.7
+     c.fillStyle=q<.18&&m===0?pale:k;c.globalAlpha=.35+.65*q
+     let b=m===2?1.8:2.2+2.6*q
      c.fillRect(X+dx*D/r+240*f*a*S(q*80)+5*S(Y*.034+t),Y+dy*D/r+280*f*a*C(q*65),b,b)
     }c.globalAlpha=1
    }
@@ -732,7 +732,7 @@ function Studio(canvas,config,signal={}){
    const glyphs=letters.map((ch,i)=>{const a=i*T/letters.length-t*.61+mx*.001;return {ch,a,d:C(a)}}).sort((a,b)=>a.d-b.d)
    for(const {ch,a,d} of glyphs){
     c.save();c.translate(354*S(a),168*d*tilt*2);c.scale((.16+.84*abs(d))*(d<0?-1:1),.83+.21*d)
-    c.globalAlpha=.62+.37*d;type(ch,0,0,size,d>0?ink:k,1900/letters.length,800);c.restore()
+    c.globalAlpha=d>0?.62+.38*d:.06+.1*(1+d);type(ch,0,0,size,d>0?ink:k,1900/letters.length,800);c.restore()
    }
   }else if(id===46){
    const n=3+floor(11*f),X=mx*.19+72*S(t),Y=my*.2+102*C(t*.83)
@@ -789,7 +789,7 @@ function Studio(canvas,config,signal={}){
   }else if(id===11){
    let X=mx*.54*f,Y=my*.61*f
    for(let i=5;i>0;i--){let r=i*19+6*S(t*2-i*.35);box(X/(1+i*.28)-180-r,Y/(1+i*.28)-62-r,360+r*2,124+r*2,70+r,null,k+(46-i*7).toString(16).padStart(2,'0'))}
-   c.translate(X,Y);c.rotate(x*.08);box(-180,-62,360,124,67,m===2?dark:ink,k);type(text,0,0,37,m===2?k:dark,302);hotspot(0,0,0,360,124)
+   c.scale(1.3,1.3);c.translate(X,Y);c.rotate(x*.08);box(-180,-62,360,124,67,m===2?dark:ink,k);type(text,0,0,37,m===2?k:dark,302);hotspot(0,0,0,360,124)
   }else if(id===12){
    let X=active?mx:200*S(t),Y=active?my:86*C(t*2)
    for(let a=0;a<2;a++)for(let j=-18;j<=18;j++){
@@ -865,8 +865,8 @@ function Studio(canvas,config,signal={}){
     if(id===20){let w=v+.26*S(u*3+t*.7)+.1*S(7*u-t+v*4)+.18*f*C(9*r-t*.8)
      a=exp(-abs(w)*5)*(1+.29*S(42*u+v*13+t));b=.76*exp(-abs(w-.18*S(t+u*6))*6);l=.06+.15*exp(-r*3)}
     if(id===21){let w=S(u*4+2*C(v*3+t)+t*.35)+C(v*5+1.6*S(u*4-t*.8))+.38*S(r*9-t)
-     a=.48+.48*S(w*(3+f*5)+t);b=.35+.36*C(w*(4+f*4)+t);l=.73*pow4(C(w*(6+f*4)+t))}
-    if(id===22){let w=r*(16+f*34)-t*3+S(4*v+t)+S(3*u-t)*.36
+     a=.48+.48*S(w*(3+f*5)+t);b=.35+.36*C(w*(4+f*4)+t);l=.42*pow4(C(w*(6+f*4)+t))}
+    if(id===22){let w=r*(16+f*34)-t*3+S(4*v+t)+S(3*u-t)*.36+.55*S(Math.atan2(v,u)*6+t*.7)
      a=.47+.31*S(w);b=.49*pow4(C(w-.24));l=.45*pow4(C(w*.5+.45))}
     for(let n=0;n<3;n++)d[q+n]=m===2?(a>.57&&a<.65?rgb[n]:rgb[n]*.09):rgb[n]*a+rgb[(n+1)%3]*b*(m===1?.25:.66)+l*170
     if(texture){
@@ -901,7 +901,7 @@ function Studio(canvas,config,signal={}){
     }else{
      if(id===25)path([[0,0],[-X*.47,-Y*.47]],k,1.5)
      let hi=hypot(X-mx,Y-my)<87&&active
-     box(-80,-27,160,54,27,hi?k:dark,k);type(word,0,1,21,hi?dark:pale,134,600);hotspot(i,0,0,160,54)
+     box(-92,-30,184,60,30,hi?k:dark,k);type(word,0,1,24,hi?dark:pale,156,700);hotspot(i,0,0,184,60)
     }c.restore()
    }
   }else if(id===26){

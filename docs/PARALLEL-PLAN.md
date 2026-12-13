@@ -66,7 +66,7 @@ scripts/pages.cjs reads dist/registry.json and writes dist/t/<slug>.html, one pa
 - [x] C1 Rebuild the logo reveals (94–99): a designed default mark, staged assembly, extrude with real bevel light
 - [x] C2 Section dividers (106–111): layered depth, gradients, a second motion layer; rebuild Paper Tear and Pulse Edge
 - [x] C3 Move Silk Noise, Plasma Rings and Light Caustics to the WebGL fragment path, with the CPU fallback kept
-- [ ] C4 Remaining 2D Polish items in docs/grade-audit.md (navigation, cursors, data, Glyph Storm, Oil Slick, Ripple Glass)
+- [~] Claude C4 Remaining 2D Polish items in docs/grade-audit.md (navigation, cursors, data, Glyph Storm, Oil Slick, Ripple Glass)
 - [x] C5 Rebuild Chapter Rail (58), Ribbon Tabs (65) and Neon Avenue (69)
 - [x] C6 dist/tokens.js: four motion personalities and brand tokens, with tests
 - [ ] C7 Seeded "shuffle" variations: a seed setting that produces tasteful variants for every 2D template
