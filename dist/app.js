@@ -14,6 +14,7 @@ const icons={
  trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7'
 }
 Object.assign(icons,{
+ list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',
  sections:'M4 4h16v5H4zM4 12h16v3H4zM4 18h10v2H4z',
  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  monitor:'M3 4h18v13H3zM8 21h8M12 17v4',
@@ -114,7 +115,7 @@ function tile(i){
 }
 groups.forEach((name,i)=>{
  let button=document.createElement('button')
- button.innerHTML=icon(['cube','type','transitions','cursor','product','scroll','waves','nav','mountains','palette','wand','waves','cursor','mouse','monitor','star','gauge','layers','grid','sections'][i]||'cube')+name
+ button.innerHTML=icon(['cube','type','transitions','cursor','product','scroll','waves','nav','mountains','palette','wand','waves','cursor','mouse','monitor','star','gauge','layers','grid','sections','list'][i]||'cube')+name
  button.onclick=()=>{if(group!==i)choose(presets.findIndex((v,j)=>category(j)===i))}
  button.style.order=i===0?-3:i===9?-2:i===10?-1:0
  $('categories').append(button)
@@ -297,3 +298,4 @@ function list(){
 }
 $('saved').onclick=list
 mount();renderTiles();sync();centreTile()
+{const b=$('browse');if(b){b.querySelector('span').textContent='Browse all '+presets.length;b.ariaLabel=b.title='Browse all '+presets.length+' templates'}}

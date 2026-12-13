@@ -2,7 +2,7 @@ let metricTimer
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const serial=c=>JSON.stringify(c,null,2).replaceAll('<','\\u003c').replaceAll('>','\\u003e')
 const fileURL=s=>!s||(/^(https?:\/\/|mailto:|tel:|#|\/(?!\/)|\.\.?\/)/i.test(s)&&!s.includes('\\'))
-const isLink=i=>[11,23,24,25,64,65,66,76,77,81].includes(i)||(i>=112&&i<=118)||i===122||i===123
+const isLink=i=>[11,23,24,25,64,65,66,76,77,81].includes(i)||(i>=112&&i<=118)||i===122||i===123||i===125
 function encodeFile(file,limit=1024){
  return new Promise((resolve,reject)=>{
   if(!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(file.type)||file.size>16000000){reject(Error('Choose an SVG, PNG, JPEG or WebP under 16 MB.'));return}
@@ -16,23 +16,23 @@ function encodeFile(file,limit=1024){
  })
 }
 $('edit').onclick=()=>{
- const {id}=state,links=isLink(id),fields=state.text.split('|'),many=[17,19,23,24,25,64,65,66,118,120,122].includes(id),photos=(id>=88&&id<=99)||id===55||id===56||[8,9,10,48,49,50,13,15,16,18,19,22,24].includes(id),images=[...state.images]
+ const {id}=state,links=isLink(id),fields=state.text.split('|'),many=[17,19,23,24,25,64,65,66,118,120,122,126,127,128].includes(id),photos=(id>=88&&id<=99)||id===55||id===56||id===127||[8,9,10,48,49,50,13,15,16,18,19,22,24].includes(id),images=[...state.images]
  modal('Edit '+presets[id][0],'<form id="content"><div id="items" class="links"></div>'+(many?'<div class="actions"><button type="button" class="action" id="removeItem">Remove last</button><button type="button" class="action" id="addItem">Add item</button></div>':'')+(links?'<small>Use a full URL, #section or /path. Blank destinations emit a forma:select event in the embed.</small>':'')+(id===122?'<small>Add a third item with a date such as 2027-03-01 to count down to it. Without a date the clock runs as a demo.</small>':'')+(id===22?'':'<div class="field"><label for="typeface">Typeface</label><input type="text" maxlength="56" id="typeface"><small>Use a font available on your website.</small></div>')+'<div id="photos"></div><p id="message" role="alert" class="statusline"></p><div class="actions"><button class="primary" id="applyContent">Apply changes</button></div></form>')
  if($('typeface'))$('typeface').value=state.font
  let pending=0
  function addItem(value,url){
   let row=document.createElement('div'),i=$('items').childElementCount+1
   if(!links)row.style.gridTemplateColumns='1fr'
-  row.innerHTML='<input aria-label="Text '+i+'" type="text" maxlength="'+(many?26:52)+'" required pattern="[^|]+" placeholder="Text '+i+'">'+(links?'<input aria-label="Destination '+i+'" type="text" maxlength="500" placeholder="/projects">':'')
+  row.innerHTML='<input aria-label="Text '+i+'" type="text" maxlength="'+(many?26:52)+'" required pattern="[^\\|]+" placeholder="Text '+i+'">'+(links?'<input aria-label="Destination '+i+'" type="text" maxlength="500" placeholder="/projects">':'')
   row.firstElementChild.value=value;if(links)row.lastElementChild.value=url||''
   $('items').append(row)
  }
  function photoFields(){
   if(!photos)return
   $('photos').replaceChildren()
-  for(let i=0;i<([8,9,10,48,49,50,16].includes(id)?2:[19,24].includes(id)?$('items').childElementCount:1);i++){
+  for(let i=0;i<([8,9,10,48,49,50,16].includes(id)?2:[19,24,127].includes(id)?$('items').childElementCount:1);i++){
    let field=document.createElement('div')
-   field.innerHTML='<div class="row"><label for="upload'+i+'">'+(id>=94?'Logo ':id>=88?'Screenshot ':'Image ')+''+(i+1)+'</label><button class="action" type="button">Remove</button></div><input id="upload'+i+'" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml">'
+   field.innerHTML='<div class="row"><label for="upload'+i+'">'+(id===127?'Photo ':id>=94&&id<=99?'Logo ':id>=88&&id<=93?'Screenshot ':'Image ')+''+(i+1)+'</label><button class="action" type="button">Remove</button></div><input id="upload'+i+'" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml">'
    let b=field.querySelector('button'),input=field.querySelector('input');b.hidden=!images[i]
    b.onclick=()=>{images[i]='';input.value='';b.hidden=true}
    input.onchange=async()=>{if(!input.files[0])return;pending++;$('applyContent').disabled=true
@@ -49,9 +49,9 @@ $('edit').onclick=()=>{
  $('content').onsubmit=e=>{
   e.preventDefault()
   const rows=[...$('items').children],urls=links?rows.map(r=>r.lastElementChild.value.trim()):[],values=rows.map(r=>r.firstElementChild.value.trim())
-  if(!urls.every(fileURL)||values.some(x=>!x)){$('message').textContent='Check that labels have text and each link uses a supported destination.';return}
+  if(!urls.every(fileURL)||values.some(x=>!x||x.includes('|'))){$('message').textContent='Check that labels have text, contain no | character, and each link uses a supported destination.';return}
   let font=$('typeface')?.value.replace(/[^\w -]/g,'').trim()||'Arial'
-  apply({text:values.join('|'),urls,font,images:images.slice(0,$('photos').childElementCount)});$('dialog').close()
+  apply({text:values.join('|'),urls,font,images:Array.from(images.slice(0,$('photos').childElementCount),v=>v||'')});$('dialog').close()
  }
 }
 function mountTemplate(canvas,options){
@@ -114,7 +114,7 @@ function importPreset(){
  modal('Import a preset','<label for="uploadPreset">Select a Forma JSON export</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
  $('uploadPreset').onchange=async e=>{
   let f=e.target.files[0];if(!f)return
-  try{if(f.size>23000000)throw Error();let data=JSON.parse(await f.text());if(data.forma!==2)throw Error();let o=validate(data.options);o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma 2 JSON preset under 23 MB.'}
+  try{if(f.size>23000000)throw Error();let data=JSON.parse(await f.text());if(data.forma!==2)throw Error();if(Array.isArray(data.options?.images))data.options.images=data.options.images.map(v=>v??'');let o=validate(data.options);o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma 2 JSON preset under 23 MB.'}
  }
 }
 function webPreview(){
