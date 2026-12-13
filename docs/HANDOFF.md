@@ -59,3 +59,11 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - Added docs/STRATEGY.md (reviewed Mo's strategy handoff against repo state and outside research), PARALLEL-PLAN section 9 (Sprint 1 checklists) and docs/ASTRA-BRIEF.md.
 - Astra: start with S1-A2 (pause control in exports). Claude starts S1-C1 (spec v1).
 - Docs only; no runtime changes.
+
+### Claude: S1-C1 Forma spec v1 (13 Dec 2026)
+- `schema/forma-spec.v1.json`: envelope `{spec:"forma/1", kind:"template"|"scene", template|scene}`. Template and scene definitions mirror validate() and readScene().
+- `dist/spec.js`: `toSpec()`, `fromSpec()` (migrates legacy bare configs and version-3 scenes; refuses unknown spec versions). Validation still runs through validate()/readScene(), so there's one source of truth.
+- Composer and builder imports now accept spec v1 files. **Exports are unchanged** (still bare JSON); switching writers to the envelope is a later decision.
+- `scripts/check-spec.mjs` in npm test: all 154 templates and 8 starter scenes schema-valid with lossless round trip; 17 bad inputs rejected by both schema and runtime.
+- Astra: S1-A1 and S1-A5 can now read `config` as either a bare config or a spec v1 envelope via `fromSpec()`.
+- Not tested: click-through import in a real browser (Chromium download blocked in Claude's workspace). Please include a spec v1 import in your next browser pass.

@@ -1,0 +1,450 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://forma.local/schema/forma-spec.v1.json",
+ "title": "Forma spec v1",
+ "description": "Versioned envelope for anything Forma saves or exports. Legacy files without `spec` are migrated by fromSpec() in dist/spec.js. The runtime validators stay the source of truth; scripts/check-spec.mjs keeps this schema in step with them.",
+ "type": "object",
+ "required": [
+  "spec",
+  "kind"
+ ],
+ "properties": {
+  "spec": {
+   "const": "forma/1"
+  },
+  "kind": {
+   "enum": [
+    "template",
+    "scene"
+   ]
+  },
+  "template": {
+   "$ref": "#/$defs/template"
+  },
+  "scene": {
+   "$ref": "#/$defs/scene"
+  }
+ },
+ "oneOf": [
+  {
+   "properties": {
+    "kind": {
+     "const": "template"
+    }
+   },
+   "required": [
+    "template"
+   ]
+  },
+  {
+   "properties": {
+    "kind": {
+     "const": "scene"
+    }
+   },
+   "required": [
+    "scene"
+   ]
+  }
+ ],
+ "$defs": {
+  "template": {
+   "type": "object",
+   "description": "One template's settings. Mirrors setup(id) in dist/presets.js and validate() in dist/portable.js.",
+   "required": [
+    "id",
+    "density",
+    "radius",
+    "finish",
+    "grain",
+    "angle",
+    "sheen",
+    "rig",
+    "travel",
+    "tint",
+    "material",
+    "motion",
+    "detail",
+    "text",
+    "scale",
+    "speed",
+    "interactive",
+    "physics",
+    "blend",
+    "damping",
+    "reverse",
+    "font",
+    "quality",
+    "frameCap",
+    "urls",
+    "images",
+    "track",
+    "paused"
+   ],
+   "properties": {
+    "id": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Template ID. Append-only list position in presets.js."
+    },
+    "density": {
+     "type": "integer",
+     "minimum": 10,
+     "maximum": 100
+    },
+    "radius": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "finish": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 40
+    },
+    "grain": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "angle": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 180
+    },
+    "sheen": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "rig": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 5
+    },
+    "travel": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "tint": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "material": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2
+    },
+    "physics": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 7
+    },
+    "motion": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3
+    },
+    "detail": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "scale": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 160
+    },
+    "speed": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 2.5
+    },
+    "blend": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "damping": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "quality": {
+     "type": "number",
+     "minimum": 0.4,
+     "maximum": 1.5
+    },
+    "text": {
+     "type": "string",
+     "maxLength": 250
+    },
+    "font": {
+     "type": "string",
+     "pattern": "^[- A-Za-z0-9_]{1,56}$"
+    },
+    "interactive": {
+     "type": "boolean"
+    },
+    "reverse": {
+     "type": "boolean"
+    },
+    "paused": {
+     "type": "boolean"
+    },
+    "frameCap": {
+     "enum": [
+      0,
+      15,
+      24,
+      30,
+      60
+     ]
+    },
+    "urls": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "images": {
+     "type": "array",
+     "maxItems": 7,
+     "items": {
+      "type": "string",
+      "pattern": "^$|^data:image/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$"
+     }
+    },
+    "track": {
+     "type": "array",
+     "maxItems": 800,
+     "items": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "time": {
+     "type": "number"
+    },
+    "rx": {
+     "type": "number"
+    },
+    "ry": {
+     "type": "number"
+    },
+    "scroll": {
+     "type": "number"
+    },
+    "morph": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "model": {
+     "type": "object",
+     "required": [
+      "positions",
+      "normals",
+      "indices"
+     ]
+    }
+   }
+  },
+  "scene": {
+   "type": "object",
+   "description": "A Composer or builder scene. Mirrors readScene() in dist/portable.js.",
+   "required": [
+    "version",
+    "name",
+    "bg",
+    "halo",
+    "ambient",
+    "duration",
+    "driver",
+    "layers"
+   ],
+   "properties": {
+    "version": {
+     "const": 3
+    },
+    "name": {
+     "type": "string",
+     "maxLength": 100
+    },
+    "bg": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "halo": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "ambient": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120
+    },
+    "driver": {
+     "enum": [
+      "Loop",
+      "Once",
+      "Scroll"
+     ]
+    },
+    "layers": {
+     "type": "array",
+     "maxItems": 48,
+     "items": {
+      "$ref": "#/$defs/layer"
+     }
+    }
+   }
+  },
+  "layer": {
+   "type": "object",
+   "required": [
+    "kind",
+    "x",
+    "y",
+    "w",
+    "h",
+    "tone",
+    "start",
+    "end",
+    "keys"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "button",
+      "text",
+      "light",
+      "dust",
+      "asset",
+      "image"
+     ]
+    },
+    "x": {
+     "type": "number",
+     "minimum": -100,
+     "maximum": 200
+    },
+    "y": {
+     "type": "number",
+     "minimum": -100,
+     "maximum": 200
+    },
+    "w": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 200
+    },
+    "h": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 200
+    },
+    "mobile": {
+     "anyOf": [
+      {
+       "type": "object",
+       "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+       ],
+       "properties": {
+        "x": {
+         "type": "number",
+         "minimum": -100,
+         "maximum": 200
+        },
+        "y": {
+         "type": "number",
+         "minimum": -100,
+         "maximum": 200
+        },
+        "w": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 200
+        },
+        "h": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 200
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "tone": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "tint": {
+     "anyOf": [
+      {
+       "type": "string",
+       "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      {
+       "type": "null"
+      },
+      {
+       "const": ""
+      }
+     ]
+    },
+    "start": {
+     "type": "number",
+     "minimum": 0
+    },
+    "end": {
+     "type": "number",
+     "minimum": 0
+    },
+    "curve": {
+     "type": "array",
+     "minItems": 4,
+     "maxItems": 4,
+     "items": {
+      "type": "number"
+     }
+    },
+    "keys": {
+     "type": "array",
+     "maxItems": 500,
+     "items": {
+      "type": "object",
+      "required": [
+       "at",
+       "dx",
+       "dy",
+       "turn",
+       "scale",
+       "opacity"
+      ]
+     }
+    },
+    "cfg": {
+     "$ref": "#/$defs/template"
+    }
+   }
+  }
+ }
+}
