@@ -143,3 +143,31 @@ nav #guide{display:none}
 #inside .actions{flex-wrap:wrap}
 #saveV[hidden]{display:none!important}#saveV{display:inline-flex;align-items:center}#videoCanvas{aspect-ratio:auto;height:auto}#inside #ratioV,#inside #timeV{margin:6px 0}
 @media(max-width:680px){#sendScene{width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}#sendScene span{display:none}.stage .sceneTitle{max-width:calc(100% - 196px)}.sceneTitle h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}}
+#editTabs{gap:clamp(10px,1.1vw,18px)}
+#editTabs button{font-size:.85rem}
+@media(max-width:1360px){#editTabs button svg{display:none}}
+#stylePanel{padding:18px 20px;display:grid;gap:16px;align-content:start}
+#stylePanel h2{font-size:.92rem;letter-spacing:-.02em}
+#stylePanel p{font-size:.8rem;color:#c1bfcb;line-height:1.45;margin:9px 0 0;min-height:2.9em}
+#stylePanel button:disabled{opacity:.46;cursor:default}
+#stylePanel .row>button:not([role]){color:var(--accent);font-size:.83rem;min-height:30px}
+#personalities,.brandActions,.brandFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#personalities button,.brandActions button:not(.primary),.brandValue,#brandFace{background:#111115;border:1px solid #383840;border-radius:10px}
+#personalities button{display:grid;grid-template-columns:1fr auto;justify-items:start;padding:10px;gap:2px 5px;font-size:.84rem}
+#personalities svg{width:36px;height:23px;color:var(--accent);grid-column:1/-1}
+#personalities small{font-size:.73rem;color:#c8c5d7}
+#personalities button:hover,.brandActions button:hover{border-color:#807697}
+#personalities button[aria-pressed=true]{border-color:var(--accent);background:#352b4c;box-shadow:inset 0 0 0 1px var(--accent)}
+#personalities button[aria-pressed=true] svg{color:white}
+#brandKit{border-top:1px solid var(--line);padding-top:10px}
+.brandFields label{min-width:0;color:#ccc9d4;font-size:.82rem}
+.brandValue,#brandFace{display:flex;align-items:center;padding:7px;gap:5px;width:100%;height:39px;margin-top:6px;color:white}
+#brandTint{appearance:none;flex:none;width:24px;height:24px;padding:0;border:0;background:none}
+#brandTint::-webkit-color-swatch-wrapper{padding:0}#brandTint::-webkit-color-swatch{border:1px solid #ffffff42;border-radius:6px}
+#brandHex,#brandFace{min-width:0;cursor:text}
+#brandHex{width:100%;background:none;border:0;padding:0;font-variant-numeric:tabular-nums}
+.brandActions button{font-size:.82rem;padding:0 6px;height:39px}
+#brandKit>label.row{margin-top:14px;font-size:.83rem}
+@media(min-width:681px) and (max-width:900px){#stylePanel{grid-template-columns:1fr 1fr}#brandKit{border-top:none;padding-top:0}}
+@media(max-width:360px){aside .head{padding-inline:10px}#editTabs button{font-size:.78rem}#stylePanel{padding:14px}}
+#brandKit input[aria-invalid=true]{outline:2px solid #ffac91;outline-offset:2px}
