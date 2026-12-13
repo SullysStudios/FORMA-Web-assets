@@ -118,7 +118,7 @@ Source: docs/STRATEGY.md. Same lanes, rules and definition of done as above. Eac
 
 - [x] S1-A1 `<forma-motion>` web component (`dist/element.js`): attributes `template`, `config` (spec JSON), `paused`; honours reduced motion; built-in pause button; works from one script tag; demo page and test
 - [x] S1-A2 Visible pause control in every auto-playing export (HTML, embed, all framework exports), keyboard reachable, labelled; export tests updated (WCAG 2.2.2)
-- [~] Astra S1-A3 Visual regression in CI: Playwright, deterministic time, one still per template at fixed seconds, baseline images, diff threshold, report as CI artifact
+- [x] S1-A3 Visual regression in CI: Playwright, deterministic time, one still per template at fixed seconds, baseline images, diff threshold, report as CI artifact
 - [ ] S1-A4 Accessibility checks in CI: axe-core on Library, Composer, builder, template pages and an exported page; reduced-motion still verified
 - [ ] S1-A5 Readable exports: settings block at the top of each exported file (spec JSON with comments), unchanged runtime behaviour, round-trip test
 - [ ] S1-A6 shadcn-compatible `registry.json` for React and vanilla items (generated, private for now); `npx shadcn add` tested locally against a sample app
@@ -134,3 +134,37 @@ Source: docs/STRATEGY.md. Same lanes, rules and definition of done as above. Eac
 ### Sprint 1 exit (G1)
 
 Spec v1 validates every template, scene and saved-project fixture; web component and pause control are in every export; visual regression and axe run in CI on every PR; token export and compatibility matrix are generated; HANDOFF has one entry per merged PR.
+
+## 10. Sprint 2 (G2 production candidate): starts when Sprint 1 closes
+
+Goal: a release-ready 1.0 that a paying customer could buy, install and trust. Ends with Mo's go/no-go on the 1.0 deploy. Sources: STRATEGY.md sections 5 and 7.
+
+### Claude: engine, product and licence
+
+- [ ] S2-C1 Adaptive quality: measured frame time (not device guesses) steps detail and resolution down and back up, with hysteresis; deterministic in tests
+- [ ] S2-C2 Spec v1 writers: Library, Composer and builder save and export the `forma/1` envelope; older bare files still import; round-trip tests
+- [ ] S2-C3 Licence keys: offline signed keys (Ed25519 via WebCrypto), `verifyLicence()` shared by site, CLI and MCP; key-issuing script kept out of the repo's public paths; no accounts
+- [ ] S2-C4 Brand constants: one file holds product name, domains and package names, so the Swayform switch is a single PR after the trademark filing
+- [ ] S2-C5 CLI 1.1: `forma init` (detects React, Vue, Svelte or plain HTML and picks the export format), `--licence` support, packaging ready for npm under the new name (not published)
+- [ ] S2-C6 Vertical slice: an invented-brand site (Atelier Nine) built only from CLI exports, timed from empty folder to deploy-ready; write-up in docs/case-study.md
+
+### Astra 6.3: release, evidence and storefront
+
+- [ ] S2-A1 Evidence reports v1: Firefox and WebKit join Chromium; frame-cost budgets per template; a public-ready report page per template
+- [ ] S2-A2 Real-device pass: Safari on iPhone and Chrome on Android with hardware WebGL; record failures in docs/3d-review.md
+- [ ] S2-A3 Pricing and checkout page: one-time Pro licence (£79 founding, then £99), hosted checkout, licence entry and Pro unlock in the Library using `verifyLicence()`
+- [ ] S2-A4 Cookieless analytics on the site (provider chosen by Mo); events: template view, export, CLI copy, checkout start
+- [ ] S2-A5 Surface recipes and motion tokens in the Library and exports (CSS download, recipe picker)
+- [ ] S2-A6 1.0 release pipeline: tagged build, release notes, rollback rehearsal against the real host; deploy only after Mo approves
+
+### Mo
+
+- [ ] Brief a trademark adviser on **Swayform** (classes 9 and 42, UK first; then EU and US)
+- [ ] Open a merchant-of-record checkout account (handles UK VAT) so S2-A3 can go live
+- [ ] Choose analytics: Plausible (paid, hosted) or Umami (free, self-hosted)
+- [ ] List 10–20 people to interview (web developers, designers, small agencies) for G3
+- [ ] Go/no-go on the 1.0 deploy at the end of the sprint
+
+### Sprint 2 exit (G2)
+
+Evidence report for every template in three browsers; adaptive quality on; spec v1 written everywhere; licence check working offline in site, CLI and MCP; checkout tested end to end in test mode; vertical slice published as a case study; release pipeline rehearsed on the real host.

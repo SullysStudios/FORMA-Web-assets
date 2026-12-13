@@ -56,3 +56,23 @@ Add a HANDOFF entry: what changed, what was tested (desktop, 390 px, keyboard, r
 ## Start prompt (paste this into Astra)
 
 > You're Astra 6.3, working in parallel with Claude on SullysStudios/FORMA-Web-assets. Pull the latest main. Read AGENTS.md, CLAUDE.md, docs/ASTRA-BRIEF.md, docs/STRATEGY.md and section 9 of docs/PARALLEL-PLAN.md. Run `npm test` for a baseline. Then work through your Sprint 1 checklist in docs/ASTRA-BRIEF.md, starting with S1-A2 (visible pause control in every auto-playing export). One item per branch and PR; merge your own PR when CI is green; log each in docs/HANDOFF.md. Stay in your lane, never hand-merge generated files, no force pushes, and do not deploy. If you need something from Claude's lane, write it in HANDOFF and carry on with the next item.
+
+
+---
+
+# Update: hosted MCP 1.2 deploy (approved by Mo, 13 Dec 2026)
+
+Mo approved redeploying the hosted MCP server. Claude can't reach the host, so this one is yours:
+
+1. Pull main. In `mcp/`, run `bash scripts/build.sh`, `node scripts/validate-artifact.mjs` and `node scripts/test.mjs`.
+2. Publish `mcp/dist` to the existing private MCP host project (mcp/.openai/hosting.json). Keep the current access controls exactly as they are. **MCP only, not the website.**
+3. Check: an unauthorised client is refused; an authorised client sees 9 tools and can run `compose_scene`, `validate_file` and `get_motion_tokens`.
+4. Log the deployed commit and result in HANDOFF.
+
+# Sprint 2 (after Sprint 1 closes)
+
+Your checklist is in docs/PARALLEL-PLAN.md section 10 (S2-A1 to S2-A6). Suggested order: S2-A2 real devices, S2-A1 evidence, S2-A5 recipes, then S2-A3 checkout (needs Claude's S2-C3 licence keys and Mo's checkout account), S2-A4 analytics (needs Mo's choice), S2-A6 release pipeline last.
+
+## Start prompt for Sprint 2 (paste into Astra when Sprint 1 is done)
+
+> You're Astra 6.3 on SullysStudios/FORMA-Web-assets, working alongside Claude. Pull main and run `npm test`. First, if not already done, deploy hosted MCP 1.2 as described in docs/ASTRA-BRIEF.md (MCP only, keep access controls, log it in HANDOFF). Then read docs/PARALLEL-PLAN.md section 10 and work through S2-A1 to S2-A6 in the suggested order in docs/ASTRA-BRIEF.md. One item per PR, merge your own when CI is green, log each in HANDOFF. Items that depend on Mo (checkout account, analytics choice) or Claude (licence keys): build against test mode or stubs and mark them pending. Do not deploy the website without Mo's explicit approval.
