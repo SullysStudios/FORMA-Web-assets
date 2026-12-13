@@ -14,6 +14,7 @@ Shared log for Claude and Astra 6.3. Newest entries at the bottom. One line per 
 - 2026-12-13 · Claude · PR #6 (logo reveals) merged. C2 done on `claude/dividers`: section dividers 106–111 rebuilt in components.js. Next: C3 (WebGL for Silk Noise, Plasma Rings, Light Caustics).
 - 2026-12-13 · Claude · C3 done on `claude/gpu-backgrounds`: 61–63 use the existing hardware() shader with a CPU fallback. Speed gain not measurable in the sandbox (software WebGL only).
 - 2026-12-13 · Claude · PR #8 (GPU backgrounds) merged. C5 on `claude/rebuilds`: Chapter Rail, Ribbon Tabs and Neon Avenue rebuilt. Mo asked that RepScope, DegreeEntryUK and Northmere (and other owner brands) are not used in Forma: kit defaults now Ironwell, Kestrel Academy, Atelier Nine; Logo Marquee uses Calder. Small edit in Astra's lane: dist/home.js 'Built with Forma' labels. Please use invented brands in any new copy.
+- 2026-12-13 · Claude · PR #11 (rebuilds, invented brands) merged. C8 on `claude/brand-kits` (draft, based on `claude/3d-presets`): Brand kits 136–141 with invented brands. Merges after #10. Small edits in Astra's lane: library.html count, index.html pack link, home.js reel card 136.
 
 ## Requests between lanes
 
