@@ -56,7 +56,7 @@ function Studio(canvas,config,signal={}){
  // The fragment shader is optional. The same scene runs on a 2D-only canvas.
  let gpu=null,texture=null,fluidA,fluidB,noise,lastWave=0
  function hardware(){
-  if(o.id<20||o.id>22||typeof WebGLRenderingContext==='undefined')return
+  if(!((o.id>=20&&o.id<=22)||(o.id>=61&&o.id<=63))||typeof WebGLRenderingContext==='undefined')return
   let layer=create();layer.width=820;layer.height=490
   let gl=layer.getContext('webgl',{alpha:false,antialias:false})
   if(!gl)return
@@ -71,6 +71,15 @@ function Studio(canvas,config,signal={}){
   varying vec2 uv;uniform vec3 tint;uniform float t,f,id,m;uniform vec2 pointer;
   float fourth(float a){return a*a*a*a;}
   void main(){
+   if(id>60.5){
+    // Silk Noise, Plasma Rings and Light Caustics: same maths as the CPU fallback, at full resolution.
+    float A=uv.x*4.5,B=uv.y*3.,R=length(vec2(A,B)-pointer),q;
+    if(id<61.5)q=sin(3.*B+sin(A+t)+2.*sin(A*.8-t*.7)+.24*sin(14.*B+t));
+    else if(id<62.5)q=cos((7.+f*8.)*R-3.*t+sin(3.*A+t)+cos(B*4.-t));
+    else q=1.-2.*abs(sin(A+sin(2.*B+t))+cos(B+sin(2.*A-t)));
+    float L=max(0.,.5+.5*q);
+    gl_FragColor=vec4(vec3(13./255.)+tint*L*(.63+f*.4)+vec3(112./255.)*pow(L,9.),1.);return;
+   }
    vec2 p=uv*vec2(1.,.725);float r=length(p-pointer);float u=p.x,v=p.y,a,b,l;
    if(id<20.5){
     float w=v+.26*sin(u*3.+t*.7)+.1*sin(7.*u-t+v*4.)+.18*f*cos(9.*r-t*.8);
@@ -90,9 +99,9 @@ function Studio(canvas,config,signal={}){
   gl.useProgram(program);let vbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
   let pos=gl.getAttribLocation(program,'vert');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0)
   const loc=n=>gl.getUniformLocation(program,n)
-  gpu={paint(t,f,x,y,rgb){
+  gpu={paint(t,f,x,y,rgb,raw){
     if(gl.isContextLost())return null
-    gl.uniform3fv(loc('tint'),rgb.map(v=>v/255));gl.uniform1f(loc('t'),t);gl.uniform1f(loc('f'),f);gl.uniform1f(loc('m'),o.material);gl.uniform1f(loc('id'),o.id);gl.uniform2f(loc('pointer'),x*.64,y*.55)
+    gl.uniform3fv(loc('tint'),rgb.map(v=>v/255));gl.uniform1f(loc('t'),t);gl.uniform1f(loc('f'),f);gl.uniform1f(loc('m'),o.material);gl.uniform1f(loc('id'),o.id);gl.uniform2f(loc('pointer'),raw?raw[0]:x*.64,raw?raw[1]:y*.55)
     gl.drawArrays(gl.TRIANGLES,0,3);return layer
    },dispose(){gl.deleteProgram(program);gl.deleteBuffer(vbo);gl.getExtension('WEBGL_lose_context')?.loseContext()}}
  }
@@ -188,6 +197,9 @@ function Studio(canvas,config,signal={}){
     if(id===59){for(let j=0;j<7;j++){let r=fract(j/7+u*.98);arc(0,0,15+r*r*(320+180*f),0,T,k,1+15*r)}type(text,0,0,33+109*u,pale,690)}
     if(id===60)for(let j=0;j<5;j++){c.save();c.translate(0,130-j*(35+f*60*u));c.transform(1,.32,-1,.32,0,0);box(-168,-168,336,336,24,j===4?k:gradient(-160,0,170,0,[dark,k,dark]),pale);if(j===4)type(text,0,0,52,dark,270);c.restore()}
    }else if(id<=63){
+    const layer=gpu?.paint(t,f,0,0,[1,3,5].map(i=>parseInt(k.slice(i,i+2),16)),[X*.003,Y*.003])
+    if(layer)c.drawImage(layer,-w/2,-h/2,w,h)
+    else{
     let W=240,H=144
     if(buf.width!==W){buf.width=W;buf.height=H}
     const bitmap=g.createImageData(W,H),rgb=[1,3,5].map(i=>parseInt(k.slice(i,i+2),16))
@@ -201,6 +213,7 @@ function Studio(canvas,config,signal={}){
      bitmap.data[index+3]=255
     }
     g.putImageData(bitmap,0,0);c.drawImage(buf,-w/2,-h/2,w,h)
+    }
    }else if(id<=66){
     const n=words.length
     if(id===66)arc(0,0,165+f*50,0,T,k,2)
@@ -879,6 +892,7 @@ function Studio(canvas,config,signal={}){
   else{tx=clamp(tx+s*.12,-1,1);active=true}dirty=true
  })
  if(o.id>=20&&o.id<=22){buf.width=320;buf.height=198;try{hardware()}catch{gpu=null}}
+ if(o.id>=61&&o.id<=63){try{hardware()}catch{gpu=null}}
  let obs=new ResizeObserver(size),io=new IntersectionObserver(([e])=>vis=e.isIntersecting)
  load();set({});size();if(!signal.clock){obs.observe(canvas);io.observe(canvas)};if(!signal.clock)af=requestAnimationFrame(render)
  return {poster(){draw();return new Promise(resolve=>canvas.toBlob(resolve,"image/png"))},resize:size,seek(value,progress,now){time=value*o.speed;scroll=progress;dirty=true;render(now)},set(change){if(change.tint||change.material!=null)memo=logoKey='';set(change)},state:()=>({...o,time,scroll}),scrub(delta){scroll=clamp(scroll+delta*.0011*o.speed);dirty=true},destroy(){gpu?.dispose();cancelAnimationFrame(af);events.abort();obs.disconnect();io.disconnect()}}
