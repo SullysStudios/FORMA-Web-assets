@@ -82,8 +82,8 @@ scripts/pages.cjs reads dist/registry.json and writes dist/t/<slug>.html, one pa
 - [ ] A2 dist/gltf.js loader, local upload in the Library, studio lighting for models
 - [ ] A3 Scroll-driven camera paths for 3D templates (motion = 3)
 - [ ] A4 Request and build six new 3D templates through rule 1: product pedestal, bottle, sneaker, phone, abstract sculpture, crystal
-- [ ] A5 Library UI for tokens.js: personality picker, brand panel (after C6 lands)
-- [~] Astra A6 Exports: React and Webflow done on `main`. Still to do: Vue, Svelte, Framer code component, WordPress block, Shopify section, and the same formats in mcp/worker/core.js
+- [~] Astra A5 Library UI for tokens.js: personality picker, brand panel (after C6 lands)
+- [x] A6 Library and MCP exports for React, Vue, Svelte, Webflow, Framer, WordPress and Shopify (PR #5)
 - [ ] A7 GIF and figure-eight loop export alongside Astra's video recorder (MP4/WebM is done on `main`)
 - [ ] A8 scripts/pages.cjs: one SEO landing page per template in dist/t/, linked from the Library, listed in the sitemap
 - [ ] A9 Public gallery page of shared mixes, built on Astra's mix links (`#slug?params`)

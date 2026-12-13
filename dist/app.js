@@ -92,7 +92,8 @@ function apply(change){
  if(recording&&change.paused)stopRecording()
  Object.assign(state,change);engine.set(change);delete state.restart;sync()
 }
-function loadPreset(c){
+function loadPreset(c,personality=null){
+ motionChoice=personality
  if(recording)stopRecording()
  clearTimeout(paintTimer)
  state={...defaults(c.id),...c}
@@ -102,7 +103,12 @@ function choose(id,hold=keep){
  const next=defaults(id)
  if(hold)for(let k of [...Object.keys(labDefaults),'density','radius','tint','material','motion','speed','scale','interactive','physics','blend','damping','reverse','font','quality','track','frameCap'])next[k]=state[k]
  if(hold&&next.track.length&&(usesMesh(id))!==(usesMesh(state.id)))next.track=next.track.map(([t,x,y])=>usesMesh(id)?[t,y*.95,x*1.7]:[t,Math.tanh(y/1.7),Math.tanh(x)])
- next.paused=state.paused;loadPreset(next)
+ next.paused=state.paused
+ if(hold&&motionChoice){
+  const baseline=motionValues(defaults(id))
+  const choice={name:motionChoice.name,baseline}
+  loadPreset(applyPersonality({...next,...baseline},choice.name),choice)
+ }else loadPreset(next)
 }
 function link(){history.replaceState(null,'','#'+slug(presets[state.id][0]))}
 window.addEventListener('hashchange',()=>{let i=presets.findIndex(([name])=>location.hash==='#'+slug(name));if(i>=0)choose(i)})
@@ -214,7 +220,14 @@ $('repeatSeed').onclick=remix
 
 $('reverse').onclick=()=>apply({reverse:!state.reverse})
 $('saveMix').onclick=()=>$('save').click()
-function switchTab(m){$('basic').hidden=m;$('mixer').hidden=!m;$('mix').setAttribute('aria-pressed',m);$('customise').setAttribute('aria-pressed',!m)}
+function switchTab(m){
+ const tab=m==='style'?'styleTab':m?'mix':'customise'
+ for(const [key,panel] of [['customise','basic'],['mix','mixer'],['styleTab','stylePanel']]){
+  $(panel).hidden=key!==tab
+  $(key).setAttribute('aria-pressed',key===tab)
+ }
+ syncStyle()
+}
 $('mix').onclick=()=>switchTab(true);$('customise').onclick=()=>switchTab(false)
 function notify(message){$('toast').textContent=message;$('toast').className='on';clearTimeout(timer);timer=setTimeout(()=>$('toast').className='',2400)}
 function write(a){try{localStorage.setItem('forma.presets.1',JSON.stringify(a));saved=a;return true}catch{return false}}
@@ -224,6 +237,7 @@ for(let [name,tint] of Object.entries(colours)){
 }
 const sliders=['density','radius','grain','angle','sheen','travel','speed','scale','detail','blend','damping']
 function sync(){
+ syncStyle()
  const {id,tint,paused,interactive,motion,material}=state
  $('stage').classList.toggle('busyart',id>=17&&id<=28)
  $('lab').hidden=$('solidLab').hidden=!solid(id)
@@ -254,7 +268,7 @@ function sync(){
  document.querySelector('label[for=detail]').textContent=presets[id][5]
  sliders.forEach(k=>{
   let el=$(k);el.value=state[k];el.style.setProperty('--fill',(el.value-el.min)/(el.max-el.min)*100+'%')
-  el.previousElementSibling.lastElementChild.textContent=k==='speed'?state[k].toFixed(1)+'×':state[k]+(k==='angle'?'°':'%')
+  el.previousElementSibling.lastElementChild.textContent=k==='speed'?Number(state[k].toFixed(2))+'×':state[k]+(k==='angle'?'°':'%')
  })
  $('save').setAttribute('aria-pressed',saved.some(({config:c})=>Object.keys(defaults(id)).every(k=>k==='paused'||JSON.stringify(state[k])===JSON.stringify(c[k]))))
 }
@@ -302,5 +316,88 @@ function list(){
  })
 }
 $('saved').onclick=list
+let motionChoice=null,styleReady=false
 mount();renderTiles();sync();centreTile()
 {const b=$('browse');if(b){b.querySelector('span').textContent='Browse all '+presets.length;b.ariaLabel=b.title='Browse all '+presets.length+' templates'}}
+
+// Store the motion fields before the first choice so mesh blend never compounds.
+function motionValues({speed,damping,physics,blend}){return {speed,damping,physics,blend}}
+function syncStyle(){
+ if(!styleReady)return
+ if(motionChoice){
+  const expected=motionValues(applyPersonality({...state,...motionChoice.baseline},motionChoice.name))
+  if(Object.keys(expected).some(key=>expected[key]!==state[key]))motionChoice=null
+ }
+ for(const button of $('personalities').children)button.setAttribute('aria-pressed',button.dataset.name===motionChoice?.name)
+ $('originalMotion').disabled=!motionChoice
+ $('personalityHint').textContent=motionChoice?personalities[motionChoice.name].hint:'Choose a feel to preview the motion.'
+ $('carryStyle').setAttribute('aria-checked',keep)
+ $('brandTint').value=state.tint
+ if(document.activeElement!==$('brandHex'))$('brandHex').value=state.tint.toUpperCase()
+ if(document.activeElement!==$('brandFace'))$('brandFace').value=state.font
+ for(const id of ['brandHex','brandFace'])if(document.activeElement!==$(id))$(id).removeAttribute('aria-invalid')
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const key='forma.library.brand.1'
+ const curves={calm:'M1 21 C13 21 22 5 39 5',luxury:'M1 21 C23 21 10 5 39 5',playful:'M1 21 Q8 -9 16 10 T28 8 T39 8',bold:'M1 21 L10 21 L17 5 L39 5'}
+ for(const [name,p] of Object.entries(personalities)){
+  const button=document.createElement('button')
+  button.dataset.name=name;button.title=p.hint
+  button.innerHTML='<svg viewBox="0 0 40 26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="'+curves[name]+'"/></svg><span>'+p.label+'</span><small>'+p.speed+'×</small>'
+  button.onclick=()=>{
+   const baseline=motionChoice?.baseline||motionValues(state)
+   motionChoice={name,baseline}
+   apply(motionValues(applyPersonality({...state,...baseline},name)))
+  }
+  $('personalities').append(button)
+ }
+ $('originalMotion').onclick=()=>{const {baseline}=motionChoice;motionChoice=null;apply(baseline)}
+ $('styleTab').onclick=()=>switchTab('style')
+ $('carryStyle').onclick=()=>$('keep').click()
+ $('scanBrand').onclick=()=>brand()
+ const validTint=v=>/^#[0-9a-f]{6}$/i.test(v)
+ const validFont=v=>typeof v==='string'&&v.trim()&&/^[- A-Za-z0-9_]{1,56}$/.test(v)
+ const note=message=>$('brandNote').textContent=message
+ function setBrand(brand){
+  clearTimeout(paintTimer)
+  const {tint,font}=applyBrand(state,brand)
+  apply({tint,font})
+  note('Use a font available on your site.')
+ }
+ $('brandTint').oninput=e=>setBrand({tint:e.target.value})
+ $('brandHex').oninput=e=>{
+  const tint='#'+e.target.value.trim().replace(/^#/,'')
+  e.target.setAttribute('aria-invalid',!validTint(tint))
+  if(validTint(tint))setBrand({tint})
+  else note('Enter six hexadecimal digits.')
+ }
+ $('brandFace').oninput=e=>{
+  e.target.setAttribute('aria-invalid',!validFont(e.target.value))
+  if(validFont(e.target.value))setBrand({font:e.target.value})
+  else note('Use a font name with letters, numbers, spaces, hyphens or underscores.')
+ }
+ for(const id of ['brandHex','brandFace'])$(id).onblur=()=>{if($(id).getAttribute('aria-invalid')==='true')return;$(id).value=id==='brandHex'?state.tint.toUpperCase():state.font }
+ function readBrand(){
+  try{
+   const b=JSON.parse(localStorage.getItem(key))
+   if(validTint(b?.tint)&&validFont(b?.font))return b
+  }catch{}
+ }
+ $('recallBrand').disabled=!readBrand()
+ $('storeBrand').onclick=()=>{
+  const invalid=$('brandKit').querySelector('[aria-invalid=true]')
+  if(invalid){invalid.focus();return note('Correct the highlighted field before saving.')}
+  try{
+   localStorage.setItem(key,JSON.stringify({tint:state.tint,font:state.font}))
+   $('recallBrand').disabled=false
+   note('Colour and typeface saved on this device.')
+  }catch{note('Browser storage is unavailable. Export a preset instead.')}
+ }
+ $('recallBrand').onclick=()=>{
+  const b=readBrand()
+  if(!b)return note('No brand saved on this device.')
+  setBrand(b);note('Saved colour and typeface applied.')
+ }
+ styleReady=true
+ syncStyle()
+})

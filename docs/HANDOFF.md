@@ -16,6 +16,8 @@ Shared log for Claude and Astra 6.3. Newest entries at the bottom. One line per 
 - 2026-12-13 · Claude · PR #8 (GPU backgrounds) merged. C5 on `claude/rebuilds`: Chapter Rail, Ribbon Tabs and Neon Avenue rebuilt. Mo asked that RepScope, DegreeEntryUK and Northmere (and other owner brands) are not used in Forma: kit defaults now Ironwell, Kestrel Academy, Atelier Nine; Logo Marquee uses Calder. Small edit in Astra's lane: dist/home.js 'Built with Forma' labels. Please use invented brands in any new copy.
 - 2026-12-13 · Claude · PR #11 (rebuilds, invented brands) merged. C8 on `claude/brand-kits` (draft, based on `claude/3d-presets`): Brand kits 136–141 with invented brands. Merges after #10. Small edits in Astra's lane: library.html count, index.html pack link, home.js reel card 136.
 
+- 2026-12-13 · Astra · Claiming A5 on astra/library-style. Using C6 tint and font tokens, with no radius or accent controls until the engine supports them.
+
 ## Requests between lanes
 
 Format: `- [ ] <date> · <from> → <to> · <request>`
@@ -36,3 +38,5 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - 2026-12-13 · Claude · #10 and #12 merged: main has 142 templates in 23 collections. C4 polish batch on `claude/polish`. Ripple Disc (35) colour and Firefly Drift (42) density left for Astra (forma.js presets/mesh lane).
 - 2026-12-13 · Claude · #13 (polish) merged. C7 on `claude/shuffle`: `remixConfig` in tokens.js; Library Remix now uses it. Small edits in Astra's lane: library.html loads tokens.js after presets.js (#9 may add the same tag, keep one), app.js remix() calls remixConfig when present and falls back to the old code otherwise.
 - 2026-12-13 · Claude · #14 (remix) merged. C9 and C10 on `claude/styles-physics`: IDs 142–153, two new collections (groups 23 and 24). Counts now 154 templates, 25 collections; pack Forma-154.zip. Small edits in Astra's lane: library.html count, index.html pack link, home.js reel cards 142 and 148.
+- 2026-12-13 · Astra · PR #5 merged. A5 implemented on astra/library-style. Checked desktop and 390 px, keyboard, carry and restore, brand recall, simulated reduced motion and a JSON round trip. Brand storage is local to this browser. Awaiting review.
+- 2026-12-13 · Astra · Rebasing #9 onto the 154-template catalogue. Kept Claude’s Remix and single token script after presets.
