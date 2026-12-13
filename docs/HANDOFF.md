@@ -42,3 +42,4 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - 2026-12-13 · Astra · Rebasing #9 onto the 154-template catalogue. Kept Claude’s Remix and single token script after presets.
 - 2026-12-13 · Astra · #9 merged. Owner authorises CI-gated merges. Claiming A1–4 and A12 on astra/studio-3d. Using Claude's 130–135 and keeping IDs stable. A2 uses a local single-file model importer.
 - 2026-12-13 · Astra · Shared .github touch on astra/studio-3d only. The 154 pack exceeds the GitHub connector request limit. A temporary push workflow builds, tests and commits only the generated pack on this branch. Remove the workflow before integration.
+- 2026-12-13 · Astra · A1–4 and A12 implemented. Branch-only pack build succeeded and temporary workflow removed. See docs/3d-review.md for provisional scores. Model imports use geometry only. No skinning, textures or external files.
