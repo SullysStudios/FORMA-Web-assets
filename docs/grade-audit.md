@@ -21,7 +21,7 @@ First pass over all 130 templates against [the standard](FORMA-GRADE.md). Grades
 - [x] Split Compare sways when idle
 - [x] Micro-interactions 45% larger and demo their states until pressed
 - [x] Cursor trails larger when idle
-- [ ] Logo reveals (94–99) rebuild with a designed default mark
+- [x] Logo reveals (94–99) rebuilt: designed tile mark and wordmark, staged assembly with overshoot, shaded extrusion, dust dissolve, reveal with light sweep, tile ripples, coin flip with edge depth
 - [ ] Section dividers (106–111) layered depth
 - [ ] Move Silk Noise, Plasma Rings and Light Caustics to WebGL
 - [ ] Remaining Polish and Rebuild items below
