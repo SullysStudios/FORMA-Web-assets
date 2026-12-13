@@ -50,7 +50,7 @@ $('edit').onclick=()=>{
   e.preventDefault()
   const rows=[...$('items').children],urls=links?rows.map(r=>r.lastElementChild.value.trim()):[],values=rows.map(r=>r.firstElementChild.value.trim())
   if(!urls.every(fileURL)||values.some(x=>!x||x.includes('|'))){$('message').textContent='Check that labels have text, contain no | character, and each link uses a supported destination.';return}
-  let font=$('typeface')?.value.replace(/[^\w -]/g,'').trim()||'Arial'
+  let font=$('typeface')?.value.replace(/[^\w -]/g,'').trim()||'Inter'
   apply({text:values.join('|'),urls,font,images:Array.from(images.slice(0,$('photos').childElementCount),v=>v||'')});$('dialog').close()
  }
 }
@@ -174,7 +174,7 @@ function brand(){
    }else scan(await file.slice(0,1500000).text())
   }catch{$('msg').textContent='Unable to read this file.'}
  }
- $('paint').onclick=()=>{keep=true;apply({tint:pick,font:$('brandFont').value.replace(/[^\w -]/g,'').trim()||'Arial'});$('dialog').close();notify('Brand style applied. Keep style is on.')}
+ $('paint').onclick=()=>{keep=true;apply({tint:pick,font:$('brandFont').value.replace(/[^\w -]/g,'').trim()||'Inter'});$('dialog').close();notify('Brand style applied. Keep style is on.')}
 }
 function interpret(input){
  const s=input.toLowerCase(),themes={purple:'#a886ff',violet:'#9849ff',lavender:'#bba6ff',green:'#81db8f',red:'#ff515d',mint:'#58f3d5',gold:'#ffc055',silver:'#dde1ec',white:'#ffffff',blue:'#639bff',pink:'#ff77ac',orange:'#ff903d',black:'#151521',teal:'#31c6b1',cyan:'#47faff',yellow:'#f4ed70'}

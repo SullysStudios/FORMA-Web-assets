@@ -21,7 +21,7 @@ export const preset={
   "blend": 68,
   "damping": 48,
   "reverse": false,
-  "font": "Arial",
+  "font": "Inter",
   "quality": 1,
   "frameCap": 0,
   "urls": [],
