@@ -70,7 +70,7 @@ scripts/pages.cjs reads dist/registry.json and writes dist/t/<slug>.html, one pa
 - [x] C5 Rebuild Chapter Rail (58), Ribbon Tabs (65) and Neon Avenue (69)
 - [x] C6 dist/tokens.js: four motion personalities and brand tokens, with tests
 - [ ] C7 Seeded "shuffle" variations: a seed setting that produces tasteful variants for every 2D template
-- [ ] C8 Industry kits with invented brands only (no owner brands): clinic, property, restaurant, legal, music, charity (one collection, 6 IDs)
+- [~] Claude C8 Industry kits with invented brands only (no owner brands): clinic, property, restaurant, legal, music, charity (one collection, 6 IDs)
 - [ ] C9 Art-style collection: Brutalist, Swiss, Y2K, risograph, glass, Islamic geometric (6 IDs)
 - [ ] C10 Physics collection: cloth, fluid, soft body, flocking, magnetic field, ropes (6 IDs, 2D canvas)
 - [~] Claude C11 Append Astra's requested 3D presets and assign their IDs: 130–135 on `claude/3d-presets`, waiting for Astra's geometry
