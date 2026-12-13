@@ -88,23 +88,23 @@ function customise(t,overrides,style={}){
  if(o.text&&o.text.split('|').length>7)throw Error('Use at most seven text labels.')
  return {forma:2,template:t.name,options:o}
 }
-const serial=value=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('>','\\u003e')
+const serial=value=>JSON.stringify(value,null,2).replaceAll('<','\\u003c').replaceAll('>','\\u003e')
 function output(t,preset,format,part){
- const o=preset.options,opts=serial(o),runtime=bundles[t.kind],scroll=o.motion===3
+ const o=preset.options,opts='// Forma settings — edit the JSON below or copy it into Forma.\nconst formaSettings = '+serial({spec:'forma/1',kind:'template',template:o})+';\n// End Forma settings\n',runtime=bundles[t.kind],scroll=o.motion===3
  let src,filename=t.slug,extra={}
  const style=scroll?'position:sticky;top:0;height:100dvh':'position:relative;height:clamp(320px,65vh,900px)'
- const markup='<div style="height:'+(scroll?'300vh':'auto')+'"><div style="'+style+'"><canvas aria-label="'+t.name+'"></canvas><script>(()=>{\n'+runtime+'\nmountTemplate(document.currentScript.previousElementSibling,'+opts+')})();</script></div></div>'
+ const markup='<div style="height:'+(scroll?'300vh':'auto')+'"><div style="'+style+'"><canvas aria-label="'+t.name+'"></canvas><script>(()=>{\n'+opts+runtime+'\nmountTemplate(document.currentScript.previousElementSibling,formaSettings.template)})();</script></div></div>'
  if(format==='preset'){src=JSON.stringify(preset,null,2);filename+='.json'}
  if(format==='html'||format==='embed'){
   src=format==='html'?'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t.name+'</title><body style="margin:0;background:#101014">'+markup+'</body></html>':markup
   filename+=format==='html'?'.html':'.embed.html'
  }
  if(format==='module'){
-  src='export const preset='+opts+'\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+runtime
+  src=opts+'export const preset=formaSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+runtime
   filename+='.mjs'
  }
  if(format==='react'){
-  src='"use client";\nimport { useEffect, useRef } from "react";\nimport { mount } from "./'+t.slug+'.mjs";\nexport default function FormaMotion(){\n const canvas=useRef(null);\n useEffect(()=>{const view=mount(canvas.current,'+opts+');return ()=>view.destroy()},[]);\n return <div style={{height:"'+(scroll?'300vh':'auto')+'"}}><div style={{position:"'+(scroll?'sticky':'relative')+'",top:0,height:"'+(scroll?'100dvh':'65vh')+'"}}><canvas ref={canvas} aria-label="'+t.name+'"/></div></div>\n}\n'
+  src='"use client";\nimport { useEffect, useRef } from "react";\nimport { mount } from "./'+t.slug+'.mjs";\n'+opts+'export default function FormaMotion(){\n const canvas=useRef(null);\n useEffect(()=>{const view=mount(canvas.current,formaSettings.template);return ()=>view.destroy()},[]);\n return <div style={{height:"'+(scroll?'300vh':'auto')+'"}}><div style={{position:"'+(scroll?'sticky':'relative')+'",top:0,height:"'+(scroll?'100dvh':'65vh')+'"}}><canvas ref={canvas} aria-label="'+t.name+'"/></div></div>\n}\n'
   filename+='.jsx';extra.companion={file:t.slug+'.mjs',download:home+t.module}
  }
  if(Object.hasOwn(platformFormats,format)){

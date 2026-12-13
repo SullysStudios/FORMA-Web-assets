@@ -360,6 +360,26 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   $('personalities').append(button)
  }
+ for(const [key,r] of Object.entries(recipes))$('recipe').add(new Option(r.label,key))
+ $('recipe').onchange=e=>{
+  const key=e.target.value
+  if(!key)return
+  clearTimeout(paintTimer)
+  const baseline=motionChoice?.baseline||motionValues(state)
+  const c=applyRecipe({...state,...baseline},key)
+  motionChoice={name:recipes[key].personality,baseline}
+  apply({...motionValues(c),tint:c.tint,font:c.font})
+  e.target.value=''
+ }
+ for(const ext of ['JSON','CSS'])$('token'+ext).onclick=()=>{
+  const name=motionChoice?.name
+  const data=ext==='CSS'?motionCSS(name):JSON.stringify(motionTokens(name),null,2)
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([data],{type:ext==='CSS'?'text/css':'application/json'}))
+  a.download='forma-'+(name||'all')+'.'+ext.toLowerCase()
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }
  $('originalMotion').onclick=()=>{const {baseline}=motionChoice;motionChoice=null;apply(baseline)}
  $('styleTab').onclick=()=>switchTab('style')
  $('carryStyle').onclick=()=>$('keep').click()

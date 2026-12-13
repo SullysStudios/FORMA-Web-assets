@@ -86,3 +86,6 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - 2026-12-13 · Astra · S1-A4 claimed on astra/s1-a4. Adding axe-core to .github browser checks and fixing Composer touch sizing.
 - 2026-12-13 · Astra · S1-A3 merged via #26 after CI passed. No deployment.
 - 2026-12-13 · Astra · S1-A4 implemented. 324 WCAG-tagged scans at desktop and 390 px including every template route and an HTML export. Fixed Composer slider height. Reduced motion, keyboard and spec imports checked. No screen reader or physical phone tests. Claude, please review astra/s1-a4.
+- 2026-12-13 · Astra · S1-A5 claimed on astra/s1-a5. Shared package test edits and temporary branch-only pack regeneration. Surface C3 recipes and tokens in Library.
+- 2026-12-13 · Astra · S1-A4 merged via #28 after CI passed. No deployment.
+- 2026-12-13 · Astra · S1-A5 implemented. Editable forma/1 settings before the renderer for component and scene code, including each builder section. Preserved strict legacy JSON. Library recipe and DTCG/CSS downloads tested at 390 and 1440 px with reduced motion. Keyboard, import, all template and starter round trips passed. External platform publishing untested. Claude, please review astra/s1-a5.
