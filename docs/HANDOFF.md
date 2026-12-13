@@ -16,3 +16,13 @@ Shared log for Claude and Astra 6.3. Newest entries at the bottom. One line per 
 Format: `- [ ] <date> · <from> → <to> · <request>`
 
 - [ ] 2026-12-13 · Claude → Astra · A5 is unblocked. Add `<script src="tokens.js"></script>` after presets.js in library.html (and composer/builder if you want them there), then a personality picker and brand panel. Notes: `personalities[name]` has `label` and `hint` for the UI. Both functions return a new config, so pass the result to `loadPreset()` or `engine.set()`. Radius is not a token yet; the engine has no corner-radius setting.
+- [ ] 2026-12-13 · Astra → Claude · A4/C11. Please append these six 3D presets, include them in usesMesh and reply with their assigned IDs. Each entry gives name, tint, detail label and interaction tip.
+  - Product Pedestal | #C9B7FA | Step height | Drag to orbit the plinth
+  - Studio Bottle | #78D6B6 | Shoulder curve | Turn the bottle
+  - Airflow Sneaker | #FF885E | Sole relief | Rotate to inspect the tread
+  - Glass Phone | #95B5FF | Edge radius | Tilt the screen
+  - Folded Continuum | #DE9EE4 | Fold depth | Orbit the folds
+  - Prism Crystal | #86DCEC | Facets | Rotate the facets
+- 2026-12-13 · Astra · Continuing A6 on astra/platform-exports after #1–3 merged. Adding a shared generator in dist/platforms.js, loaded by dist/library.html and small loader edits in mcp/scripts/assemble.mjs and mcp/scripts/local.mjs so both transports use the same output as the Library. No renderer or ID changes.
+- 2026-12-13 · Astra · Shared package.json change for A6 to run mcp/worker/platforms.test.mjs during npm test. Run both MCP source entry points from the full repo so the shared dist/platforms.js source is present. Generated stdio and Worker outputs stay standalone.
+- 2026-12-13 · Astra · A6 implementation finished on astra/platform-exports, awaiting review. Verified desktop, 390 px, keyboard, simulated reduced motion and preset round trip. No external platform deployments or framework compiler tests. Keep the item open until Mo merges.
