@@ -1,0 +1,298 @@
+const $=id=>document.getElementById(id)
+const icons={
+ book:'M12 6C9 4 6 4 2 5v15q5-2 10 0 5-2 10 0V5q-6-1-10 1v14',
+ bookmark:'M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4q0-1 1-1Z',
+ code:'m7 6-5 6 5 6m10-12 5 6-5 6M14 4l-4 16',
+ pause:'M8 6v12m8-12v12',play:'M6 4v16l13-8Z',
+ rewind:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+ reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+ mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0ZM12 7v3',
+ expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',
+ shrink:'M9 4v5H4m11-5v5h5M4 15h5v5m11-5h-5v5',
+ tune:'M3 6h4m4 0h10M3 12h11m4 0h3M3 18h4m4 0h10M11 6a2 2 0 1 0-4 0 2 2 0 1 0 4 0m7 6a2 2 0 1 0-4 0 2 2 0 1 0 4 0m-7 6a2 2 0 1 0-4 0 2 2 0 1 0 4 0',
+ plus:'M5 12h14M12 5v14',check:'m5 12 5 5L20 7',close:'M6 6l12 12M6 18 18 6',
+ trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7'
+}
+Object.assign(icons,{
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ monitor:'M3 4h18v13H3zM8 21h8M12 17v4',
+ record:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ mix:'M5 3v9m0 5v4M3 12h4v5H3zM12 3v3m-2 0h4v5h-4zM12 11v10M19 3v10m-2 0h4v5h-4zM19 18v3',
+ edit:'M4 20l4-1L20 7l-4-4L4 15zM14 5l4 4M13 20h8',
+ shuffle:'M3 5h4c5 0 5 14 10 14h4M3 19h4c2 0 3-2 4-4m2-6c1-2 2-4 4-4h4M19 3l2 2-2 2m0 10 2 2-2 2',
+ search:'M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0M15 15l6 6',
+ cube:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',
+ type:'M4 7V4h16v3M12 4v16M8 20h8',
+ transitions:'M3 4h12v13H3zM9 8h12v13H9z',
+ cursor:'M4 3l6 18 3-8 8-3z',
+ product:'M4 7h16l1 14H3zM9 9V6a3 3 0 0 1 6 0v3',
+ scroll:'M6 4h12M3 9h18v7H3zM6 21h12',
+ waves:'M2 7q5-5 10 0t10 0M2 12q5-5 10 0t10 0M2 17q5-5 10 0t10 0',
+ nav:'M3 6h18M3 12h14M3 18h10',
+ mountains:'M2 19l7-14 5 9 3-5 5 10z',
+ wand:'M4 17l10-10 3 3L7 20zM7 2v5M4.5 4.5H10M19 14v6m-3-3h6M19 2v4m-2-2h4',
+ palette:'M12 3a9 9 0 1 0 0 18c4 0-2-5 3-6 9 0 8-12-3-12ZM7 10h1m3-3h1m3 2h1M7 14h1',
+ gauge:'M3 18a10 10 0 1 1 18 0zM12 15l5-6',
+ import:'M12 2v13M7 10l5 5 5-5M3 16v5h18v-5'
+})
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(k==='pause'?3.5:1.7)+'" stroke-linecap="round" stroke-linejoin="round"><path d="' +(icons[k]||icons.cube)+ '"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(el=>{el.insertAdjacentHTML('afterbegin',icon(el.dataset.i));if(el.ariaLabel)el.title=el.ariaLabel})
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const slug=n=>n.toLowerCase().replaceAll(' ','-')
+const defaults=id=>({...setup(id),paused:reduced.matches})
+let state=defaults(Math.max(0,presets.findIndex(([n])=>location.hash==='#'+slug(n)))),keep=false,saved=[],timer,paintTimer,engine,recording=null,group=-1
+let stats={frames:0,fps:0,start:performance.now()}
+try{saved=JSON.parse(localStorage.getItem('forma.presets.1')||'[]')}catch{}
+function capture(x,y){
+ let now=performance.now()
+ stats.frames++
+ if(now-stats.start>=800){stats.fps=Math.round(stats.frames*1000/(now-stats.start));stats.start=now;stats.frames=0}
+ if(!recording)return
+ let elapsed=(now-recording.start)/1000
+ if(elapsed-recording.last>.032){
+  recording.last=elapsed;recording.frames.push([+elapsed.toFixed(3),+x.toFixed(4),+y.toFixed(4)])
+  $('recstatus').textContent='Recording  '+elapsed.toFixed(1)+' s'
+  if(elapsed>=12)queueMicrotask(stopRecording)
+ }
+}
+const signal={preview:true,sample:samplePath,frame:capture,activate(label,url){notify((label||'Action')+(url?' · '+url:' · Add a destination in Edit content'))}}
+function mount(){
+ engine?.destroy()
+ let old=$('scene'),el=old.cloneNode(false);old.replaceWith(el)
+ el.removeAttribute('style');el.removeAttribute('role');el.setAttribute('aria-label',presets[state.id][0]+'. Drag or use arrow keys.')
+ engine=(usesMesh(state.id)?Forma:Studio)(el,state,signal)
+ stats={frames:0,fps:0,start:performance.now()}
+ el.addEventListener('wheel',e=>{if(state.motion===3&&!state.paused&&!e.ctrlKey){if(!usesMesh(state.id)){let p=engine.state().scroll;if((p===1&&e.deltaY>0)||(p===0&&e.deltaY<0))return}e.preventDefault();engine.scrub(e.deltaY)}},{passive:false})
+ let touch
+ el.addEventListener('touchstart',e=>touch=e.touches[0].clientY,{passive:true})
+ el.addEventListener('touchmove',e=>{if(state.motion===3&&!state.paused){let y=e.touches[0].clientY;engine.scrub((touch-y)*2);touch=y}},{passive:true})
+}
+function stopRecording(){
+ if(!recording)return
+ let path=recording.frames;recording=null;$('record').classList.remove('busy');$('recstatus').hidden=true;$('record').title=$('record').ariaLabel='Record motion'
+ if(path.length<3){notify('Record a slightly longer movement');return}
+ path[0][0]=0;path.push([path.at(-1)[0]+.48,...path[0].slice(1)])
+ apply({track:path,paused:false,restart:true});notify('Playing recorded path. Save or export to keep it.')
+}
+function record(){
+ if(recording)return stopRecording()
+ if(state.track.length){modal('Recorded motion','<p>Your '+state.track.at(-1)[0].toFixed(1)+' second loop is included in the preset and export.</p><div class="actions"><button class="action" id="clearTrack">Clear recording</button><button class="primary" id="again">Record again</button></div>')
+ $('clearTrack').onclick=()=>{apply({track:[],restart:true});$('dialog').close()}
+ $('again').onclick=()=>{$('clearTrack').click();record()};return}
+ apply({track:[],paused:false,interactive:true,motion:state.motion===3?0:state.motion,speed:1,restart:true})
+ recording={start:performance.now(),last:-1,frames:[]}
+ $('recstatus').hidden=false;$('record').classList.add('busy');$('record').title=$('record').ariaLabel='Stop recording'
+ notify(usesMesh(state.id)?'Drag the shape, then press record again to stop':'Move the pointer, then press record again to stop')
+}
+$('record').onclick=record
+function apply(change){
+ if(change.frameCap!==undefined)stats={frames:0,fps:0,start:performance.now()}
+ if(recording&&change.paused)stopRecording()
+ Object.assign(state,change);engine.set(change);delete state.restart;sync()
+}
+function loadPreset(c){
+ if(recording)stopRecording()
+ clearTimeout(paintTimer)
+ state={...defaults(c.id),...c}
+ mount();renderTiles();sync();link();centreTile()
+}
+function choose(id,hold=keep){
+ const next=defaults(id)
+ if(hold)for(let k of [...Object.keys(labDefaults),'density','radius','tint','material','motion','speed','scale','interactive','physics','blend','damping','reverse','font','quality','track','frameCap'])next[k]=state[k]
+ if(hold&&next.track.length&&(usesMesh(id))!==(usesMesh(state.id)))next.track=next.track.map(([t,x,y])=>usesMesh(id)?[t,y*.95,x*1.7]:[t,Math.tanh(y/1.7),Math.tanh(x)])
+ next.paused=state.paused;loadPreset(next)
+}
+function link(){history.replaceState(null,'','#'+slug(presets[state.id][0]))}
+window.addEventListener('hashchange',()=>{let i=presets.findIndex(([name])=>location.hash==='#'+slug(name));if(i>=0)choose(i)})
+function tile(i){
+ const [name,tint]=presets[i],el=document.createElement('button')
+ el.className='tile'+([20,21,22,26,27,28].includes(i)?' fill':'');el.style.setProperty('--c',tint);el.dataset.id=i
+ el.innerHTML='<span class="art"><img loading="lazy" alt="" src="'+i+'.webp"></span><span class="caption">'+name+'</span><span class="check">'+icon('check')+'</span>'
+ el.onclick=()=>{if($('dialog').open)$('dialog').close();choose(i);if(innerWidth<=900&&$('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})}
+ return el
+}
+groups.forEach((name,i)=>{
+ let button=document.createElement('button')
+ button.innerHTML=icon(['cube','type','transitions','cursor','product','scroll','waves','nav','mountains','palette','wand','waves','cursor','mouse','monitor','star','gauge','layers','grid'][i]||'cube')+name
+ button.onclick=()=>{if(group!==i)choose(presets.findIndex((v,j)=>category(j)===i))}
+ button.style.order=i===0?-3:i===9?-2:i===10?-1:0
+ $('categories').append(button)
+})
+function renderTiles(){
+ let index=category(state.id)
+ if(index===group)return
+ group=index;$('tiles').replaceChildren();$('tiles').classList.toggle('three',group!==0&&group!==9)
+ presets.forEach((v,i)=>{if(category(i)===group)$('tiles').append(tile(i))})
+ $('collection').textContent=groups[group];document.querySelector('.count').textContent=$('tiles').childElementCount
+ Array.from($('categories').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===group))
+ const bar=$('categories'),b=bar.children[group];bar.scrollLeft=b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2
+}
+function centreTile(){let el=$('tiles').querySelector('[aria-pressed=true]');if(el)$('tiles').scrollLeft=el.offsetLeft-$('tiles').offsetLeft-($('tiles').clientWidth-el.offsetWidth)/2}
+$('browse').onclick=()=>{
+ modal('Browse all 118 templates','<div class="row"><button id="downloadAll">Download all 118</button></div><input id="query" type="search" placeholder="Search by name, mood, colour or use" aria-label="Search templates"><div id="results"></div>',true)
+ const filters=document.createElement('div');filters.className='filters'
+ $('query').after(filters)
+ const meta=presets.map((_,i)=>metadata(i))
+ const fields=['mood','colour','use']
+ const selects=fields.map((k,j)=>{
+  const el=document.createElement('select'),title=['All moods','All colours','All uses'][j]
+  el.setAttribute('aria-label',title);el.add(new Option(title,''))
+  for(const value of [...new Set(meta.map(m=>m[k]))].sort())el.add(new Option(value,value))
+  filters.append(el);return el
+ })
+ filters.insertAdjacentHTML('afterend','<label><input type="checkbox" id="lightOnly"> Mobile-safe only · estimated by effect complexity</label>')
+ function show(){
+  const q=$('query').value.toLowerCase().trim().split(/\s+/)
+  $('results').replaceChildren()
+  meta.forEach((m,i)=>{
+   if(!q.every(t=>m.tags.includes(t))||($('lightOnly').checked&&!m.light)||selects.some((el,j)=>el.value&&m[fields[j]]!==el.value))return
+   const item=tile(i),info=document.createElement('small')
+   info.textContent=m.use+' · '+m.colour+(m.light?' · Mobile-safe':'')
+   item.title=m.tags;item.append(info);$('results').append(item)
+  })
+  if(!$('results').childElementCount)$('results').textContent='No matching templates.'
+ }
+ filters.onchange=$('lightOnly').onchange=show
+ $('downloadAll').onclick=downloadPack;$('query').oninput=show;show();$('query').focus()
+}
+function fillSelect(el,values){values.forEach((v,i)=>el.add(new Option(v,i)))}
+fillSelect($('shape'),presets.map(v=>v[0]));fillSelect($('behaviour'),behaviours.map((n,i)=>n+' · '+['Drift','Spring','Wave','Twist','Orbit','Magnet','Elastic','Vortex'][i]))
+fillSelect($('surface'),presets.map((v,i)=>v[0]+' · '+(setup(i).finish?finishNames[setup(i).finish]:['Chrome','Satin','Wire'][v[2]])));$('surface').add(new Option('Custom finish','custom'))
+$('shape').onchange=e=>choose(+e.target.value,true)
+$('behaviour').onchange=e=>apply({physics:+e.target.value,blend:state.blend||70})
+$('surface').onchange=e=>{let p=presets[e.target.value];if(p)apply({material:p[2],tint:p[1],finish:solid(state.id)?setup(+e.target.value).finish:0});else switchTab(false)}
+const solid=id=>usesMesh(id)&&!isCloud(id)
+const labDefaults={finish:0,grain:50,angle:0,sheen:50,rig:0,travel:50}
+function openLab(){
+ modal('Material Lab','<div class="row"><label for="family">Collection</label><select id="family"></select></div><div id="samples"></div><div class="row"><button class="action" id="clearLab">Restore original</button><span>40 finishes</span></div>',true)
+ const menu=$('family')
+ fillSelect(menu,['All finishes',...finishGroups.map(g=>g[0])])
+ function draw(){
+  $('samples').replaceChildren()
+  finishGroups.forEach(([name,...items],i)=>{
+   if(+menu.value&&+menu.value!==i+1)return
+   const title=document.createElement('h3'),row=document.createElement('div')
+   title.textContent=name;row.className='finishGrid';$('samples').append(title,row)
+   items.forEach((label,j)=>{
+    const finish=1+5*i+j,button=document.createElement('button'),thumb=document.createElement('canvas')
+    button.textContent=label;button.prepend(thumb);button.setAttribute('aria-pressed',finish===state.finish)
+    thumb.width=thumb.height=80
+    const pixels=Forma(null,{...state,finish,material:0},{atlasSize:80})
+    thumb.getContext('2d').putImageData(new ImageData(pixels,80),0,0)
+    button.onclick=()=>{apply({finish,material:0});$('dialog').close()}
+    row.append(button)
+   })
+  })
+ }
+ menu.onchange=draw;draw()
+ $('clearLab').onclick=()=>{apply({...labDefaults,finish:setup(state.id).finish,rig:state.rig,travel:state.travel,material:presets[state.id][2]});$('dialog').close()}
+}
+$('lab').onclick=$('mixLab').onclick=openLab
+fillSelect($('rig'),rigs)
+$('rig').onchange=()=>apply({rig:+$('rig').value})
+function remix(){
+ const seed=Math.max(1,Math.min(999999999,Math.trunc(+$('seed').value)||1))
+ $('seed').value=seed
+ let r=seed
+ const random=n=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return Math.floor(n*r/4294967296)}
+ const motion={physics:random(8),blend:40+random(61),speed:(6+random(11))/10,reverse:!!random(2)}
+ const surface={tint:presets[random(presets.length)][1],material:random(3),finish:0}
+ if(solid(state.id))Object.assign(surface,{material:0,finish:1+random(40),angle:random(180),grain:20+random(61),sheen:30+random(51)})
+ const rig={rig:1+random(5),travel:25+random(51)}
+ apply({...($('lockMotion').checked?{}:motion),...($('lockFinish').checked?{}:surface),...(!usesMesh(state.id)||$('lockCamera').checked?{}:rig)})
+ notify('Mix '+seed)
+}
+$('shuffle').onclick=()=>{$('seed').value=1+Math.floor(Math.random()*999999999);remix()}
+$('repeatSeed').onclick=remix
+
+$('reverse').onclick=()=>apply({reverse:!state.reverse})
+$('saveMix').onclick=()=>$('save').click()
+function switchTab(m){$('basic').hidden=m;$('mixer').hidden=!m;$('mix').setAttribute('aria-pressed',m);$('customise').setAttribute('aria-pressed',!m)}
+$('mix').onclick=()=>switchTab(true);$('customise').onclick=()=>switchTab(false)
+function notify(message){$('toast').textContent=message;$('toast').className='on';clearTimeout(timer);timer=setTimeout(()=>$('toast').className='',2400)}
+function write(a){try{localStorage.setItem('forma.presets.1',JSON.stringify(a));saved=a;return true}catch{return false}}
+const colours={'Lavender':'#a886ff','Blue':'#659dff','Mint':'#58f3d5','Amber':'#ffa253','Rose':'#ff729d','Silver':'#e1e4eb'}
+for(let [name,tint] of Object.entries(colours)){
+ const b=document.createElement('button');b.className='swatch';b.style.setProperty('--sw',tint);b.title=name;b.ariaLabel=name;b.dataset.tint=tint;b.onclick=()=>apply({tint});$('palette').insertBefore(b,$('palette').lastElementChild)
+}
+const sliders=['density','radius','grain','angle','sheen','travel','speed','scale','detail','blend','damping']
+function sync(){
+ const {id,tint,paused,interactive,motion,material}=state
+ $('stage').classList.toggle('busyart',id>=17&&id<=28)
+ $('lab').hidden=$('solidLab').hidden=!solid(id)
+ $('legacySurface').hidden=false
+ $('lab').textContent=$('mixLab').textContent='Material Lab · '+(state.finish?finishNames[state.finish]:'40 finishes')
+ $('fine').hidden=!state.finish
+ $('rigBox').hidden=$('camLock').hidden=!usesMesh(id)
+ $('rig').value=state.rig
+ $('travelBox').hidden=!state.rig
+ $('cloudTools').hidden=id<39||id>44
+ $('shape').value=id;$('behaviour').value=state.physics
+ let donor=presets.findIndex((v,i)=>v[1]===tint&&v[2]===material&&(!solid(id)||setup(i).finish===state.finish));$('surface').value=donor<0?'custom':donor
+ $('reverse').setAttribute('aria-checked',state.reverse)
+ $('edit').hidden=!presets[id][6]&&id!==22
+ $('record').classList.toggle('hasPath',!!state.track.length)
+ $('name').textContent=presets[id][0];$('live').textContent=paused?'Paused':motion===3?'Scroll':'Live';$('live').classList.toggle('still',paused)
+ $('play').innerHTML=icon(paused?'play':'pause');$('play').title=$('play').ariaLabel=paused?'Play':'Pause'
+ $('hint').innerHTML=motion===3?icon('mouse')+'Scroll to animate':state.track.length?'Recorded path':interactive?icon('mouse')+tips[id]:''
+ document.documentElement.style.setProperty('--tint',tint)
+ $('colour').value=tint;$('hex').textContent=tint.toUpperCase()
+ document.querySelectorAll('.swatch').forEach(el=>el.setAttribute('aria-pressed',el.dataset.tint===tint))
+ document.querySelector('.more').classList.toggle('on',!Object.values(colours).includes(tint))
+ $('interactive').setAttribute('aria-checked',interactive);$('motion').selectedIndex=motion
+ $('keep').setAttribute('aria-checked',keep)
+ Array.from($('tiles').children).forEach((el,i)=>el.setAttribute('aria-pressed',+el.dataset.id===id))
+ $('materialLabel').textContent=isCloud(id)?'Particle style':!usesMesh(id)?'Finish':'Material'
+ Array.from($('material').children).forEach((el,i)=>{el.textContent=(isCloud(id)?['Bright','Soft','Fine']:!usesMesh(id)?['Luminous','Soft','Outline']:['Chrome','Satin','Wireframe'])[i];el.setAttribute('aria-pressed',i===material&&(!solid(id)||!state.finish))})
+ document.querySelector('label[for=detail]').textContent=presets[id][5]
+ sliders.forEach(k=>{
+  let el=$(k);el.value=state[k];el.style.setProperty('--fill',(el.value-el.min)/(el.max-el.min)*100+'%')
+  el.previousElementSibling.lastElementChild.textContent=k==='speed'?state[k].toFixed(1)+'×':state[k]+(k==='angle'?'°':'%')
+ })
+ $('save').setAttribute('aria-pressed',saved.some(({config:c})=>Object.keys(defaults(id)).every(k=>k==='paused'||JSON.stringify(state[k])===JSON.stringify(c[k]))))
+}
+sliders.forEach(k=>$(k).oninput=()=>apply({[k]:+$(k).value}))
+$('colour').oninput=()=>{let v=$('colour').value;$('hex').textContent=v.toUpperCase();clearTimeout(paintTimer);paintTimer=setTimeout(()=>apply({tint:v}),90)}
+$('colour').onchange=()=>{clearTimeout(paintTimer);apply({tint:$('colour').value})}
+Array.from($('material').children).forEach((el,i)=>el.onclick=()=>apply({material:i,finish:0}))
+$('motion').onchange=()=>apply({motion:$('motion').selectedIndex})
+$('interactive').onclick=()=>apply({interactive:!state.interactive})
+$('keep').onclick=()=>{keep=!keep;sync();notify(keep?'Style carries across templates':'Each template uses its original style')}
+$('reset').onclick=()=>{loadPreset(defaults(state.id))}
+$('play').onclick=()=>apply({paused:!state.paused})
+$('replay').onclick=()=>{engine.set({restart:true});sync()}
+$('expand').onclick=()=>{
+ let on=$('stage').classList.toggle('full');$('expand').innerHTML=icon(on?'shrink':'expand');$('expand').title=$('expand').ariaLabel=on?'Exit full screen':'Full screen'
+ document.querySelectorAll('header,aside,.library,#categories').forEach(el=>el.inert=on)
+}
+document.addEventListener('keydown',e=>{if($('dialog').open)return;if(e.key==='Escape'&&$('stage').classList.contains('full'))$('expand').click();if(!e.defaultPrevented&&e.key===" "&&e.target===$("scene")){e.preventDefault();$('play').click()}})
+function modal(title,html,wide=false){
+ if(recording)stopRecording()
+ $('dialog').classList.toggle('wide',wide);$('dialogtitle').textContent=title;$('inside').innerHTML=html
+ if(!$('dialog').open)$('dialog').showModal()
+ $('dialog').scrollTop=0
+}
+$('dialog').addEventListener('close',()=>{$('inside').replaceChildren();clearInterval(metricTimer)})
+$('dialog').setAttribute('aria-labelledby','dialogtitle')
+$('close').onclick=()=>$('dialog').close()
+$('dialog').onclick=e=>{let r=$('dialog').getBoundingClientRect();if(e.target===$('dialog')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))$('dialog').close()}
+$('save').onclick=()=>{
+ if(recording)stopRecording();let candidate=engine.state();delete candidate.restart
+ modal('Save preset','<form id="saveform"><label for="presetname">Preset name</label><div class="row"><input id="presetname" type="text" maxlength="52" required autocomplete="off"></div><p>Saved on this device in this browser.</p><div class="actions"><button class="primary">Save preset</button></div></form>')
+ $('presetname').value=presets[state.id][0]+' '+(saved.length+1);$('presetname').select()
+ $('saveform').onsubmit=e=>{e.preventDefault();let title=$('presetname').value.trim();if(!title)return
+  if(!write([{title,config:candidate},...saved])){$('inside').textContent='Browser storage is unavailable. Export your design as HTML to keep a copy.';return}
+  $('dialog').close();sync();notify('Preset saved')
+ }
+}
+function list(){
+ modal('Saved presets',saved.length?'':'<p>Use the bookmark on any preview to save a custom version here.</p>')
+ saved.forEach(({title,config},i)=>{
+  let div=document.createElement('div');div.className='saveditem';div.innerHTML='<button><i></i><span></span></button><button aria-label="Delete preset">'+icon('trash')+'</button>';div.querySelector('span').textContent=title;div.querySelector('i').style.background=config.tint
+  div.firstElementChild.onclick=()=>{loadPreset({...config,paused:config.paused||reduced.matches});$('dialog').close()}
+  div.lastElementChild.onclick=e=>{if(!e.currentTarget.dataset.confirm){e.currentTarget.textContent='Delete?';e.currentTarget.dataset.confirm='1';return}if(write(saved.filter((v,j)=>j!==i))){list();sync()}}
+  $('inside').append(div)
+ })
+}
+$('saved').onclick=list
+mount();renderTiles();sync();centreTile()

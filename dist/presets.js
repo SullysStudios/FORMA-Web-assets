@@ -1,0 +1,128 @@
+const presets=[
+ ['Liquid Knot','#a886ff',0,0,58,'Distortion'],
+ ['Helix Stack','#ffa253',0,0,58,'Separation'],
+ ['Tidal Field','#58f3d5',0,0,65,'Amplitude'],
+ ['Ribbon Bloom','#ff729d',1,1,58,'Pleats'],
+ ['Orbital Core','#659dff',0,1,64,'Tilt']
+]
+const groups=['3D objects','Typography','Transitions','Interactions','Products','Scroll','Shaders','Navigation','Environments','Sculptures','Particles']
+const category=i=>i>=51?newGroups[i]:i>=48?2:i>=45?1:i>=39?10:i>=29?9:i<5?0:1+Math.floor((i-5)/3)
+presets.push(
+ ['Liquid Type','#b699ff',0,0,48,'Ripple','Forma'],
+ ['Glyph Storm','#7bf4dd',0,0,65,'Scatter','FLUX'],
+ ['Cascade','#ff986a',1,0,68,'Stagger','Motion'],
+ ['Iris Portal','#7b9eff',0,0,58,'Feather','Day|Night'],
+ ['Concertina','#ffa673',1,0,60,'Fold depth','Studio|Archive'],
+ ['Pixel Dissolve','#df87ff',0,0,64,'Grain','Here|There'],
+ ['Magnetic CTA','#bafa65',1,0,65,'Attraction','Explore'],
+ ['Elastic Mesh','#ff82b3',0,0,64,'Tension',''],
+ ['Spotlight Lens','#78d7ff',0,0,54,'Radius','Discover'],
+ ['Exploded Lens','#ff9c59',0,0,66,'Separation','Optic 50'],
+ ['Tilt Showcase','#c7a7ff',0,0,54,'Perspective','AURA'],
+ ['Split Compare','#5addc7',1,0,50,'Split','Before|After'],
+ ['Depth Journey','#95acff',0,3,60,'Focal length','Imagine|Design|Deliver'],
+ ['Tile Assembly','#ff964f',0,3,64,'Distance','Unite'],
+ ['Story Stack','#efa4d1',1,3,55,'Offset','Origins|Process|Future'],
+ ['Aurora Drift','#54ffd0',0,0,54,'Turbulence'],
+ ['Oil Slick','#ad8aff',0,0,60,'Dispersion'],
+ ['Ripple Glass','#71bbff',0,0,63,'Frequency'],
+ ['Orbit Menu','#a892ff',0,0,64,'Radius','Studio|Projects|Journal|Contact'],
+ ['Depth Deck','#ff876f',1,0,60,'Spacing','Work|About|Contact'],
+ ['Globe Links','#65d5ff',0,0,53,'Latitude','London|Tokyo|Sydney|New York'],
+ ['Ridge Flight','#aa92ff',0,0,64,'Elevation'],
+ ['Star Tunnel','#ffd192',0,0,72,'Trails'],
+ ['Light Room','#ff74ac',0,0,60,'Depth']
+)
+const behaviours=['Liquid Knot','Helix Stack','Tidal Field','Ribbon Bloom','Orbital Core','Magnetic CTA','Elastic Mesh','Star Tunnel']
+const sources=[0,1,2,3,4,11,12,27]
+const tips=['Drag to rotate','Drag to rotate','Drag to rotate','Drag to rotate','Drag to rotate','Sweep across the type','Move through the particles','Move across the letters','Click to switch','Click to switch','Click to switch','Hover or tap the button','Pull the mesh','Move the lens','Drag to separate','Move to tilt','Drag to compare','Scroll through chapters','Scroll to assemble','Scroll through chapters','Move to bend light','Move to shift colour','Move to refract','Choose a link','Drag or select a card','Choose a location','Move to steer','Move to steer','Move to look around']
+function setup(id){
+ const [,tint,material,motion,detail,,text='']=presets[id]
+ const [finish,rig,force]=studies[id-29]||[0,0,0]
+ return {density:65,radius:55,finish,grain:50,angle:0,sheen:50,rig,travel:50,id,tint,material,motion,detail,text,scale:100,speed:1,interactive:true,physics:id<5?id:force,blend:id<5?68:usesMesh(id)?34:0,damping:48,reverse:false,font:'Arial',quality:1,frameCap:0,urls:[],images:[],track:[],paused:false}
+}
+
+const finishGroups=[
+ ['Metal','Brushed steel','Spun alloy','Hammered foil','Mirror bands','Anodised'],
+ ['Mineral','Veined marble','Agate','Obsidian','Sandstone','Cut quartz'],
+ ['Optical','Soap film','Prism','Opal','Diffraction','Polar ice'],
+ ['Fabric','Velvet','Twill','Corduroy','Satin weave','Mesh'],
+ ['Print','Halftone','Woodcut','Cel shade','Crosshatch','Newsprint'],
+ ['Signal','Scanlines','Circuit','Pixel steps','Oscilloscope','Dot matrix'],
+ ['Organic','Tree rings','Ripple','Dunes','Coral','Lightning'],
+ ['Light','Rim glow','Eclipse','Laser grid','Softbox','Plasma']
+]
+const finishNames=['Original',...finishGroups.flatMap(g=>g.slice(1))]
+const rigs=['Original','Push in','Turntable','Crane','Figure eight','Barrel roll']
+
+// Stable IDs keep saved presets and existing external links valid.
+function usesMesh(id){return id===51||id<5||(id>=29&&id<=44)}
+function isCloud(id){return id===2||(id>=39&&id<=44)}
+presets.push(
+ ['Mobius Fold','#ddafff',0,1,61,'Width'],
+ ['Nautilus','#ffbc84',0,0,64,'Coil'],
+ ['Solar Flare','#ff785e',0,1,58,'Petal depth'],
+ ['Twin Strand','#65dbff',0,0,47,'Turns'],
+ ['Bellows','#cca1ff',0,0,56,'Ridge depth'],
+ ['Lattice Bloom','#86ffca',0,1,52,'Aperture'],
+ ['Ripple Disc','#91adff',0,0,53,'Amplitude'],
+ ['Gyroscope','#ffba69',0,1,57,'Inclination'],
+ ['Spindle','#ff89bb',0,1,68,'Fluting'],
+ ['Silk Canopy','#91ecdf',1,0,56,'Drape'],
+ ['Spiral Galaxy','#a99aff',0,0,58,'Arm curl'],
+ ['Ion Shell','#58caff',0,0,60,'Pulsation'],
+ ['Gravity Well','#ff935b',0,0,63,'Depth'],
+ ['Firefly Drift','#ffdd88',0,0,51,'Wander'],
+ ['Lorenz Wings','#8be8ff',0,0,57,'Spread'],
+ ['Wave Loom','#ff80bd',0,0,55,'Amplitude'],
+ ['Orbit Type','#bd9dff',0,0,52,'Tilt','FORMA'],
+ ['Echo Press','#ff8f60',1,0,67,'Echo depth','Echo'],
+ ['Split Flap','#79f2ce',1,0,56,'Delay','SIGNAL'],
+ ['Torn Edge','#ca98ff',0,0,53,'Roughness','Dawn|Dusk'],
+ ['Radial Sweep','#78ddfb',0,0,53,'Blades','Open|Close'],
+ ['Diamond Grid','#ff946b',0,0,59,'Stagger','Before|After']
+)
+tips.push(...Array(16).fill('Drag to rotate'),'Move to tilt','Move to steer','Sweep across the letters',...Array(3).fill('Click to switch'))
+const studies=[
+ [11,2,0],[2,4,0],[5,1,0],[4,2,0],[1,4,0],
+ [36,2,0],[14,3,0],[39,2,0],[16,4,0],[19,3,2],
+ [0,0,0],[0,2,0],[0,0,0],[0,0,5],[0,0,0],[0,0,0]
+]
+
+// Additional templates are append-only to preserve saved template IDs.
+groups.push('Hero backgrounds','Buttons & micro-interactions','Cursors','Device mockups','Logo reveals','Data & stats','Section dividers','Industry kits')
+const packs=[
+ ['Torus Tide'],
+ ['Lens Array','Gravity Tiles','Ripple Touch'],
+ ['Gallery Fan','Floating Label','Colour Carousel'],
+ ['Chapter Rail','Aperture Zoom','Layer Ascent'],
+ ['Silk Noise','Plasma Rings','Light Caustics'],
+ ['Index Rail','Ribbon Tabs','Compass Dial'],
+ ['Solar Horizon','Mist Forest','Neon Avenue'],
+ ['Mesh Gradient','Rolling Fog','Slow Terrain','Polar Haze','Light Folds','Orbital Glow'],
+ ['Press Bloom','Success Check','Spring Toggle','Orbit Loader','Progress Pill','Slide Confirm'],
+ ['Comet Trail','Magnetic Blobs','Spotlight Reveal','Ribbon Ink','Pixel Wake','Orbit Halo'],
+ ['Phone Tilt','Laptop Lift','Twin Screens','Tablet Float','Desktop Stage','Pocket Stack'],
+ ['Logo Assembly','Logo Extrude','Logo Dissolve','Logo Sweep','Logo Echo','Logo Spin'],
+ ['Stat Counter','Column Rise','Globe Routes','Growth Line','Radial Target','Dot Ledger'],
+ ['Wave Edge','Paper Tear','Liquid Divide','Folded Peak','Pulse Edge','Scallop'],
+ ['Supper Club','Training Studio','Course Finder','Cloud Desk','Design Practice','Travel Journal']
+]
+const newLabels=['Aperture','Tension','Amplitude','Spacing','Lift','Rotation','Distance','Zoom','Depth','Flow','Frequency','Ripple','Spacing','Offset','Radius','Height','Mist','Perspective','Spread','Layers','Height','Blur','Folds','Radius','Lift','Bounce','Tension','Radius','Duration','Travel','Length','Pull','Radius','Curl','Size','Orbit','Tilt','Opening','Spread','Tilt','Lift','Spacing','Tiles','Depth','Scatter','Feather','Copies','Spin','Target','Depth','Arc','Rise','Progress','Fill','Height','Roughness','Flow','Height','Pulse','Depth','Rotation','Speed','Lift','Rise','Spacing','Depth']
+const words={55:'Studio',56:'Edition',57:'AURA',58:'Gather|Build|Launch',59:'Beyond',60:'Layers',64:'Work|About|Contact',65:'Studio|Projects|Journal',66:'North|East|South|West',76:'Continue',77:'Confirm',78:'Notifications',79:'Loading',80:'Upload',81:'Unlock',84:'Reveal',88:'Forma',89:'Workspace',90:'Twin',91:'Portfolio',92:'Studio',93:'Gallery',100:'Visits',101:'Revenue',102:'Network',103:'Growth',104:'Complete',105:'Capacity',112:'Supper Club',113:'RepScope',114:'DegreeEntryUK',115:'Cloud Desk',116:'StoryLoom',117:'Roam'}
+const newGroups=[]
+packs.forEach((names,g)=>names.forEach((name,j)=>{
+ const i=presets.length
+ const tint=['#a691ff','#61e6da','#ff9c69','#91bdff','#ff84af','#d6ed87'][(j+2*g)%6]
+ presets.push([name,tint,0,g===3?3:0,58,newLabels[i-52]||'Depth',words[i]||(i>=94&&i<=99?'F':'')])
+ newGroups[i]=g===0?0:g<7?g+2:g+4
+ tips.push(g===5?'Choose a link':g===8?'Press to interact':g===3?'Scroll to animate':g===0?'Drag to rotate':'Move across the preview')
+}))
+function metadata(id){
+ const [name,tint]=presets[id],r=parseInt(tint.slice(1,3),16),g=parseInt(tint.slice(3,5),16),b=parseInt(tint.slice(5),16)
+ const colour=r>g&&r>b?(g>b?'orange':'pink'):g>b?'green':r>g?'purple':'blue'
+ const light=!usesMesh(id)&&![6,12,20,21,22,27,61,62,63,94,96,102].includes(id)
+ const mood=category(id)===9?'Luxury Product':category(id)===12?'Playful':colour==='orange'||colour==='pink'?'Bold Launch':colour==='purple'?'Luxury Product':'Calm SaaS'
+ const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page'][category(id)]
+ return {colour,mood,use,light,tags:[name,groups[category(id)],mood,colour,use,words[id]||'',light?'mobile safe':'adaptive'].join(' ').toLowerCase()}
+}

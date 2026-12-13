@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101012">
+<title>Forma — 3D Motion Library</title>
+<link rel="icon" href="mark.svg"><link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="presets.js"></script><script defer src="forma.js"></script><script defer src="components.js"></script><script defer src="app.js"></script><script defer src="tools.js"></script>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="./" title="Forma home" style="text-decoration:none;color:inherit" class="brand"><img src="mark.svg" width="34" height="34" alt="">Forma</a><a href="composer.html" style="color:#bfabff" class="tag">Composer</a>
+<nav><button id="tools" aria-label="Studio tools" data-i="grid"><span>Studio tools</span></button><button id="guide" aria-label="Guide" data-i="book"><span>Guide</span></button><button id="saved" aria-label="Saved" data-i="bookmark"><span>Saved</span></button><button class="primary" id="export" data-i="code">Export<span> code</span></button></nav>
+</div></header>
+<main class="wrap">
+<div id="categories" aria-label="Collections"></div>
+<section class="workspace">
+<div class="stage" id="stage">
+<canvas id="scene" role="img" aria-label="3D preview. Drag or use the arrow keys to rotate."></canvas>
+<div class="sceneTitle"><h1 id="name">Liquid Knot</h1><span id="live">Live</span></div>
+<div id="stageActions">
+<button id="sendScene" data-i="plus" aria-label="Add to scene"><span>Add to scene</span></button>
+<button id="web" data-i="monitor" aria-label="Website preview"><span>Preview</span></button>
+<button class="round" id="save" aria-label="Save preset" data-i="bookmark"></button></div>
+<div class="playback"><button class="round" id="play" aria-label="Pause" data-i="pause"></button><button class="round" id="replay" aria-label="Restart" data-i="rewind"></button></div>
+<div id="hint" data-i="mouse">Drag to rotate</div>
+<div id="extras"><button class="round" id="record" data-i="record" aria-label="Record motion"></button>
+<button class="round" id="expand" data-i="expand" aria-label="Full screen"></button></div><div id="recstatus" hidden></div>
+</div>
+<aside>
+<div class="row head"><div id="editTabs"><button data-i="tune" id="customise" aria-pressed="true">Customise</button><button data-i="mix" id="mix" aria-pressed="false">Motion mixer</button></div><button id="reset" aria-label="Reset" data-i="reset"></button></div>
+<div class="options" id="basic">
+<button id="edit" data-i="edit" hidden>Edit content</button>
+<div><div class="row"><span id="materialLabel">Material</span></div>
+<div class="tabs" id="material" role="group" aria-labelledby="materialLabel"><button>Chrome</button><button>Satin</button><button>Wireframe</button></div><button class="action labBtn" id="lab">Material Lab</button></div>
+<div><div class="row"><label for="colour">Colour</label><output id="hex"></output></div>
+<div id="palette"><label class="more" data-i="plus" title="Custom colour"><input id="colour" type="color" aria-label="Custom colour"></label></div>
+</div>
+<div class="sliders">
+<div id="cloudTools" hidden><div><div class="row"><label for="density">Density</label><output for="density"></output></div><input type="range" id="density" min="10" max="100"></div><div><div class="row"><label for="radius">Point size</label><output for="radius"></output></div><input type="range" id="radius" min="0" max="100"></div></div>
+<div><div class="row"><label for="speed">Speed</label><output for="speed"></output></div><input type="range" id="speed" min=".1" max="2.5" step=".1"></div>
+<div><div class="row"><label for="scale">Scale</label><output for="scale"></output></div><input type="range" id="scale" min="40" max="160" step="1"></div>
+<div><div class="row"><label for="detail">Distortion</label><output for="detail"></output></div><input type="range" id="detail" min="0" max="100"></div>
+</div>
+<div class="row"><label for="motion">Motion</label><div class="select"><select id="motion"><option>Float</option><option>Spin</option><option>Pulse</option><option>On scroll</option></select></div></div>
+<div class="row"><label for="interactive">Pointer interaction</label><button id="interactive" role="switch" aria-label="Pointer interaction"></button></div>
+</div>
+<div class="options" id="mixer" hidden>
+<div class="mixrow"><label for="shape">Geometry or component</label><div class="select"><select id="shape"></select></div></div>
+<div class="mixrow"><label for="behaviour">Physics from</label><div class="select"><select id="behaviour"></select></div></div>
+<div id="solidLab"><button class="action labBtn" id="mixLab">Material Lab</button>
+ <details id="fine"><summary>Surface controls</summary><div class="sliders"><div><div class="row"><label for="grain">Pattern scale</label><output for="grain"></output></div><input type="range" id="grain" min="0" max="100"></div><div><div class="row"><label for="angle">Angle</label><output for="angle"></output></div><input type="range" id="angle" min="0" max="180"></div><div><div class="row"><label for="sheen">Highlights</label><output for="sheen"></output></div><input type="range" id="sheen" min="0" max="100"></div></div></details></div>
+ <div class="mixrow" id="legacySurface"><label for="surface">Base style from</label><div class="select"><select id="surface"></select></div></div>
+<div class="sliders">
+<div><div class="row"><label for="blend">Motion strength</label><output for="blend"></output></div><input type="range" id="blend" min="0" max="100"></div>
+<div><div class="row"><label for="damping">Damping</label><output for="damping"></output></div><input type="range" id="damping" min="0" max="100"></div>
+</div>
+<div id="rigBox" class="mixrow"><label for="rig">Camera</label><div class="select"><select id="rig"></select></div><div class="sliders" id="travelBox"><div><div class="row"><label for="travel">Travel</label><output for="travel"></output></div><input type="range" id="travel" min="0" max="100"></div></div></div>
+ <details id="variations"><summary>Remix settings</summary><div class="locks"><span>Lock</span><label><input type="checkbox" id="lockMotion"> Motion</label><label><input type="checkbox" id="lockFinish"> Finish</label><label id="camLock"><input type="checkbox" id="lockCamera"> Camera</label></div><div class="row"><label for="seed">Seed</label><input type="number" min="1" max="999999999" id="seed" value="42"><button class="action" id="repeatSeed">Apply</button></div></details>
+ <div class="row"><label for="reverse">Reverse motion</label><button id="reverse" role="switch" aria-label="Reverse motion"></button></div>
+<div class="row"><button class="action" data-i="shuffle" id="shuffle">Remix</button><button class="primary" id="saveMix" data-i="bookmark">Save mix</button></div>
+</div></aside>
+</section>
+<section class="library">
+<div class="row"><h2><span id="collection">3D objects</span> <span class="count">6</span></h2><button id="browse" data-i="search" aria-label="Browse all 118 templates"><span>Browse all 118</span></button><div class="keep"><label for="keep" title="Apply this look and motion to the next template">Keep style</label><button id="keep" role="switch" aria-label="Keep style" aria-checked="false"></button></div></div>
+<div id="tiles"></div>
+</section>
+</main>
+<dialog id="dialog"><div class="row head"><h2 id="dialogtitle"></h2><button id="close" aria-label="Close" data-i="close"></button></div><div id="inside"></div></dialog>
+<div role="status" id="toast"></div>
+</body></html>

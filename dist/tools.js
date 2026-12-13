@@ -1,0 +1,258 @@
+let metricTimer
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const serial=c=>JSON.stringify(c,null,2).replaceAll('<','\\u003c').replaceAll('>','\\u003e')
+const fileURL=s=>!s||(/^(https?:\/\/|mailto:|tel:|#|\/(?!\/)|\.\.?\/)/i.test(s)&&!s.includes('\\'))
+const isLink=i=>[11,23,24,25,64,65,66,76,77,81].includes(i)||i>=112
+function encodeFile(file,limit=1024){
+ return new Promise((resolve,reject)=>{
+  if(!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(file.type)||file.size>16000000){reject(Error('Choose an SVG, PNG, JPEG or WebP under 16 MB.'));return}
+  let im=new Image(),url=URL.createObjectURL(file)
+  im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('This image could not be opened.'))}
+  im.onload=()=>{
+   URL.revokeObjectURL(url);let c=document.createElement('canvas'),s=Math.min(1,limit/Math.max(im.width,im.height))
+   c.width=Math.max(1,im.width*s);c.height=Math.max(1,im.height*s);let g=c.getContext('2d')
+   g.drawImage(im,0,0,c.width,c.height);resolve(c)
+  };im.src=url
+ })
+}
+$('edit').onclick=()=>{
+ const {id}=state,links=isLink(id),fields=state.text.split('|'),many=[17,19,23,24,25,64,65,66].includes(id),photos=(id>=88&&id<=99)||id===55||id===56||[8,9,10,48,49,50,13,15,16,18,19,22,24].includes(id),images=[...state.images]
+ modal('Edit '+presets[id][0],'<form id="content"><div id="items" class="links"></div>'+(many?'<div class="actions"><button type="button" class="action" id="removeItem">Remove last</button><button type="button" class="action" id="addItem">Add item</button></div>':'')+(links?'<small>Use a full URL, #section or /path. Blank destinations emit a forma:select event in the embed.</small>':'')+(id===22?'':'<div class="field"><label for="typeface">Typeface</label><input type="text" maxlength="56" id="typeface"><small>Use a font available on your website.</small></div>')+'<div id="photos"></div><p id="message" role="alert" class="statusline"></p><div class="actions"><button class="primary" id="applyContent">Apply changes</button></div></form>')
+ if($('typeface'))$('typeface').value=state.font
+ let pending=0
+ function addItem(value,url){
+  let row=document.createElement('div'),i=$('items').childElementCount+1
+  if(!links)row.style.gridTemplateColumns='1fr'
+  row.innerHTML='<input aria-label="Text '+i+'" type="text" maxlength="'+(many?26:52)+'" required pattern="[^|]+" placeholder="Text '+i+'">'+(links?'<input aria-label="Destination '+i+'" type="text" maxlength="500" placeholder="/projects">':'')
+  row.firstElementChild.value=value;if(links)row.lastElementChild.value=url||''
+  $('items').append(row)
+ }
+ function photoFields(){
+  if(!photos)return
+  $('photos').replaceChildren()
+  for(let i=0;i<([8,9,10,48,49,50,16].includes(id)?2:[19,24].includes(id)?$('items').childElementCount:1);i++){
+   let field=document.createElement('div')
+   field.innerHTML='<div class="row"><label for="upload'+i+'">'+(id>=94?'Logo ':id>=88?'Screenshot ':'Image ')+''+(i+1)+'</label><button class="action" type="button">Remove</button></div><input id="upload'+i+'" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml">'
+   let b=field.querySelector('button'),input=field.querySelector('input');b.hidden=!images[i]
+   b.onclick=()=>{images[i]='';input.value='';b.hidden=true}
+   input.onchange=async()=>{if(!input.files[0])return;pending++;$('applyContent').disabled=true
+    try{let pic=await encodeFile(input.files[0]);images[i]=pic.toDataURL('image/webp',.88);b.hidden=false;$('message').textContent='Image ready. Apply to preview.'}catch(e){$('message').textContent=e.message}finally{pending--;if($('applyContent'))$('applyContent').disabled=pending>0}
+   };$('photos').append(field)
+  }
+ }
+ if(id!==22)fields.forEach((v,i)=>addItem(v,state.urls[i]))
+ photoFields()
+ if(many){
+  $('addItem').onclick=()=>{if($('items').childElementCount<(id===24?5:6)){addItem('');photoFields()}else $('message').textContent='This layout is full.'}
+  $('removeItem').onclick=()=>{if($('items').childElementCount>2){$('items').lastChild.remove();photoFields()}}
+ }
+ $('content').onsubmit=e=>{
+  e.preventDefault()
+  const rows=[...$('items').children],urls=links?rows.map(r=>r.lastElementChild.value.trim()):[],values=rows.map(r=>r.firstElementChild.value.trim())
+  if(!urls.every(fileURL)||values.some(x=>!x)){$('message').textContent='Check that labels have text and each link uses a supported destination.';return}
+  let font=$('typeface')?.value.replace(/[^\w -]/g,'').trim()||'Arial'
+  apply({text:values.join('|'),urls,font,images:images.slice(0,$('photos').childElementCount)});$('dialog').close()
+ }
+}
+function mountTemplate(canvas,options){
+ const o={...options}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)o.paused=true
+ canvas.style.display='block';canvas.style.width='100%';canvas.style.height='100%'
+ const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
+ canvas.forma=effect;return effect
+}
+function output(c,format='embed',bg=true){
+ let title=presets[c.id][0],back=bg?'radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317':'transparent',full=format==='html',story=c.motion===3
+ if(format==='json')return JSON.stringify({forma:2,template:title,options:c},null,2)
+ let bundle=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
+ if(format==='module')return '// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\nexport const preset='+serial(c)+';\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
+ let block='<div style="width:100%;position:relative;'+(story?'height:300vh;':'')+'"><div style="width:100%;height:'+(full||story?'100dvh':'clamp(320px,60vh,840px)')+';'+(story?'position:sticky;top:0;':'')+'background:'+back+'">'+
+ '<canvas aria-label="'+escapeText(c.text||title)+'"></canvas>\n<script>\n(()=>{\n'+bundle+'\nmountTemplate(document.currentScript.previousElementSibling,'+serial(c)+');\n})();\n<\/script>\n</div></div>'
+ if(!full)return block
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title></head><body style="margin:0;'+(bg?'background:#131317':'')+'">'+block+'</body></html>'
+}
+function current(){if(recording)stopRecording();let c=engine.state();delete c.restart;return c}
+$('export').onclick=()=>{
+ let c=current(),format='embed',bg=true
+ modal('Export '+presets[c.id][0],'<div class="tabs" id="formats"><button>Embed</button><button>HTML</button><button>Module</button><button>Preset</button></div><div class="row" id="bgrow"><label for="bg">Include background</label><button id="bg" role="switch" aria-label="Include background"></button></div><p id="note"></p><textarea id="code" aria-label="Exported code" spellcheck="false" readonly></textarea><div class="actions"><button class="action" id="copy">Copy code</button><button class="primary" id="download">Download HTML</button></div>')
+ const still=document.createElement('button')
+ still.className='action';still.textContent='Download PNG poster'
+ still.onclick=async()=>{const a=document.createElement('a'),blob=await engine.poster();if(!blob){still.textContent='Try again';return}a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ $('inside').append(still)
+ let formats=['embed','html','module','json']
+ function update(){
+  let i=formats.indexOf(format)
+  Array.from($('formats').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  $('bgrow').hidden=i>1;$('bg').setAttribute('aria-checked',bg)
+  $('code').value=output(c,format,bg);$('copy').textContent='Copy code';$('download').textContent=['Download HTML','Download HTML','Download JS','Download JSON'][i]
+  $('note').textContent=['Paste into a page that allows inline scripts.','Open this complete page directly in a browser.','Import mount and call mount(canvas) in a sized container. Use .set() for live settings and .destroy() on unmount.'+(c.motion===3?' Set the outer wrapper to 300vh and the inner one to sticky, top 0.':''),'Import this editable preset from Studio tools on another device.'][i]+(c.paused?' This version starts paused.':'')+(c.images.some(Boolean)?' Your images are embedded.':'')
+ }
+ Array.from($('formats').children).forEach((b,j)=>b.onclick=()=>{format=formats[j];update()})
+ $('bg').onclick=()=>{bg=!bg;update()};update()
+ $('copy').onclick=async()=>{let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
+ $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download='forma-'+slug(presets[c.id][0])+(format==='json'?'.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+}
+function validate(c){
+ if(!c||!Number.isInteger(c.id)||!presets[c.id])throw Error()
+ const p=setup(c.id)
+ for(const [key,limit] of Object.entries({density:100,radius:100,finish:40,grain:100,angle:180,sheen:100,rig:5,travel:100})){
+  if(c[key]===undefined)c[key]=p[key]
+  if(key==="density"&&c[key]<10)throw Error()
+  if(!Number.isInteger(c[key])||c[key]<0||c[key]>limit)throw Error()
+ }
+ if(c.frameCap===undefined)c.frameCap=0;if(![0,15,24,30,60].includes(c.frameCap))throw Error()
+ for(let key of Object.keys(p))if(typeof c[key]!==typeof p[key])throw Error()
+ if(!/^#[0-9a-f]{6}$/i.test(c.tint)||!/^[- A-Za-z0-9_]{1,56}$/.test(c.font)||c.text.length>250||!Array.isArray(c.images)||c.images.length>7||!c.images.every(v=>typeof v==='string'&&(!v||/^data:image\/(webp|png|jpeg);base64,[a-z0-9+/=]+$/i.test(v)))||!Array.isArray(c.urls)||!c.urls.every(v=>typeof v==='string'&&fileURL(v))||!Array.isArray(c.track)||c.track.length>800||!c.track.every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite)))throw Error()
+ for(let [k,a,b] of [['material',0,2],['physics',0,7],['motion',0,3],['quality',.4,1.5],['damping',0,100],['detail',0,100],['speed',.1,2.5],['scale',40,160],['blend',0,100]])if(!Number.isFinite(c[k])||c[k]<a||c[k]>b)throw Error()
+ if(![c.material,c.physics,c.motion].every(Number.isInteger))throw Error()
+ for(let k in p)p[k]=c[k]
+ for(let k of ['time','rx','ry','scroll'])if(Number.isFinite(c[k]))p[k]=c[k]
+ if(Number.isFinite(c.morph))p.morph=Math.max(0,Math.min(1,c.morph))
+ return p
+}
+function importPreset(){
+ modal('Import a preset','<label for="uploadPreset">Select a Forma JSON export</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
+ $('uploadPreset').onchange=async e=>{
+  let f=e.target.files[0];if(!f)return
+  try{if(f.size>23000000)throw Error();let data=JSON.parse(await f.text());if(data.forma!==2)throw Error();let o=validate(data.options);o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma 2 JSON preset under 23 MB.'}
+ }
+}
+function webPreview(){
+ let c=current()
+ modal('Website preview','<div class="row wraprow"><div class="select"><select aria-label="Layout" id="layout"><option>Split hero</option><option>Backdrop</option><option>Component</option></select></div><div class="select"><select id="width" aria-label="Width"><option value="100%">Desktop</option><option value="768px">Tablet</option><option value="390px">Phone</option></select></div><button class="action" id="theme">Light page</button></div><iframe title="Sample website" sandbox="allow-scripts" id="website"></iframe><div class="row"><input aria-label="Example headline" type="text" id="headline" value="Made to move." maxlength="64"></div>',true)
+ let light=false
+ function render(){
+  let layout=$('layout').selectedIndex,name=escapeText($('headline').value),base=output({...c,urls:[]},'embed',false)
+  $('website').style.maxWidth=$('width').value
+  $('website').srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:'+(light?'#f6f5f2;color:#121216':'#111115;color:#fff')+';font-family:"'+c.font+'",Arial,sans-serif}header{display:flex;justify-content:space-between;padding:24px 6vw;border-bottom:1px solid #8884}main{min-height:84vh;display:grid;align-items:center;position:relative;grid-template-columns:'+(layout?'1fr':'42% 58%')+'}h1{font-size:clamp(45px,7vw,105px);line-height:.96;letter-spacing:-.07em;margin:0 0 24px;overflow-wrap:anywhere}section{padding:5vw 6vw;z-index:1;pointer-events:none}p{max-width:32ch;line-height:1.55}b{display:inline-block;border:1px solid currentColor;padding:11px 18px;border-radius:30px}article{min-width:0;'+(layout===1?'position:absolute;inset:0;opacity:.68;overflow:hidden':'')+'}article>div>div{height:82vh!important}footer{padding:8vw 6vw;border-top:1px solid #8884}@media(max-width:600px){main{grid-template-columns:1fr}article>div>div{height:55vh!important}section{padding-top:46px}}</style></head><body><header><strong>North Studio</strong><span>Work &nbsp; / &nbsp; Contact</span></header><main>'+(layout===2?'':'<section><h1>'+name+'</h1><p>Independent design and creative development.</p><b>Selected work</b></section>')+'<article>'+base+'</article></main><footer>Selected work</footer></body></html>'
+ }
+ $('layout').onchange=render;$('width').onchange=()=>{$('website').style.maxWidth=$('width').value}
+ $('theme').onclick=()=>{light=!light;$('theme').textContent=light?'Dark page':'Light page';render()}
+ $('headline').onchange=render;render()
+}
+$('web').onclick=webPreview
+function performancePanel(){
+ modal('Performance','<p>Measured on this browser. Quality changes the render resolution and follows the scene into your export.</p><div class="row"><label for="quality">Render quality</label><div class="select"><select id="quality"><option value="1">Full</option><option value="0.75">Balanced</option><option value="0.5">Low power</option></select></div></div><div class="row"><label for="cap">Frame cap</label><div class="select"><select id="cap"><option value="0">Automatic</option><option value="60">60 fps</option><option value="30">30 fps</option><option value="24">24 fps</option><option value="15">15 fps</option></select></div></div><div class="row"><div><small>Draw rate</small><span class="metric" id="fps"></span></div><div><small>Render size</small><span class="metric" id="size"></span></div></div><small>Frame rate depends on this device and browser. Frame caps approximate slower playback. They cannot emulate a specific phone GPU.</small><div class="actions"><button class="primary" id="layoutTest">Test screen sizes</button></div>')
+ $('cap').value=state.frameCap;$('cap').onchange=()=>apply({frameCap:+$('cap').value})
+ $('quality').value=state.quality;$('quality').onchange=()=>apply({quality:+$('quality').value})
+ function update(){let el=$('scene');if(!$('fps'))return;$('fps').textContent=state.paused?'Paused':stats.fps+' fps';$('size').textContent=el.width+' × '+el.height}
+ update();clearInterval(metricTimer);metricTimer=setInterval(update,750);$('layoutTest').onclick=()=>{clearInterval(metricTimer);webPreview()}
+}
+function brand(){
+ modal('Import brand style','<p>Choose a logo, screenshot, HTML or CSS file, or paste site styles. Files stay in your browser.</p><input type="file" id="brandFile" accept="image/png,image/jpeg,image/webp,.css,.html,.htm,.txt"><textarea id="brandText" placeholder="Paste HTML or CSS with hex or RGB colours and font-family declarations" aria-label="Site styles"></textarea><div class="actions"><button class="action" id="scan">Extract colours</button></div><div id="brandColours"></div><div class="field"><label for="brandFont">Font family</label><input id="brandFont" type="text" maxlength="55"></div><p class="statusline" id="msg"></p><div class="actions"><button class="primary" id="paint">Apply and keep style</button></div>')
+ let pick=state.tint
+ $('brandFont').value=state.font
+ const rgb=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')
+ function palette(values){
+  let totals=new Map();values.forEach(v=>totals.set(v,(totals.get(v)||0)+1))
+  let options=[...totals].sort((a,b)=>b[1]-a[1]).map(a=>a[0]).slice(0,12)
+  $('brandColours').replaceChildren()
+  $('msg').textContent=options.length?'Choose a colour. Your website must supply the selected font.':'No colours detected. Paste hex values or RGB colours.'
+  if(!options.length)return
+  for(let v of options){
+   let b=document.createElement('button');b.ariaLabel=b.title=v;b.className='swatch';b.style.setProperty('--sw',v)
+   b.onclick=()=>{pick=v;for(let el of $('brandColours').children)el.setAttribute('aria-pressed',el===b);$('msg').textContent=v.toUpperCase()+' selected. Fonts must be available on the target site.'}
+   $('brandColours').append(b)
+  }
+  $('brandColours').firstChild.click()
+ }
+ function scan(s){
+  let a=[...s.matchAll(/#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})\b/gi)].map(v=>'#'+(v[1].length===3?v[1].split('').map(x=>x+x).join(''):v[1].slice(0,6)).toLowerCase())
+  for(let v of s.matchAll(/rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/gi))a.push(rgb(v.slice(1,4).map(Number)))
+  let name=s.match(/font-family\s*:\s*['"]?([\w -]+)/i)?.[1]?.trim()
+  if(name)$('brandFont').value=name.slice(0,52);palette(a)
+ }
+ $('scan').onclick=()=>scan($('brandText').value)
+ $('brandFile').onchange=async e=>{
+  let file=e.target.files[0];if(!file)return
+  try{
+   if(file.type.startsWith('image/')){
+    let pic=await encodeFile(file,110),d=pic.getContext('2d').getImageData(0,0,pic.width,pic.height).data,a=[]
+    for(let i=0;i<d.length;i+=4)if(d[i+3]>175)a.push(rgb([d[i],d[i+1],d[i+2]].map(n=>Math.round(n/17)*17)))
+    palette(a)
+   }else scan(await file.slice(0,1500000).text())
+  }catch{$('msg').textContent='Unable to read this file.'}
+ }
+ $('paint').onclick=()=>{keep=true;apply({tint:pick,font:$('brandFont').value.replace(/[^\w -]/g,'').trim()||'Arial'});$('dialog').close();notify('Brand style applied. Keep style is on.')}
+}
+function interpret(input){
+ const s=input.toLowerCase(),themes={purple:'#a886ff',violet:'#9849ff',lavender:'#bba6ff',green:'#81db8f',red:'#ff515d',mint:'#58f3d5',gold:'#ffc055',silver:'#dde1ec',white:'#ffffff',blue:'#639bff',pink:'#ff77ac',orange:'#ff903d',black:'#151521',teal:'#31c6b1',cyan:'#47faff',yellow:'#f4ed70'}
+ const ids=[/knot|chrome loop/,/helix|coil/,/tidal|wave|sea/,/ribbon|bloom|flower/,/orbit|gyroscope/,/type|heading|word|typography/,/glyph|scatter/,/cascade|letter/,/portal|iris/,/fold/,/dissolve|pixel/,/magnetic|button|cta/,/mesh|elastic/,/spotlight/,/lens|exploded/,/showcase|product/,/compare|before/,/depth journey|storytelling/,/assembly|assemble/,/stacked cards|chapters/,/aurora|northern lights/,/oil|hologram/,/ripple|glass|water/,/menu|navigation/,/carousel|deck/,/globe|world/,/ridge|mountain|landscape/,/star|space|tunnel/,/room|corridor/]
+ let id=presets.findIndex(v=>s.includes(v[0].toLowerCase()))
+ if(id<0)id=ids.findIndex(v=>v.test(s))
+ let c=id<0||state.id===id?{...state}:defaults(id)
+ c.tint=s.match(/#[a-f0-9]{6}\b/)?.[0]||Object.entries(themes).find(([n])=>s.includes(n))?.[1]||c.tint
+ if(/satin|matte|soft finish/.test(s))c.material=1
+ if(/chrome|metal|gloss/.test(s))c.material=0
+ if(/wire|outline/.test(s))c.material=2
+ if(/slow|calm|gentle/.test(s))c.speed=.5
+ if(/fast|rapid|energetic/.test(s))c.speed=1.9
+ if(/spin|rotate/.test(s))c.motion=1
+ if(/pulse|breath/.test(s))c.motion=2
+ if(/float|drift/.test(s))c.motion=0
+ if(/scroll/.test(s))c.motion=3
+ if(/large|bigger|oversized/.test(s))c.scale=134
+ if(/small|smaller|tiny/.test(s))c.scale=75
+ if(/reverse|backwards/.test(s))c.reverse=true
+ let b=['drift','spring','wave motion','twist','orbit motion','magnetism','bounce','vortex'].findIndex(n=>s.includes(n))
+ if(b>=0){c.physics=b;c.blend=75}
+ let words=input.match(/["“]([^"”]{1,48})["”]/)?.[1]
+ if(words&&c.text)c.text=words
+ return c
+}
+async function director(){
+ modal('Art director','<label for="brief">Describe your scene</label><textarea id="brief" maxlength="400" placeholder="A slow gold knot with a spring motion"></textarea><div class="suggestions" id="ideas"></div><p id="mode" class="statusline">Local keyword mode</p><div class="actions"><button class="primary" id="generate">Apply direction</button></div>')
+ for(let text of ['Slow gold knot with spring','Mint glyph storm “NOVA”','Purple orbit menu','Blue satin ribbon with a pulse']){
+  let b=document.createElement('button');b.textContent=text;b.onclick=()=>$('brief').value=text;$('ideas').append(b)
+ }
+ let ready=false,mode=$('mode')
+ $('generate').onclick=async()=>{
+  let input=$('brief').value.trim();if(!input)return $('brief').focus()
+  let c=interpret(input),ai=false,session
+  $('generate').disabled=true
+  if(ready){
+   try{
+    mode.textContent='Generating on this device…'
+    session=await LanguageModel.create()
+    let raw=await session.prompt('Choose one preset and settings. Reply with one plain JSON object only. Fields id (integer), tint (#rrggbb), speed (0.1 to 2.5), material (0 chrome, 1 satin, 2 wire), motion (0 float, 1 spin, 2 pulse, 3 scroll), physics (0 drift, 1 spring, 2 wave, 3 twist, 4 orbit, 5 magnet, 6 bounce, 7 vortex), blend (0 to 100). Presets: '+presets.map(([n],i)=>i+' '+n).join(', ')+'. Request: '+input)
+    let obj=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1))
+    let next=obj.id===c.id?{...c}:defaults(obj.id)
+    for(let k of ['speed','tint','material','motion','physics','blend'])if(obj[k]!=null)next[k]=obj[k]
+    if(next.text&&c.text)next.text=c.text
+    c=validate(next);ai=true
+   }catch{}finally{session?.destroy()}
+  }
+  if(!mode.isConnected)return
+  if(JSON.stringify(c)===JSON.stringify(state)){mode.textContent='No settings changed. Try a template name, colour, speed or motion.';$('generate').disabled=false;return}
+  loadPreset(c);$('dialog').close();notify((ai?'On-device AI':'Local keyword mode')+' · '+presets[c.id][0])
+ }
+ try{ready=typeof LanguageModel!=='undefined'&&await LanguageModel.availability()==='available'}catch{}
+ mode.textContent=ready?'On-device AI available. No prompt leaves your browser.':'Local keyword mode. Try a template name, hex colour, speed, finish or quoted text. On-device AI needs a browser with a ready model.'
+}
+$('guide').onclick=()=>modal('Using Forma','<p><b>Pick a collection.</b> Browse all 118 templates or choose a category. Where available, Edit content changes text, images and links. Separate images can be set for each transition.</p><p><b>Material Lab.</b> Choose a finish for Liquid Knot, Helix Stack, Ribbon Bloom Orbital Core or any sculpture. Adjust the pattern and highlights under Surface controls in Motion mixer. The swatches use your current tint. Selecting a base style borrows its finish on compatible surfaces.</p><p><b>Remix settings.</b> Lock motion, finish or camera before remixing. Use Apply with the same seed and object to repeat the unlocked choices. Camera movements affect the 3D objects, sculptures and particle systems.</p><p><b>Motion mixer.</b> Choose a component, borrow physics, then select a finish. Switch back to Customise for colour and speed. Keep style carries the mix across template changes.</p><p><b>Direct the motion.</b> The circle beside full screen records up to 12 seconds of rotation or pointer movement. Switch components in the mixer to transfer your path. Click again to stop. It stores a reusable path, without video or clicks. Recording switches scroll scenes to timed playback.</p><p><b>Interact.</b> Drag a shape, click a transition or scroll over a story. Restart restores automatic transitions. Set destinations for menus and buttons. Arrow keys select links and Enter opens them on export.</p><p><b>Reuse.</b> Save a named preset in this browser or export JSON for another device. Embed includes a self-contained script. Module is for JavaScript projects. In scroll mode, the HTML export supplies its own sticky section.</p><p><b>Accessibility.</b> Motion starts paused for visitors who prefer reduced motion. Keep essential navigation and headings in your page HTML as well.</p>')
+$('tools').onclick=()=>{
+ modal('Studio tools','<div id="toolList"></div>')
+ for(let [key,name,help,run] of [
+ ['wand','Art director','Describe a look in plain English.',director],
+ ['palette','Brand importer','Extract colours and type from files or code.',brand],
+ ['record','Motion recorder','Capture and replay your pointer or rotation.',()=>{$('dialog').close();record()}],
+ ['monitor','Website preview','Test the scene inside a responsive page.',webPreview],
+ ['gauge','Performance','Measure frame rate and set render quality.',performancePanel],
+ ['code','Developer registry','Get the current module or the full JSON catalogue.',developerRegistry],
+ ['grid','Page builder','Stack scenes and sync brand colours.',()=>location.href='builder.html'],
+ ['code','Download all 118','Get every original template for offline use.',downloadPack],
+ ['import','Import preset','Load a reusable Forma JSON file.',importPreset],
+ ['book','Guide','Learn the controls and export options.',$('guide').onclick]]){
+  let b=document.createElement('button');b.className='tool';b.innerHTML=icon(key)+'<span><b>'+name+'</b>'+help+'</span>';b.onclick=run;$('toolList').append(b)
+ }
+}
+function developerRegistry(){
+ const name=slug(presets[state.id][0]),file=name+'.mjs'
+ modal('Developer registry','<p>Download the original module for <b>'+escapeText(presets[state.id][0])+'</b>. For your custom mix use Export code and choose Module.</p><div class="row"><a class="action" href="registry/'+file+'" download>Get module</a><a class="action" href="registry.json" download>Get registry</a></div><p>Place the module beside your page and give the canvas a sized parent.</p><textarea id="example" aria-label="Module example" readonly></textarea><p>The JSON catalogue lists all 118 templates. Resolve file paths relative to the catalogue URL.</p>')
+ $('example').value="import { mount } from './"+file+"'\nconst scene = mount(document.querySelector('canvas'))\n// On unmount, call scene.destroy()"
+}
+function downloadPack(){
+ modal('Download all templates','<p>All 118 original templates, with an offline gallery, HTML pages, embed snippets, JavaScript modules and editable JSON presets.</p><p>Use Export code for your current mix or saved designs.</p><div class="actions"><a class="primary" style="display:flex;align-items:center;text-decoration:none" href="Forma-118.zip" download>Download ZIP</a></div>')
+}
+
+$('sendScene').onclick=()=>{try{sessionStorage.setItem('forma-transfer',JSON.stringify(current()));location.href='composer.html'}catch{alert('This effect is too large to transfer. Export a JSON preset and import it from the composer.')}}

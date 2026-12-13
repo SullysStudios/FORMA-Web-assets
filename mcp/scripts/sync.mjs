@@ -1,0 +1,20 @@
+import fs from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import path from 'node:path'
+const dir=process.argv[2]
+if(!dir)throw Error('Provide the Forma dist directory')
+const read=n=>fs.readFileSync(path.join(dir,n),'utf8')
+const registry=JSON.parse(read('registry.json'))
+const source=read('presets.js')
+const {finishNames,rigs,presets,tips,usesMesh,isCloud}=new Function(source+'\nreturn {finishNames,rigs,presets,tips,usesMesh,isCloud}')()
+const bundles={},images=[]
+for(const t of registry.templates){
+ const code=read(t.module),index=code.indexOf('function usesMesh(')
+ if(index<0)throw Error(t.slug)
+ const kind=usesMesh(t.id)?'mesh':'studio'
+ if(bundles[kind]&&bundles[kind]!==code.slice(index))throw Error('Runtime mismatch')
+ bundles[kind]=code.slice(index)
+ Object.assign(t,{kind,solid:kind==='mesh'&&!isCloud(t.id),detailLabel:presets[t.id][5],interaction:tips[t.id]})
+ images.push(execFileSync('convert',[path.join(dir,t.thumbnail),'-background','#141419','-alpha','remove','-thumbnail','300x185','-quality','78','jpeg:-']).toString('base64'))
+}
+fs.writeFileSync('snapshot/catalogue.json',JSON.stringify({...registry,finishNames,rigs,images,bundles}))

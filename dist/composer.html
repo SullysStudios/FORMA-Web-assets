@@ -1,0 +1,18 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma — Scene Composer</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="composer.css"><link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin></head>
+<body data-view="scenes">
+<header><a class="brand" href="./"><img src="mark.svg" width="30" alt="">Forma</a><i></i><button id="rename"><b id="name"></b><em data-i="edit"></em></button><small id="saved"></small><div class="grow"></div>
+<button id="projects" data-i="bookmark" title="Saved projects"></button><button id="undo" title="Undo" data-i="undo"></button><button id="redo" title="Redo" data-i="redo"></button><i></i>
+<a href="library.html" data-i="layers" title="Motion library"><span>Library</span></a>
+<button class="edge" id="pageAdd" title="Add scene to page" data-i="plus"><span>Page</span></button><button class="edge" id="preview" title="Preview" data-i="play"><span>Preview</span></button><button class="primary" id="export" data-i="code">Export</button></header>
+<aside><div class="tabs"><button id="scenes">Scenes</button><button id="assets">Assets</button></div><div id="gallery"></div></aside>
+<main><nav><button id="background" data-i="palette" title="Scene settings">Canvas</button><div class="tabs"><button id="desktop" data-i="monitor" title="Desktop"></button><button id="phone" title="Phone" data-i="phone"></button></div><div><button id="grid" title="Show guides" data-i="guides"></button><button id="expand" title="Focus mode" data-i="expand"></button></div></nav>
+<div id="work"><div id="host"></div></div></main>
+<section id="inspector"><div id="selected"></div><div class="tabs"><button id="design">Design</button><button id="motion">Motion</button></div><div id="fields"></div></section>
+<footer><div id="transport"><strong data-i="layers">Layers<button id="add" data-i="plus" title="Add layer"></button></strong>
+<button id="restart" data-i="start" title="Restart"></button><button id="toggle"></button><output id="clock"></output><small>/</small><input id="duration" aria-label="Duration in seconds" type="number" min="1" max="120" step=".5"><small>s</small><div class="grow"></div>
+<select id="driver" title="Playback" aria-label="Playback"><option>Loop</option><option>Once</option><option>Scroll</option></select><button class="edge" id="key" title="Add keyframe" data-i="diamond"><span>Keyframe</span> +</button></div>
+<div id="timeline"></div></footer>
+<div id="mobile"><button data-panel="scenes" data-i="grid">Scenes</button><button data-panel="assets" data-i="plus">Assets</button><button data-panel="layers" data-i="layers">Layers</button><button data-panel="edit" data-i="mix">Edit</button></div>
+<dialog id="modal"></dialog><div id="toast" role="status"></div><input type="file" hidden id="file" accept=".json"><input type="file" hidden id="photo" accept="image/jpeg,image/png,image/webp">
+<script src="presets.js"></script><script src="forma.js"></script><script src="components.js"></script><script src="spectra.js"></script><script src="scenes.js"></script><script src="player.js"></script><script src="icons.js"></script><script src="font.js"></script><script src="portable.js"></script><script src="editor.js"></script></body></html>

@@ -1,0 +1,12 @@
+{
+  "name": "forma-motion-lab",
+  "private": true,
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/check-registry.mjs && node scripts/test-lab.cjs && node scripts/check-project.mjs && cd mcp && node scripts/assemble.mjs && node scripts/test.mjs",
+    "build": "node scripts/build-pack.cjs && node scripts/scenes-pack.cjs",
+    "sync:mcp": "cd mcp && node scripts/sync.mjs ../dist && node scripts/assemble.mjs",
+    "mcp": "node mcp/scripts/local.mjs"
+  }
+}
