@@ -65,7 +65,7 @@ function render(focus){
    try{sessionStorage.setItem('forma-demo',JSON.stringify(p));location.href='composer.html?demo=page&section='+i}
    catch{note('Storage full. Save JSON to keep your page.')}
   })
-  const lead=p.layers.find(l=>l.cfg?.id>=112)
+  const lead=p.layers.find(l=>l.cfg?.id>=112&&l.cfg.id<=117)
   if(lead){
    const url=document.createElement('input');url.placeholder='Button link · https://… or #section-3';url.setAttribute('aria-label','Button link');url.value=lead.cfg.urls[0]||''
    url.oninput=()=>{const ok=fileURL(url.value);url.setCustomValidity(ok?'':'Use https:// or a section link');if(ok){lead.cfg.urls=[url.value];save()}else url.reportValidity()}

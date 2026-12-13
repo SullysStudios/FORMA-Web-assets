@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 process.chdir(new URL('../dist', import.meta.url).pathname)
 const catalog=JSON.parse(fs.readFileSync('registry.json'))
-assert.equal(new Set(catalog.templates.map(t=>t.slug)).size,118)
+assert.equal(new Set(catalog.templates.map(t=>t.slug)).size,124)
 for(const entry of catalog.templates){
  const mod=await import(pathToFileURL(entry.module))
  assert.deepEqual(mod.preset,entry.defaults)
@@ -23,4 +23,4 @@ const page=portable(scene,'html')
 assert(page.includes('function usesMesh(')&&page.includes('function Forma(')&&page.includes('function Studio('))
 assert(page.includes(pose.toString()))
 l.curve=[-4,0,1,7];assert.throws(()=>readScene(JSON.parse(portable(scene,'json'))))
-console.log('118 module imports and thumbnails verified. Custom curves, bounds and mixed scene exports passed.')
+console.log('124 module imports and thumbnails verified. Custom curves, bounds and mixed scene exports passed.')

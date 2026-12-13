@@ -2,7 +2,7 @@ let metricTimer
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const serial=c=>JSON.stringify(c,null,2).replaceAll('<','\\u003c').replaceAll('>','\\u003e')
 const fileURL=s=>!s||(/^(https?:\/\/|mailto:|tel:|#|\/(?!\/)|\.\.?\/)/i.test(s)&&!s.includes('\\'))
-const isLink=i=>[11,23,24,25,64,65,66,76,77,81].includes(i)||i>=112
+const isLink=i=>[11,23,24,25,64,65,66,76,77,81].includes(i)||(i>=112&&i<=118)||i===122||i===123
 function encodeFile(file,limit=1024){
  return new Promise((resolve,reject)=>{
   if(!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(file.type)||file.size>16000000){reject(Error('Choose an SVG, PNG, JPEG or WebP under 16 MB.'));return}
@@ -16,8 +16,8 @@ function encodeFile(file,limit=1024){
  })
 }
 $('edit').onclick=()=>{
- const {id}=state,links=isLink(id),fields=state.text.split('|'),many=[17,19,23,24,25,64,65,66].includes(id),photos=(id>=88&&id<=99)||id===55||id===56||[8,9,10,48,49,50,13,15,16,18,19,22,24].includes(id),images=[...state.images]
- modal('Edit '+presets[id][0],'<form id="content"><div id="items" class="links"></div>'+(many?'<div class="actions"><button type="button" class="action" id="removeItem">Remove last</button><button type="button" class="action" id="addItem">Add item</button></div>':'')+(links?'<small>Use a full URL, #section or /path. Blank destinations emit a forma:select event in the embed.</small>':'')+(id===22?'':'<div class="field"><label for="typeface">Typeface</label><input type="text" maxlength="56" id="typeface"><small>Use a font available on your website.</small></div>')+'<div id="photos"></div><p id="message" role="alert" class="statusline"></p><div class="actions"><button class="primary" id="applyContent">Apply changes</button></div></form>')
+ const {id}=state,links=isLink(id),fields=state.text.split('|'),many=[17,19,23,24,25,64,65,66,118,120,122].includes(id),photos=(id>=88&&id<=99)||id===55||id===56||[8,9,10,48,49,50,13,15,16,18,19,22,24].includes(id),images=[...state.images]
+ modal('Edit '+presets[id][0],'<form id="content"><div id="items" class="links"></div>'+(many?'<div class="actions"><button type="button" class="action" id="removeItem">Remove last</button><button type="button" class="action" id="addItem">Add item</button></div>':'')+(links?'<small>Use a full URL, #section or /path. Blank destinations emit a forma:select event in the embed.</small>':'')+(id===122?'<small>Add a third item with a date such as 2027-03-01 to count down to it. Without a date the clock runs as a demo.</small>':'')+(id===22?'':'<div class="field"><label for="typeface">Typeface</label><input type="text" maxlength="56" id="typeface"><small>Use a font available on your website.</small></div>')+'<div id="photos"></div><p id="message" role="alert" class="statusline"></p><div class="actions"><button class="primary" id="applyContent">Apply changes</button></div></form>')
  if($('typeface'))$('typeface').value=state.font
  let pending=0
  function addItem(value,url){
@@ -229,7 +229,7 @@ async function director(){
  try{ready=typeof LanguageModel!=='undefined'&&await LanguageModel.availability()==='available'}catch{}
  mode.textContent=ready?'On-device AI available. No prompt leaves your browser.':'Local keyword mode. Try a template name, hex colour, speed, finish or quoted text. On-device AI needs a browser with a ready model.'
 }
-$('guide').onclick=()=>modal('Using Forma','<p><b>Pick a collection.</b> Browse all 118 templates or choose a category. Where available, Edit content changes text, images and links. Separate images can be set for each transition.</p><p><b>Material Lab.</b> Choose a finish for Liquid Knot, Helix Stack, Ribbon Bloom Orbital Core or any sculpture. Adjust the pattern and highlights under Surface controls in Motion mixer. The swatches use your current tint. Selecting a base style borrows its finish on compatible surfaces.</p><p><b>Remix settings.</b> Lock motion, finish or camera before remixing. Use Apply with the same seed and object to repeat the unlocked choices. Camera movements affect the 3D objects, sculptures and particle systems.</p><p><b>Motion mixer.</b> Choose a component, borrow physics, then select a finish. Switch back to Customise for colour and speed. Keep style carries the mix across template changes.</p><p><b>Direct the motion.</b> The circle beside full screen records up to 12 seconds of rotation or pointer movement. Switch components in the mixer to transfer your path. Click again to stop. It stores a reusable path, without video or clicks. Recording switches scroll scenes to timed playback.</p><p><b>Interact.</b> Drag a shape, click a transition or scroll over a story. Restart restores automatic transitions. Set destinations for menus and buttons. Arrow keys select links and Enter opens them on export.</p><p><b>Reuse.</b> Save a named preset in this browser or export JSON for another device. Embed includes a self-contained script. Module is for JavaScript projects. In scroll mode, the HTML export supplies its own sticky section.</p><p><b>Accessibility.</b> Motion starts paused for visitors who prefer reduced motion. Keep essential navigation and headings in your page HTML as well.</p>')
+$('guide').onclick=()=>modal('Using Forma','<p><b>Pick a collection.</b> Browse all '+presets.length+' templates or choose a category. Where available, Edit content changes text, images and links. Separate images can be set for each transition.</p><p><b>Material Lab.</b> Choose a finish for Liquid Knot, Helix Stack, Ribbon Bloom Orbital Core or any sculpture. Adjust the pattern and highlights under Surface controls in Motion mixer. The swatches use your current tint. Selecting a base style borrows its finish on compatible surfaces.</p><p><b>Remix settings.</b> Lock motion, finish or camera before remixing. Use Apply with the same seed and object to repeat the unlocked choices. Camera movements affect the 3D objects, sculptures and particle systems.</p><p><b>Motion mixer.</b> Choose a component, borrow physics, then select a finish. Switch back to Customise for colour and speed. Keep style carries the mix across template changes.</p><p><b>Direct the motion.</b> The circle beside full screen records up to 12 seconds of rotation or pointer movement. Switch components in the mixer to transfer your path. Click again to stop. It stores a reusable path, without video or clicks. Recording switches scroll scenes to timed playback.</p><p><b>Interact.</b> Drag a shape, click a transition or scroll over a story. Restart restores automatic transitions. Set destinations for menus and buttons. Arrow keys select links and Enter opens them on export.</p><p><b>Reuse.</b> Save a named preset in this browser or export JSON for another device. Embed includes a self-contained script. Module is for JavaScript projects. In scroll mode, the HTML export supplies its own sticky section.</p><p><b>Accessibility.</b> Motion starts paused for visitors who prefer reduced motion. Keep essential navigation and headings in your page HTML as well.</p>')
 $('tools').onclick=()=>{
  modal('Studio tools','<div id="toolList"></div>')
  for(let [key,name,help,run] of [
@@ -240,7 +240,7 @@ $('tools').onclick=()=>{
  ['gauge','Performance','Measure frame rate and set render quality.',performancePanel],
  ['code','Developer registry','Get the current module or the full JSON catalogue.',developerRegistry],
  ['grid','Page builder','Stack scenes and sync brand colours.',()=>location.href='builder.html'],
- ['code','Download all 118','Get every original template for offline use.',downloadPack],
+ ['code','Download all '+presets.length,'Get every original template for offline use.',downloadPack],
  ['import','Import preset','Load a reusable Forma JSON file.',importPreset],
  ['book','Guide','Learn the controls and export options.',$('guide').onclick]]){
   let b=document.createElement('button');b.className='tool';b.innerHTML=icon(key)+'<span><b>'+name+'</b>'+help+'</span>';b.onclick=run;$('toolList').append(b)
@@ -252,7 +252,7 @@ function developerRegistry(){
  $('example').value="import { mount } from './"+file+"'\nconst scene = mount(document.querySelector('canvas'))\n// On unmount, call scene.destroy()"
 }
 function downloadPack(){
- modal('Download all templates','<p>All 118 original templates, with an offline gallery, HTML pages, embed snippets, JavaScript modules and editable JSON presets.</p><p>Use Export code for your current mix or saved designs.</p><div class="actions"><a class="primary" style="display:flex;align-items:center;text-decoration:none" href="Forma-118.zip" download>Download ZIP</a></div>')
+ modal('Download all templates','<p>All '+presets.length+' original templates, with an offline gallery, HTML pages, embed snippets, JavaScript modules and editable JSON presets.</p><p>Use Export code for your current mix or saved designs.</p><div class="actions"><a class="primary" style="display:flex;align-items:center;text-decoration:none" href="Forma-'+presets.length+'.zip" download>Download ZIP</a></div>')
 }
 
 $('sendScene').onclick=()=>{try{sessionStorage.setItem('forma-transfer',JSON.stringify(current()));location.href='composer.html'}catch{alert('This effect is too large to transfer. Export a JSON preset and import it from the composer.')}}
