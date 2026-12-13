@@ -70,9 +70,9 @@ scripts/pages.cjs reads dist/registry.json and writes dist/t/<slug>.html, one pa
 - [x] C5 Rebuild Chapter Rail (58), Ribbon Tabs (65) and Neon Avenue (69)
 - [x] C6 dist/tokens.js: four motion personalities and brand tokens, with tests
 - [x] C7 Seeded remix: `remixConfig(config, seed, locks)` in tokens.js; the Library's existing Remix uses it
-- [~] Claude C8 Industry kits with invented brands only (no owner brands): clinic, property, restaurant, legal, music, charity (one collection, 6 IDs)
-- [ ] C9 Art-style collection: Brutalist, Swiss, Y2K, risograph, glass, Islamic geometric (6 IDs)
-- [ ] C10 Physics collection: cloth, fluid, soft body, flocking, magnetic field, ropes (6 IDs, 2D canvas)
+- [x] C8 Industry kits with invented brands only (no owner brands): clinic, property, restaurant, legal, music, charity (one collection, 6 IDs)
+- [x] C9 Art styles 142–147: Swiss Grid, Brutalist Stack, Y2K Chrome, Risograph, Glass Panels, Girih Tiles
+- [x] C10 Physics 148–153: Cloth Sheet, Ink Flow, Murmuration, Ball Cradle, Magnetic Field, Jelly Bounce (analytic, deterministic)
 - [x] C11 Append Astra's requested 3D presets: 130–135, with first-pass geometry by Claude while Astra was offline
 - [ ] C12 Full Forma Grade scoring (0–2 per area) recorded for every 2D template
 

@@ -123,7 +123,7 @@ function metadata(id){
  const colour=r>g&&r>b?(g>b?'orange':'pink'):g>b?'green':r>g?'purple':'blue'
  const light=!usesMesh(id)&&![6,12,20,21,22,27,61,62,63,94,96,102].includes(id)
  const mood=category(id)===9?'Luxury Product':category(id)===12?'Playful':colour==='orange'||colour==='pink'?'Bold Launch':colour==='purple'?'Luxury Product':'Calm SaaS'
- const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page','section','content','product','landing page'][category(id)]
+ const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page','section','content','product','landing page','style','physics'][category(id)]
  return {colour,mood,use,light,tags:[name,groups[category(id)],mood,colour,use,words[id]||'',light?'mobile safe':'adaptive'].join(' ').toLowerCase()}
 }
 
@@ -186,4 +186,25 @@ groups.push('Brand kits')
  const i=presets.length
  presets.push([name,tint,0,0,58,label,text])
  newGroups[i]=22;words[i]=text;tips.push('Press the button')
+})
+
+// Art styles and Physics. All physics is analytic in time, so covers, video and scrubbing are exact.
+groups.push('Art styles','Physics')
+;[
+ ['Swiss Grid','#e63b2e','Grid','Form|Follows|Function',23,'Move across the preview'],
+ ['Brutalist Stack','#ffd23f','Jitter','RAW|HONEST|LOUD|PLAIN',23,'Move across the preview'],
+ ['Y2K Chrome','#b8a6ff','Sparkle','Hyper Mode',23,'Move across the preview'],
+ ['Risograph','#2f6bff','Offset','Print Club',23,'Move across the preview'],
+ ['Glass Panels','#7fd8be','Glow','Studio OS',23,'Move to tilt the panels'],
+ ['Girih Tiles','#e8c27a','Density','',23,'Move across the pattern'],
+ ['Cloth Sheet','#ff84af','Wind','',24,'Move to push the cloth'],
+ ['Ink Flow','#5ad1e6','Turbulence','',24,'Move to stir the ink'],
+ ['Murmuration','#c9b7fa','Spread','',24,'Move to scatter the flock'],
+ ['Ball Cradle','#c8ccd6','Swing','',24,'Watch the swing'],
+ ['Magnetic Field','#ff7a6b','Strength','',24,'Move the south pole'],
+ ['Jelly Bounce','#91bdff','Bounce','',24,'Watch the bounce']
+].forEach(([name,tint,label,text,g,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=g;if(text)words[i]=text;tips.push(tip)
 })
