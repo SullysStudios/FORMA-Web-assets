@@ -117,7 +117,7 @@ function render(focus){
   const wrap=document.createElement('div'),bar=document.createElement('div'),title=document.createElement('b'),frame=document.createElement('div'),host=document.createElement('div')
   wrap.className='blockB';bar.className='bar';title.textContent=(i+1)+'  /  '+p.name;frame.className=p.driver==='Scroll'?'frame scrollFrame':'frame'
   bar.append(title);frame.append(host);wrap.append(bar,frame);$('stack').append(wrap)
-  function btn(label,fn,disabled=false){const b=document.createElement('button');b.textContent=label;b.onclick=fn;b.disabled=disabled;bar.append(b)}
+  function btn(label,fn,disabled=false){const b=document.createElement('button');b.textContent=label;b.setAttribute("aria-label",label+" · section "+(i+1));b.onclick=fn;b.disabled=disabled;bar.append(b)}
   function move(to){pages.splice(to,0,...pages.splice(i,1));render(to)}
   btn('Up',()=>move(i-1),i===0);btn('Down',()=>move(i+1),i===pages.length-1)
   btn('Duplicate',()=>{pages.splice(i,0,structuredClone(p));render(i+1)})
@@ -132,14 +132,18 @@ function render(focus){
    url.oninput=e=>{const ok=fileURL(url.value);url.setCustomValidity(ok?'':'Use https:// or a section link');if(ok){lead.cfg.urls=[url.value];save(e)}else url.reportValidity()}
    bar.append(url)
   }
-  btn('Remove',()=>{pages.splice(i,1);render()})
+  btn('Remove',()=>{pages.splice(i,1);render(Math.min(i,pages.length-1));if(!pages.length)$('add').focus()})
   const view=branded(p)
   for(const l of view.layers)if(l.cfg)l.cfg.urls=[]
   players.push(playScene(host,view))
   host.shadowRoot.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()})
  })
  save();$('htmlB').disabled=!pages.length
- $('stack').children[focus]?.scrollIntoView({block:'nearest'})
+ const target=$('stack').children[focus]
+ if(target){
+  target.scrollIntoView({block:'nearest'})
+  target.querySelector('button:not(:disabled)')?.focus({preventScroll:true})
+ }
 }
 function download(name,content,type){
  const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a')

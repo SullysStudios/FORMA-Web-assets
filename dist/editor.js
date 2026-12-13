@@ -375,3 +375,5 @@ const sectionIndex=new URLSearchParams(location.search).get('section')
 if(sectionIndex!==null){$('pageAdd').setAttribute('aria-label','Update page section');$('pageAdd').title='Update page section';$('pageAdd').querySelector('span').textContent='Update page'}
 $('pageAdd').onclick=()=>{try{sessionStorage.setItem('forma-page-add',JSON.stringify({page:P,index:sectionIndex===null?null:+sectionIndex}));location.href='builder.html'}catch{toast('Scene exceeds browser storage. Export JSON instead.')}}
 try{let transfer=sessionStorage.getItem('forma-transfer');if(transfer){sessionStorage.removeItem('forma-transfer');let cfg=validate(JSON.parse(transfer));add(elementLayer(cfg.id,cfg));toast('Added '+L().name)}}catch{toast('Could not transfer the effect')}
+
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)play(false)})

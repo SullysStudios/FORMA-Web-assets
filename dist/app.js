@@ -123,17 +123,20 @@ groups.forEach((name,i)=>{
  let button=document.createElement('button')
  button.innerHTML=icon(['cube','type','transitions','cursor','product','scroll','waves','nav','mountains','palette','wand','waves','cursor','mouse','monitor','star','gauge','layers','grid','sections','list'][i]||'cube')+name
  button.onclick=()=>{if(group!==i)choose(presets.findIndex((v,j)=>category(j)===i))}
- button.style.order=i===0?-3:i===9?-2:i===10?-1:0
+ button.dataset.category=i
  $('categories').append(button)
 })
+// Keep keyboard order identical to the featured collection order.
+const categoryButtons=Array.from($('categories').children)
+$('categories').prepend(...[0,9,10].map(i=>categoryButtons[i]))
 function renderTiles(){
  let index=category(state.id)
  if(index===group)return
  group=index;$('tiles').replaceChildren();$('tiles').classList.toggle('three',group!==0&&group!==9)
  presets.forEach((v,i)=>{if(category(i)===group)$('tiles').append(tile(i))})
  $('collection').textContent=groups[group];document.querySelector('.count').textContent=$('tiles').childElementCount
- Array.from($('categories').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===group))
- const bar=$('categories'),b=bar.children[group];bar.scrollLeft=b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2
+ Array.from($('categories').children).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.category===group))
+ const bar=$('categories'),b=bar.querySelector('[data-category="'+group+'"]');bar.scrollLeft=b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2
 }
 function centreTile(){let el=$('tiles').querySelector('[aria-pressed=true]');if(el)$('tiles').scrollLeft=el.offsetLeft-$('tiles').offsetLeft-($('tiles').clientWidth-el.offsetWidth)/2}
 $('browse').onclick=()=>{
@@ -239,6 +242,9 @@ const sliders=['density','radius','grain','angle','sheen','travel','speed','scal
 function sync(){
  syncStyle()
  const {id,tint,paused,interactive,motion,material}=state
+ $('detailsLink').href='t/'+slug(presets[id][0])+'.html'
+ $('detailsLink').textContent=presets[id][0]+' details'
+ $('detailsLink').hidden=!!state.model
  $('stage').classList.toggle('busyart',id>=17&&id<=28)
  $('lab').hidden=$('solidLab').hidden=!solid(id)
  $('legacySurface').hidden=false
@@ -418,3 +424,15 @@ $('modelFile').onchange=async e=>{
  }catch(error){$('modelStatus').textContent='Cannot import. '+error.message.slice(0,120)}
 }
 $('removeModel').onclick=()=>{const {model,...config}=state;loadPreset(config)}
+
+for(const [name] of presets){
+ const link=document.createElement('a')
+ link.href='t/'+slug(name)+'.html';link.textContent=name
+ $('pageIndex').append(link)
+}
+reduced.addEventListener('change',e=>{if(e.matches)apply({paused:true})})
+// Preserve the mix hash when skipping navigation.
+document.querySelector('.skipForma').onclick=e=>{
+ e.preventDefault()
+ document.getElementById('mainForma').focus()
+}
