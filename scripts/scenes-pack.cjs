@@ -1,7 +1,7 @@
 process.chdir(require('path').join(__dirname,'..','dist'))
 const fs=require('fs'),assert=require('node:assert/strict')
 let source=['presets','forma','components','scenes','spectra','player','portable','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
-let {starters,portable,readScene,elementLayer,pose}=new Function(source+'\nreturn {starters,portable,readScene,elementLayer,pose}')()
+let {starters,portable,readScene,elementLayer,pose,presets}=new Function(source+'\nreturn {starters,portable,readScene,elementLayer,pose,presets}')()
 const dir=fs.mkdtempSync('/tmp/scenes-')
 let cards=''
 for(const [i,p] of starters().entries()){
@@ -19,9 +19,9 @@ for(const [i,p] of starters().entries()){
 }
 let p=starters()[0]
 p.layers[0].text='</script><script>alert(1)</script>';p.layers[3].colors[0]='#1188ee';p.layers[3].mobile.x=12
-for(let start of [0,30,60,90]){
+for(let start=0;start<presets.length;start+=30){
 p.layers.length=5
-for(let i=start;i<Math.min(start+30,118);i++)p.layers.push(elementLayer(i))
+for(let i=start;i<Math.min(start+30,presets.length);i++)p.layers.push(elementLayer(i))
 assert.deepEqual(readScene(JSON.parse(portable(p,'json'))),p)
 assert.equal(portable(p,'html').split('</script>').length,2)
 }
@@ -40,5 +40,5 @@ The host owns its shadow root. Use unique hosts and clean up with destroy() when
 The mobile layout takes effect below 640px of host width. For Scroll playback give the parent height:300vh and the host position:sticky and top:0.
 Use a pause control linked to player.play(false) for prominently animated sections. A keyboard pause control and initial reduced motion check are built in.`)
 require('child_process').execFileSync('python',['-c','import sys,shutil;shutil.make_archive("Forma-Scenes","zip",sys.argv[1])',dir])
-console.log('8 round trips, 8 modules, 16 scripts and all 118 assets passed',dir)
+console.log('8 round trips, 8 modules, 16 scripts and all '+presets.length+' assets passed',dir)
 fs.rmSync(dir,{recursive:true})

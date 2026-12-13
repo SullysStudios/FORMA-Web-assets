@@ -23,8 +23,8 @@ try{
  assert.equal((await send(requests[1])).status,202)
  assert.equal((await invoke(call('tools/list'))).tools.length,6)
  assert((await invoke(call('server/discover'))).supportedVersions.includes('2026-07-28'))
- const {results}=await get('search_templates',{limit:118})
- assert.equal(results.length,118)
+ const {results}=await get('search_templates',{limit:130})
+ assert.equal(results.length,130)
  for(const {slug:template} of results){
   const t=await get('get_template',{template})
   const pic=await invoke(tool('preview_template',{template}))
@@ -48,5 +48,5 @@ try{
  for(const settings of [{finish:'Opal'},{density:1},{speed:50},{text:'x'},{unknown:true},{tint:'abc'}])assert((await invoke(tool('mix_template',{template:'ion-shell',settings}))).isError)
  const html=await get('export_component',{template:'echo-press',settings:{text:'</script><script>test'},format:'html'})
  assert(!html.source.includes('</script><script>test'))
- console.log('HTTP and local stdio parity passed. 118 previews, 354 mixes, 590 exports, validation and protocol checks passed.')
+ console.log('HTTP and local stdio parity passed. 130 previews, 390 mixes, 650 exports, validation and protocol checks passed.')
 }finally{fs.rmSync(dir,{recursive:true})}

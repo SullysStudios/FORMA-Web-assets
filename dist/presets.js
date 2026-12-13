@@ -123,6 +123,36 @@ function metadata(id){
  const colour=r>g&&r>b?(g>b?'orange':'pink'):g>b?'green':r>g?'purple':'blue'
  const light=!usesMesh(id)&&![6,12,20,21,22,27,61,62,63,94,96,102].includes(id)
  const mood=category(id)===9?'Luxury Product':category(id)===12?'Playful':colour==='orange'||colour==='pink'?'Bold Launch':colour==='purple'?'Luxury Product':'Calm SaaS'
- const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page'][category(id)]
+ const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page','section','content'][category(id)]
  return {colour,mood,use,light,tags:[name,groups[category(id)],mood,colour,use,words[id]||'',light?'mobile safe':'adaptive'].join(' ').toLowerCase()}
 }
+
+// Page sections. Appended after the industry kits so earlier IDs stay stable.
+groups.push('Page sections')
+;[
+ ['Pricing Lift','#a691ff','Lift','Starter · £9|Pro · £29|Team · £79','Choose a plan'],
+ ['Quote Stack','#ff9c69','Pace','Shipped our launch page in an afternoon.|Clients keep asking who built our site.|Motion that never slows the page down.','Move to tilt the cards'],
+ ['Logo Marquee','#61e6da','Speed','Northmere|Lumen|Arcadia|Kite|Vanta|Orbit','Move across the logos'],
+ ['Bento Glow','#91bdff','Glow','Fast|Secure|Global|Private|Insights','Move across the tiles'],
+ ['Launch Countdown','#ff84af','Days','Launching soon|Notify me','Press the button'],
+ ['Lost in Space','#d6ed87','Drift','Lost in space|Back home','Press the button']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=19;words[i]=text;tips.push(tip)
+})
+
+// Content blocks. Appended after the page sections.
+groups.push('Content blocks')
+;[
+ ['FAQ Accordion','#91bdff','Pace','How long does setup take? · About five minutes.|Can I cancel any time? · Yes, from your settings.|Do you offer refunds? · Within 30 days, no questions.|Is there a free plan? · Yes, for personal projects.','Choose a question'],
+ ['Newsletter Signup','#ff84af','Pace','Get the monthly notes|Subscribe','Press the button'],
+ ['Compare Table','#61e6da','Pace','Unlimited projects|Offline exports|Custom brand colours|Priority support|No watermark','Rows fill in on a loop'],
+ ['Team Grid','#ff9c69','Lift','Ava Patel · Design lead|Sam Okafor · Engineering|Mia Chen · Growth|Leo Haddad · Support','Move across the team'],
+ ['Roadmap Line','#a691ff','Pace','Idea · Q1|Private beta · Q2|Public launch · Q3|Scale · Q4','Milestones fill on a loop'],
+ ['Rating Summary','#d6ed87','Pace','4.9|Based on 2,300 reviews','The score counts up on a loop']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=20;words[i]=text;tips.push(tip)
+})

@@ -15,13 +15,13 @@ The homepage hands a demo scene to Composer through sessionStorage. Normal draft
 
 ## Rendering and portability
 
-dist/presets.js defines 118 templates across 19 groups. setup supplies defaults and usesMesh selects a rendering path. dist/forma.js contains the parametric mesh and particle renderer with WebGL and a software fallback. dist/components.js draws interactive Canvas effects, including projected device shells and rasterised logo artwork. dist/spectra.js handles scene lighting effects. dist/scenes.js builds layers and starter scenes. dist/player.js evaluates poses and mounts a shadow-root player, handling input, playback, visibility and reduced motion.
+dist/presets.js defines 130 templates across 21 groups. setup supplies defaults and usesMesh selects a rendering path. dist/forma.js contains the parametric mesh and particle renderer with WebGL and a software fallback. dist/components.js draws interactive Canvas effects, including projected device shells and rasterised logo artwork. dist/spectra.js handles scene lighting effects. dist/scenes.js builds layers and starter scenes. dist/player.js evaluates poses and mounts a shadow-root player, handling input, playback, visibility and reduced motion.
 
 dist/tools.js packages individual assets. dist/portable.js validates scene files and serialises the required renderers into HTML, embed code or a module. dist/font.js embeds font data for portable outputs. Individual presets use Forma v2 JSON. Composer scenes use version 3. The builder wraps an ordered list of scenes plus page-level colour settings.
 
 ## Generated files
 
-scripts/build-pack.cjs writes dist/registry.json, one ES module per template and the offline template archive. scripts/scenes-pack.cjs creates the eight-scene download. Both invoke Python for ZIP creation. Rebuilt archive timestamps can vary. The earlier 29 and 51 packs are historical downloads. The 126 WebP files cover 118 templates and eight scenes. scripts/studies.cjs renders newer template thumbnails. scripts/posters.cjs draws scene posters and refers to font paths on the original build machine. Adjust font paths for other installations. Existing previews are bundled.
+scripts/build-pack.cjs writes dist/registry.json, one ES module per template and the offline template archive. scripts/scenes-pack.cjs creates the eight-scene download. Both invoke Python for ZIP creation. Rebuilt archive timestamps can vary. The earlier 29 and 51 packs are historical downloads. The 138 WebP files cover 130 templates and eight scenes. scripts/studies.cjs renders newer template thumbnails. scripts/posters.cjs draws scene posters and refers to font paths on the original build machine. Adjust font paths for other installations. Existing previews are bundled.
 
 ## MCP
 
