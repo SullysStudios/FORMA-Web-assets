@@ -25,6 +25,9 @@ const draft=demo||localStorage.getItem(slot);if(demo)sessionStorage.removeItem('
 window.addEventListener('pagehide',storeDraft)
 function progress(time,v){
  t=time;playing=v
+ $('scrubTime').max=P.duration
+ $('scrubTime').value=t
+ $('scrubTime').setAttribute('aria-valuetext',t.toFixed(2)+' seconds')
  $('clock').textContent=t.toFixed(2)+'s'
  if($('needle'))$('needle').style.left=t*100/P.duration+'%'
  const title=v?'Pause':'Play'
@@ -32,6 +35,15 @@ function progress(time,v){
 }
 function play(v){playing=v;runtime.play(v);progress(t,v)}
 function seek(v){play(false);runtime.seek(v)}
+$('scrubTime').oninput=e=>seek(+e.target.value)
+$('scrubTime').onchange=()=>inspector(false)
+$('timeline').addEventListener('wheel',e=>{
+ if(e.ctrlKey||e.metaKey||(!e.shiftKey&&!e.target.closest('.ruler')&&Math.abs(e.deltaX)<=Math.abs(e.deltaY)))return
+ const delta=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*[1,16,320][e.deltaMode]
+ const v=clamp(t+delta*P.duration/1100,0,P.duration)
+ if(v===t)return
+ e.preventDefault();seek(v);inspector(false)
+},{passive:false})
 function fit(){let work=$('work');$('host').style.width=Math.floor(Math.min(work.clientWidth,work.clientHeight*(phone?.62:1.64)))+'px'}
 new ResizeObserver(fit).observe($('work'))
 function mount(){
@@ -118,7 +130,7 @@ function check(k,n){return '<label>'+n+input(k,n,'checkbox',read(k)?'checked':''
 function textField(k,n){return '<textarea maxlength="250" rows="3" data-k="'+k+'" aria-label="'+n+'">'+esc(read(k))+'</textarea>'}
 function curvePanel(l){
  l.curve??=[.25,.1,.25,1]
- return section('Keyframe curve','<svg id="curvePlot" viewBox="0 0 220 180" aria-label="Progress over time"><path stroke="#454452" d="M10 30H210 M10 90H210 M10 150H210 M110 30V150"/><path stroke="#6c697a" stroke-dasharray="4 4" d="M10 150L210 30"/><path id="arms" fill="none" stroke="#9994aa"/><path id="trace" fill="none" stroke="#bf9aff" stroke-width="3"/><circle r="8" fill="#e5d8ff"/><circle r="8" fill="#e5d8ff"/></svg>'+
+ return section('Keyframe curve','<label>Curve preset<select id="curvePreset"><option value="">Custom</option><option value=".42,0,.58,1">Ease in and out</option><option value=".16,1,.3,1">Glide</option><option value=".34,.02,.64,1.2">Overshoot</option><option value="0,0,1,1">Linear</option></select></label><svg id="curvePlot" viewBox="0 0 220 180" aria-label="Progress over time"><path stroke="#454452" d="M10 30H210 M10 90H210 M10 150H210 M110 30V150"/><path stroke="#6c697a" stroke-dasharray="4 4" d="M10 150L210 30"/><path id="arms" fill="none" stroke="#9994aa"/><path id="trace" fill="none" stroke="#bf9aff" stroke-width="3"/><circle r="8" fill="#e5d8ff"/><circle r="8" fill="#e5d8ff"/></svg>'+
  row(number('curve.0','X1',0,1)+number('curve.1','Y1',-.2,1.2))+
  row(number('curve.2','X2',0,1)+number('curve.3','Y2',-.2,1.2))+
  '<small id="curveCSS"></small><small>Drag either handle. This curve applies between consecutive keyframes on this layer.</small>')
@@ -138,6 +150,12 @@ function bindCurve(){
  const svg=$('curvePlot')
  if(!svg)return
  plotCurve()
+ $('curvePreset').onchange=e=>{
+  if(!e.target.value)return
+  before();L().curve=e.target.value.split(',').map(Number)
+  all('input[data-k^="curve."]').forEach((el,i)=>el.value=L().curve[i])
+  plotCurve();runtime.refresh();save()
+ }
  all('input[data-k^="curve."]').forEach(el=>el.step='.01')
  svg.onpointerdown=e=>{
   e.preventDefault()
@@ -146,6 +164,7 @@ function bindCurve(){
   const i=dist(0)<dist(2)?0:2
   before();svg.setPointerCapture(e.pointerId)
   const move=event=>{
+   $('curvePreset').value=''
    const p=pt(event)
    v[i]=round(clamp((p.x-10)/200,0,1));v[i+1]=round(clamp((150-p.y)/120,-.2,1.2))
    all('input[data-k^="curve."]').forEach((el,j)=>el.value=v[j])
@@ -211,7 +230,7 @@ $('fields').oninput=e=>{
  if(k==='name')$('selected').querySelector('b').textContent=v
  if(['name','start','end'].includes(k))timeline()
  if(k==='ease'){inspector(false);runtime.refresh()}
- else if(g==='curve'){plotCurve();runtime.refresh()}
+ else if(g==='curve'){$('curvePreset').value='';plotCurve();runtime.refresh()}
  else if(k==='action'||k==='tag'||k==='cfg.finish'){mount();inspector(false)}
  else if(g==='scene'||g==='key')runtime.refresh()
  else runtime.change(sel,g==='cfg'?{[id]:v}:null)

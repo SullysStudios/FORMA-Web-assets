@@ -78,18 +78,18 @@ scripts/pages.cjs reads dist/registry.json and writes dist/t/<slug>.html, one pa
 
 ## 7. Astra 6.3's checklist: 3D, site and exports
 
-- [~] Astra A1 3D quality pass on 0–4, 29–44 and 51: softer shadows, rim light, better default finishes, Ripple Disc colour fix (35)
-- [~] Astra A2 dist/gltf.js loader, local upload in the Library, studio lighting for models
-- [~] Astra A3 Scroll-driven camera paths for 3D templates (motion = 3)
-- [~] Astra A4 Request and build six new 3D templates through rule 1: product pedestal, bottle, sneaker, phone, abstract sculpture, crystal
+- [x] A1 3D quality pass on 0–4, 29–44 and 51: softer shadows, rim light, better default finishes, Ripple Disc colour fix (35)
+- [x] A2 dist/gltf.js loader, local upload in the Library, studio lighting for models
+- [x] A3 Scroll-driven camera paths for 3D templates (motion = 3)
+- [x] A4 Request and build six new 3D templates through rule 1: product pedestal, bottle, sneaker, phone, abstract sculpture, crystal
 - [x] A5 Library UI for tokens.js: personality picker, brand panel (after C6 lands)
 - [x] A6 Library and MCP exports for React, Vue, Svelte, Webflow, Framer, WordPress and Shopify (PR #5)
-- [ ] A7 GIF and figure-eight loop export alongside Astra's video recorder (MP4/WebM is done on `main`)
+- [~] Astra A7 GIF and figure-eight loop export alongside Astra's video recorder (MP4/WebM is done on `main`)
 - [ ] A8 scripts/pages.cjs: one SEO landing page per template in dist/t/, linked from the Library, listed in the sitemap
 - [ ] A9 Public gallery page of shared mixes, built on Astra's mix links (`#slug?params`)
-- [ ] A10 Composer: easing curve editor and scroll scrubbing on the timeline
+- [~] Astra A10 Composer: easing curve editor and scroll scrubbing on the timeline
 - [ ] A11 Accessibility sweep of all pages: focus order, labels, contrast, reduced motion
-- [~] Astra A12 Forma Grade scoring recorded for every 3D template
+- [x] A12 Forma Grade scoring recorded for every 3D template
 
 ## 8. Definition of done (both agents)
 
