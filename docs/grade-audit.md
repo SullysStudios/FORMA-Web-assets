@@ -22,7 +22,7 @@ First pass over all 130 templates against [the standard](FORMA-GRADE.md). Grades
 - [x] Micro-interactions 45% larger and demo their states until pressed
 - [x] Cursor trails larger when idle
 - [x] Logo reveals (94–99) rebuilt: designed tile mark and wordmark, staged assembly with overshoot, shaded extrusion, dust dissolve, reveal with light sweep, tile ripples, coin flip with edge depth
-- [ ] Section dividers (106–111) layered depth
+- [x] Section dividers (106–111): two translucent back layers, front with soft shadow and lit edge, solid tint at the seam; Paper Tear rebuilt as torn paper with a fibre edge, Pulse Edge rebuilt as an equaliser with travelling pulses, Folded Peak shaded facets
 - [ ] Move Silk Noise, Plasma Rings and Light Caustics to WebGL
 - [ ] Remaining Polish and Rebuild items below
 
