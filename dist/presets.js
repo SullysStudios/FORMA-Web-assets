@@ -123,7 +123,7 @@ function metadata(id){
  const colour=r>g&&r>b?(g>b?'orange':'pink'):g>b?'green':r>g?'purple':'blue'
  const light=!usesMesh(id)&&![6,12,20,21,22,27,61,62,63,94,96,102].includes(id)
  const mood=category(id)===9?'Luxury Product':category(id)===12?'Playful':colour==='orange'||colour==='pink'?'Bold Launch':colour==='purple'?'Luxury Product':'Calm SaaS'
- const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page','section','content','product'][category(id)]
+ const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page','section','content','product','landing page'][category(id)]
  return {colour,mood,use,light,tags:[name,groups[category(id)],mood,colour,use,words[id]||'',light?'mobile safe':'adaptive'].join(' ').toLowerCase()}
 }
 
@@ -171,4 +171,19 @@ groups.push('Studio objects')
  const i=presets.length
  presets.push([name,tint,0,0,60,label])
  newGroups[i]=21;tips.push(tip)
+})
+
+// Brand kits: landing heroes for invented brands. Text is "Brand|Call to action".
+groups.push('Brand kits')
+;[
+ ['Clinic Kit','#7fd8be','Pulse','Fernhill Clinic|Book an appointment'],
+ ['Property Kit','#ffb46b','Glow','Harbour Keys|View homes'],
+ ['Counsel Kit','#d9c27a','Ink','Ledger & Lane|Book a consultation'],
+ ['Gig Kit','#b28cff','Tempo','Low Tide Sessions|Get tickets'],
+ ['Charity Kit','#8fd16a','Lift','Open Harvest|Donate today'],
+ ['Fashion Kit','#ff8fb0','Swatches','Thread & Form|Shop the drop']
+].forEach(([name,tint,label,text])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=22;words[i]=text;tips.push('Press the button')
 })

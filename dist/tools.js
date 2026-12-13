@@ -2,7 +2,7 @@ let metricTimer
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const serial=c=>JSON.stringify(c,null,2).replaceAll('<','\\u003c').replaceAll('>','\\u003e')
 const fileURL=s=>!s||(/^(https?:\/\/|mailto:|tel:|#|\/(?!\/)|\.\.?\/)/i.test(s)&&!s.includes('\\'))
-const isLink=i=>[11,23,24,25,64,65,66,76,77,81].includes(i)||(i>=112&&i<=118)||i===122||i===123||i===125
+const isLink=i=>[11,23,24,25,64,65,66,76,77,81].includes(i)||(i>=112&&i<=118)||i===122||i===123||i===125||(i>=136&&i<=141)
 function encodeFile(file,limit=1024){
  return new Promise((resolve,reject)=>{
   if(!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(file.type)||file.size>16000000){reject(Error('Choose an SVG, PNG, JPEG or WebP under 16 MB.'));return}
