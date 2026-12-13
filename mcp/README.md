@@ -17,3 +17,7 @@ Save /forma-mcp.mjs in a stable path. Start it through an MCP client with comman
 ## Outputs
 
 Use search_templates and get_template for discovery. preview_template returns the stock JPEG. mix_template returns Forma v2 JSON. generate_variations respects locked settings. For export_component, concatenate source from parts 1 through parts without separators. React output needs the companion module in the same directory. Keep essential headings and links in accessible HTML.
+
+## Tools (1.2.0)
+
+search_templates, get_template, preview_template, mix_template, generate_variations, export_component, get_motion_tokens, compose_scene, validate_file. Mix, variation and export tools accept `personality` (calm, luxury, playful, bold) and `recipe` (quiet-studio, clear-clinic, launch-night, weekend-club); explicit settings always win. The same engine powers the CLI in bin/forma.mjs (see docs/CLI.md). The hosted Worker is not redeployed by these changes.

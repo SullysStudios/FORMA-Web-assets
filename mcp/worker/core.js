@@ -1,7 +1,7 @@
 const home='https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/'
 const {templates,finishNames,rigs,images,bundles}=catalogue
 const physics=['Drift','Spring','Wave','Twist','Orbit','Magnet','Elastic','Vortex'],motion=['Float','Spin','Pulse','Scroll']
-const info={name:'forma-motion',title:'Forma Motion',version:'1.1.0'}
+const info={name:'forma-motion',title:'Forma Motion',version:'1.2.0'}
 const versions=['2026-07-28','2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 const capabilities={tools:{}}
 const str=(description,maxLength=120)=>({type:'string',description,maxLength})
@@ -17,7 +17,9 @@ const settings={
  finish:choice(finishNames),angle:num(0,180),grain:num(0,100),sheen:num(0,100),camera:choice(rigs),travel:num(0,100),
  density:num(10,100),radius:num(0,100),material:choice(['Chrome','Satin','Wireframe','Bright','Soft','Fine','Luminous','Outline'])
 }
-const mix={template,settings:obj(settings)}
+const personalityNames=Object.keys(catalogue.motion.personalities),recipeNames=Object.keys(catalogue.motion.recipes)
+const mix={template,settings:obj(settings),personality:{...choice(personalityNames),description:'Motion personality applied before settings'},recipe:{...choice(recipeNames),description:'Named bundle of personality, tint and font. Settings still win.'}}
+const colour={type:'string',pattern:'^#[0-9A-Fa-f]{6}$'}
 const tools=[]
 function add(name,title,description,properties={},required=[]){
  tools.push({name,title,description,inputSchema:obj(properties,required),annotations:{title,readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}})
@@ -27,10 +29,16 @@ add('get_template','Inspect a template','Get default values, supported controls,
 add('preview_template','Preview a template','Return a static image of the original template and its live gallery link. Custom settings are not rendered.',{template},['template'])
 add('mix_template','Mix a preset','Make an editable Forma JSON preset with validated overrides. No changes to saved projects.',mix,['template'])
 add('generate_variations','Generate variations','Generate reproducible settings for one template. Supplied settings stay locked. Pass a result to export_component.',{...mix,seed:num(1,999999999),count:num(1,8)},['template'])
+add('get_motion_tokens','Get motion tokens','Return Forma motion tokens as W3C Design Tokens JSON (dtcg) or CSS custom properties, plus the named recipes. Durations shorten to 1ms under prefers-reduced-motion in CSS.',{personality:choice(personalityNames),format:choice(['dtcg','css'])})
+add('compose_scene','Compose a scene','Combine up to six templates into one Forma scene (spec v1) that opens in Composer and builder. Layout is a responsive grid; mobile stacks vertically.',{name:str('Scene name',100),driver:choice(['Loop','Once','Scroll']),background:colour,items:{type:'array',minItems:1,maxItems:6,items:obj({template,settings:obj(settings),personality:mix.personality,recipe:mix.recipe},['template'])}},['items'])
+add('validate_file','Validate a Forma file','Check a Forma preset, template config, scene or spec v1 file against the Forma spec schema. Returns the detected format and any errors. Forma runs a fuller check when the file is imported.',{file:str('The file contents as text',3000000)},['file'])
 add('export_component','Export a component','Generate a ready-to-save website component. Use preset for Forma import, module for local JavaScript, html for a standalone page, embed for inline HTML or react for a React component with a companion module. Vue, Svelte, Framer, Webflow, WordPress and Shopify exports include their renderer. Join source parts in order without separators.',{...mix,format:choice(['preset','module','html','embed','react',...Object.keys(platformFormats)]),part:num(1,20)},['template','format'])
 function check(s,v,path='arguments'){
  const fail=reason=>{throw Error(path+' '+reason)}
- if(s.type==='object'){
+ if(s.type==='array'){
+  if(!Array.isArray(v)||v.length<(s.minItems||0)||v.length>s.maxItems)fail('needs '+(s.minItems||0)+' to '+s.maxItems+' items')
+  v.forEach((x,i)=>check(s.items,x,path+'['+i+']'))
+ }else if(s.type==='object'){
   if(!v||typeof v!=='object'||Array.isArray(v))fail('must be an object')
   for(const k of s.required)if(!Object.hasOwn(v,k))fail('requires '+k)
   for(const [k,val] of Object.entries(v)){
@@ -53,10 +61,23 @@ function supported(t){
  fields.material=choice(t.solid?['Chrome','Satin','Wireframe']:t.kind==='mesh'?['Bright','Soft','Fine']:['Luminous','Soft','Outline'])
  return fields
 }
-function customise(t,overrides){
+function personalise(t,o,name){
+ const p=catalogue.motion.personalities[name]
+ if(!p)return o
+ const out={...o,speed:p.speed,damping:p.damping},quiet=catalogue.motion.quietUses.includes(t.use)
+ if(t.kind==='mesh'){out.blend=Math.round(Math.min(100,(o.blend||34)*p.blend/34));return out}
+ out.physics=quiet?(p.physics===1?1:0):p.physics
+ out.blend=quiet?Math.min(12,Math.round(p.blend/4)):p.blend
+ return out
+}
+function customise(t,overrides,style={}){
  const allowed=supported(t)
  check(obj(allowed),overrides,'settings')
- const o={...t.defaults,...overrides}
+ let base={...t.defaults}
+ const r=catalogue.motion.recipes[style.recipe]
+ if(r){base=personalise(t,base,r.personality);base.tint=r.tint;base.font=r.font}
+ if(style.personality)base=personalise(t,base,style.personality)
+ const o={...base,...overrides}
  for(const key of ['motion','physics','camera','material','finish'])if(Object.hasOwn(overrides,key)){
   o[key==='camera'?'rig':key]=allowed[key].enum.indexOf(overrides[key])
  }
@@ -96,6 +117,56 @@ function output(t,preset,format,part){
  if(part>parts)throw Error('There are only '+parts+' parts.')
  return {filename,part,parts,...extra,source:src.slice((part-1)*12000,part*12000),usage:extra.instructions|| (format==='module'?catalogue.usage:format==='preset'?'Import the JSON in Forma under Studio tools.':'Keep essential headings and navigation in HTML. Review links before publishing.')}
 }
+const find=name=>{const t=templates.find(t=>norm(t.name)===norm(name));if(!t)throw Error('Unknown template '+String(name).slice(0,60)+'. Call search_templates to find its slug.');return t}
+function motionTokens({personality,format='dtcg'}){
+ const m=catalogue.motion
+ const recipes=Object.entries(m.recipes).map(([slug,r])=>({slug,...r}))
+ if(format==='css')return {format,filename:'forma-motion'+(personality?'-'+personality:'')+'.css',source:personality?m.css[personality]:m.allCSS,recipes}
+ const tokens=personality?{...m.tokens,motion:{[personality]:m.tokens.motion[personality]}}:m.tokens
+ return {format,filename:'forma-motion'+(personality?'-'+personality:'')+'.tokens.json',source:JSON.stringify(tokens,null,2),recipes}
+}
+function compose({name='Forma scene',driver='Loop',background='#080716',items}){
+ const n=items.length,cols=n<2?1:n<5?2:3,rows=Math.ceil(n/cols),round=v=>Math.round(v*100)/100
+ const layers=items.map((item,i)=>{
+  const t=find(item.template),cfg=customise(t,item.settings||{},item).options
+  const c=i%cols,r=Math.floor(i/cols),cw=100/cols,ch=100/rows
+  const box=n<2?{x:50,y:50,w:86,h:88}:{x:round((c+.5)*cw),y:round((r+.5)*ch),w:round(cw*.92),h:round(ch*.92)}
+  return {...structuredClone(catalogue.layer),name:t.name,...box,mobile:{x:50,y:round((i+.5)*100/n),w:100,h:round(100/n*.92)},cfg}
+ })
+ const scene={version:3,name,bg:background.toLowerCase(),halo:'#452064',ambient:46,duration:8,driver,layers}
+ return {filename:name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.forma.json',spec:{spec:'forma/1',kind:'scene',scene},usage:'Open Composer or builder and import this file.'}
+}
+function conform(s,v,path='$'){
+ if(s.$ref)return conform(s.$ref.split('/').slice(1).reduce((o,k)=>o[k],catalogue.schema),v,path)
+ const errs=[],bad=m=>errs.push(path+' '+m)
+ const t=Array.isArray(v)?'array':v===null?'null':typeof v
+ if(s.type){const ok=s.type==='integer'?Number.isInteger(v):s.type==='number'?Number.isFinite(v):s.type===t;if(!ok)return [path+' should be '+s.type]}
+ if('const' in s&&v!==s.const)bad('should be '+JSON.stringify(s.const))
+ if(s.enum&&!s.enum.includes(v))bad('should be one of '+s.enum.join(', '))
+ if(typeof v==='number'){if(s.minimum!==undefined&&v<s.minimum)bad('below '+s.minimum);if(s.maximum!==undefined&&v>s.maximum)bad('above '+s.maximum)}
+ if(typeof v==='string'){if(s.maxLength!==undefined&&v.length>s.maxLength)bad('too long');if(s.pattern&&!new RegExp(s.pattern).test(v))bad('has an invalid format')}
+ if(Array.isArray(v)){if(s.maxItems!==undefined&&v.length>s.maxItems)bad('has too many items');if(s.minItems!==undefined&&v.length<s.minItems)bad('has too few items');if(s.items)v.forEach((x,i)=>errs.push(...conform(s.items,x,path+'['+i+']')))}
+ if(t==='object'){for(const k of s.required||[])if(!(k in v))bad('is missing '+k);for(const [k,p] of Object.entries(s.properties||{}))if(k in v)errs.push(...conform(p,v[k],path+'.'+k))}
+ if(s.anyOf&&!s.anyOf.some(o=>!conform(o,v,path).length))bad('does not match any allowed shape')
+ if(s.oneOf&&s.oneOf.filter(o=>!conform(o,v,path).length).length!==1)bad('should contain exactly one of template or scene')
+ return errs
+}
+function validateFile(text){
+ let o
+ try{o=JSON.parse(text)}catch{return {valid:false,errors:['Not valid JSON']}}
+ let doc,format
+ if(o&&typeof o==='object'&&'spec' in o){format='forma/1';doc=o}
+ else if(o&&o.version===3&&Array.isArray(o.layers)){format='scene (legacy)';doc={spec:'forma/1',kind:'scene',scene:o}}
+ else if(o&&o.options&&typeof o.options==='object'){format='preset';doc={spec:'forma/1',kind:'template',template:o.options}}
+ else if(o&&Number.isInteger(o.id)){format='template config (legacy)';doc={spec:'forma/1',kind:'template',template:o}}
+ else return {valid:false,errors:['Not a Forma preset, template config or scene']}
+ const filled=['density','radius','finish','grain','angle','sheen','rig','travel','frameCap']
+ const configs=doc.kind==='template'?[doc.template]:(doc.scene?.layers||[]).filter(l=>l&&l.kind==='asset').map(l=>l.cfg)
+ for(const c of configs)if(c&&typeof c==='object'&&templates[c.id])for(const k of filled)if(!(k in c))c[k]=templates[c.id].defaults[k]??0
+ const errors=conform(catalogue.schema,doc)
+ for(const c of configs)if(c&&Number.isInteger(c.id)&&!templates[c.id])errors.push('unknown template id '+c.id)
+ return {valid:!errors.length,format,kind:doc.kind,errors:errors.slice(0,20),checked:'Forma spec v1 schema'}
+}
 const textBlock=v=>({type:'text',text:typeof v==='string'?v:JSON.stringify(v)})
 function run(name,args){
  const tool=tools.find(t=>t.name===name)
@@ -112,11 +183,14 @@ function run(name,args){
   const start=args.offset||0
   return reply({total:ranked.length,groups:[...new Set(templates.map(t=>t.group))],results:ranked.slice(start,start+(args.limit||10)).map(x=>summary(x.t))})
  }
+ if(name==='get_motion_tokens')return reply(motionTokens(args))
+ if(name==='validate_file')return reply(validateFile(args.file))
+ if(name==='compose_scene')return reply(compose(args))
  const t=templates.find(t=>norm(t.name)===norm(args.template))
  if(!t)throw Error('Unknown template. Call search_templates to find its slug.')
  if(name==='preview_template')return {content:[textBlock(summary(t)),{type:'image',mimeType:'image/jpeg',data:images[t.id]}]}
  if(name==='get_template')return reply({...summary(t),module:home+t.module,interaction:t.interaction,detailLabel:t.detailLabel,defaults:t.defaults,controls:supported(t)})
- const overrides=args.settings||{},preset=customise(t,overrides)
+ const overrides=args.settings||{},style={personality:args.personality,recipe:args.recipe},preset=customise(t,overrides,style)
  if(name==='mix_template')return reply(preset)
  if(name==='generate_variations'){
   let seed=args.seed||42
@@ -125,8 +199,8 @@ function run(name,args){
    const settings={tint:templates[rand(templates.length)].defaults.tint,speed:(5+rand(12))/10,detail:20+rand(71),physics:physics[rand(8)],blend:30+rand(61)}
    if(t.solid&&!overrides.material)settings.finish=finishNames[1+rand(40)]
    if(t.kind==='mesh')settings.camera=rigs[rand(rigs.length)]
-   Object.assign(settings,overrides);customise(t,settings)
-   return {template:t.slug,settings}
+   Object.assign(settings,overrides);customise(t,settings,style)
+   return {template:t.slug,settings,...(args.personality&&{personality:args.personality}),...(args.recipe&&{recipe:args.recipe})}
   }))
  }
  return reply(output(t,preset,args.format,args.part||1))

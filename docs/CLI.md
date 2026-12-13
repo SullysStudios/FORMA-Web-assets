@@ -1,0 +1,29 @@
+# Forma CLI
+
+Same engine as the MCP server, so the CLI, local MCP and hosted MCP give identical results. No dependencies; Node 20 or later.
+
+From a checkout: `node bin/forma.mjs help`, or `npm link` once and then `forma help`.
+
+| Command | What it does |
+| --- | --- |
+| `forma list [query]` | Search the 154 templates (`--limit`, `--offset`) |
+| `forma show <template>` | Defaults, supported settings, preview link |
+| `forma add <template>` | Write a component into your project. `--format` html, embed, module, react, preset, vue, svelte, webflow, framer, wordpress, shopify. React also writes its companion module |
+| `forma variations <template>` | Reproducible mixes, printed as ready-to-run `forma add` commands (`--count`, `--seed`) |
+| `forma compose <t1> <t2>…` | One to six templates as a spec v1 scene for Composer and builder (`--name`, `--driver`, `--background`) |
+| `forma tokens` | Motion tokens as CSS variables or W3C Design Tokens JSON (`--format css|dtcg`, `--personality`) |
+| `forma validate <file>` | Check a preset, template config or scene against Forma spec v1. Exit code 1 if invalid |
+| `forma mcp` | Run the local MCP server on stdio |
+
+Shared options: `--set key=value` (repeatable), `--personality calm|luxury|playful|bold`, `--recipe quiet-studio|clear-clinic|launch-night|weekend-club`, `--out`, `--force`, `--json`.
+
+Examples:
+
+```sh
+forma add liquid-knot --format react --recipe quiet-studio --out src/motion
+forma add echo-press --format html --set tint=#ff7a6b --set speed=1.3
+forma compose liquid-knot spiral-galaxy magnetic-cta --name "Launch" --driver Scroll
+forma tokens --format css --out styles/motion.css
+```
+
+Files are never overwritten without `--force`. Nothing is sent over the network.

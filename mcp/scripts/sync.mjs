@@ -17,4 +17,9 @@ for(const t of registry.templates){
  Object.assign(t,{kind,solid:kind==='mesh'&&!isCloud(t.id),detailLabel:presets[t.id][5],interaction:tips[t.id]})
  images.push(execFileSync('convert',[path.join(dir,t.thumbnail),'-background','#141419','-alpha','remove','-thumbnail','300x185','-quality','78','jpeg:-']).toString('base64'))
 }
-fs.writeFileSync('snapshot/catalogue.json',JSON.stringify({...registry,finishNames,rigs,images,bundles}))
+const engine=['presets','forma','components','spectra','scenes','tokens','recipes'].map(n=>read(n+'.js')).join('\n')
+const E=new Function(engine+'\nreturn {elementLayer,personalities,quietUses,motionTokens,motionCSS,recipes,motionScale}')()
+const layer=E.elementLayer(0);delete layer.cfg;delete layer.name
+const motion={tokens:E.motionTokens(),css:Object.fromEntries(Object.keys(E.motionScale).map(n=>[n,E.motionCSS(n)])),allCSS:E.motionCSS(),personalities:E.personalities,quietUses:E.quietUses,recipes:E.recipes}
+const schema=JSON.parse(fs.readFileSync(path.join(dir,'../schema/forma-spec.v1.json'),'utf8'))
+fs.writeFileSync('snapshot/catalogue.json',JSON.stringify({...registry,finishNames,rigs,images,bundles,motion,layer,schema}))

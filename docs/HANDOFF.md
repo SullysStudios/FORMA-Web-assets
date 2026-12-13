@@ -67,3 +67,11 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - `scripts/check-spec.mjs` in npm test: all 154 templates and 8 starter scenes schema-valid with lossless round trip; 17 bad inputs rejected by both schema and runtime.
 - Astra: S1-A1 and S1-A5 can now read `config` as either a bare config or a spec v1 envelope via `fromSpec()`.
 - Not tested: click-through import in a real browser (Chromium download blocked in Claude's workspace). Please include a spec v1 import in your next browser pass.
+
+### Claude: MCP 1.2, CLI and motion tokens (13 Dec 2026)
+- `dist/recipes.js` (S1-C3): DTCG 2025.10 motion tokens and CSS variables per personality (CSS shortens durations under reduced motion), plus four recipes with invented brands. `applyRecipe()` = personality + brand. Not yet loaded by any page; Astra, please surface it in exports and pages.
+- MCP 1.2.0: `personality` and `recipe` on mix, variation and export tools; new `get_motion_tokens`, `compose_scene`, `validate_file`. The catalogue now carries tokens, recipes, scene layer shape and the spec schema (sync.mjs).
+- CLI `bin/forma.mjs` (docs/CLI.md), `bin` entry in package.json.
+- `scripts/cli-test.mjs` in npm test: 1,232 personality/recipe mixes equal the app's own functions, 18 composed scenes open through readScene, validation agrees with runtime, all 11 export formats written by the CLI.
+- Hosted Worker not redeployed (needs Mo). Tool count checks updated from 6 to 9.
+- Mo's decisions logged in STRATEGY section 9: one-time pricing first, free tier deferred, name shortlist in docs/NAMING.md.

@@ -1,0 +1,77 @@
+// MCP tools and CLI must agree with the app's own engine.
+import {readFileSync,mkdtempSync,rmSync,readdirSync,existsSync} from 'node:fs'
+import {execFileSync,spawnSync} from 'node:child_process'
+import {tmpdir} from 'node:os'
+import assert from 'node:assert/strict'
+const js=n=>readFileSync('dist/'+n+'.js','utf8')
+const E=new Function('structuredClone',['presets','forma','components','spectra','scenes','gltf','portable','spec','tokens','recipes'].map(js).join('\n')+
+ '\nreturn {setup,presets,starters,validate,readScene,fromSpec,applyPersonality,applyRecipe,personalities,recipes}')(structuredClone)
+const core='const catalogue='+readFileSync('mcp/snapshot/catalogue.json','utf8')+'\n'+js('platforms')+'\n'+readFileSync('mcp/worker/core.js','utf8')
+const {run}=new Function(core+'\nreturn {run}')()
+const call=(name,args)=>{const r=run(name,args);assert(!r.isError,name+': '+r.content[0].text);return JSON.parse(r.content[0].text)}
+const slugs=JSON.parse(readFileSync('dist/registry.json','utf8')).templates.map(t=>t.slug)
+const keys=['speed','damping','physics','blend','tint','font']
+let n=0
+const refused=(name,args)=>{try{return run(name,args).isError}catch{return true}}
+// Personalities and recipes match tokens.js and recipes.js for every template.
+for(const [id,template] of slugs.entries()){
+ for(const personality of Object.keys(E.personalities)){
+  const mine=call('mix_template',{template,personality}).options,app=E.applyPersonality(E.setup(id),personality)
+  for(const k of keys)assert.deepEqual(mine[k],app[k],template+' '+personality+' '+k);n++
+ }
+ for(const recipe of Object.keys(E.recipes)){
+  const mine=call('mix_template',{template,recipe}).options,app=E.applyRecipe(E.setup(id),recipe)
+  for(const k of keys)assert.deepEqual(mine[k],app[k],template+' '+recipe+' '+k);n++
+ }
+}
+// Composed scenes open in the app, for every grid size and driver.
+for(let size=1;size<=6;size++)for(const driver of ['Loop','Once','Scroll']){
+ const items=slugs.filter((_,i)=>i%25===size).concat(slugs).slice(0,size).map((template,i)=>({template,...(i%2&&{recipe:'launch-night'})}))
+ const r=call('compose_scene',{name:'Test '+size,driver,items})
+ const s=E.fromSpec(JSON.parse(JSON.stringify(r.spec))).scene
+ assert.equal(s.layers.length,size);assert.equal(s.driver,driver)
+ assert(call('validate_file',{file:JSON.stringify(r.spec)}).valid)
+}
+assert(refused('compose_scene',{items:[]}))
+assert(refused('compose_scene',{items:Array(7).fill({template:'liquid-knot'})}))
+assert(refused('compose_scene',{items:[{template:'nope'}]}))
+// validate_file agrees with the runtime.
+for(const s of E.starters())assert(call('validate_file',{file:JSON.stringify(s)}).valid,s.name)
+for(let id=0;id<slugs.length;id+=7)assert(call('validate_file',{file:JSON.stringify({forma:2,options:E.setup(id)})}).valid)
+const base=E.setup(5)
+for(const [k,v] of Object.entries({density:5,finish:41,tint:'red',frameCap:20,speed:3,font:'<b>',images:Array(8).fill(''),physics:8})){
+ const c={...base,[k]:v}
+ assert(!call('validate_file',{file:JSON.stringify(c)}).valid,k)
+ assert.throws(()=>E.validate(structuredClone(c)),k)
+}
+assert.deepEqual(call('validate_file',{file:'nope'}).valid,false)
+assert(call('validate_file',{file:JSON.stringify({id:2})}).errors.length)
+// Tokens follow the DTCG 2025.10 shapes; CSS respects reduced motion.
+const dtcg=JSON.parse(call('get_motion_tokens',{}).source)
+for(const p of Object.values(dtcg.motion)){
+ for(const d of Object.values(p.duration)){assert.equal(d.$type,'duration');assert.equal(d.$value.unit,'ms');assert(d.$value.value>0)}
+ assert.equal(p.easing.standard.$type,'cubicBezier');assert.equal(p.easing.standard.$value.length,4)
+}
+assert(call('get_motion_tokens',{format:'css'}).source.includes('prefers-reduced-motion: reduce'))
+// CLI end to end in a scratch folder.
+const dir=mkdtempSync(tmpdir()+'/forma-cli-'),cli=process.cwd()+'/bin/forma.mjs'
+const sh=(...a)=>spawnSync(process.execPath,[cli,...a],{cwd:dir,encoding:'utf8'})
+try{
+ assert.match(sh('help').stdout,/forma <command>/)
+ for(const format of ['html','embed','module','react','preset','vue','svelte','webflow','framer','wordpress','shopify'])
+  assert.equal(sh('add','echo-press','--format',format,'--set','speed=1.3','--personality','calm','--out','out/'+format).status,0,format)
+ assert(existsSync(dir+'/out/react/echo-press.mjs'))
+ const m=await import('file://'+dir+'/out/module/echo-press.mjs');assert.equal(typeof m.mount,'function');assert.equal(m.preset.speed,1.3)
+ assert.notEqual(sh('add','echo-press','--out','out/html').status,0)
+ assert.equal(sh('add','echo-press','--out','out/html','--force').status,0)
+ assert.equal(sh('compose','liquid-knot','spiral-galaxy','--name','Night','--out','night.json').status,0)
+ assert.equal(sh('validate','night.json').status,0)
+ assert(E.fromSpec(JSON.parse(readFileSync(dir+'/night.json','utf8'))).scene)
+ execFileSync('bash',['-c','echo \'{"id":2,"density":3}\' > bad.json'],{cwd:dir})
+ assert.equal(sh('validate','bad.json').status,1)
+ assert.equal(sh('tokens','--format','css','--out','m.css').status,0)
+ assert.notEqual(sh('add','no-such-template').status,0)
+ const out=execFileSync(process.execPath,[cli,'mcp'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'})
+ assert.equal(JSON.parse(out).result.tools.length,9)
+ console.log('MCP and CLI: '+n+' personality and recipe mixes match the app, 18 composed scenes open, validation agrees with runtime, 11 CLI export formats written.')
+}finally{rmSync(dir,{recursive:true})}
