@@ -61,10 +61,10 @@ const signal={preview:true,sample:samplePath,frame:capture,activate(label,url){n
 function mount(){
  engine?.destroy()
  let old=$('scene'),el=old.cloneNode(false);old.replaceWith(el)
- el.removeAttribute('style');el.removeAttribute('role');el.setAttribute('aria-label',presets[state.id][0]+'. Drag or use arrow keys.')
+ el.removeAttribute('style');el.removeAttribute('role');el.setAttribute('aria-label',(state.model?'Imported model':presets[state.id][0])+'. Drag or use arrow keys.')
  engine=(usesMesh(state.id)?Forma:Studio)(el,state,signal)
  stats={frames:0,fps:0,start:performance.now()}
- el.addEventListener('wheel',e=>{if(state.motion===3&&!state.paused&&!e.ctrlKey){if(!usesMesh(state.id)){let p=engine.state().scroll;if((p===1&&e.deltaY>0)||(p===0&&e.deltaY<0))return}e.preventDefault();engine.scrub(e.deltaY)}},{passive:false})
+ el.addEventListener('wheel',e=>{if(state.motion===3&&!state.paused&&!e.ctrlKey){{let p=engine.state().scroll;if((p===1&&e.deltaY>0)||(p===0&&e.deltaY<0))return}e.preventDefault();engine.scrub(e.deltaY)}},{passive:false})
  let touch
  el.addEventListener('touchstart',e=>touch=e.touches[0].clientY,{passive:true})
  el.addEventListener('touchmove',e=>{if(state.motion===3&&!state.paused){let y=e.touches[0].clientY;engine.scrub((touch-y)*2);touch=y}},{passive:true})
@@ -246,14 +246,17 @@ function sync(){
  $('fine').hidden=!state.finish
  $('rigBox').hidden=$('camLock').hidden=!usesMesh(id)
  $('rig').value=state.rig
- $('travelBox').hidden=!state.rig
+ $('travelBox').hidden=!state.rig&&motion!==3
+ $('modelTools').hidden=!usesMesh(id)
+ $('removeModel').hidden=!state.model
+ $('modelStatus').textContent=state.model?state.model.indices.length/3+' triangles · Stored in this preset':'Local GLB or embedded glTF · 16 MB'
  $('cloudTools').hidden=id<39||id>44
  $('shape').value=id;$('behaviour').value=state.physics
  let donor=presets.findIndex((v,i)=>v[1]===tint&&v[2]===material&&(!solid(id)||setup(i).finish===state.finish));$('surface').value=donor<0?'custom':donor
  $('reverse').setAttribute('aria-checked',state.reverse)
  $('edit').hidden=!presets[id][6]&&id!==22
  $('record').classList.toggle('hasPath',!!state.track.length)
- $('name').textContent=presets[id][0];$('live').textContent=paused?'Paused':motion===3?'Scroll':'Live';$('live').classList.toggle('still',paused)
+ $('name').textContent=state.model?'Imported model':presets[id][0];$('live').textContent=paused?'Paused':motion===3?'Scroll':'Live';$('live').classList.toggle('still',paused)
  $('play').innerHTML=icon(paused?'play':'pause');$('play').title=$('play').ariaLabel=paused?'Play':'Pause'
  $('hint').innerHTML=motion===3?icon('mouse')+'Scroll to animate':state.track.length?'Recorded path':interactive?icon('mouse')+tips[id]:''
  document.documentElement.style.setProperty('--tint',tint)
@@ -401,3 +404,17 @@ document.addEventListener('DOMContentLoaded',()=>{
  styleReady=true
  syncStyle()
 })
+
+$('modelPick').onclick=()=>$('modelFile').click()
+$('modelFile').onchange=async e=>{
+ const file=e.target.files[0],before=state
+ if(!file)return
+ e.target.value=''
+ try{
+  const model=await loadModel(file)
+  if(state!==before)return
+  loadPreset({...defaults(0),model,tint:state.tint,finish:state.finish,material:state.material,paused:state.paused,physics:0,blend:0})
+  notify('Model loaded locally. Export a preset to keep the geometry.')
+ }catch(error){$('modelStatus').textContent='Cannot import. '+error.message.slice(0,120)}
+}
+$('removeModel').onclick=()=>{const {model,...config}=state;loadPreset(config)}

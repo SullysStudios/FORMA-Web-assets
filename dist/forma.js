@@ -27,7 +27,14 @@ function Forma(canvas,config,signal={}) {
  function make(){
   V.length=I.length=L.length=0
   let f=o.detail/100
-  if(o.id>=29&&o.id<=38){
+  if(o.model){
+   const {positions:p,normals:n,indices:faces}=o.model
+   for(let j=0;j<p.length;j+=3)V.push(p[j],p[j+1],p[j+2],n[j],n[j+1],n[j+2],1,0)
+   for(let j=0;j<faces.length;j+=3){
+    const a=faces[j],b=faces[j+1],c=faces[j+2]
+    I.push(a,b,c);L.push(a,b,b,c,c,a)
+   }
+  }else if(o.id>=29&&o.id<=38){
    // Each surface returns a position and optional light attenuation.
    const mesh=(fn,n=196,m=64)=>surface(n,m,(u,v)=>fn(T*u,T*v,u,v))
    switch(o.id){
@@ -57,7 +64,7 @@ function Forma(canvas,config,signal={}) {
     },104,22);break
     case 35:mesh((a,b,u,v)=>{
      const r=.13+.88*v
-     return rot([r*C(a),r*S(a),(.04+.16*f)*S(5*b-3*a)*v+.12*C(3*a)],.92,.11,-.31)
+     return rot([r*C(a),r*S(a),(.04+.16*f)*S(5*b-3*a)*v+.12*C(3*a)],.46,.11,-.31)
     },156,100);break
     case 36:for(let j=0;j<5;j++)surface(112,24,(u,v)=>{
      const r=.86+.046*C(T*v)
@@ -72,7 +79,7 @@ function Forma(canvas,config,signal={}) {
   }else if(o.id>=39&&o.id<=44){
    let seed=4327,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
    let x=.1,y=.3,z=2
-   const count=Math.round((gl?7600:3600)*(o.density??65)/65)
+   const count=Math.round((gl?7600:3600)*(o.id===42?1.45:1)*(o.density??65)/65)
    for(let i=0;i<count;i++){
     let a=rand()*T,r=rand(),q=rand(),X,Y,Z
     switch(o.id){
@@ -124,18 +131,28 @@ function Forma(canvas,config,signal={}) {
    const lathe=(n,m,prof,g=0,tf=p=>p)=>surface(n,m,(u,v)=>{const [r,y,l=1]=prof(v,u),a=u*T;return [...rot(tf([r*C(a),y,r*S(a)]),...tilt),l]},g)
    const poly=(pts,v)=>{let len=[0];for(let i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]))
     let d=v*len.at(-1),i=1;while(i<pts.length-1&&len[i]<d)i++;const q=(d-len[i-1])/max(1e-6,len[i]-len[i-1]);return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*q,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*q]}
+   const hoop=(radius,y,tube,brightness)=>surface(112,12,(u,v)=>{
+    const a=u*T,b=v*T,r=radius+tube*C(b)
+    return [...rot([r*C(a),y+tube*S(b),r*S(a)],...tilt),brightness]
+   })
    if(o.id===130){
     const h=.1+.12*f,b=-.62,steps=[[0,b],[.98,b],[.98,b+h],[.76,b+h],[.76,b+2*h],[.56,b+2*h],[.56,b+3*h],[0,b+3*h]],top=b+3*h,sr=.27
     lathe(192,96,v=>{const [r,y]=poly(steps,v);return [r,y,.72+.28*clamp((y-b)/(3*h))]})
+    for(let j=0;j<3;j++)hoop([.98,.76,.56][j],b+(j+1)*h-.014,.009,1.22)
     surface(96,48,(u,v)=>{const a=u*T,c=v*PI;return [...rot([sr*S(c)*C(a),top+sr-sr*C(c),sr*S(c)*S(a)],...tilt),1]},1)
    }else if(o.id===131){
+    hoop(.128,.69,.016,1.18);hoop(.38,-.73,.009,.62)
     lathe(160,120,v=>{
      const y=-.82+v*1.78,sh=1+2.2*f
      let r=y<-.76?.38*sqrt(max(0,(y+.82)/.06)):y<.18?.38:y<.46?.12+.26*pow(1-clamp((y-.18)/.28),1/sh):y<.72?.12:y<.92?.145:.145*sqrt(max(0,(.96-y)/.04))
      return [r,y,y>.72?.55:.78+.22*S(clamp((y+.8)/1.5)*PI)]
     })
    }else if(o.id===132){
-    const side=[.28,-.32,.06]
+    const side=[.52,-.64,-.18]
+    for(let j=0;j<6;j++)surface(36,10,(u,v)=>{
+     const x=-.36+.104*j+.045*S(PI*u),z=.215*(2*u-1),y=-.33+(.22+.5*(.62-x)/1.45)*pow(1-pow(abs(z/.27),1/.6),.275)
+     return [...rot([x+.016*C(T*v),y+.02+.016*S(T*v),z],...side),1.3]
+    })
     surface(160,64,(u,v)=>{const a=(u-.5)*T,c=(v-.5)*PI,x=.98*se(C(c),.5)*se(C(a),.32),z=.36*se(C(c),.5)*se(S(a),.32)
      let y=-.4+.08*se(S(c),.5)+.05*max(0,-x-.2);if(S(c)<-.3)y-=(.015+.045*f)*(.5+.5*S(34*x));return [...rot([x,y,z],...side),.9]},0)
     surface(160,64,(u,v)=>{const a=(u-.5)*T,c=v*PI/2,x=.8*se(C(c),.45)*se(C(a),.42)-.04,z=.27*se(C(c),.6)*se(S(a),.45)
@@ -144,17 +161,21 @@ function Forma(canvas,config,signal={}) {
    }else if(o.id===133){
     const e=.1+.32*f,ph=[.35,-.6,.08]
     surface(120,40,(u,v)=>{const a=(u-.5)*T,c=(v-.5)*PI;return [...rot([.44*se(C(c),e)*se(C(a),e),.9*se(C(c),e)*se(S(a),e),.058*se(S(c),e)],...ph),1]},0)
-    surface(8,8,(u,v)=>[...rot([(u-.5)*.8,(v-.5)*1.66,.0605],...ph),.28],1)
+    surface(80,36,(u,v)=>{
+     const a=T*u,r=v
+     return [...rot([.391*r*se(C(a),e),.817*r*se(S(a),e),.061],...ph),.21+.34*pow(v,12)]
+    },1)
+    surface(40,12,(u,v)=>[...rot([.09*se(C(u*T),.34)*v,.71+.021*se(S(u*T),.34)*v,.063],...ph),.07],1)
     surface(40,20,(u,v)=>{const a=(u-.5)*T,c=(v-.5)*PI;return [...rot([.12+.09*se(C(c),.4)*se(C(a),.4),.62+.09*se(C(c),.4)*se(S(a),.4),-.07+.02*se(S(c),.4)],...ph),.6]},2)
    }else if(o.id===134){
     const tri=x=>abs(x-Math.floor(x)-.5)*4-1
     surface(360,28,(u,v)=>{const a=u*T,w=(v-.5)*.42,th=a*1.5,n=[C(a),0,S(a)],dir=[n[0]*C(th),S(th),n[2]*C(th)],dir2=[-n[0]*S(th),C(th),-n[2]*S(th)]
-     const pleat=tri(u*16)*(.02+.13*f)*(1-.6*abs(2*v-1)),c=[.7*C(a),.16*S(2*a),.7*S(a)]
-     return [...rot(c.map((q,i)=>q+dir[i]*w+dir2[i]*pleat),.5,-.3,.2),.75+.25*(tri(u*16)*.5+.5)]})
+     const pleat=tri(u*16)*(.84+.16*C(3*a))*(.02+.13*f)*(1-.6*abs(2*v-1)),c=[.7*C(a),.16*S(2*a),.7*S(a)]
+     return [...rot(c.map((q,i)=>q+dir[i]*w+dir2[i]*pleat),.5,-.3,.2),.75+.25*(tri(u*16)*(.84+.16*C(3*a))*.5+.5)]})
    }else{
     const k=6+Math.round(f*6),prof=[[0,-.95],[.42,-.18],[.36,.42],[0,.95]]
     const crystal=(sc,off,tw,g)=>surface(k*12,36,(u,v)=>{const a=u*T,[r,y]=poly(prof,v),seg=T/k,rr=r*C(PI/k)/C(((a%seg)+seg)%seg-seg/2)
-     return [...rot(rot([rr*C(a)*sc,y*sc,rr*S(a)*sc],...tw).map((q,i)=>q+off[i]),...tilt),.85+.15*(y>.4?1:0)]},g)
+     return [...rot(rot([rr*C(a)*sc,y*sc,rr*S(a)*sc],...tw).map((q,i)=>q+off[i]),...tilt),.72+.2*(y>.4?1:0)+.19*(1+C(Math.floor(u*k)*T*3/k))]},g)
     crystal(1,[0,.05,0],[0,0,.08],0);crystal(.48,[.55,-.4,.1],[.2,.4,-.5],1);crystal(.38,[-.5,-.48,-.05],[-.1,-.6,.45],2)
    }
   }else{
@@ -164,7 +185,8 @@ function Forma(canvas,config,signal={}) {
    },i+1)
    surface(48,24,(u,v)=>[.205*S(v*PI)*S(u*T),.205*S(v*PI)*C(u*T),.205*C(v*PI)])
   }
-  if((signal.morph||o.morph)&&o.id===0){
+  destination=null
+  if(!o.model&&(signal.morph||o.morph)&&o.id===0){
    const saved=V.splice(0),a=I.length,b=L.length
    surface(300,84,(u,v)=>tide(u*T,v*T,f))
    destination=new Float32Array(V);V.length=0;I.length=a;L.length=b
@@ -213,7 +235,12 @@ function Forma(canvas,config,signal={}) {
      case 11:k=.09+.55*F;h+=.44*F;spectral=.48;shift=17*z+4*U;break
      case 12:k=.16+.34*D;spectral=.65;shift=2*Math.floor((U+V)*5);break
      case 13:h=.45*D+.28*H;spectral=.31;shift=4*flow+noise;break
-     case 14:k=.1+.28*D;spectral=.85*line(5*A);shift=36*R;break
+     case 14:{
+      const rays=line(5*A)
+      k=.1+.28*D;spectral=.85*rays;shift=36*R
+      if(o.id===35){spectral=0;shift=0;k=.23+.54*D+.42*rays;h=.44*line(9*R+2*flow)*rays+.14*D;b=0}
+      break
+     }
      case 15:h=.27*D+.7*line(11*X+6*flow);k=.25+.52*z;break
      case 16:k=.12+.48*D+.9*pow(F,.6);h=.18*F;break
      case 17:k*=.78+.22*S(103*(X+Y));h=.15*D+.14*noise;break
@@ -253,6 +280,12 @@ function Forma(canvas,config,signal={}) {
     if(o.material===2)out=.22+color*(.5+.45*a)
     if(!finish&&o.material===0&&base[2]>base[0]&&base[2]>base[1])out+=.26*(base[2]-base[1])*2*(c===0?S(7*q+3*u):c===1?C(5*q-3*u)*.8:1)*clamp(k+b)
     if(spectral)out+=spectral*(.5+.5*C(shift+c*T/3))
+    // Broad bounce and a narrow strip light along grazing surfaces.
+    if(o.material!==2){
+     const rim=edge*(.23+.21*clamp(.5+.45*y-.28*x))
+     out=out*.94+rim*(.52+.48*color)+(.055+.045*color)*(1-a)
+     if(o.model)out+=.17*color*band(u-.22*v,.45,.32)
+    }
     data[id+c]=255*out
    }
    data[id+3]=255
@@ -278,10 +311,10 @@ function Forma(canvas,config,signal={}) {
   make();light()
  }
  function draw(){
-  let W=canvas.width,H=canvas.height,dots=o.id===2||(o.id>=39&&o.id<=44),f=o.detail/100,s=min(W,H)*.403*o.scale/100*(W/H<1.28?.86:1)*(o.id===1?.93:1),time=t*(o.reverse?-1:1),amp=o.motion===1?1:0
+  let W=canvas.width,H=canvas.height,dots=!o.model&&(o.id===2||(o.id>=39&&o.id<=44)),f=o.detail/100,s=min(W,H)*.403*o.scale/100*(W/H<1.28?.86:1)*(o.id===1?.93:1),time=t*(o.reverse?-1:1),amp=o.motion===1?1:0
   let a=rx+py+.15*S(time*.72),b=ry+px+.27*S(time*.55)+amp*time*.51,d=.09*C(time*.54)+.13*time*(o.physics===0||o.physics===3?o.blend/68:0),lift=.032*S(time*1.14)
   if(o.motion===2){a=rx+py;b=ry+px;d=0;lift=0;s*=1+.1*S(time*2.2)}
-  if(o.motion===3){b=ry+px+time*.61;d=0;lift=0}
+
   const travel=(o.travel??50)/100
   if(o.rig===1)s*=1+.45*travel*S(.75*time)
   if(o.rig===2)b+=time*travel
@@ -300,6 +333,20 @@ function Forma(canvas,config,signal={}) {
   if(o.id===2){a+=.43;d+=.12;b*=.53}
   if(o.id===39){a+=.82;d-=.38}
   if(o.id===41||o.id===44){a+=.43;d+=.19}
+  if(o.motion===3){
+   // Normalised scroll drives the lens independently of playback speed.
+   const p=clamp(t/(10*o.speed)),q=(o.reverse?-1:1)*p*p*(3-2*p),arc=S(PI*q)
+   const reach=.25+.75*travel
+   a=rx+py+reach*(.24*C(T*q)-.16*arc)
+   b=ry+px+reach*(T*q+.36*S(T*q))
+   d=.12*reach*S(T*q);lift=.075*reach*arc
+   s*=1+reach*(.19*abs(arc)-.08)
+   if(o.rig===1)s*=1+.14*travel*abs(arc)
+   if(o.rig===2)b+=T*q*travel
+   if(o.rig===3)a+=.48*arc*travel
+   if(o.rig===4){b+=travel*S(T*q);a+=.4*travel*S(2*T*q)}
+   if(o.rig===5)d+=T*q*travel
+  }
   let mat=[]
   for(let g=-3;g<=6;g++){
    let p=[[1,0,0],[0,1,0],[0,0,1]].flatMap(v=>{
@@ -325,7 +372,7 @@ function Forma(canvas,config,signal={}) {
     if(o.id===39){const h=rate*(1.2-w),X=x;x=X*C(h)-y*S(h);y=X*S(h)+y*C(h)}
     if(o.id===40){const r=1+.17*f*S(8*y+rate*2+3*x);x*=r;y*=r;z*=r}
     if(o.id===41){y+=.055*S(rate*3+12*w);const h=rate/(.31+w),X=x;x=X*C(h)-z*S(h);z=X*S(h)+z*C(h)}
-    if(o.id===42){x+=.21*f*C(osc);y+=.38*f*S(osc*.86+5*v);z+=.24*S(osc);l*=.67+.46*S(osc*2+7*w)}
+    if(o.id===42){x+=.21*f*C(osc);y+=.38*f*S(osc*.86+5*v);z+=.24*S(osc);l*=.86+.43*S(osc*2+7*w)}
     if(o.id===43){const h=.96+.09*S(rate*1.8+8*w);x*=h;y*=h}
     if(o.id===44)y=(.14+.43*f)*S(x*4+rate*2+z*2)*C(z*3-rate)+.07*C(x*13+rate)
     l*= (.79+.21*C(rate*2+v*T))*(o.material===1?.72:o.material===2?.51:1)
@@ -336,7 +383,7 @@ function Forma(canvas,config,signal={}) {
    let Z=m[2]*x+m[5]*y+m[8]*z,k=1/(1-Z*.105),X=(m[0]*x+m[3]*y+m[6]*z)*k,Y=(m[1]*x+m[4]*y+m[7]*z)*k
    P[j]=W/2+s*X;P[j+1]=H/2-s*(Y+lift);P[j+2]=Z
    let nx=m[0]*u+m[3]*v+m[6]*w,ny=m[1]*u+m[4]*v+m[7]*w,nz=m[2]*u+m[5]*v+m[8]*w
-   P[j+3]=.5+.499*(nx-.045*nz*X);P[j+4]=.5+.499*(ny-.045*nz*Y);P[j+5]=dots?l:l*clamp(.88+.32*Z,.42,1.11)
+   P[j+3]=.5+.499*(nx-.045*nz*X);P[j+4]=.5+.499*(ny-.045*nz*Y);P[j+5]=dots?l:l*clamp(.94+.23*Z+.065*Y,.56,1.14)
   }
   let ps=max(1.38,s*(gl?.012:.017))*(o.id>=39&&o.id<=44?.45+(o.radius??55)/75:1)
   if(!gl){raster(W,H,dots,ps);return}
@@ -403,7 +450,7 @@ function Forma(canvas,config,signal={}) {
  on('webglcontextlost',e=>{e.preventDefault();enabled=false})
  on('webglcontextrestored',()=>{init();enabled=dirty=true})
  function set(p){
-  let reset=p.id!=null||p.restart,geo=p.density!=null||p.id!=null||p.detail!=null||p.material!=null
+  let reset=p.id!=null||p.restart,geo="model" in p||p.density!=null||p.id!=null||p.detail!=null||p.material!=null
   Object.assign(o,p)
   if(reset){offset=0;t=p.time||0;rx=p.rx||0;ry=p.ry||0;px=py=tx=ty=vx=vy=0}
   if(!o.interactive){tx=ty=vx=vy=0;drag=false}
@@ -417,5 +464,5 @@ function Forma(canvas,config,signal={}) {
  observer=new ResizeObserver(resize);if(!signal.clock)observer.observe(canvas)
  inter=new IntersectionObserver(([e])=>{enabled=e.isIntersecting;dirty=true});if(!signal.clock)inter.observe(canvas)
  if(!signal.clock)frame=requestAnimationFrame(tick)
- return {poster(){draw();return new Promise(resolve=>canvas.toBlob(resolve,"image/png"))},set,resize,seek(value,now){t=value*o.speed;dirty=true;tick(now)},scrub(delta){offset+=delta*.008;dirty=true},state:()=>({...o,rx,ry,time:t}),destroy(){events.abort();cancelAnimationFrame(frame);observer.disconnect();inter.disconnect();if(gl){gl.deleteTexture(tex);gl.deleteBuffer(buffer);gl.deleteBuffer(ibo);gl.deleteProgram(program);gl.getExtension('WEBGL_lose_context')?.loseContext()}}}
+ return {poster(){draw();return new Promise(resolve=>canvas.toBlob(resolve,"image/png"))},set,resize,seek(value,now){t=value*o.speed;dirty=true;tick(now)},scrub(delta){offset=clamp(offset+delta*.008,0,10);dirty=true},state:()=>({...o,rx,ry,time:t,...(o.motion===3?{scroll:clamp(t/(10*o.speed))}:{})}),destroy(){events.abort();cancelAnimationFrame(frame);observer.disconnect();inter.disconnect();if(gl){gl.deleteTexture(tex);gl.deleteBuffer(buffer);gl.deleteBuffer(ibo);gl.deleteProgram(program);gl.getExtension('WEBGL_lose_context')?.loseContext()}}}
 }

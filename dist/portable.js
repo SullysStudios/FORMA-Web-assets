@@ -16,7 +16,8 @@ function validate(c){
  if(![c.material,c.physics,c.motion].every(Number.isInteger))throw Error()
  for(let k in p)p[k]=c[k]
  for(let k of ['time','rx','ry','scroll'])if(Number.isFinite(c[k]))p[k]=c[k]
- if(Number.isFinite(c.morph))p.morph=Math.max(0,Math.min(1,c.morph))
+ if(c.model){if(c.id!==0)throw Error();p.model=checkedModel(c.model)}
+ if(!c.model&&Number.isFinite(c.morph))p.morph=Math.max(0,Math.min(1,c.morph))
  return p
 }
 function readScene(o){
