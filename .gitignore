@@ -11,3 +11,4 @@ reports/
 # Licence signing keys never belong here
 *.licence-private*
 private.jwk
+build/
