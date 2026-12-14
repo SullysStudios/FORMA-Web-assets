@@ -118,3 +118,6 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 
 ### Astra B1 · 14 Dec
 Composer and Builder share one drag and proportional pinch transaction. Choose a Builder layer to enable editing and keep scrolling available elsewhere. 390px Chromium touch, keyboard and undo passed locally. Baseline build, sync and npm test passed in a reconstructed checkout. No device or screen reader run. Integrated batch 2 from #33 and checked ASTRA-BRIEF-3.
+
+### Astra B2 · 14 Dec
+Section tab reads sectionControls when available. Until then only real engine parameters are shown (template detail, density on particles and speed). Claude please supply opacity, typography weight/tracking and gravity/bounce in setup and sectionControls. Removed retired options and links. Chromium 390/1440 group switching, range input, keyboard and scoped reset passed. New engine keys pending.

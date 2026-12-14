@@ -166,7 +166,7 @@ $('browse').onclick=()=>{
  filters.onchange=$('lightOnly').onchange=show
  $('downloadAll').onclick=downloadPack;$('query').oninput=show;show();$('query').focus()
 }
-function fillSelect(el,values){values.forEach((v,i)=>el.add(new Option(v,i)))}
+function fillSelect(el,values){values.forEach((v,i)=>{if(el.id==='behaviour'||!retired.has(i))el.add(new Option(v,i))})}
 fillSelect($('shape'),presets.map(v=>v[0]));fillSelect($('behaviour'),behaviours.map((n,i)=>n+' · '+['Drift','Spring','Wave','Twist','Orbit','Magnet','Elastic','Vortex'][i]))
 fillSelect($('surface'),presets.map((v,i)=>v[0]+' · '+(setup(i).finish?finishNames[setup(i).finish]:['Chrome','Satin','Wire'][v[2]])));$('surface').add(new Option('Custom finish','custom'))
 $('shape').onchange=e=>choose(+e.target.value,true)
@@ -223,9 +223,45 @@ $('repeatSeed').onclick=remix
 
 $('reverse').onclick=()=>apply({reverse:!state.reverse})
 $('saveMix').onclick=()=>$('save').click()
+function syncSection(){
+ const name=groups[category(state.id)],panel=$('sectionPanel')
+ const fallback=[{key:'detail',label:presets[state.id][5],min:0,max:100,step:1},
+  ...(name==='Particles'?[{key:'density',label:'Density',min:10,max:100,step:1}]:[]),
+  {key:'speed',label:'Speed',min:.1,max:2.5,step:.05,unit:'×'}]
+ const defs=(typeof sectionControls!=='undefined'&&sectionControls[name])||fallback
+ if(panel.dataset.template!==String(state.id)){
+  panel.dataset.template=state.id
+  panel.replaceChildren()
+  $('sectionTab').textContent=name
+  const reset=document.createElement('button')
+  reset.className='action';reset.textContent='Reset '+name
+  reset.onclick=()=>{
+   const original=defaults(state.id)
+   apply(Object.fromEntries(defs.map(({key})=>[key,original[key]])))
+   notify(name+' reset')
+  }
+  for(const {key,label,min,max,step} of defs){
+   const input=document.createElement('input'),caption=document.createElement('label'),value=document.createElement('output')
+   Object.assign(input,{type:'range',id:'section-'+key,min,max,step})
+   caption.htmlFor=input.id;caption.textContent=label
+   value.htmlFor.add(input.id)
+   input.oninput=()=>apply({[key]:input.valueAsNumber})
+   panel.append(caption,value,input)
+  }
+  panel.append(reset)
+ }
+ for(const {key,unit=''} of defs){
+  const input=$('section-'+key)
+  input.value=state[key]
+  input.previousElementSibling.value=input.value+unit
+  input.setAttribute('aria-valuetext',input.value+unit)
+  input.style.setProperty('--fill',100*(input.value-input.min)/(input.max-input.min)+'%')
+ }
+}
+$('sectionTab').onclick=()=>switchTab('section')
 function switchTab(m){
- const tab=m==='style'?'styleTab':m?'mix':'customise'
- for(const [key,panel] of [['customise','basic'],['mix','mixer'],['styleTab','stylePanel']]){
+ const tab=m==='section'?'sectionTab':m==='style'?'styleTab':m?'mix':'customise'
+ for(const [key,panel] of [['customise','basic'],['mix','mixer'],['sectionTab','sectionPanel'],['styleTab','stylePanel']]){
   $(panel).hidden=key!==tab
   $(key).setAttribute('aria-pressed',key===tab)
  }
@@ -240,6 +276,7 @@ for(let [name,tint] of Object.entries(colours)){
 }
 const sliders=['density','radius','grain','angle','sheen','travel','speed','scale','detail','blend','damping']
 function sync(){
+ syncSection()
  syncStyle()
  const {id,tint,paused,interactive,motion,material}=state
  $('detailsLink').href='t/'+slug(presets[id][0])+'.html'
@@ -258,7 +295,7 @@ function sync(){
  $('modelStatus').textContent=state.model?state.model.indices.length/3+' triangles · Stored in this preset':'Local GLB or embedded glTF · 16 MB'
  $('cloudTools').hidden=id<39||id>44
  $('shape').value=id;$('behaviour').value=state.physics
- let donor=presets.findIndex((v,i)=>v[1]===tint&&v[2]===material&&(!solid(id)||setup(i).finish===state.finish));$('surface').value=donor<0?'custom':donor
+ let donor=presets.findIndex((v,i)=>!retired.has(i)&&v[1]===tint&&v[2]===material&&(!solid(id)||setup(i).finish===state.finish));$('surface').value=donor<0?'custom':donor
  $('reverse').setAttribute('aria-checked',state.reverse)
  $('edit').hidden=!presets[id][6]&&id!==22
  $('record').classList.toggle('hasPath',!!state.track.length)
@@ -425,7 +462,8 @@ $('modelFile').onchange=async e=>{
 }
 $('removeModel').onclick=()=>{const {model,...config}=state;loadPreset(config)}
 
-for(const [name] of presets){
+for(const [id,[name]] of presets.entries()){
+ if(retired.has(id))continue
  const link=document.createElement('a')
  link.href='t/'+slug(name)+'.html';link.textContent=name
  $('pageIndex').append(link)
