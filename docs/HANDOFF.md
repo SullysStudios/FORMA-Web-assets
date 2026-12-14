@@ -110,5 +110,11 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - Logo Dissolve (96): dust dissolve along a wind front. 970 per-tile image copies per frame down to 2; 16.1 to 3.4 ms per frame at 390 px, 3x DPR, 4x CPU throttle (headless Chromium, forced raster).
 - Covers regenerated for 78–81 and 96; visual baselines updated after review (frames-64, frames-96 only).
 
+### Claude: Fix list batch 2 and Astra brief 3 (14 Dec 2026)
+- Rebuilt: Exploded Lens (14, technical exploded view with 7 parts, iris, leader labels, light ray), Plasma Rings (62, GPU plus CPU fallback, three precessing filament rings), Compass Dial (66, instrument menu with wobbling needle), Globe Links (25, lit globe, real city coordinates, great-circle arcs), Ridge Flight (26), Solar Horizon (67, eclipse over the sea), Neon Avenue (69, perspective street in rain), Mesh Gradient (70), Rolling Fog (71, now clearly distinct).
+- All six dividers (106–111) rebuilt with two real sections, mock content and depth; soft shadows use layered strokes instead of full-width blurs for phone performance.
+- Covers regenerated; visual baselines updated after review for these IDs only.
+- Astra: brief in docs/ASTRA-BRIEF-3.md (B1–B6). Claude next: section merges, `sectionControls`, then new canvas items (physics, art styles, typography, transitions, interactions).
+
 ### Astra B1 · 14 Dec
-Composer and Builder share one drag and proportional pinch transaction. Choose a Builder layer to enable editing and keep scrolling available elsewhere. 390px Chromium touch, keyboard and undo passed locally. Baseline build, sync and npm test passed in a reconstructed checkout. No device or screen reader run. Main at #32 lacks ASTRA-BRIEF-3 and batch 2, using the owner brief.
+Composer and Builder share one drag and proportional pinch transaction. Choose a Builder layer to enable editing and keep scrolling available elsewhere. 390px Chromium touch, keyboard and undo passed locally. Baseline build, sync and npm test passed in a reconstructed checkout. No device or screen reader run. Integrated batch 2 from #33 and checked ASTRA-BRIEF-3.
