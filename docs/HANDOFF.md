@@ -124,6 +124,9 @@ Section tab reads sectionControls when available. Until then only real engine pa
 
 ### Astra B3 · 14 Dec
 Added 66 dependency-free snippets to Essentials in the five requested families. All 98 checked under 9,000 bytes each. Keyboard interactions exercised for every addition at 390 and 1440. Standalone and dark gallery axe passed in Chromium. Components emit fx-change for integration. Mail actions prepare drafts with example.invalid recipients, data is illustrative, no backend or analytics connected. Claude: include essentials-plus.js after essentials.js in MCP sync and CLI when updating those snapshots. No manual screen reader test.
+
+### Astra B4 · 14 Dec
+Eight fictional sites, live preview index, recipe timing, two editable Essentials sections per site and a self-contained HTML download. Rebuild with node scripts/brand-sites.cjs. Local Chromium at 390/1440 verified hero playback controls, FAQ, offer selection and testimonial controls. Reopened each download locally under reduced motion. Enquiries open email drafts at reserved .invalid addresses. No real bookings, hosting or mail tested.
 ### Claude: Section merges and sectionControls (14 Dec 2026)
 - Merged sections (IDs unchanged): Sculptures and Studio objects are listed under **3D objects**; Industry kits and Brand kits are now **Brand Templates**. `rawCategory`, `mergedGroups`, `category` and `liveGroup()` in presets.js. Library, builder and home skip empty merged groups. Registry now has 22 sections.
 - `sectionControls` in presets.js: extra controls per section, with `value` as the neutral default for optional keys.
