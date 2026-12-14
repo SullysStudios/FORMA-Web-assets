@@ -179,7 +179,7 @@ function Studio(canvas,config,signal={}){
    }
    c.restore()
   }
-  if(id>=52){
+  if(id>=52&&!(id>=181&&id<=192)){
    const loop=.5+.5*S(t*1.4),u=o.motion===3?(o.reverse?1-p:p):loop,X=active?mx:230*S(t),Y=active?my:105*C(t*1.7)
    function glow(x,y,r,col){
     let grad=c.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,col);grad.addColorStop(1,col.slice(0,7)+'00');disc(x,y,r,grad)
@@ -1700,8 +1700,21 @@ function Studio(canvas,config,signal={}){
    })
   }else if((id>=8&&id<=10)||(id>=48&&id<=50)){
    let a=manual?flip:o.motion===3?(o.reverse?1-p:p):ease(clamp(.5+.68*S(t*1.1-.36))),A=814,B=395
-   function layer(i){scene(i,0,0,A,B);type(words[i]||['Day','Night'][i],0,0,91,pale,A*.8)}
+   // Upgrade (Dec 2026): both scenes are drawn once into cached layer snapshots and copied each frame,
+   // instead of redrawing two full scenes per frame. Same look, far less work on phones.
+   const M=c.getTransform(),sd=hypot(M.a,M.b),X0=M.a*(-A/2)+M.c*(-B/2)+M.e,Y0=M.b*(-A/2)+M.d*(-B/2)+M.f,Wd=sd*A,Hd=hypot(M.c,M.d)*B
+   const key=[id,W,H,M.a,M.b,M.c,M.d,M.e,M.f,k,words.join('|'),img.map(q=>q?.naturalWidth||0).join(','),o.font,o.weight||0,o.tracking||0,m].join(':')
+   let snaps=canvas._snaps
+   if(!snaps||snaps.key!==key){
+    snaps=[0,1].map(i=>{c.save();box(-A/2,-B/2,A,B,22);c.clip();scene(i,0,0,A,B);type(words[i]||['Day','Night'][i],0,0,91,pale,A*.8);c.restore()
+     const s2=create();s2.width=max(1,Math.ceil(Wd));s2.height=max(1,Math.ceil(Hd));s2.getContext('2d').drawImage(canvas,X0,Y0,Wd,Hd,0,0,Wd,Hd)
+     c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);c.restore();return s2})
+    snaps.key=key;canvas._snaps=snaps
+   }
+   function layer(i,z=1){c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(snaps[i],X0+Wd*(1-z)/2,Y0+Hd*(1-z)/2,Wd*z,Hd*z);c.restore()}
    box(-A/2,-B/2,A,B,22,null,'#ffffff33');c.clip();layer(0)
+   // Upgrade (Dec 2026): the outgoing scene dims and the incoming one settles in, for depth on every wipe.
+   if(a>0){c.fillStyle='rgba(0,0,0,'+(.38*a).toFixed(3)+')';c.fillRect(-A/2,-B/2,A,B)}
    c.save();c.beginPath()
    if(id===8){let X=mx*.42,Y=my*.32;c.arc(X,Y,(570+f*177)*a,0,T)}
    if(id===9){for(let j=0;j<9;j++){let q=clamp(a*(1+f)-f*j/8);c.rect(-A/2+j*A/9,-B/2,A/9*q+.01,B)}}
@@ -1721,9 +1734,144 @@ function Studio(canvas,config,signal={}){
      c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath()
     }
    }
-   c.clip();layer(1);c.restore()
+   c.clip();layer(1,1+.07*(1-a));c.restore()
+   if(a>.002&&a<.998){
+    if(id===10){let size=10+floor(f*38);c.beginPath();for(let j=0;j<A/size;j++)for(let r=0;r<B/size;r++){const q=rnd(1+j*817+r);if(q<a&&q>a-.045)c.rect(-A/2+j*size-1,-B/2+r*size-1,size+2.6,size+2.6)}c.fillStyle=k+'d0';c.fill()}
+    if(id===48){const pts=[];for(let j=0;j<=144;j++){let x=A*(a-.5)+a*(1-a)*f*(114*S(j*.21)+88*(rnd(j)-.5)+31*C(j*.63));pts.push([x,B*(j/144-.5)])}c.save();c.translate(-7,0);path(pts,'rgba(0,0,0,.35)',14);c.restore();path(pts,'#f4efe6',5);path(pts.map(([x,y],j)=>[x+2.5*(rnd(j+9)-.5),y]),'#d9d2c3',1.5)}
+    if(id===49){let n=2+floor(f*8);for(let j=0;j<n;j++){const an=T*j/n-PI/2+a*T/n;path([[0,0],[520*C(an),520*S(an)]],k,3);path([[0,0],[520*C(an),520*S(an)]],'#ffffff66',1)}disc(0,0,16,pale);disc(0,0,7,k)}
+    if(id===50){c.beginPath();for(let i=-6;i<=6;i++)for(let j=-3;j<=3;j++){const x=i*76,y=j*76,r=78*ease(clamp(a*(1+f)-f*hypot(i,j)/7));if(r>1&&r<77){c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath()}}c.strokeStyle=k;c.lineWidth=2.5;c.stroke()}
+    if(id===9){for(let j=0;j<9;j++){let q=clamp(a*(1+f)-f*j/8);if(q>0&&q<1){const ex=-A/2+(j+q)*A/9;c.fillStyle=gradient(ex-14,0,ex,0,['#fff0','#ffffff55']);c.fillRect(ex-14,-B/2,14,B)}}}
+   }
    if(id===8&&a>.01){c.beginPath();c.arc(mx*.42,my*.32,(570+f*177)*a,0,T);c.strokeStyle=k;c.lineWidth=2+5*f;c.shadowBlur=28*f;c.shadowColor=pale;c.stroke()}
    if(id===9){for(let j=0;j<9;j++){let q=clamp(a*(1+f)-f*j/8);c.fillStyle=gradient(-A/2+j*A/9,0,-A/2+(j+q)*A/9,0,['#0000','#0009']);c.fillRect(-A/2+j*A/9,-B/2,A/9*q*(1-q),B)}}
+  }else if(id>=181&&id<=192){
+   // Transitions 2 (181–192). Both scenes are drawn once into layer-sized snapshots, then recomposed each frame,
+   // so 3D turns, blinds and tile falls cost image copies rather than redrawing the scenes.
+   let a=manual?flip:o.motion===3?(o.reverse?1-p:p):ease(clamp(.5+.68*S(t*1.1-.36))),A=814,B=395
+   const M=c.getTransform(),sd=hypot(M.a,M.b),X0=M.a*(-A/2)+M.c*(-B/2)+M.e,Y0=M.b*(-A/2)+M.d*(-B/2)+M.f,Wd=sd*A,Hd=hypot(M.c,M.d)*B,cx=X0+Wd/2,cy=Y0+Hd/2
+   const key=[id,W,H,M.a,M.b,M.c,M.d,M.e,M.f,k,words.join('|'),img.map(q=>q?.naturalWidth||0).join(','),o.font,o.weight||0,o.tracking||0,m].join(':')
+   let snaps=canvas._snaps
+   if(!snaps||snaps.key!==key){
+    snaps=[0,1].map(i=>{c.save();box(-A/2,-B/2,A,B,22);c.clip();scene(i,0,0,A,B);type(words[i]||['Day','Night'][i],0,0,91,pale,A*.8);c.restore()
+     const s2=create();s2.width=max(1,Math.ceil(Wd));s2.height=max(1,Math.ceil(Hd));s2.getContext('2d').drawImage(canvas,X0,Y0,Wd,Hd,0,0,Wd,Hd)
+     c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);c.restore();return s2})
+    snaps.key=key;canvas._snaps=snaps
+   }
+   const px=M.a*mx+M.c*my+M.e,py=M.b*mx+M.d*my+M.f,ox=active?px:cx+Wd*.18,oy=active?py:cy
+   const part=(i,sx,sy,sw,sh,dx,dy,dw,dh)=>{if(sw>0&&sh>0&&dw>0&&dh>0)c.drawImage(snaps[i],sx,sy,sw,sh,dx,dy,dw,dh)}
+   const whole=(i,s=1,dx=0,dy=0,al=1)=>{if(al<=0)return;c.globalAlpha=al;part(i,0,0,Wd,Hd,cx-Wd*s/2+dx,cy-Hd*s/2+dy,Wd*s,Hd*s);c.globalAlpha=1}
+   const shade=(x,y,ww,hh,al)=>{if(al>0){c.fillStyle='rgba(0,0,0,'+min(.9,al).toFixed(3)+')';c.fillRect(x,y,ww,hh)}}
+   const frame=()=>{c.beginPath();c.roundRect(X0,Y0,Wd,Hd,22*sd)}
+   const back=x=>1+2.70158*(x-1)**3+1.70158*(x-1)**2,bounce=x=>{const n=7.5625,d=2.75;return x<1/d?n*x*x:x<2/d?n*(x-=1.5/d)*x+.75:x<2.5/d?n*(x-=2.25/d)*x+.9375:n*(x-=2.625/d)*x+.984375}
+   c.save();c.setTransform(1,0,0,1,0,0)
+   if(id===181){
+    // Cube turn: two faces of a cube in perspective, with the cube pulling back mid-turn.
+    const th=a*PI/2,D=2.6*Wd,zb=Wd*(.25+.25*f)*S(PI*a),N=28,proj=(x,z)=>{const s=D/(D+z+Wd/2+zb);return [cx+x*s,s]}
+    const face=(i,fn,dark)=>{for(let q=0;q<N;q++){const u0=q/N,u1=(q+1)/N,[x0,s0]=fn(u0),[x1,s1]=fn(u1);if(x1<=x0)continue;const s=(s0+s1)/2;part(i,u0*Wd,0,Wd/N+.5,Hd,x0,cy-Hd*s/2,x1-x0+.6,Hd*s);shade(x0,cy-Hd*s/2,x1-x0+.6,Hd*s,dark)}}
+    face(0,u=>{const x=-Wd/2+u*Wd,z=-Wd/2;return proj(x*C(th)+z*S(th),-x*S(th)+z*C(th))},.6*(1-C(th)))
+    face(1,u=>{const x=Wd/2,z=-Wd/2+u*Wd;return proj(x*C(th)+z*S(th),-x*S(th)+z*C(th))},.6*(1-S(th)))
+   }
+   if(id===182){
+    // Page turn: the first scene lifts from the spine like a page, bends, shows its paper back and lands, casting a shadow.
+    const ph=a*PI*.66,D=2.4*Wd,N=30,bend=(.08+.12*f)*Wd*S(ph),pa=1-ease(clamp((a-.62)/.38))
+    whole(1)
+    const pts=[];for(let q=0;q<=N;q++){const u=q/N,r=u*Wd,x=-Wd/2+r*C(ph),z=-r*S(ph)-bend*S(PI*u),s=D/(D+z);pts.push([cx+x*s,s])}
+    const reach=pts[N][0];if(ph>.02){const g2=c.createLinearGradient(X0,0,max(X0+1,reach),0);g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(1,'rgba(0,0,0,'+(.45*S(ph)*pa).toFixed(3)+')');c.fillStyle=g2;c.save();frame();c.clip();c.fillRect(X0,Y0,max(1,reach-X0),Hd);c.restore()}
+    c.save();frame();c.clip();c.globalAlpha=pa
+    for(let q=0;q<N;q++){const [x0,s0]=pts[q],[x1,s1]=pts[q+1],s=(s0+s1)/2,lo=min(x0,x1),wd=abs(x1-x0)+.6,top=cy-Hd*s/2
+     if(ph<PI/2)part(0,q/N*Wd,0,Wd/N+1,Hd,lo,top,wd+.6,Hd*s)
+     else{c.fillStyle='#ece8f2';c.fillRect(lo,top,wd,Hd*s)}
+    }
+    // One gradient over the whole page (not per strip) so the shading has no seams.
+    c.beginPath();pts.forEach(([x,s],q)=>q?c.lineTo(x,cy-Hd*s/2):c.moveTo(x,cy-Hd*s/2));for(let q=N;q>=0;q--)c.lineTo(pts[q][0],cy+Hd*pts[q][1]/2);c.closePath()
+    const g3=c.createLinearGradient(pts[0][0],0,pts[N][0]+.01,0),sh=.5*S(ph)*(1-abs(C(ph)));g3.addColorStop(0,'rgba(0,0,0,'+(sh*.6).toFixed(3)+')');g3.addColorStop(1,'rgba(0,0,0,'+(sh+.15*S(ph)).toFixed(3)+')');c.fillStyle=g3;c.fill()
+    c.restore()
+   }
+   if(id===183){
+    // Spring push: the new scene shoves the old one out, overshoots and settles; speed shows as streaks.
+    const b=back(clamp(a)),v=abs(S(PI*a)),dir=1
+    c.save();frame();c.clip()
+    whole(0,1-.08*a,-b*Wd*.55*dir);shade(X0,Y0,Wd,Hd,.45*a)
+    for(let q=3;q>=1;q--)whole(1,1,(1-b)*Wd*dir+q*28*sd*v,0,.12*v)
+    whole(1,1,(1-b)*Wd*dir)
+    c.restore()
+   }
+   if(id===184){
+    // Zoom blur: the old scene rushes toward you with radial streaks while the new one settles in from behind.
+    const sa=1+2.2*a*a,sb=.72+.28*ease(a)
+    c.save();frame();c.clip()
+    whole(1,sb,0,0,1);if(a<.999){for(let q=4;q>=0;q--)whole(0,sa*(1+q*.05*a),0,0,(1-a)*(q?.18:1))}
+    c.restore()
+   }
+   if(id===185){
+    // Venetian blinds: slats rotate in a wave, showing the old scene on one face and the new one on the other.
+    const N=floor(8+10*f),hs=Hd/N
+    c.save();frame();c.clip();c.fillStyle='#0b0b12';c.fillRect(X0,Y0,Wd,Hd)
+    for(let j=0;j<N;j++){const ph=clamp(a*1.7-j/N*.7)*PI,ch=abs(C(ph)),mid=Y0+(j+.5)*hs,i=ph<PI/2?0:1
+     part(i,0,j*hs,Wd,hs,X0,mid-hs*ch/2,Wd,max(.5,hs*ch));shade(X0,mid-hs*ch/2,Wd,hs*ch,.55*(1-ch));c.fillStyle='rgba(255,255,255,'+(.25*(1-ch)).toFixed(3)+')';c.fillRect(X0,mid-hs*ch/2,Wd,1.2)}
+    c.restore()
+   }
+   if(id===186){
+    // Liquid morph: a wobbling blob with satellite drops grows from the pointer and floods the new scene in.
+    const R=a*hypot(Wd,Hd)*.75,blob=()=>{c.beginPath();for(let q=0;q<=96;q++){const an=q/96*T,r=R*(1+.07*S(5*an+t*3)+.05*S(9*an-t*4.2)+.03*S(13*an+t*6));q?c.lineTo(ox+r*C(an),oy+r*S(an)):c.moveTo(ox+r*C(an),oy+r*S(an))}
+     for(let d=0;d<6;d++){const an=d*1.1+t*.4,rr=R*(1.08+.1*S(t*2+d)),sz=R*.09*(1+.5*S(t*3+d*2));c.moveTo(ox+rr*C(an)+sz,oy+rr*S(an));c.arc(ox+rr*C(an),oy+rr*S(an),max(0,sz),0,T)}}
+    c.save();frame();c.clip();whole(0);shade(X0,Y0,Wd,Hd,.3*a)
+    if(R>1){c.save();blob();c.clip();whole(1,1+.08*(1-a));c.restore();blob();c.strokeStyle=k;c.lineWidth=3*sd;c.stroke();c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.2*sd;c.stroke()}
+    c.restore()
+   }
+   if(id===187){
+    // Tile fall: the old scene breaks into tiles that drop with gravity and spin, rippling out from the pointer.
+    const cols=12,rows=6,tw=Wd/cols,th2=Hd/rows
+    c.save();frame();c.clip();whole(1,1+.06*(1-a));shade(X0,Y0,Wd,Hd,.4*(1-a))
+    for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const tx2=X0+(q+.5)*tw,ty2=Y0+(r+.5)*th2,d=hypot(tx2-ox,ty2-oy)/hypot(Wd,Hd),u=clamp((a*1.6-d*.6-rnd(q*7+r)*.15)/.55);if(u>=1)continue
+     const y=ty2+u*u*Hd*1.3,x=tx2+(rnd(q+r*13)-.5)*u*Wd*.15,rot=(rnd(q*3+r)-.5)*3*u,s=1-.25*u
+     c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);part(0,q*tw,r*th2,tw,th2,-tw/2,-th2/2,tw+.5,th2+.5);if(u>0)shade(-tw/2,-th2/2,tw,th2,.35*u);c.restore()}
+    c.restore()
+   }
+   if(id===188){
+    // Ink spread: drops of the new scene land and bleed outward with soft, uneven edges until they join up.
+    const seeds=Array.from({length:9},(_,q)=>[X0+Wd*(.1+.8*rnd(q+3)),Y0+Hd*(.1+.8*rnd(q+11)),rnd(q+19)*.5])
+    const path2=()=>{c.beginPath();seeds.forEach(([sx,sy,dl],q)=>{const R=max(0,a*1.45-dl)*Wd*.5;if(R<1)return;for(let j=0;j<=48;j++){const an=j/48*T,r=R*(1+.12*S(6*an+q)+.06*S(13*an+t*2+q));j?c.lineTo(sx+r*C(an),sy+r*S(an)):c.moveTo(sx+r*C(an),sy+r*S(an))}c.closePath()})}
+    // Edges first, then the new scene on top: only the outer rim of the merged drops stays visible.
+    c.save();frame();c.clip();whole(0);const edge=clamp((1-a)*2.2);if(edge>0){path2();c.globalAlpha=edge;c.strokeStyle='rgba(10,8,20,.4)';c.lineWidth=12*sd;c.stroke();c.strokeStyle=k;c.lineWidth=5*sd;c.stroke();c.globalAlpha=1}c.save();path2();c.clip();whole(1);c.restore();c.restore()
+   }
+   if(id===189){
+    // Split doors: a light seam flashes, then the old scene splits on a diagonal and the halves slide apart with depth.
+    const an=-.42,nx=-S(an),ny=C(an),dx=C(an),dy=S(an),gap=ease(clamp(a*1.15))*hypot(Wd,Hd)*.55,L=hypot(Wd,Hd)
+    c.save();frame();c.clip();whole(1,1.1-.1*a);shade(X0,Y0,Wd,Hd,.35*(1-a))
+    for(const sd2 of [-1,1]){c.save();c.translate(nx*gap*sd2,ny*gap*sd2);c.beginPath();c.moveTo(cx-dx*L,cy-dy*L);c.lineTo(cx+dx*L,cy+dy*L);c.lineTo(cx+dx*L+nx*L*sd2,cy+dy*L+ny*L*sd2);c.lineTo(cx-dx*L+nx*L*sd2,cy-dy*L+ny*L*sd2);c.closePath();c.save();c.clip();whole(0);shade(X0-Wd,Y0-Hd,Wd*3,Hd*3,.2*a);c.restore()
+     c.beginPath();c.moveTo(cx-dx*L,cy-dy*L);c.lineTo(cx+dx*L,cy+dy*L);c.strokeStyle='rgba(255,255,255,'+(.6*clamp(1-a*3)+.15).toFixed(3)+')';c.lineWidth=2*sd;c.stroke();c.restore()}
+    if(a>0&&a<.3){c.globalAlpha=1-a/.3;c.beginPath();c.moveTo(cx-dx*L,cy-dy*L);c.lineTo(cx+dx*L,cy+dy*L);c.strokeStyle=k;c.lineWidth=10*sd;c.stroke();c.globalAlpha=1}
+    c.restore()
+   }
+   if(id===190){
+    // Glitch cut: the swap happens in torn horizontal slices that jump, with colour bars and a frame jolt mid-way.
+    const g=S(PI*a)**2*(.6+.8*f),tick=floor(t*18),N=18,hs=Hd/N,jx=(rnd(tick)-.5)*30*sd*g
+    c.save();frame();c.clip()
+    for(let j=0;j<N;j++){const r=rnd(j*7+tick*3),i=r<a?1:0,dx=(rnd(j+tick*5)>.55?(rnd(j*3+tick)-.5)*Wd*.25*g:0)+jx;part(i,0,j*hs,Wd,hs+.5,X0+dx,Y0+j*hs,Wd,hs+.5)}
+    if(g>.05)for(let q=0;q<7;q++){const by=Y0+rnd(q*5+tick)*Hd,bh=(3+14*rnd(q+tick*2))*sd;c.fillStyle=q%3===0?k:q%3===1?'rgba(41,240,255,.8)':'rgba(255,46,136,.8)';c.globalAlpha=g;c.fillRect(X0+rnd(q*9+tick)*Wd*.6,by,Wd*(.1+.4*rnd(q+tick)),bh);c.globalAlpha=1}
+    c.restore()
+   }
+   if(id===191){
+    // Strip cascade: the old scene's strips drop away while the new strips fall in from above and bounce to rest.
+    const N=floor(10+8*f),sw=Wd/N
+    c.save();frame();c.clip();c.fillStyle='#0b0b12';c.fillRect(X0,Y0,Wd,Hd)
+    for(let j=0;j<N;j++){const q=clamp(a*1.8-j/N*.8),out=q*q,inn=bounce(q)
+     if(out<1){part(0,j*sw,0,sw+.5,Hd,X0+j*sw,Y0+out*Hd*1.1,sw+.5,Hd);shade(X0+j*sw,Y0+out*Hd*1.1,sw+.5,Hd,.4*q)}
+     if(q>0)part(1,j*sw,0,sw+.5,Hd,X0+j*sw,Y0-(1-inn)*Hd,sw+.5,Hd)}
+    c.restore()
+   }
+   if(id===192){
+    // Light leak: the old scene burns out through warm film light, then the new one develops from the glow.
+    const burn=S(PI*a),lx=cx+Wd*(.35-.7*a),ly=cy-Hd*.1
+    c.save();frame();c.clip();whole(0,1+.04*a,0,0,1);whole(1,1.04-.04*a,0,0,ease(clamp((a-.25)/.6)))
+    c.globalCompositeOperation='lighter'
+    for(const [col,ox2,oy2,rr] of [[k,0,0,.75],['#ff8a3d',-.25,.15,.55],['#ffd36e',.2,-.2,.45]]){const R=Wd*rr*(.4+.8*burn),x=lx+Wd*ox2,y=ly+Hd*oy2,g2=c.createRadialGradient(x,y,0,x,y,R);g2.addColorStop(0,col);g2.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=.85*burn;c.fillStyle=g2;c.fillRect(x-R,y-R,2*R,2*R)}
+    c.globalCompositeOperation='source-over';c.globalAlpha=.55*burn**3;c.fillStyle='#fff8ec';c.fillRect(X0,Y0,Wd,Hd);c.globalAlpha=1
+    c.restore()
+   }
+   c.restore()
+   box(-A/2,-B/2,A,B,22,null,'#ffffff33')
   }else if(id===11){
    let X=mx*.54*f,Y=my*.61*f
    for(let i=5;i>0;i--){let r=i*19+6*S(t*2-i*.35);box(X/(1+i*.28)-180-r,Y/(1+i*.28)-62-r,360+r*2,124+r*2,70+r,null,k+(46-i*7).toString(16).padStart(2,'0'))}
@@ -2025,7 +2173,7 @@ function Studio(canvas,config,signal={}){
  }
  function activate(i){
   if(!o.interactive)return
-  if((o.id>=8&&o.id<=10)||(o.id>=48&&o.id<=50)){if(!manual)flip=clamp(.5+.68*S(time*1.1-.36));manual=true;light=flip>.5?0:1;if(o.paused)flip=light;dirty=true}
+  if((o.id>=8&&o.id<=10)||(o.id>=48&&o.id<=50)||(o.id>=181&&o.id<=192)){if(!manual)flip=clamp(.5+.68*S(time*1.1-.36));manual=true;light=flip>.5?0:1;if(o.paused)flip=light;dirty=true}
   if(i!=null&&o.id>=76&&o.id<=81){if(!manual)light=o.id===78?(fract(time/3.4)>=.5?1:0):o.id>=79?0:fract(time*.22)>.6?1:0;manual=true;light=1-light;switchAt=time;dirty=true}
   if(i!=null&&(o.id===118||o.id===124||o.id===65)){chosen=i;dirty=true}
   if(i==null)return
