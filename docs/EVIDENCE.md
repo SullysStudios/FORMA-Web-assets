@@ -52,3 +52,120 @@ For each metric take the median per template, then the 90th percentile across th
 Essentials are separate DOM snippets with no template IDs. Run `node scripts/evidence-essentials.cjs reports/essentials-cost.json` using the same Playwright environment as the Chromium runner. Each of the 98 snippets loads in isolation three times per profile. Only initial display and automatic animation are measured. An idle control may do very little until activated. These numbers cannot establish interaction latency. Essentials never enter the template pass counts.
 
 To propose new limits for review, run `node scripts/evidence-summary.cjs dist/evidence/data --essentials reports/essentials-cost.json --calibrate reports/candidate.json`. The optional Essentials file must match both current source files. The template results must cover every live ID in each supplied browser with successful frame measurements. Calibration rejects mixed browser versions, OS values and WebGL types. The command creates a new candidate file and prints the summary using the existing limits. Review measured changes before updating `scripts/evidence-budgets.json` and this table in a PR. No nightly job changes limits.
+
+## 14 December 2026 run
+
+Chromium 138.0.7204.0 on Linux, WebGL unavailable. Of 205 registry positions, 202 were live and IDs 21, 22 and 73 were retired. The sweep used the exports after #30 and the linked landing pages in the report stack. Its engine hash is `19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86`. Active time was approximately 20 minutes 57 seconds across two sessions. The workspace paused after ID 41. The second session reused the 40 records with matching fingerprints and measured the remaining 162.
+
+| Check | Chromium | Firefox | WebKit |
+| --- | ---: | ---: | ---: |
+| Two-load pixel repeatability | 202/202 | 3/3 | 3/3 |
+| Both reduced-motion modes | 14/202 | 0/3 | 0/3 |
+| Keyboard playback | 202/202 | 3/3 | 3/3 |
+| Spec | 202/202 | 3/3 | 3/3 |
+| Both timing profiles recorded | 202/202 | 3/3 | 3/3 |
+| No runtime errors | 202/202 | 3/3 | 3/3 |
+| Automated axe rules | 202/202 | 3/3 | 3/3 |
+| Export sizes recorded | 202/202 | 3/3 | 3/3 |
+| Import round trip | 202/202 | 3/3 | 3/3 |
+
+Firefox and WebKit columns are only the [CI probes](https://github.com/SullysStudios/FORMA-Web-assets/actions/runs/49350532434) on IDs 0, 5 and 20. The local download proxy returned HTTP 403 for both engines. CI job annotations confirmed counts. The artifact host also returned 403 here, so no per-template Firefox or WebKit records have been transcribed or inferred. These probes do not establish performance budgets.
+
+### Finding for Claude
+
+All 202 Chromium exports stayed still under the system preference. With the page setting alone, only IDs 17, 18, 19, 58, 59, 60, 65, 99, 119, 122, 126, 129, 141 and 180 stayed still. **Every other live ID failed**, including Liquid Knot (0), Liquid Type (5) and Aurora Drift (20). A naturally static frame can pass this observation. It does not establish support for the setting. In `dist/tools.js`, `mountTemplate` listens to the media query and has no equivalent for the document's `data-motion` setting. Please review this in the renderer/export lane. The sample stays red on these failures.
+
+The nine deliberate-break controls run against disposable copies. They introduce random pixels, forced movement, a hidden playback control, invalid defaults, a timing error, a logged error, missing page language, an empty embed and a changed preset. The harness checks the resulting failures and validates the result files. It never modifies tracked templates.
+
+### Chromium review limits
+
+| Class | Population | Card p95 | Card late | Desktop p95 | Desktop late |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2D canvas | 170 | 51 ms | 25% | 20 ms | 0% |
+| Shader, software fallback | 4 | 140 ms | 25% | 34 ms | 25% |
+| 3D, software fallback | 28 | 89 ms | 25% | 34 ms | 16.67% |
+| Essentials | 98 | 20 ms | 0% | 20 ms | 0% |
+
+A zero threshold means the 90th percentile of template medians had no late intervals. A breach still needs late intervals in every run. The small shader population is a particularly weak predictor of other environments. The separate isolated Essentials sweep found no repeat breaches. The following 58 templates exceeded at least one limit in all three runs for the same metric and profile.
+
+| ID | Template | Repeated breach |
+| ---: | --- | --- |
+| 0 | Liquid Knot | card late ratio |
+| 1 | Helix Stack | card late ratio |
+| 2 | Tidal Field | card p95, card late ratio |
+| 3 | Ribbon Bloom | card late ratio |
+| 4 | Orbital Core | card late ratio |
+| 5 | Liquid Type | card p95, card late ratio, desktop p95, desktop late ratio |
+| 7 | Cascade | card late ratio |
+| 12 | Elastic Mesh | card late ratio |
+| 15 | Tilt Showcase | card late ratio |
+| 16 | Split Compare | card late ratio |
+| 19 | Story Stack | card late ratio, desktop p95, desktop late ratio |
+| 20 | Aurora Drift | card late ratio |
+| 24 | Depth Deck | card late ratio |
+| 25 | Globe Links | card late ratio |
+| 26 | Ridge Flight | card late ratio |
+| 27 | Star Tunnel | card late ratio |
+| 31 | Solar Flare | card late ratio |
+| 33 | Bellows | card late ratio |
+| 35 | Ripple Disc | card late ratio |
+| 36 | Gyroscope | card late ratio |
+| 37 | Spindle | card late ratio |
+| 39 | Spiral Galaxy | card p95, card late ratio |
+| 40 | Ion Shell | card late ratio |
+| 41 | Gravity Well | card late ratio |
+| 42 | Firefly Drift | card late ratio |
+| 43 | Lorenz Wings | card late ratio |
+| 44 | Wave Loom | card late ratio |
+| 46 | Echo Press | card late ratio |
+| 51 | Torus Tide | card late ratio |
+| 55 | Gallery Fan | card late ratio |
+| 56 | Floating Label | card late ratio |
+| 61 | Silk Noise | card late ratio |
+| 62 | Plasma Rings | card late ratio |
+| 63 | Light Caustics | card late ratio |
+| 67 | Solar Horizon | card late ratio |
+| 68 | Mist Forest | card late ratio |
+| 69 | Neon Avenue | card late ratio, desktop p95, desktop late ratio |
+| 70 | Mesh Gradient | card p95, card late ratio, desktop p95, desktop late ratio |
+| 71 | Rolling Fog | card late ratio |
+| 72 | Slow Terrain | card late ratio, desktop p95, desktop late ratio |
+| 74 | Light Folds | card p95, card late ratio, desktop p95, desktop late ratio |
+| 89 | Laptop Lift | card late ratio |
+| 90 | Twin Screens | card late ratio |
+| 91 | Tablet Float | card late ratio |
+| 92 | Desktop Stage | card late ratio |
+| 93 | Pocket Stack | card late ratio |
+| 95 | Logo Extrude | card p95, card late ratio, desktop p95, desktop late ratio |
+| 106 | Wave Edge | card p95, card late ratio, desktop p95, desktop late ratio |
+| 107 | Paper Tear | card p95, card late ratio, desktop p95, desktop late ratio |
+| 108 | Liquid Divide | card late ratio |
+| 109 | Folded Peak | card late ratio |
+| 110 | Pulse Edge | card late ratio |
+| 130 | Product Pedestal | card late ratio |
+| 132 | Airflow Sneaker | card late ratio |
+| 133 | Glass Phone | card late ratio |
+| 149 | Ink Flow | card late ratio |
+| 152 | Magnetic Field | card late ratio |
+| 158 | Spinning Top | card late ratio |
+
+### Comparison with the earlier speed pass
+
+All five previously slow 2D templates ranked in the slowest nine cards by late ratio, breaking ties with p95. Logo Extrude ranked first (216.7 ms), Liquid Type second (149.9 ms), Mesh Gradient third (133.3 ms), Paper Tear sixth (99.9 ms) and Wave Edge ninth (83.3 ms). Each had a median late ratio of 100%.
+
+The fixed-clock pass flagged more slow cards than the earlier 120-frame pass. In both engines, adaptFrame exits early for manual clock and forced renders. A 12-interval sample is also shorter than the first 30-frame adaptation window. To investigate, run `node scripts/evidence-live.cjs` in the same Chromium environment. This diagnostic counts intervals above 20 ms between actual draw callbacks in a live preview, recording backing width changes. It does not affect the budget. The earlier pass did not specify its exact dropped-frame estimator, so these counts are not interchangeable.
+
+| ID | Live preview | Late / 120 | First 30 | Last 30 | Canvas widths in pixels |
+| ---: | --- | ---: | ---: | ---: | --- |
+| 5 | Liquid Type | 116 | 29 | 29 | 780 → 624 → 499 → 399 |
+| 70 | Mesh Gradient | 118 | 30 | 28 | 780 → 624 → 499 → 399 |
+| 106 | Wave Edge | 117 | 29 | 30 | 780 → 624 → 780 |
+| 107 | Paper Tear | 118 | 30 | 29 | 780 → 624 → 499 → 624 |
+| 95 | Logo Extrude | 115 | 29 | 29 | 780 → 624 → 499 → 624 |
+| 12 | Elastic Mesh | 44 | 30 | 7 | 780 → 624 |
+| 28 | Light Room | 3 | 2 | 1 | 780 |
+| 74 | Light Folds | 96 | 30 | 21 | 780 → 624 |
+| 89 | Laptop Lift | 31 | 24 | 0 | 780 → 624 |
+| 92 | Desktop Stage | 48 | 28 | 5 | 780 → 624 |
+
+Elastic Mesh improved after scaling, but still had 44 late intervals here versus zero drops in the earlier report. Desktop Stage improved from 28 late intervals in the first 30 to five in the last 30. The five known slow templates still had 115–118 late intervals each. Hardware, scheduling, sample duration and the timing method all limit comparisons.

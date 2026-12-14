@@ -1,28 +1,75 @@
 {
   "chromium": {
+    "version": "138.0.7204.0",
+    "os": "linux 6.18.64 x64",
+    "webgl": "unavailable",
+    "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+    "timestamp": "2026-12-14T13:38:17.881Z",
     "card": {
+      "2d": {
+        "count": 170,
+        "frames": 12,
+        "throttle": 4,
+        "p95": 51,
+        "droppedRatio": 0.25
+      },
+      "shader": {
+        "count": 4,
+        "frames": 12,
+        "throttle": 4,
+        "p95": 140,
+        "droppedRatio": 0.25
+      },
+      "3d": {
+        "count": 28,
+        "frames": 12,
+        "throttle": 4,
+        "p95": 89,
+        "droppedRatio": 0.25
+      },
       "essentials": {
         "count": 98,
         "frames": 12,
         "throttle": 4,
-        "p95": 34,
-        "droppedRatio": 0.16666666666666666
+        "p95": 20,
+        "droppedRatio": 0
       }
     },
     "desktop": {
+      "2d": {
+        "count": 170,
+        "frames": 12,
+        "throttle": 1,
+        "p95": 20,
+        "droppedRatio": 0
+      },
+      "shader": {
+        "count": 4,
+        "frames": 12,
+        "throttle": 1,
+        "p95": 34,
+        "droppedRatio": 0.25
+      },
+      "3d": {
+        "count": 28,
+        "frames": 12,
+        "throttle": 1,
+        "p95": 34,
+        "droppedRatio": 0.16666666666666666
+      },
       "essentials": {
         "count": 98,
         "frames": 12,
         "throttle": 1,
-        "p95": 34,
-        "droppedRatio": 0.19166666666666643
+        "p95": 20,
+        "droppedRatio": 0
       }
     },
     "essentials": {
       "hash": "17d3e1cced2a39f172939826675ae94f9a36b2ffa1f5600861f49281e0f985ff",
       "version": "138.0.7204.0",
       "os": "linux",
-      "timestamp": "2026-12-14T13:22:24.380Z"
+      "timestamp": "2026-12-14T17:53:43.106Z"
     }
   }
 }
