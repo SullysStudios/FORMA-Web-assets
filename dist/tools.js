@@ -63,11 +63,15 @@ function mountTemplate(canvas,options){
  const adjust=getComputedStyle(host).position==='static'
  if(adjust)host.style.position='relative'
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
+ // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
+ // or false to supply your own and call canvas.forma.set({paused}). Style it with --forma-pause-* custom properties.
+ const slot=options.controls===false?null:typeof options.controls==='string'?document.querySelector(options.controls):options.controls instanceof Element?options.controls:host
  const control=document.createElement('button')
  control.type='button'
  control.dataset.formaPlayback=''
- control.style.cssText='position:absolute;z-index:12;bottom:12px;right:12px;min-height:44px;padding:9px 15px;background:#191623;color:#fff;border:1px solid #bdb3d1;border-radius:22px;font:600 14px/1.3 system-ui;cursor:pointer'
- control.onfocus=()=>{control.style.outline='3px solid #ffdf86'}
+ control.className='forma-playback'
+ control.style.cssText=(slot===host?'position:absolute;z-index:var(--forma-pause-z,12);bottom:var(--forma-pause-bottom,12px);right:var(--forma-pause-right,12px);':'')+'min-height:44px;padding:9px 15px;background:var(--forma-pause-bg,#191623);color:var(--forma-pause-ink,#fff);border:1px solid var(--forma-pause-border,#bdb3d1);border-radius:var(--forma-pause-radius,22px);font:var(--forma-pause-font,600 14px/1.3 system-ui);cursor:pointer'
+ control.onfocus=()=>{control.style.outline='3px solid var(--forma-pause-focus,#ffdf86)'}
  control.onblur=()=>{control.style.outline=''}
  const label=()=>{control.textContent=o.paused?'Play animation':'Pause animation'}
  const set=effect.set,destroy=effect.destroy
@@ -78,7 +82,7 @@ function mountTemplate(canvas,options){
  const reduce=e=>{if(e.matches)effect.set({paused:true})}
  preference.addEventListener('change',reduce)
  control.onclick=()=>effect.set({paused:!o.paused})
- label();host.appendChild(control)
+ label();if(slot)slot.appendChild(control)
  effect.destroy=()=>{
   preference.removeEventListener('change',reduce)
   control.remove()
@@ -93,7 +97,7 @@ function output(c,format='embed',bg=true){
  let title=presets[c.id][0],back=bg?'radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317':'transparent',full=format==='html',story=c.motion===3
  if(format==='json')return JSON.stringify({forma:2,template:title,options:c},null,2)
  let bundle=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
- if(format==='module')return '// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\nexport const preset='+serial(c)+';\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
+ if(format==='module')return '// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\n// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).\n// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.\nexport const preset='+serial(c)+';\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
  let block='<div style="width:100%;position:relative;'+(story?'height:300vh;':'')+'"><div style="width:100%;height:'+(full||story?'100dvh':'clamp(320px,60vh,840px)')+';'+(story?'position:sticky;top:0;':'')+'background:'+back+'">'+
  '<canvas aria-label="'+escapeText(c.text||title)+'"></canvas>\n<script>\n(()=>{\n'+bundle+'\nmountTemplate(document.currentScript.previousElementSibling,'+serial(c)+');\n})();\n<\/script>\n</div></div>'
  if(!full)return block

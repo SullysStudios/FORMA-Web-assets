@@ -1,4 +1,6 @@
 // Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.
+// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).
+// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.
 export const preset={
   "density": 65,
   "radius": 55,
@@ -522,11 +524,15 @@ function mountTemplate(canvas,options){
  const adjust=getComputedStyle(host).position==='static'
  if(adjust)host.style.position='relative'
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
+ // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
+ // or false to supply your own and call canvas.forma.set({paused}). Style it with --forma-pause-* custom properties.
+ const slot=options.controls===false?null:typeof options.controls==='string'?document.querySelector(options.controls):options.controls instanceof Element?options.controls:host
  const control=document.createElement('button')
  control.type='button'
  control.dataset.formaPlayback=''
- control.style.cssText='position:absolute;z-index:12;bottom:12px;right:12px;min-height:44px;padding:9px 15px;background:#191623;color:#fff;border:1px solid #bdb3d1;border-radius:22px;font:600 14px/1.3 system-ui;cursor:pointer'
- control.onfocus=()=>{control.style.outline='3px solid #ffdf86'}
+ control.className='forma-playback'
+ control.style.cssText=(slot===host?'position:absolute;z-index:var(--forma-pause-z,12);bottom:var(--forma-pause-bottom,12px);right:var(--forma-pause-right,12px);':'')+'min-height:44px;padding:9px 15px;background:var(--forma-pause-bg,#191623);color:var(--forma-pause-ink,#fff);border:1px solid var(--forma-pause-border,#bdb3d1);border-radius:var(--forma-pause-radius,22px);font:var(--forma-pause-font,600 14px/1.3 system-ui);cursor:pointer'
+ control.onfocus=()=>{control.style.outline='3px solid var(--forma-pause-focus,#ffdf86)'}
  control.onblur=()=>{control.style.outline=''}
  const label=()=>{control.textContent=o.paused?'Play animation':'Pause animation'}
  const set=effect.set,destroy=effect.destroy
@@ -537,7 +543,7 @@ function mountTemplate(canvas,options){
  const reduce=e=>{if(e.matches)effect.set({paused:true})}
  preference.addEventListener('change',reduce)
  control.onclick=()=>effect.set({paused:!o.paused})
- label();host.appendChild(control)
+ label();if(slot)slot.appendChild(control)
  effect.destroy=()=>{
   preference.removeEventListener('change',reduce)
   control.remove()
