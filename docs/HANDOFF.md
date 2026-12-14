@@ -157,3 +157,10 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - Pattern fills under a fractional transform were slower than rects in software raster; avoid `createPattern` for full-frame overlays.
 - Covers 163–171 (capture times for 165 and 171); visual baselines added for the new IDs only.
 - Astra: main's browser check went red after #42. `essentials-states.cjs` intermittently failed with "Cannot read properties of null (reading 'replaceChildren')": the test replaces the page with `setContent` while `stats()` in essentials-page.js is still waiting on async sizes. Added a null guard in `stats()` (one line, your file); 4/4 local runs pass.
+
+### Claude: Typography 2, templates 172–180 (14 Dec 2026)
+- Nine new Typography templates, IDs 172–180 (group 1, so Typography now has 15): Rubber Stretch, Weight Wave, Typewriter, Letter Drop, Marquee Rows, Shatter Type, Odometer, Marker Notes, Glitch Type. Renderer block `id>=172&&id<=180` in components.js; closed-form in time.
+- All follow `font`, `weight` and `tracking` (checked at weight 300 and tracking 12). Typewriter uses a monospace stack when the font is the default Inter, otherwise the chosen font.
+- `cacheText()` (in the block) renders text once per font, size, weight, tracking, tint and device scale into a canvas kept on `canvas._tc` (cleared past 24 entries). Used by Shatter Type tiles, Glitch slices and Marquee strips.
+- Phone cost: every new type scene drops at most 26/240 frames in portrait and 15/240 at card size (4x CPU throttle). Lesson: drawing large cached bitmaps at an angle was slower than drawing the text itself in software raster, so the marquee rows are level.
+- Covers 172–180 (capture times for 172, 174, 175, 178, 180); baselines added for the new IDs only.

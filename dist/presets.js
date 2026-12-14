@@ -245,6 +245,23 @@ groups.push('Art styles','Physics')
  newGroups[i]=23;if(text)words[i]=text;tips.push(tip)
 })
 
+// Typography 2 (Mo, 14 Dec 2026): nine more type scenes, listed under Typography (group 1).
+;[
+ ['Rubber Stretch','#ff7a6b','Stretch','Stretch','Pull a letter up or down'],
+ ['Weight Wave','#9fb4ff','Wave','Variable','Move to steer the wave'],
+ ['Typewriter','#ffd166','Typing speed','Hello, world.|Typed live, one key at a time.','Watch it type'],
+ ['Letter Drop','#7fd8be','Bounce','GRAVITY','Move under the letters'],
+ ['Marquee Rows','#ff5fa2','Speed','MOVE|MAKE|SHIP','Move to scrub the rows'],
+ ['Shatter Type','#b28cff','Force','BREAK','Move to aim the hit'],
+ ['Odometer','#61e6da','Roll','48,210|happy customers','Watch the count land'],
+ ['Marker Notes','#ff9c59','Ink','Ship faster|with less effort','Watch the notes draw'],
+ ['Glitch Type','#29f0ff','Glitch','GLITCH','Watch for the bursts']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=1;words[i]=text;tips.push(tip)
+})
+
 // Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
 // Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
 const mergedGroups={9:0,21:0,22:18}
