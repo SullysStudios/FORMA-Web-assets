@@ -265,7 +265,8 @@
       "positions",
       "normals",
       "indices"
-     ]
+     ],
+     "description": "Optional uploaded triangle mesh for 3D templates, drawn in place of the template's own surface (see shape)."
     },
     "opacity": {
      "type": "number",
@@ -281,6 +282,16 @@
      "type": "number",
      "minimum": 300,
      "maximum": 900
+    },
+    "shape": {
+     "enum": [
+      "sphere",
+      "cube",
+      "torus",
+      "cylinder",
+      "cone"
+     ],
+     "description": "Optional shape source for 3D templates: a plain solid drawn in place of the template's own surface, keeping its material, finish, camera and motion. Ignored when `model` is present."
     }
    }
   },

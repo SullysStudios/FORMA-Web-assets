@@ -104,6 +104,7 @@ function choose(id,hold=keep){
  const next=defaults(id)
  if(hold)for(let k of [...Object.keys(labDefaults),'density','radius','tint','material','motion','speed','scale','interactive','physics','blend','damping','reverse','font','quality','track','frameCap'])next[k]=state[k]
  if(hold&&next.track.length&&(usesMesh(id))!==(usesMesh(state.id)))next.track=next.track.map(([t,x,y])=>usesMesh(id)?[t,y*.95,x*1.7]:[t,Math.tanh(y/1.7),Math.tanh(x)])
+ if(state.shape&&usesMesh(id))next.shape=state.shape
  next.paused=state.paused
  if(hold&&motionChoice){
   const baseline=motionValues(defaults(id))
@@ -294,10 +295,10 @@ function sync(){
  $('rigBox').hidden=$('camLock').hidden=!usesMesh(id)
  $('rig').value=state.rig
  $('travelBox').hidden=!state.rig&&motion!==3
- $('modelTools').hidden=!usesMesh(id)
+ $('modelTools').hidden=!usesMesh(id);$('shapeSource').value=state.shape||'';$('shapeSource').disabled=!!state.model
  $('removeModel').hidden=!state.model
  $('modelStatus').textContent=state.model?state.model.indices.length/3+' triangles · Stored in this preset':'Local GLB or embedded glTF · 16 MB'
- $('cloudTools').hidden=id<39||id>44
+ $('cloudTools').hidden=id<39||id>44||!!state.shape||!!state.model
  $('shape').value=id;$('behaviour').value=state.physics
  let donor=presets.findIndex((v,i)=>!retired.has(i)&&v[1]===tint&&v[2]===material&&(!solid(id)||setup(i).finish===state.finish));$('surface').value=donor<0?'custom':donor
  $('reverse').setAttribute('aria-checked',state.reverse)
@@ -313,8 +314,8 @@ function sync(){
  $('interactive').setAttribute('aria-checked',interactive);$('motion').selectedIndex=motion
  $('keep').setAttribute('aria-checked',keep)
  Array.from($('tiles').children).forEach((el,i)=>el.setAttribute('aria-pressed',+el.dataset.id===id))
- $('materialLabel').textContent=isCloud(id)?'Particle style':!usesMesh(id)?'Finish':'Material'
- Array.from($('material').children).forEach((el,i)=>{el.textContent=(isCloud(id)?['Bright','Soft','Fine']:!usesMesh(id)?['Luminous','Soft','Outline']:['Chrome','Satin','Wireframe'])[i];el.setAttribute('aria-pressed',i===material&&(!solid(id)||!state.finish))})
+ $('materialLabel').textContent=isCloud(id)&&!state.shape&&!state.model?'Particle style':!usesMesh(id)?'Finish':'Material'
+ Array.from($('material').children).forEach((el,i)=>{el.textContent=(isCloud(id)&&!state.shape&&!state.model?['Bright','Soft','Fine']:!usesMesh(id)?['Luminous','Soft','Outline']:['Chrome','Satin','Wireframe'])[i];el.setAttribute('aria-pressed',i===material&&(!solid(id)||!state.finish))})
  document.querySelector('label[for=detail]').textContent=presets[id][5]
  sliders.forEach(k=>{
   let el=$(k);el.value=state[k];el.style.setProperty('--fill',(el.value-el.min)/(el.max-el.min)*100+'%')
@@ -481,10 +482,13 @@ $('modelFile').onchange=async e=>{
  try{
   const model=await loadModel(file)
   if(state!==before)return
-  loadPreset({...defaults(0),model,tint:state.tint,finish:state.finish,material:state.material,paused:state.paused,physics:0,blend:0})
+  // Any 3D template can wear the model: it keeps its own material, finish and camera. A 2D template falls back to template 0.
+  const keepTemplate=usesMesh(state.id),{shape,...rest}=state
+  loadPreset(keepTemplate?{...rest,model}:{...defaults(0),model,tint:state.tint,finish:state.finish,material:state.material,paused:state.paused,physics:0,blend:0})
   notify('Model loaded locally. Export a preset to keep the geometry.')
  }catch(error){$('modelStatus').textContent='Cannot import. '+error.message.slice(0,120)}
 }
+$('shapeSource').onchange=e=>{const value=e.target.value;if(value)apply({shape:value});else{const {shape,...config}=state;loadPreset(config)}}
 $('removeModel').onclick=()=>{const {model,...config}=state;loadPreset(config)}
 
 for(const [id,[name]] of presets.entries()){

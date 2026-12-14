@@ -76,7 +76,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#helix-stack",
@@ -133,7 +134,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#tidal-field",
@@ -190,7 +192,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#ribbon-bloom",
@@ -247,7 +250,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#orbital-core",
@@ -1576,7 +1580,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#mobius-fold",
@@ -1633,7 +1638,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#nautilus",
@@ -1690,7 +1696,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#solar-flare",
@@ -1747,7 +1754,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#twin-strand",
@@ -1804,7 +1812,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#bellows",
@@ -1861,7 +1870,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#lattice-bloom",
@@ -1918,7 +1928,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#ripple-disc",
@@ -1975,7 +1986,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#gyroscope",
@@ -2032,7 +2044,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#spindle",
@@ -2089,7 +2102,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "pro",
       "preview": "library.html#silk-canopy",
@@ -2146,7 +2160,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#spiral-galaxy",
@@ -2199,7 +2214,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#ion-shell",
@@ -2252,7 +2268,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#gravity-well",
@@ -2305,7 +2322,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#firefly-drift",
@@ -2358,7 +2376,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#lorenz-wings",
@@ -2411,7 +2430,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#wave-loom",
@@ -2782,7 +2802,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "free",
       "preview": "library.html#torus-tide",
@@ -6973,7 +6994,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "pro",
       "preview": "library.html#product-pedestal",
@@ -7030,7 +7052,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "pro",
       "preview": "library.html#studio-bottle",
@@ -7087,7 +7110,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "pro",
       "preview": "library.html#airflow-sneaker",
@@ -7144,7 +7168,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "pro",
       "preview": "library.html#glass-phone",
@@ -7201,7 +7226,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "pro",
       "preview": "library.html#folded-continuum",
@@ -7258,7 +7284,8 @@
         "intensity",
         "colour",
         "personality",
-        "brand"
+        "brand",
+        "shape"
       ],
       "tier": "pro",
       "preview": "library.html#prism-crystal",

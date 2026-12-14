@@ -6,8 +6,8 @@
 //   colour       the tint changes the picture
 //   personality  applyPersonality() (tokens.js) changes the picture
 //   brand        applyBrand() changes the picture: its tint, or its font where the template sets text
-//   shape        the template draws a supplied triangle mesh AND validate() accepts one today. Only Liquid Knot
-//                does; S1-C4 opens it to the other 3D templates, then re-measure.
+//   shape        the template draws a supplied triangle mesh AND validate() accepts one (the 28 mesh
+//                templates; S1-C4 opened it beyond Liquid Knot). Plain solids use the same path.
 // Limits: pictures are compared with no pointer, click or scroll input, except that scroll-driven templates are
 // driven along their scroll path. Effects that need a pointer to show are not seen; effects that appear only in
 // bursts are caught by sampling ten moments across a loop.

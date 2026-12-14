@@ -54,6 +54,7 @@
 <div class="row head"><div id="editTabs"><button data-i="tune" id="customise" aria-pressed="true">Customise</button><button data-i="mix" id="mix" aria-pressed="false">Motion mixer</button><button id="sectionTab" aria-controls="sectionPanel" aria-pressed="false"></button><button id="styleTab" aria-controls="stylePanel" aria-pressed="false">Style</button></div><button id="reset" aria-label="Reset" data-i="reset"></button></div>
 <div class="options" id="basic">
 <div id="modelTools"><div class="row"><button class="action" id="modelPick">Import 3D model</button><button id="removeModel" hidden>Remove</button></div>
+<label class="row" for="shapeSource">Shape <select id="shapeSource"><option value="">Template surface</option><option value="sphere">Sphere</option><option value="cube">Cube</option><option value="torus">Torus</option><option value="cylinder">Cylinder</option><option value="cone">Cone</option></select></label>
 <input type="file" accept=".gltf,.glb" id="modelFile" hidden>
 <small role="status" id="modelStatus">Local GLB or embedded glTF · 16 MB</small></div>
 <button id="edit" data-i="edit" hidden>Edit content</button>
