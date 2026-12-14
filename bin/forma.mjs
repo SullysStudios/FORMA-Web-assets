@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Forma CLI. Uses the same engine as the MCP server, so results match the hosted and local MCP exactly.
-import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync,statSync} from 'node:fs'
 import {resolve,join} from 'node:path'
 import {createRequire} from 'node:module'
+import {deflateSync} from 'node:zlib'
 
 const root=new URL('../',import.meta.url)
 const read=f=>readFileSync(new URL(f,root),'utf8')
 const source='const catalogue='+read('mcp/snapshot/catalogue.json')+'\n'+read('dist/platforms.js')+'\n'+read('mcp/worker/core.js')+'\nexport {run,info,tools,catalogue}'
+const social=await import('data:text/javascript;base64,'+Buffer.from(read('dist/social.js')+'\nexport {socialCardSvg,socialMeta,faviconSvg,faviconPixels,faviconHtml,encodePng,encodeIco,parseTint}').toString('base64'))
 const {run,info,catalogue}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))
 
 const help=`Forma ${info.version}: website motion from the terminal
@@ -29,6 +31,11 @@ Usage: forma <command> [options]
       --recipe <r>             quiet-studio, clear-clinic, launch-night, weekend-club
   poster <template>            Pro: render a still in your brand colours (--brand kit.json, --set tint=#hex)
                                Needs Playwright with Chromium; the CLI does not install it
+  social <template>            1200x630 social card (SVG, offline) from the template's still; add --png to render a PNG
+                               (--title, --subtitle, --url https://site, --image file, --brand kit.json, --set tint=#hex)
+                               --png needs Playwright with Chromium (no WebGL); the CLI does not install it
+  favicon [template]           Animated SVG favicon (still when reduced motion is on), static SVG, .ico and touch icons
+                               in the template's colour (--set tint=#hex, --brand kit.json, --out dir)
   variations <template>        Reproducible setting mixes (--count n, --seed n)
   compose <template...>        Scene file for Composer and builder
       --name <text>  --driver Loop|Once|Scroll  --background #rrggbb
@@ -53,7 +60,7 @@ function parse(argv){
   const a=argv[i]
   if(!a.startsWith('--')){args._.push(a);continue}
   const key=a.slice(2)
-  if(['force','json','help','version','free','pro'].includes(key)){args[key]=true;continue}
+  if(['force','json','help','version','free','pro','png'].includes(key)){args[key]=true;continue}
   const value=argv[++i]
   if(value===undefined)throw Error('--'+key+' needs a value')
   if(key==='set')args.set.push(value);else args[key]=value
@@ -306,6 +313,72 @@ async function main(argv){
   }finally{await browser.close()}
   const tint=set.tint||catalogue.templates.find(t=>t.slug===template)?.defaults?.tint||''
   console.log('\nUse it: <canvas data-poster="'+template+'.jpg" data-poster-set="'+template+'-600.jpg 600w, '+template+'.jpg 1440w"'+(tint?' data-poster-tint="'+tint+'"':'')+'> in an html or embed export,\nor mount(canvas,{posterImage:"'+template+'.jpg",posterTint:"'+tint+'"}) in a module.')
+  return
+ }
+
+ if(cmd==='social'){
+  // Offline: an SVG card with the template's real still embedded. --png is opt-in and needs a browser (no WebGL), like forma poster.
+  const template=need(),pl=await plan(a),entry=catalogue.templates.find(t=>t.slug===template)
+  if(!entry)throw Error('Unknown template "'+template+'". Try: forma list')
+  const set=settings(a.set)
+  if(a.brand){
+   if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits'))
+   brandCss(a.brand);const kit=JSON.parse(readFileSync(resolve(a.brand),'utf8'));if(kit.accent&&set.tint===undefined)set.tint=kit.accent
+  }
+  const defaultTint=entry.defaults?.tint||'#a886ff',tint=social.parseTint(set.tint||defaultTint),retinted=tint!==social.parseTint(defaultTint)
+  let imageHref,imageNote=''
+  const stillFile=new URL('dist/posters/'+template+'.webp',root)
+  if(a.image){
+   const f=resolve(a.image)
+   if(!existsSync(f)||!statSync(f).isFile())throw Error(f+' is not a file')
+   if(statSync(f).size>5*1024*1024)throw Error('--image is larger than 5 MB. Use a smaller webp, png or jpg.')
+   const bytes=readFileSync(f),head=bytes.subarray(0,12)
+   const mime=head.subarray(0,4).toString('latin1')==='RIFF'&&head.subarray(8,12).toString('latin1')==='WEBP'?'image/webp':head[0]===0x89&&head.toString('latin1',1,4)==='PNG'?'image/png':head[0]===0xff&&head[1]===0xd8&&head[2]===0xff?'image/jpeg':''
+   if(!mime)throw Error('--image must be a real webp, png or jpg file')
+   imageHref='data:'+mime+';base64,'+bytes.toString('base64')
+  }else if(existsSync(stillFile)&&!retinted)imageHref='data:image/webp;base64,'+readFileSync(stillFile).toString('base64')
+  else if(retinted&&existsSync(stillFile))imageNote='The shipped still is in the default colours, so this card uses a '+tint+' wash instead. Render one in your colours with forma poster, then pass it with --image.'
+  else imageNote=entry.use==='hero'?'':'This template has no shipped still, so the card is a colour wash. Pass your own screenshot with --image.'
+  const free=pl.enforced&&!pl.pro
+  const meta=social.socialMeta({title:a.title||entry.name,description:a.subtitle,image:a.png?template+'-social.png':template+'-social.svg',url:a.url}) // validates --url before anything is written
+  const svg=social.socialCardSvg({title:a.title||entry.name,subtitle:a.subtitle,tint,imageHref,credit:free?'Made with '+brandInfo.name:''})
+  const dir=resolve(a.out||'.');mkdirSync(dir,{recursive:true})
+  const svgPath=join(dir,template+'-social.svg'),pngPath=join(dir,template+'-social.png')
+  if(a.png&&existsSync(pngPath)&&!a.force)throw Error(pngPath+' exists. Use --force to overwrite.')
+  save(svgPath,svg,a.force)
+  if(a.png){
+   let chromium
+   try{({chromium}=createRequire(import.meta.url)('playwright'))}catch{throw Error('forma social --png needs Playwright, which is not installed here. Run: npm i -D playwright && npx playwright install chromium\nThe SVG card was written. Open it in a browser or any design tool to export a PNG, or install Playwright and run this again.')}
+   const browser=await chromium.launch(process.env.FORMA_CHROME?{executablePath:process.env.FORMA_CHROME}:{}).catch(e=>{throw Error('Could not start Chromium ('+String(e.message).split('\n')[0]+'). Run: npx playwright install chromium, or set FORMA_CHROME to a Chrome binary.')})
+   try{
+    const page=await browser.newPage({viewport:{width:1200,height:630}})
+    await page.setContent('<!doctype html><body style="margin:0;background:#0c0c10">'+svg)
+    await page.evaluate(()=>document.fonts.ready)
+    await page.screenshot({path:pngPath,type:'png'})
+   }finally{await browser.close()}
+   console.log('Wrote '+pngPath)
+  }
+  if(imageNote)console.log('Note: '+imageNote)
+  console.log('\nAdd to <head>'+(a.url?'':' (pass --url https://yoursite.com for absolute image links, which social networks require)')+':\n'+meta)
+  if(!a.png)console.log('\nNote: most networks only read PNG or JPEG for link previews. Re-run with --png, or export the SVG to PNG, before using these tags.')
+  return
+ }
+ if(cmd==='favicon'){
+  // Offline and dependency-free: the animated icon is plain SVG; the fallbacks are rasterised in JavaScript.
+  const template=rest[0],pl=await plan(a),entry=template?catalogue.templates.find(t=>t.slug===template):null
+  if(template&&!entry)throw Error('Unknown template "'+template+'". Try: forma list')
+  const set=settings(a.set)
+  if(a.brand){
+   if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits'))
+   brandCss(a.brand);const kit=JSON.parse(readFileSync(resolve(a.brand),'utf8'));if(kit.accent&&set.tint===undefined)set.tint=kit.accent
+  }
+  const tint=social.parseTint(set.tint||entry?.defaults?.tint||'#a886ff'),dir=resolve(a.out||'.');mkdirSync(dir,{recursive:true})
+  const png=n=>social.encodePng(social.faviconPixels(n,tint,n===180),n,deflateSync)
+  const files={'favicon.svg':social.faviconSvg({tint,animated:true}),'favicon-static.svg':social.faviconSvg({tint,animated:false}),
+   'favicon.ico':Buffer.from(social.encodeIco([{size:32,png:png(32)},{size:48,png:png(48)}])),'apple-touch-icon.png':Buffer.from(png(180)),'icon-192.png':Buffer.from(png(192))}
+  for(const f of Object.keys(files))if(existsSync(join(dir,f))&&!a.force)throw Error(join(dir,f)+' exists. Use --force to overwrite.')
+  for(const [f,data] of Object.entries(files)){writeFileSync(join(dir,f),data);console.log('Wrote '+join(dir,f))}
+  console.log('\nAdd to <head>:\n'+social.faviconHtml()+'\n\nThe SVG icon turns slowly (two frames a second) in browsers that animate favicons. With reduced motion on, the still SVG is used. Browsers that never animate SVG icons show it still.')
   return
  }
  if(cmd==='variations'){
