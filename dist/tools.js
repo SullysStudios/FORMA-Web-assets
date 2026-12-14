@@ -420,16 +420,16 @@ function videoMenu(config){
  const mime=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&formats.find(m=>MediaRecorder.isTypeSupported(m))
 
  const ext=mime?.includes('mp4')?'mp4':'webm'
- modal('Export motion','<label>Format<select id="outputV">'+(mime?'<option value="video">'+ext.toUpperCase()+' · 30 fps target</option>':'')+'<option value="gif">Animated GIF · 480 px · 12 fps</option></select></label><label>Playback<select id="loopV"><option value="normal">Original</option><option value="eight">Figure eight · seamless return</option></select></label><p>Keep this tab visible. GIFs use a reduced colour palette.</p><label>Canvas<select id="ratioV"><option value="1080,1920">Vertical · 9:16</option><option value="1080,1080">Square · 1:1</option><option value="1920,1080">Landscape · 16:9</option></select></label><label>Length (seconds)<select id="timeV"><option>3</option><option selected>6</option><option>10</option><option>15</option><option>30</option></select></label><canvas id="videoCanvas"></canvas><div class="actions"><button class="primary" id="startV">Record '+ext.toUpperCase()+'</button><a class="action" id="saveV" hidden>Download '+ext.toUpperCase()+'</a></div><p role="status" id="statusV"></p>')
+ modal('Export motion','<label>Format<select id="outputV">'+(mime?'<option value="video">'+ext.toUpperCase()+' · 30 fps target</option>':'')+'<option value="gif">Animated GIF · 480 px · 12 fps</option></select></label><label>Playback<select id="loopV"><option value="normal">Original</option><option value="eight">Figure eight · seamless return</option></select></label><p>Keep this tab visible. GIFs use a reduced colour palette.</p><label>Canvas<select id="ratioV"><option value="1080,1920">Vertical · 9:16</option><option value="1080,1080">Square · 1:1</option><option value="1920,1080">Landscape · 16:9</option><option value="600,200">Email banner · 600×200 GIF</option></select></label><label>Length (seconds)<select id="timeV"><option>3</option><option selected>6</option><option>10</option><option>15</option><option>30</option></select></label><canvas id="videoCanvas"></canvas><div class="actions"><button class="primary" id="startV">Record '+ext.toUpperCase()+'</button><a class="action" id="saveV" hidden>Download '+ext.toUpperCase()+'</a></div><p role="status" id="statusV"></p><textarea id="emailV" aria-label="Email HTML for the banner" readonly hidden rows="4" spellcheck="false"></textarea>')
  const view=$('videoCanvas'),ctx=view.getContext('2d'),ratio=$('ratioV'),duration=$('timeV'),button=$('startV'),save=$('saveV'),status=$('statusV'),source=document.createElement('canvas')
  save.addEventListener('click',()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format:/\.gif$/.test(save.download)?'gif':'video',action:'download',surface:'library'})})
- const mesh=usesMesh(config.id),format=$('outputV'),loop=$('loopV'),gif=()=>format.value==='gif'
+ const mesh=usesMesh(config.id),format=$('outputV'),loop=$('loopV'),email=()=>ratio.value==='600,200',gif=()=>format.value==='gif'||email()
  let renderer,stream,recorder,url,raf,start=0,closed=false,failed=false
  source.style.cssText='position:fixed;left:-10000px;top:0;pointer-events:none'
  document.body.append(source)
  function size(){
   let [w,h]=ratio.value.split(',').map(Number)
-  if(gif()){const scale=480/Math.max(w,h);w=Math.round(w*scale);h=Math.round(h*scale)}
+  if(gif()&&!email()){const scale=480/Math.max(w,h);w=Math.round(w*scale);h=Math.round(h*scale)}
   view.width=w;view.height=h;view.style.width='auto'
   source.style.width=w+'px';source.style.height=h+'px'
   if(renderer)renderer.resize()
@@ -437,6 +437,7 @@ function videoMenu(config){
  size()
  renderer=(mesh?Forma:Studio)(source,{...config,quality:1/Math.min(devicePixelRatio,2),paused:false,interactive:false,frameCap:0},{clock:true,force:true,preview:true,sample:samplePath})
  function paint(t){
+  if(email()&&!recorder)t+=.75
   const progress=Math.min(1,t/+duration.value),now=performance.now()
   const eight=loop.value==='eight',angle=progress*Math.PI*2
   const phase=eight?(1-Math.cos(angle))/2:progress
@@ -450,7 +451,8 @@ function videoMenu(config){
  }
  function reset(){
   if(url)URL.revokeObjectURL(url)
-  url=null;save.hidden=true;save.removeAttribute('href')
+  url=null;save.hidden=true;save.removeAttribute('href');$('emailV').hidden=true
+  if(email())format.value='gif'
   button.textContent=gif()?'Create GIF':'Record '+ext.toUpperCase()
   save.textContent=gif()?'Download GIF':'Download '+ext.toUpperCase()
   status.textContent=!gif()&&ext==='webm'?'MP4 unavailable in this browser. Recording WebM instead.':''
@@ -476,20 +478,26 @@ function videoMenu(config){
  let rendering=false
  function makeGIF(){
   reset()
-  const writer=gifWriter(view.width,view.height),frames=12*Number(duration.value)
+  const fps=email()?8:12,writer=gifWriter(view.width,view.height),frames=fps*Math.min(Number(duration.value),email()?6:30)
   rendering=true;button.textContent='Cancel'
   format.disabled=loop.disabled=ratio.disabled=duration.disabled=true
   let i=0
   function advance(){
    if(closed||!rendering)return
    try{
-    paint(i/12)
-    writer.frame(ctx.getImageData(0,0,view.width,view.height).data,Math.round(100*(i+1)/12)-Math.round(100*i/12))
+    paint(i/fps)
+    writer.frame(ctx.getImageData(0,0,view.width,view.height).data,Math.round(100*(i+1)/fps)-Math.round(100*i/fps))
     status.textContent='Encoding frame '+(++i)+' of '+frames
     if(i<frames){raf=requestAnimationFrame(advance);return}
     const clip=writer.finish()
     save.href=url=URL.createObjectURL(clip);save.download=slug(presets[config.id][0])+'.gif'
     save.hidden=false;status.textContent='Ready · '+(clip.size/1e6).toFixed(2)+' MB'
+    if(email()){
+     const name=slug(presets[config.id][0])+'.gif',alt=escapeText(presets[config.id][0]+' motion banner')
+     $('emailV').value='<a href="https://example.com"><img src="'+name+'" width="600" height="200" alt="'+alt+'" style="display:block;border:0;width:100%;max-width:600px;height:auto"></a>'
+     $('emailV').hidden=false
+     status.textContent+=(clip.size>1e6?' · Large for email: try 3 seconds. ':' · ')+'Upload the GIF and use the HTML below. Outlook desktop shows only the first frame, so put the message in the text around it.'
+    }
    }catch{status.textContent='GIF failed. Try a shorter clip.'}
    rendering=false;unlock()
   }

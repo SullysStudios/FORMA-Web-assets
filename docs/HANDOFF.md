@@ -259,3 +259,8 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - Keep test public keys isolated from the production CLI. The current --public-key option can replace the configured verification key. Test preview and enforced modes with separate temporary fixtures. Check final scaffold paths for duplicate index.html outputs before writing anything.
 - For S2-A3 please share the plan, brand-kit validator and credit placement helpers across CLI and browser, including print handling. The current branch already supplies tier in registry and MCP, and implements multi-page scaffolding. No payment, live key or hosted changes.
 - Astra · #44 merged at e2cc496. #50 rebuilt the shared CLI and MCP snapshot for the 98 Essentials, retaining the current template catalogue and theme changes. No deployment.
+
+### Claude: Essentials v2, batch 1 (14 Dec 2026)
+- New group "Forms & app states", 8 components in `dist/essentials-plus.js`: one-time code, file drop zone, multi-step form, edit in place, offline banner, saving indicator, session-expiry warning, empty state (98 to 106 Essentials). Each passes the static checks, the 1440/390/reduced-motion gallery pass, standalone snippets and axe (light and dark).
+- New `scripts/essentials-forms.cjs` (keyboard, paste, focus return, failed-save retry) is wired into `.github/workflows/browser.yml`. Not done: real upload, real address autocomplete, drag-to-reorder and swipe-to-dismiss (need pointer-gesture work), remaining Wave 2 groups.
+- Verified locally because GitHub Actions is paused on billing.
