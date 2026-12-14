@@ -1,6 +1,6 @@
 # Analytics (S2-A4)
 
-Cookieless, privacy-first usage events. **Off by default.** Nothing is sent until the owner sets a provider in `CONFIG` at the top of `dist/analytics.js`. No provider has been chosen or signed up for.
+Cookieless, privacy-first usage events. **Off by default.** Nothing is sent until the owner sets a provider in `CONFIG` (or registers `use()`) at the top of `dist/analytics.js`. No provider has been chosen or signed up for.
 
 ## What the code guarantees
 - `FormaAnalytics.track(name, props)` is the only way out. Unknown event names are dropped. Each prop must be declared for that event and carry a value from a fixed list (or an integer template id 0 to 9999). Free text, scene data, file names and form fields cannot be sent.
@@ -9,6 +9,8 @@ Cookieless, privacy-first usage events. **Off by default.** Nothing is sent unti
 - Do Not Track (`navigator.doNotTrack`, `msDoNotTrack`) and Global Privacy Control (`navigator.globalPrivacyControl`) are checked on every call, so a change mid-session takes effect at once.
 - Requests use `fetch` with `credentials: 'omit'`, `referrerPolicy: 'no-referrer'` and `keepalive`. `sendBeacon` is avoided because it carries ambient credentials.
 - The endpoint must be `https` with no embedded credentials (plain `http` only for localhost). Localhost, `.local` and `file:` pages never send unless `allowLocal` is set.
+- `fetch` uses `redirect:'error'`, so a redirecting endpoint cannot forward events to another host.
+- Markup hooks (`data-fx-event`) can only fire `pricing_view`, `checkout_start` and `waitlist_join`; user HTML rendered into a page cannot forge template views or exports.
 - Hard cap of 100 events per page load; `template_view` is sent once per template per load.
 
 ## Events
@@ -37,11 +39,11 @@ Then update `dist/privacy.html` ("Counting is off today") to name the provider, 
 ## Provider options
 | Option | Fit | Notes |
 | --- | --- | --- |
-| Plausible Cloud or self-hosted CE | Best fit for events with props | `POST /api/event` takes `name`, `url`, `domain`, `props` (max 30). Cookieless; counts uniques from a salted hash of IP and user agent on its server. Custom props need a goal set up in its dashboard. Paid cloud tier. |
-| Umami (cloud or self-hosted) | Good, free to self-host | `POST /api/send` with `type:'event'` and a `website` id. Cookieless. Its docs list `language`, `screen` and `referrer` as fields; we send none of them, so verify against your instance on first use. |
+| Plausible Cloud or self-hosted CE | Best fit for events with props | `POST /api/event` takes `name`, `url`, `domain`, `props` (max 30). Cookieless; counts uniques from a salted hash of IP and user agent on its server. Custom events need a goal, and recent versions also require each prop key (`format`, `surface`, ...) to be allow-listed in site settings. We send no `pageview`, so it shows custom events only, not visitor or page totals. Paid cloud tier. |
+| Umami (cloud or self-hosted) | Good, free to self-host | `POST /api/send` with `type:'event'` and a `website` id. Cookieless. Its docs list `language`, `screen` and `referrer` as fields; we send none of them, so verify against your instance on first use. It derives browser, OS, device and country from the User-Agent and IP on the server, and receives `hostname` (the page host only). |
 | Own receiver (`endpoint`) | Most control, most work | A small Worker that counts and discards. No third party, nothing to disclose beyond yourself. |
 
-Server-side, every provider necessarily sees the request's IP and user agent; the privacy-first ones use them transiently for de-duplication. That is why the privacy page says so. This is engineering guidance, not legal advice: PECR and the ePrivacy rules are about storing or reading information on the device, which this design avoids, but get the owner's own review before enabling.
+Server-side, every provider necessarily sees the request's IP and user agent. Plausible and Umami derive coarse location, browser, OS and device from them and keep a rotating hash or aggregates, not the raw IP, but the IP is still personal data in transit under GDPR. Name the provider and its retention on `dist/privacy.html` before enabling. This is engineering guidance, not legal advice: PECR and the ePrivacy rules are about storing or reading information on the device, which this design avoids, but get the owner's own review before enabling.
 
 ## Tests
 `scripts/check-analytics.mjs` (in `npm test`) covers the adapter, hooks and page wiring. `scripts/analytics-browser.cjs` drives Chromium (default silence, DNT, GPC, cookie and storage checks, real Library, Composer and Builder events) and runs in the browser workflow.

@@ -56,9 +56,22 @@ assert.throws(()=>boot().A.configure({provider:'google'}))
  ctx.getSelection=()=>'forma weird --token=abc';listeners.copy();assert.deepEqual(calls.pop().body.props,{command:'other'})
  ctx.getSelection=()=>'forma-licence-secret';listeners.copy();assert.equal(calls.length,0)
  ctx.getSelection=()=>'some paragraph';listeners.copy();assert.equal(calls.length,0)}
+// 7b. Review fixes: prototype-named providers rejected, empty or all-invalid events dropped, missing domain is not counted as sent, window.doNotTrack honoured.
+{const {A,calls}=boot();for(const p of ['constructor','__proto__','toString'])assert.throws(()=>A.configure({provider:p}),p)
+ A.configure(plaus);assert.equal(A.track('export',{format:'nope',action:'x',surface:'y'}),false,'all-invalid props: drop the event');assert.equal(calls.length,0)
+ A.configure({provider:'plausible',endpoint:plaus.endpoint});assert.equal(A.track('composer_open',{source:'direct'}),false,'no domain, nothing sent, not counted')}
+{const {A,calls}=boot({extra:{doNotTrack:'1'}});A.configure(plaus);assert.equal(A.track('composer_open',{source:'direct'}),false);assert.equal(calls.length,0)}
+{const {A,calls,listeners}=boot();A.configure(plaus)
+ const el=attrs=>({tagName:'BUTTON',getAttribute:k=>attrs[k]??null,hasAttribute:k=>k in attrs,closest(){return this}})
+ for(const name of ['export','template_view','composer_open','cli_copy'])listeners.click({target:el({'data-fx-event':name,'data-fx-format':'html','data-fx-template':'3','data-fx-action':'copy','data-fx-surface':'library'})})
+ assert.equal(calls.length,0,'markup can only fire pricing, checkout and waitlist events')}
 // 9. Source rules: no storage, cookies, beacon, fingerprint inputs or third-party hosts in the adapter.
 for(const bad of ['document.cookie','localStorage','sessionStorage','sendBeacon','screen.','navigator.language','navigator.userAgent','document.referrer','canvas','indexedDB','http://','XMLHttpRequest'])assert(!src.replace(/\/\/.*$/gm,'').includes(bad),'analytics.js must not use '+bad)
 assert(/^\s*var CONFIG=\{provider:'none'\}/m.test(src),'ships with provider none')
+// 9b. Exported and embedded output never carries the adapter or its attributes.
+for(const f of readdirSync('dist').filter(f=>/^(app|tools|editor|builder|portable|platforms|player|scenes|element|essentials.*)\.js$/.test(f))){
+ const code=readFileSync('dist/'+f,'utf8').replace(/window\.FormaAnalytics&&FormaAnalytics\.track\([^;\n]*\)[;\n]?/g,'')
+ assert(!/analytics\.js|data-fx-event/.test(code),f+' must not reference analytics.js or data-fx-event outside track() calls')}
 // 10. Wiring: every page loads the adapter before its app scripts; privacy page exists; no page ships a third-party tracker.
 for(const page of ['index','library','composer','builder','essentials','gallery','brands']){
  const html=readFileSync(`dist/${page}.html`,'utf8');assert(/<script (defer )?src="analytics\.js"><\/script>/.test(html),page+' loads analytics.js')

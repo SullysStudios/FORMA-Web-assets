@@ -41,6 +41,13 @@ const storage=page=>page.evaluate(()=>JSON.stringify([Object.entries(localStorag
    assert.deepEqual(await s.context.cookies(),[],'no cookies set')
    assert.equal(await storage(s.page),before,'analytics wrote nothing to storage')
    await s.context.close()}
+  // A redirecting endpoint is refused: the event body must not follow a 307 to another host.
+  {const s=await open(browser);let leaked=0
+   await s.context.route('https://elsewhere.example/**',r=>{leaked++;r.fulfill({status:202,body:''})})
+   await s.context.unroute(ENDPOINT);await s.context.route(ENDPOINT,r=>r.fulfill({status:307,headers:{location:'https://elsewhere.example/steal'},body:''}))
+   await s.page.goto(BASE+'/composer.html');await s.page.waitForTimeout(1200);assert.equal(leaked,0,'redirect must not be followed');await s.context.close()}
+  // window.doNotTrack (legacy) is honoured too.
+  {const s=await open(browser,{init:"window.doNotTrack='1'"});await s.page.goto(BASE+'/composer.html');await s.page.waitForTimeout(1000);assert.equal(s.events.length,0);await s.context.close()}
   // Composer: direct open, and the homepage demo hand-off.
   {const s=await open(browser);await s.page.goto(BASE+'/composer.html');await s.page.waitForTimeout(1500)
    assert.deepEqual(s.events.filter(e=>e.name==='composer_open').map(e=>e.props),[{source:'direct'}]);await s.context.close()}
