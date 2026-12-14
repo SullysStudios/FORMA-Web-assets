@@ -460,6 +460,22 @@
      "$ref": "#/$defs/template"
     }
    }
+  },
+  "controls": {
+   "type": "array",
+   "maxItems": 6,
+   "uniqueItems": true,
+   "description": "Which public controls change what a template draws, in this order: speed, intensity, colour, personality, brand, shape. Measured by scripts/controls.cjs and published per template as `controls` in registry.json. A control missing here does nothing for that template, so a UI can hide it.",
+   "items": {
+    "enum": [
+     "speed",
+     "intensity",
+     "colour",
+     "personality",
+     "brand",
+     "shape"
+    ]
+   }
   }
  }
 }

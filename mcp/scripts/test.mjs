@@ -29,6 +29,7 @@ try{
  assert(results.every(r=>!all.find(t=>t.slug===r.slug).retired))
  for(const {slug:template} of all){
   const t=await get('get_template',{template})
+  assert(Array.isArray(t.compatibility)&&t.compatibility.includes('personality'),template+' compatibility')
   const pic=await invoke(tool('preview_template',{template}))
   assert.equal(Buffer.from(pic.content[1].data,'base64').readUInt16BE(),0xffd8)
   const settings={tint:'#abc123',speed:1.4}

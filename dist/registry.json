@@ -13,6 +13,14 @@
       "name": "Liquid Knot",
       "group": "3D objects",
       "slug": "liquid-knot",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#liquid-knot",
       "thumbnail": "0.webp",
       "module": "registry/liquid-knot.mjs",
@@ -58,6 +66,14 @@
       "name": "Helix Stack",
       "group": "3D objects",
       "slug": "helix-stack",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#helix-stack",
       "thumbnail": "1.webp",
       "module": "registry/helix-stack.mjs",
@@ -103,6 +119,14 @@
       "name": "Tidal Field",
       "group": "3D objects",
       "slug": "tidal-field",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#tidal-field",
       "thumbnail": "2.webp",
       "module": "registry/tidal-field.mjs",
@@ -148,6 +172,14 @@
       "name": "Ribbon Bloom",
       "group": "3D objects",
       "slug": "ribbon-bloom",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#ribbon-bloom",
       "thumbnail": "3.webp",
       "module": "registry/ribbon-bloom.mjs",
@@ -193,6 +225,14 @@
       "name": "Orbital Core",
       "group": "3D objects",
       "slug": "orbital-core",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#orbital-core",
       "thumbnail": "4.webp",
       "module": "registry/orbital-core.mjs",
@@ -238,6 +278,13 @@
       "name": "Liquid Type",
       "group": "Typography",
       "slug": "liquid-type",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#liquid-type",
       "thumbnail": "5.webp",
       "module": "registry/liquid-type.mjs",
@@ -283,6 +330,13 @@
       "name": "Glyph Storm",
       "group": "Typography",
       "slug": "glyph-storm",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#glyph-storm",
       "thumbnail": "6.webp",
       "module": "registry/glyph-storm.mjs",
@@ -328,6 +382,13 @@
       "name": "Cascade",
       "group": "Typography",
       "slug": "cascade",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#cascade",
       "thumbnail": "7.webp",
       "module": "registry/cascade.mjs",
@@ -373,6 +434,13 @@
       "name": "Iris Portal",
       "group": "Transitions",
       "slug": "iris-portal",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#iris-portal",
       "thumbnail": "8.webp",
       "module": "registry/iris-portal.mjs",
@@ -418,6 +486,13 @@
       "name": "Concertina",
       "group": "Transitions",
       "slug": "concertina",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#concertina",
       "thumbnail": "9.webp",
       "module": "registry/concertina.mjs",
@@ -463,6 +538,13 @@
       "name": "Pixel Dissolve",
       "group": "Transitions",
       "slug": "pixel-dissolve",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#pixel-dissolve",
       "thumbnail": "10.webp",
       "module": "registry/pixel-dissolve.mjs",
@@ -508,6 +590,13 @@
       "name": "Magnetic CTA",
       "group": "Interactions",
       "slug": "magnetic-cta",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#magnetic-cta",
       "thumbnail": "11.webp",
       "module": "registry/magnetic-cta.mjs",
@@ -553,6 +642,13 @@
       "name": "Elastic Mesh",
       "group": "Interactions",
       "slug": "elastic-mesh",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#elastic-mesh",
       "thumbnail": "12.webp",
       "module": "registry/elastic-mesh.mjs",
@@ -598,6 +694,13 @@
       "name": "Spotlight Lens",
       "group": "Interactions",
       "slug": "spotlight-lens",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#spotlight-lens",
       "thumbnail": "13.webp",
       "module": "registry/spotlight-lens.mjs",
@@ -643,6 +746,13 @@
       "name": "Exploded Lens",
       "group": "Products",
       "slug": "exploded-lens",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#exploded-lens",
       "thumbnail": "14.webp",
       "module": "registry/exploded-lens.mjs",
@@ -688,6 +798,13 @@
       "name": "Tilt Showcase",
       "group": "Products",
       "slug": "tilt-showcase",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#tilt-showcase",
       "thumbnail": "15.webp",
       "module": "registry/tilt-showcase.mjs",
@@ -733,6 +850,13 @@
       "name": "Split Compare",
       "group": "Products",
       "slug": "split-compare",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#split-compare",
       "thumbnail": "16.webp",
       "module": "registry/split-compare.mjs",
@@ -778,6 +902,12 @@
       "name": "Depth Journey",
       "group": "Scroll",
       "slug": "depth-journey",
+      "controls": [
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#depth-journey",
       "thumbnail": "17.webp",
       "module": "registry/depth-journey.mjs",
@@ -823,6 +953,12 @@
       "name": "Tile Assembly",
       "group": "Scroll",
       "slug": "tile-assembly",
+      "controls": [
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#tile-assembly",
       "thumbnail": "18.webp",
       "module": "registry/tile-assembly.mjs",
@@ -868,6 +1004,12 @@
       "name": "Story Stack",
       "group": "Scroll",
       "slug": "story-stack",
+      "controls": [
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#story-stack",
       "thumbnail": "19.webp",
       "module": "registry/story-stack.mjs",
@@ -913,6 +1055,13 @@
       "name": "Aurora Drift",
       "group": "Shaders",
       "slug": "aurora-drift",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#aurora-drift",
       "thumbnail": "20.webp",
       "module": "registry/aurora-drift.mjs",
@@ -958,6 +1107,13 @@
       "name": "Oil Slick",
       "group": "Shaders",
       "slug": "oil-slick",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#oil-slick",
       "thumbnail": "21.webp",
       "module": "registry/oil-slick.mjs",
@@ -1003,6 +1159,13 @@
       "name": "Ripple Glass",
       "group": "Shaders",
       "slug": "ripple-glass",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#ripple-glass",
       "thumbnail": "22.webp",
       "module": "registry/ripple-glass.mjs",
@@ -1048,6 +1211,13 @@
       "name": "Orbit Menu",
       "group": "Navigation",
       "slug": "orbit-menu",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#orbit-menu",
       "thumbnail": "23.webp",
       "module": "registry/orbit-menu.mjs",
@@ -1093,6 +1263,13 @@
       "name": "Depth Deck",
       "group": "Navigation",
       "slug": "depth-deck",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#depth-deck",
       "thumbnail": "24.webp",
       "module": "registry/depth-deck.mjs",
@@ -1138,6 +1315,13 @@
       "name": "Globe Links",
       "group": "Navigation",
       "slug": "globe-links",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#globe-links",
       "thumbnail": "25.webp",
       "module": "registry/globe-links.mjs",
@@ -1183,6 +1367,13 @@
       "name": "Ridge Flight",
       "group": "Environments",
       "slug": "ridge-flight",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#ridge-flight",
       "thumbnail": "26.webp",
       "module": "registry/ridge-flight.mjs",
@@ -1228,6 +1419,13 @@
       "name": "Star Tunnel",
       "group": "Environments",
       "slug": "star-tunnel",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#star-tunnel",
       "thumbnail": "27.webp",
       "module": "registry/star-tunnel.mjs",
@@ -1273,6 +1471,13 @@
       "name": "Light Room",
       "group": "Environments",
       "slug": "light-room",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#light-room",
       "thumbnail": "28.webp",
       "module": "registry/light-room.mjs",
@@ -1318,6 +1523,14 @@
       "name": "Mobius Fold",
       "group": "3D objects",
       "slug": "mobius-fold",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#mobius-fold",
       "thumbnail": "29.webp",
       "module": "registry/mobius-fold.mjs",
@@ -1363,6 +1576,14 @@
       "name": "Nautilus",
       "group": "3D objects",
       "slug": "nautilus",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#nautilus",
       "thumbnail": "30.webp",
       "module": "registry/nautilus.mjs",
@@ -1408,6 +1629,14 @@
       "name": "Solar Flare",
       "group": "3D objects",
       "slug": "solar-flare",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#solar-flare",
       "thumbnail": "31.webp",
       "module": "registry/solar-flare.mjs",
@@ -1453,6 +1682,14 @@
       "name": "Twin Strand",
       "group": "3D objects",
       "slug": "twin-strand",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#twin-strand",
       "thumbnail": "32.webp",
       "module": "registry/twin-strand.mjs",
@@ -1498,6 +1735,14 @@
       "name": "Bellows",
       "group": "3D objects",
       "slug": "bellows",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#bellows",
       "thumbnail": "33.webp",
       "module": "registry/bellows.mjs",
@@ -1543,6 +1788,14 @@
       "name": "Lattice Bloom",
       "group": "3D objects",
       "slug": "lattice-bloom",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#lattice-bloom",
       "thumbnail": "34.webp",
       "module": "registry/lattice-bloom.mjs",
@@ -1588,6 +1841,14 @@
       "name": "Ripple Disc",
       "group": "3D objects",
       "slug": "ripple-disc",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#ripple-disc",
       "thumbnail": "35.webp",
       "module": "registry/ripple-disc.mjs",
@@ -1633,6 +1894,14 @@
       "name": "Gyroscope",
       "group": "3D objects",
       "slug": "gyroscope",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#gyroscope",
       "thumbnail": "36.webp",
       "module": "registry/gyroscope.mjs",
@@ -1678,6 +1947,14 @@
       "name": "Spindle",
       "group": "3D objects",
       "slug": "spindle",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#spindle",
       "thumbnail": "37.webp",
       "module": "registry/spindle.mjs",
@@ -1723,6 +2000,14 @@
       "name": "Silk Canopy",
       "group": "3D objects",
       "slug": "silk-canopy",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#silk-canopy",
       "thumbnail": "38.webp",
       "module": "registry/silk-canopy.mjs",
@@ -1768,6 +2053,14 @@
       "name": "Spiral Galaxy",
       "group": "Particles",
       "slug": "spiral-galaxy",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#spiral-galaxy",
       "thumbnail": "39.webp",
       "module": "registry/spiral-galaxy.mjs",
@@ -1813,6 +2106,14 @@
       "name": "Ion Shell",
       "group": "Particles",
       "slug": "ion-shell",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#ion-shell",
       "thumbnail": "40.webp",
       "module": "registry/ion-shell.mjs",
@@ -1858,6 +2159,14 @@
       "name": "Gravity Well",
       "group": "Particles",
       "slug": "gravity-well",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#gravity-well",
       "thumbnail": "41.webp",
       "module": "registry/gravity-well.mjs",
@@ -1903,6 +2212,14 @@
       "name": "Firefly Drift",
       "group": "Particles",
       "slug": "firefly-drift",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#firefly-drift",
       "thumbnail": "42.webp",
       "module": "registry/firefly-drift.mjs",
@@ -1948,6 +2265,14 @@
       "name": "Lorenz Wings",
       "group": "Particles",
       "slug": "lorenz-wings",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#lorenz-wings",
       "thumbnail": "43.webp",
       "module": "registry/lorenz-wings.mjs",
@@ -1993,6 +2318,14 @@
       "name": "Wave Loom",
       "group": "Particles",
       "slug": "wave-loom",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#wave-loom",
       "thumbnail": "44.webp",
       "module": "registry/wave-loom.mjs",
@@ -2038,6 +2371,13 @@
       "name": "Orbit Type",
       "group": "Typography",
       "slug": "orbit-type",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#orbit-type",
       "thumbnail": "45.webp",
       "module": "registry/orbit-type.mjs",
@@ -2083,6 +2423,13 @@
       "name": "Echo Press",
       "group": "Typography",
       "slug": "echo-press",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#echo-press",
       "thumbnail": "46.webp",
       "module": "registry/echo-press.mjs",
@@ -2128,6 +2475,13 @@
       "name": "Split Flap",
       "group": "Typography",
       "slug": "split-flap",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#split-flap",
       "thumbnail": "47.webp",
       "module": "registry/split-flap.mjs",
@@ -2173,6 +2527,13 @@
       "name": "Torn Edge",
       "group": "Transitions",
       "slug": "torn-edge",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#torn-edge",
       "thumbnail": "48.webp",
       "module": "registry/torn-edge.mjs",
@@ -2218,6 +2579,13 @@
       "name": "Radial Sweep",
       "group": "Transitions",
       "slug": "radial-sweep",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#radial-sweep",
       "thumbnail": "49.webp",
       "module": "registry/radial-sweep.mjs",
@@ -2263,6 +2631,13 @@
       "name": "Diamond Grid",
       "group": "Transitions",
       "slug": "diamond-grid",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#diamond-grid",
       "thumbnail": "50.webp",
       "module": "registry/diamond-grid.mjs",
@@ -2308,6 +2683,14 @@
       "name": "Torus Tide",
       "group": "3D objects",
       "slug": "torus-tide",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#torus-tide",
       "thumbnail": "51.webp",
       "module": "registry/torus-tide.mjs",
@@ -2353,6 +2736,13 @@
       "name": "Lens Array",
       "group": "Interactions",
       "slug": "lens-array",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#lens-array",
       "thumbnail": "52.webp",
       "module": "registry/lens-array.mjs",
@@ -2398,6 +2788,13 @@
       "name": "Gravity Tiles",
       "group": "Interactions",
       "slug": "gravity-tiles",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#gravity-tiles",
       "thumbnail": "53.webp",
       "module": "registry/gravity-tiles.mjs",
@@ -2443,6 +2840,13 @@
       "name": "Ripple Touch",
       "group": "Interactions",
       "slug": "ripple-touch",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#ripple-touch",
       "thumbnail": "54.webp",
       "module": "registry/ripple-touch.mjs",
@@ -2488,6 +2892,13 @@
       "name": "Gallery Fan",
       "group": "Products",
       "slug": "gallery-fan",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#gallery-fan",
       "thumbnail": "55.webp",
       "module": "registry/gallery-fan.mjs",
@@ -2533,6 +2944,13 @@
       "name": "Floating Label",
       "group": "Products",
       "slug": "floating-label",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#floating-label",
       "thumbnail": "56.webp",
       "module": "registry/floating-label.mjs",
@@ -2578,6 +2996,13 @@
       "name": "Colour Carousel",
       "group": "Products",
       "slug": "colour-carousel",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#colour-carousel",
       "thumbnail": "57.webp",
       "module": "registry/colour-carousel.mjs",
@@ -2623,6 +3048,12 @@
       "name": "Chapter Rail",
       "group": "Scroll",
       "slug": "chapter-rail",
+      "controls": [
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#chapter-rail",
       "thumbnail": "58.webp",
       "module": "registry/chapter-rail.mjs",
@@ -2668,6 +3099,12 @@
       "name": "Aperture Zoom",
       "group": "Scroll",
       "slug": "aperture-zoom",
+      "controls": [
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#aperture-zoom",
       "thumbnail": "59.webp",
       "module": "registry/aperture-zoom.mjs",
@@ -2713,6 +3150,12 @@
       "name": "Layer Ascent",
       "group": "Scroll",
       "slug": "layer-ascent",
+      "controls": [
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#layer-ascent",
       "thumbnail": "60.webp",
       "module": "registry/layer-ascent.mjs",
@@ -2758,6 +3201,13 @@
       "name": "Silk Noise",
       "group": "Shaders",
       "slug": "silk-noise",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#silk-noise",
       "thumbnail": "61.webp",
       "module": "registry/silk-noise.mjs",
@@ -2803,6 +3253,13 @@
       "name": "Plasma Rings",
       "group": "Shaders",
       "slug": "plasma-rings",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#plasma-rings",
       "thumbnail": "62.webp",
       "module": "registry/plasma-rings.mjs",
@@ -2848,6 +3305,13 @@
       "name": "Light Caustics",
       "group": "Shaders",
       "slug": "light-caustics",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#light-caustics",
       "thumbnail": "63.webp",
       "module": "registry/light-caustics.mjs",
@@ -2893,6 +3357,13 @@
       "name": "Index Rail",
       "group": "Navigation",
       "slug": "index-rail",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#index-rail",
       "thumbnail": "64.webp",
       "module": "registry/index-rail.mjs",
@@ -2938,6 +3409,13 @@
       "name": "Ribbon Tabs",
       "group": "Navigation",
       "slug": "ribbon-tabs",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#ribbon-tabs",
       "thumbnail": "65.webp",
       "module": "registry/ribbon-tabs.mjs",
@@ -2983,6 +3461,13 @@
       "name": "Compass Dial",
       "group": "Navigation",
       "slug": "compass-dial",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#compass-dial",
       "thumbnail": "66.webp",
       "module": "registry/compass-dial.mjs",
@@ -3028,6 +3513,13 @@
       "name": "Solar Horizon",
       "group": "Environments",
       "slug": "solar-horizon",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#solar-horizon",
       "thumbnail": "67.webp",
       "module": "registry/solar-horizon.mjs",
@@ -3073,6 +3565,13 @@
       "name": "Mist Forest",
       "group": "Environments",
       "slug": "mist-forest",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#mist-forest",
       "thumbnail": "68.webp",
       "module": "registry/mist-forest.mjs",
@@ -3118,6 +3617,13 @@
       "name": "Neon Avenue",
       "group": "Environments",
       "slug": "neon-avenue",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#neon-avenue",
       "thumbnail": "69.webp",
       "module": "registry/neon-avenue.mjs",
@@ -3163,6 +3669,13 @@
       "name": "Mesh Gradient",
       "group": "Hero backgrounds",
       "slug": "mesh-gradient",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#mesh-gradient",
       "thumbnail": "70.webp",
       "module": "registry/mesh-gradient.mjs",
@@ -3208,6 +3721,13 @@
       "name": "Rolling Fog",
       "group": "Hero backgrounds",
       "slug": "rolling-fog",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#rolling-fog",
       "thumbnail": "71.webp",
       "module": "registry/rolling-fog.mjs",
@@ -3253,6 +3773,13 @@
       "name": "Slow Terrain",
       "group": "Hero backgrounds",
       "slug": "slow-terrain",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#slow-terrain",
       "thumbnail": "72.webp",
       "module": "registry/slow-terrain.mjs",
@@ -3298,6 +3825,13 @@
       "name": "Polar Haze",
       "group": "Hero backgrounds",
       "slug": "polar-haze",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#polar-haze",
       "thumbnail": "73.webp",
       "module": "registry/polar-haze.mjs",
@@ -3343,6 +3877,13 @@
       "name": "Light Folds",
       "group": "Hero backgrounds",
       "slug": "light-folds",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#light-folds",
       "thumbnail": "74.webp",
       "module": "registry/light-folds.mjs",
@@ -3388,6 +3929,13 @@
       "name": "Orbital Glow",
       "group": "Hero backgrounds",
       "slug": "orbital-glow",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#orbital-glow",
       "thumbnail": "75.webp",
       "module": "registry/orbital-glow.mjs",
@@ -3433,6 +3981,13 @@
       "name": "Press Bloom",
       "group": "Buttons & micro-interactions",
       "slug": "press-bloom",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#press-bloom",
       "thumbnail": "76.webp",
       "module": "registry/press-bloom.mjs",
@@ -3478,6 +4033,13 @@
       "name": "Success Check",
       "group": "Buttons & micro-interactions",
       "slug": "success-check",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#success-check",
       "thumbnail": "77.webp",
       "module": "registry/success-check.mjs",
@@ -3523,6 +4085,13 @@
       "name": "Spring Toggle",
       "group": "Buttons & micro-interactions",
       "slug": "spring-toggle",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#spring-toggle",
       "thumbnail": "78.webp",
       "module": "registry/spring-toggle.mjs",
@@ -3568,6 +4137,13 @@
       "name": "Orbit Loader",
       "group": "Buttons & micro-interactions",
       "slug": "orbit-loader",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#orbit-loader",
       "thumbnail": "79.webp",
       "module": "registry/orbit-loader.mjs",
@@ -3613,6 +4189,13 @@
       "name": "Progress Pill",
       "group": "Buttons & micro-interactions",
       "slug": "progress-pill",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#progress-pill",
       "thumbnail": "80.webp",
       "module": "registry/progress-pill.mjs",
@@ -3658,6 +4241,13 @@
       "name": "Slide Confirm",
       "group": "Buttons & micro-interactions",
       "slug": "slide-confirm",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#slide-confirm",
       "thumbnail": "81.webp",
       "module": "registry/slide-confirm.mjs",
@@ -3703,6 +4293,13 @@
       "name": "Comet Trail",
       "group": "Cursors",
       "slug": "comet-trail",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#comet-trail",
       "thumbnail": "82.webp",
       "module": "registry/comet-trail.mjs",
@@ -3748,6 +4345,13 @@
       "name": "Magnetic Blobs",
       "group": "Cursors",
       "slug": "magnetic-blobs",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#magnetic-blobs",
       "thumbnail": "83.webp",
       "module": "registry/magnetic-blobs.mjs",
@@ -3793,6 +4397,13 @@
       "name": "Spotlight Reveal",
       "group": "Cursors",
       "slug": "spotlight-reveal",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#spotlight-reveal",
       "thumbnail": "84.webp",
       "module": "registry/spotlight-reveal.mjs",
@@ -3838,6 +4449,13 @@
       "name": "Ribbon Ink",
       "group": "Cursors",
       "slug": "ribbon-ink",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#ribbon-ink",
       "thumbnail": "85.webp",
       "module": "registry/ribbon-ink.mjs",
@@ -3883,6 +4501,13 @@
       "name": "Pixel Wake",
       "group": "Cursors",
       "slug": "pixel-wake",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#pixel-wake",
       "thumbnail": "86.webp",
       "module": "registry/pixel-wake.mjs",
@@ -3928,6 +4553,13 @@
       "name": "Orbit Halo",
       "group": "Cursors",
       "slug": "orbit-halo",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#orbit-halo",
       "thumbnail": "87.webp",
       "module": "registry/orbit-halo.mjs",
@@ -3973,6 +4605,13 @@
       "name": "Phone Tilt",
       "group": "Device mockups",
       "slug": "phone-tilt",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#phone-tilt",
       "thumbnail": "88.webp",
       "module": "registry/phone-tilt.mjs",
@@ -4018,6 +4657,13 @@
       "name": "Laptop Lift",
       "group": "Device mockups",
       "slug": "laptop-lift",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#laptop-lift",
       "thumbnail": "89.webp",
       "module": "registry/laptop-lift.mjs",
@@ -4063,6 +4709,13 @@
       "name": "Twin Screens",
       "group": "Device mockups",
       "slug": "twin-screens",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#twin-screens",
       "thumbnail": "90.webp",
       "module": "registry/twin-screens.mjs",
@@ -4108,6 +4761,13 @@
       "name": "Tablet Float",
       "group": "Device mockups",
       "slug": "tablet-float",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#tablet-float",
       "thumbnail": "91.webp",
       "module": "registry/tablet-float.mjs",
@@ -4153,6 +4813,13 @@
       "name": "Desktop Stage",
       "group": "Device mockups",
       "slug": "desktop-stage",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#desktop-stage",
       "thumbnail": "92.webp",
       "module": "registry/desktop-stage.mjs",
@@ -4198,6 +4865,13 @@
       "name": "Pocket Stack",
       "group": "Device mockups",
       "slug": "pocket-stack",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#pocket-stack",
       "thumbnail": "93.webp",
       "module": "registry/pocket-stack.mjs",
@@ -4243,6 +4917,13 @@
       "name": "Logo Assembly",
       "group": "Logo reveals",
       "slug": "logo-assembly",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#logo-assembly",
       "thumbnail": "94.webp",
       "module": "registry/logo-assembly.mjs",
@@ -4288,6 +4969,13 @@
       "name": "Logo Extrude",
       "group": "Logo reveals",
       "slug": "logo-extrude",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#logo-extrude",
       "thumbnail": "95.webp",
       "module": "registry/logo-extrude.mjs",
@@ -4333,6 +5021,13 @@
       "name": "Logo Dissolve",
       "group": "Logo reveals",
       "slug": "logo-dissolve",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#logo-dissolve",
       "thumbnail": "96.webp",
       "module": "registry/logo-dissolve.mjs",
@@ -4378,6 +5073,13 @@
       "name": "Logo Sweep",
       "group": "Logo reveals",
       "slug": "logo-sweep",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#logo-sweep",
       "thumbnail": "97.webp",
       "module": "registry/logo-sweep.mjs",
@@ -4423,6 +5125,13 @@
       "name": "Logo Echo",
       "group": "Logo reveals",
       "slug": "logo-echo",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#logo-echo",
       "thumbnail": "98.webp",
       "module": "registry/logo-echo.mjs",
@@ -4468,6 +5177,13 @@
       "name": "Logo Spin",
       "group": "Logo reveals",
       "slug": "logo-spin",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#logo-spin",
       "thumbnail": "99.webp",
       "module": "registry/logo-spin.mjs",
@@ -4513,6 +5229,13 @@
       "name": "Stat Counter",
       "group": "Data & stats",
       "slug": "stat-counter",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#stat-counter",
       "thumbnail": "100.webp",
       "module": "registry/stat-counter.mjs",
@@ -4558,6 +5281,13 @@
       "name": "Column Rise",
       "group": "Data & stats",
       "slug": "column-rise",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#column-rise",
       "thumbnail": "101.webp",
       "module": "registry/column-rise.mjs",
@@ -4603,6 +5333,13 @@
       "name": "Globe Routes",
       "group": "Data & stats",
       "slug": "globe-routes",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#globe-routes",
       "thumbnail": "102.webp",
       "module": "registry/globe-routes.mjs",
@@ -4648,6 +5385,13 @@
       "name": "Growth Line",
       "group": "Data & stats",
       "slug": "growth-line",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#growth-line",
       "thumbnail": "103.webp",
       "module": "registry/growth-line.mjs",
@@ -4693,6 +5437,13 @@
       "name": "Radial Target",
       "group": "Data & stats",
       "slug": "radial-target",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#radial-target",
       "thumbnail": "104.webp",
       "module": "registry/radial-target.mjs",
@@ -4738,6 +5489,13 @@
       "name": "Dot Ledger",
       "group": "Data & stats",
       "slug": "dot-ledger",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#dot-ledger",
       "thumbnail": "105.webp",
       "module": "registry/dot-ledger.mjs",
@@ -4783,6 +5541,13 @@
       "name": "Wave Edge",
       "group": "Section dividers",
       "slug": "wave-edge",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#wave-edge",
       "thumbnail": "106.webp",
       "module": "registry/wave-edge.mjs",
@@ -4828,6 +5593,13 @@
       "name": "Paper Tear",
       "group": "Section dividers",
       "slug": "paper-tear",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#paper-tear",
       "thumbnail": "107.webp",
       "module": "registry/paper-tear.mjs",
@@ -4873,6 +5645,13 @@
       "name": "Liquid Divide",
       "group": "Section dividers",
       "slug": "liquid-divide",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#liquid-divide",
       "thumbnail": "108.webp",
       "module": "registry/liquid-divide.mjs",
@@ -4918,6 +5697,13 @@
       "name": "Folded Peak",
       "group": "Section dividers",
       "slug": "folded-peak",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#folded-peak",
       "thumbnail": "109.webp",
       "module": "registry/folded-peak.mjs",
@@ -4963,6 +5749,13 @@
       "name": "Pulse Edge",
       "group": "Section dividers",
       "slug": "pulse-edge",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#pulse-edge",
       "thumbnail": "110.webp",
       "module": "registry/pulse-edge.mjs",
@@ -5008,6 +5801,13 @@
       "name": "Scallop",
       "group": "Section dividers",
       "slug": "scallop",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#scallop",
       "thumbnail": "111.webp",
       "module": "registry/scallop.mjs",
@@ -5053,6 +5853,13 @@
       "name": "Supper Club",
       "group": "Brand Templates",
       "slug": "supper-club",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#supper-club",
       "thumbnail": "112.webp",
       "module": "registry/supper-club.mjs",
@@ -5098,6 +5905,13 @@
       "name": "Training Studio",
       "group": "Brand Templates",
       "slug": "training-studio",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#training-studio",
       "thumbnail": "113.webp",
       "module": "registry/training-studio.mjs",
@@ -5143,6 +5957,13 @@
       "name": "Course Finder",
       "group": "Brand Templates",
       "slug": "course-finder",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#course-finder",
       "thumbnail": "114.webp",
       "module": "registry/course-finder.mjs",
@@ -5188,6 +6009,13 @@
       "name": "Cloud Desk",
       "group": "Brand Templates",
       "slug": "cloud-desk",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#cloud-desk",
       "thumbnail": "115.webp",
       "module": "registry/cloud-desk.mjs",
@@ -5233,6 +6061,13 @@
       "name": "Design Practice",
       "group": "Brand Templates",
       "slug": "design-practice",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#design-practice",
       "thumbnail": "116.webp",
       "module": "registry/design-practice.mjs",
@@ -5278,6 +6113,13 @@
       "name": "Travel Journal",
       "group": "Brand Templates",
       "slug": "travel-journal",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#travel-journal",
       "thumbnail": "117.webp",
       "module": "registry/travel-journal.mjs",
@@ -5323,6 +6165,13 @@
       "name": "Pricing Lift",
       "group": "Page sections",
       "slug": "pricing-lift",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#pricing-lift",
       "thumbnail": "118.webp",
       "module": "registry/pricing-lift.mjs",
@@ -5368,6 +6217,13 @@
       "name": "Quote Stack",
       "group": "Page sections",
       "slug": "quote-stack",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#quote-stack",
       "thumbnail": "119.webp",
       "module": "registry/quote-stack.mjs",
@@ -5413,6 +6269,13 @@
       "name": "Logo Marquee",
       "group": "Page sections",
       "slug": "logo-marquee",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#logo-marquee",
       "thumbnail": "120.webp",
       "module": "registry/logo-marquee.mjs",
@@ -5458,6 +6321,13 @@
       "name": "Bento Glow",
       "group": "Page sections",
       "slug": "bento-glow",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#bento-glow",
       "thumbnail": "121.webp",
       "module": "registry/bento-glow.mjs",
@@ -5503,6 +6373,13 @@
       "name": "Launch Countdown",
       "group": "Page sections",
       "slug": "launch-countdown",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#launch-countdown",
       "thumbnail": "122.webp",
       "module": "registry/launch-countdown.mjs",
@@ -5548,6 +6425,13 @@
       "name": "Lost in Space",
       "group": "Page sections",
       "slug": "lost-in-space",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#lost-in-space",
       "thumbnail": "123.webp",
       "module": "registry/lost-in-space.mjs",
@@ -5593,6 +6477,13 @@
       "name": "FAQ Accordion",
       "group": "Content blocks",
       "slug": "faq-accordion",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#faq-accordion",
       "thumbnail": "124.webp",
       "module": "registry/faq-accordion.mjs",
@@ -5638,6 +6529,13 @@
       "name": "Newsletter Signup",
       "group": "Content blocks",
       "slug": "newsletter-signup",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#newsletter-signup",
       "thumbnail": "125.webp",
       "module": "registry/newsletter-signup.mjs",
@@ -5683,6 +6581,13 @@
       "name": "Compare Table",
       "group": "Content blocks",
       "slug": "compare-table",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#compare-table",
       "thumbnail": "126.webp",
       "module": "registry/compare-table.mjs",
@@ -5728,6 +6633,13 @@
       "name": "Team Grid",
       "group": "Content blocks",
       "slug": "team-grid",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#team-grid",
       "thumbnail": "127.webp",
       "module": "registry/team-grid.mjs",
@@ -5773,6 +6685,13 @@
       "name": "Roadmap Line",
       "group": "Content blocks",
       "slug": "roadmap-line",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#roadmap-line",
       "thumbnail": "128.webp",
       "module": "registry/roadmap-line.mjs",
@@ -5818,6 +6737,13 @@
       "name": "Rating Summary",
       "group": "Content blocks",
       "slug": "rating-summary",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#rating-summary",
       "thumbnail": "129.webp",
       "module": "registry/rating-summary.mjs",
@@ -5863,6 +6789,14 @@
       "name": "Product Pedestal",
       "group": "3D objects",
       "slug": "product-pedestal",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#product-pedestal",
       "thumbnail": "130.webp",
       "module": "registry/product-pedestal.mjs",
@@ -5908,6 +6842,14 @@
       "name": "Studio Bottle",
       "group": "3D objects",
       "slug": "studio-bottle",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#studio-bottle",
       "thumbnail": "131.webp",
       "module": "registry/studio-bottle.mjs",
@@ -5953,6 +6895,14 @@
       "name": "Airflow Sneaker",
       "group": "3D objects",
       "slug": "airflow-sneaker",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#airflow-sneaker",
       "thumbnail": "132.webp",
       "module": "registry/airflow-sneaker.mjs",
@@ -5998,6 +6948,14 @@
       "name": "Glass Phone",
       "group": "3D objects",
       "slug": "glass-phone",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#glass-phone",
       "thumbnail": "133.webp",
       "module": "registry/glass-phone.mjs",
@@ -6043,6 +7001,14 @@
       "name": "Folded Continuum",
       "group": "3D objects",
       "slug": "folded-continuum",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#folded-continuum",
       "thumbnail": "134.webp",
       "module": "registry/folded-continuum.mjs",
@@ -6088,6 +7054,14 @@
       "name": "Prism Crystal",
       "group": "3D objects",
       "slug": "prism-crystal",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "preview": "library.html#prism-crystal",
       "thumbnail": "135.webp",
       "module": "registry/prism-crystal.mjs",
@@ -6133,6 +7107,13 @@
       "name": "Clinic Kit",
       "group": "Brand Templates",
       "slug": "clinic-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#clinic-kit",
       "thumbnail": "136.webp",
       "module": "registry/clinic-kit.mjs",
@@ -6178,6 +7159,13 @@
       "name": "Property Kit",
       "group": "Brand Templates",
       "slug": "property-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#property-kit",
       "thumbnail": "137.webp",
       "module": "registry/property-kit.mjs",
@@ -6223,6 +7211,13 @@
       "name": "Counsel Kit",
       "group": "Brand Templates",
       "slug": "counsel-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#counsel-kit",
       "thumbnail": "138.webp",
       "module": "registry/counsel-kit.mjs",
@@ -6268,6 +7263,13 @@
       "name": "Gig Kit",
       "group": "Brand Templates",
       "slug": "gig-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#gig-kit",
       "thumbnail": "139.webp",
       "module": "registry/gig-kit.mjs",
@@ -6313,6 +7315,13 @@
       "name": "Charity Kit",
       "group": "Brand Templates",
       "slug": "charity-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#charity-kit",
       "thumbnail": "140.webp",
       "module": "registry/charity-kit.mjs",
@@ -6358,6 +7367,13 @@
       "name": "Fashion Kit",
       "group": "Brand Templates",
       "slug": "fashion-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#fashion-kit",
       "thumbnail": "141.webp",
       "module": "registry/fashion-kit.mjs",
@@ -6403,6 +7419,13 @@
       "name": "Swiss Grid",
       "group": "Art styles",
       "slug": "swiss-grid",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#swiss-grid",
       "thumbnail": "142.webp",
       "module": "registry/swiss-grid.mjs",
@@ -6448,6 +7471,13 @@
       "name": "Brutalist Stack",
       "group": "Art styles",
       "slug": "brutalist-stack",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#brutalist-stack",
       "thumbnail": "143.webp",
       "module": "registry/brutalist-stack.mjs",
@@ -6493,6 +7523,13 @@
       "name": "Y2K Chrome",
       "group": "Art styles",
       "slug": "y2k-chrome",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#y2k-chrome",
       "thumbnail": "144.webp",
       "module": "registry/y2k-chrome.mjs",
@@ -6538,6 +7575,13 @@
       "name": "Risograph",
       "group": "Art styles",
       "slug": "risograph",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#risograph",
       "thumbnail": "145.webp",
       "module": "registry/risograph.mjs",
@@ -6583,6 +7627,13 @@
       "name": "Glass Panels",
       "group": "Art styles",
       "slug": "glass-panels",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#glass-panels",
       "thumbnail": "146.webp",
       "module": "registry/glass-panels.mjs",
@@ -6628,6 +7679,13 @@
       "name": "Girih Tiles",
       "group": "Art styles",
       "slug": "girih-tiles",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#girih-tiles",
       "thumbnail": "147.webp",
       "module": "registry/girih-tiles.mjs",
@@ -6673,6 +7731,13 @@
       "name": "Cloth Sheet",
       "group": "Physics",
       "slug": "cloth-sheet",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#cloth-sheet",
       "thumbnail": "148.webp",
       "module": "registry/cloth-sheet.mjs",
@@ -6718,6 +7783,13 @@
       "name": "Ink Flow",
       "group": "Physics",
       "slug": "ink-flow",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#ink-flow",
       "thumbnail": "149.webp",
       "module": "registry/ink-flow.mjs",
@@ -6763,6 +7835,13 @@
       "name": "Murmuration",
       "group": "Physics",
       "slug": "murmuration",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#murmuration",
       "thumbnail": "150.webp",
       "module": "registry/murmuration.mjs",
@@ -6808,6 +7887,13 @@
       "name": "Ball Cradle",
       "group": "Physics",
       "slug": "ball-cradle",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#ball-cradle",
       "thumbnail": "151.webp",
       "module": "registry/ball-cradle.mjs",
@@ -6853,6 +7939,13 @@
       "name": "Magnetic Field",
       "group": "Physics",
       "slug": "magnetic-field",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#magnetic-field",
       "thumbnail": "152.webp",
       "module": "registry/magnetic-field.mjs",
@@ -6898,6 +7991,13 @@
       "name": "Jelly Bounce",
       "group": "Physics",
       "slug": "jelly-bounce",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#jelly-bounce",
       "thumbnail": "153.webp",
       "module": "registry/jelly-bounce.mjs",
@@ -6943,6 +8043,13 @@
       "name": "Pendulum Wave",
       "group": "Physics",
       "slug": "pendulum-wave",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#pendulum-wave",
       "thumbnail": "154.webp",
       "module": "registry/pendulum-wave.mjs",
@@ -6988,6 +8095,13 @@
       "name": "Domino Run",
       "group": "Physics",
       "slug": "domino-run",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#domino-run",
       "thumbnail": "155.webp",
       "module": "registry/domino-run.mjs",
@@ -7033,6 +8147,13 @@
       "name": "Plucked Strings",
       "group": "Physics",
       "slug": "plucked-strings",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#plucked-strings",
       "thumbnail": "156.webp",
       "module": "registry/plucked-strings.mjs",
@@ -7078,6 +8199,13 @@
       "name": "Bounce Box",
       "group": "Physics",
       "slug": "bounce-box",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#bounce-box",
       "thumbnail": "157.webp",
       "module": "registry/bounce-box.mjs",
@@ -7123,6 +8251,13 @@
       "name": "Spinning Top",
       "group": "Physics",
       "slug": "spinning-top",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#spinning-top",
       "thumbnail": "158.webp",
       "module": "registry/spinning-top.mjs",
@@ -7168,6 +8303,13 @@
       "name": "Kepler Orbits",
       "group": "Physics",
       "slug": "kepler-orbits",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#kepler-orbits",
       "thumbnail": "159.webp",
       "module": "registry/kepler-orbits.mjs",
@@ -7213,6 +8355,13 @@
       "name": "Ripple Tank",
       "group": "Physics",
       "slug": "ripple-tank",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#ripple-tank",
       "thumbnail": "160.webp",
       "module": "registry/ripple-tank.mjs",
@@ -7258,6 +8407,13 @@
       "name": "Falling Slinky",
       "group": "Physics",
       "slug": "falling-slinky",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#falling-slinky",
       "thumbnail": "161.webp",
       "module": "registry/falling-slinky.mjs",
@@ -7303,6 +8459,13 @@
       "name": "Wrecking Ball",
       "group": "Physics",
       "slug": "wrecking-ball",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#wrecking-ball",
       "thumbnail": "162.webp",
       "module": "registry/wrecking-ball.mjs",
@@ -7348,6 +8511,12 @@
       "name": "Bauhaus Beat",
       "group": "Art styles",
       "slug": "bauhaus-beat",
+      "controls": [
+        "speed",
+        "intensity",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#bauhaus-beat",
       "thumbnail": "163.webp",
       "module": "registry/bauhaus-beat.mjs",
@@ -7393,6 +8562,11 @@
       "name": "Deco Sunburst",
       "group": "Art styles",
       "slug": "deco-sunburst",
+      "controls": [
+        "speed",
+        "intensity",
+        "personality"
+      ],
       "preview": "library.html#deco-sunburst",
       "thumbnail": "164.webp",
       "module": "registry/deco-sunburst.mjs",
@@ -7438,6 +8612,13 @@
       "name": "Memphis Party",
       "group": "Art styles",
       "slug": "memphis-party",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#memphis-party",
       "thumbnail": "165.webp",
       "module": "registry/memphis-party.mjs",
@@ -7483,6 +8664,13 @@
       "name": "Vapor Sunset",
       "group": "Art styles",
       "slug": "vapor-sunset",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#vapor-sunset",
       "thumbnail": "166.webp",
       "module": "registry/vapor-sunset.mjs",
@@ -7528,6 +8716,13 @@
       "name": "Pop Halftone",
       "group": "Art styles",
       "slug": "pop-halftone",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#pop-halftone",
       "thumbnail": "167.webp",
       "module": "registry/pop-halftone.mjs",
@@ -7573,6 +8768,13 @@
       "name": "Paper Cut",
       "group": "Art styles",
       "slug": "paper-cut",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#paper-cut",
       "thumbnail": "168.webp",
       "module": "registry/paper-cut.mjs",
@@ -7618,6 +8820,13 @@
       "name": "Neon Sign",
       "group": "Art styles",
       "slug": "neon-sign",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#neon-sign",
       "thumbnail": "169.webp",
       "module": "registry/neon-sign.mjs",
@@ -7663,6 +8872,13 @@
       "name": "Op Art",
       "group": "Art styles",
       "slug": "op-art",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#op-art",
       "thumbnail": "170.webp",
       "module": "registry/op-art.mjs",
@@ -7708,6 +8924,12 @@
       "name": "Blueprint",
       "group": "Art styles",
       "slug": "blueprint",
+      "controls": [
+        "speed",
+        "intensity",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#blueprint",
       "thumbnail": "171.webp",
       "module": "registry/blueprint.mjs",
@@ -7753,6 +8975,13 @@
       "name": "Rubber Stretch",
       "group": "Typography",
       "slug": "rubber-stretch",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#rubber-stretch",
       "thumbnail": "172.webp",
       "module": "registry/rubber-stretch.mjs",
@@ -7798,6 +9027,13 @@
       "name": "Weight Wave",
       "group": "Typography",
       "slug": "weight-wave",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#weight-wave",
       "thumbnail": "173.webp",
       "module": "registry/weight-wave.mjs",
@@ -7843,6 +9079,12 @@
       "name": "Typewriter",
       "group": "Typography",
       "slug": "typewriter",
+      "controls": [
+        "speed",
+        "intensity",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#typewriter",
       "thumbnail": "174.webp",
       "module": "registry/typewriter.mjs",
@@ -7888,6 +9130,13 @@
       "name": "Letter Drop",
       "group": "Typography",
       "slug": "letter-drop",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#letter-drop",
       "thumbnail": "175.webp",
       "module": "registry/letter-drop.mjs",
@@ -7933,6 +9182,13 @@
       "name": "Marquee Rows",
       "group": "Typography",
       "slug": "marquee-rows",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#marquee-rows",
       "thumbnail": "176.webp",
       "module": "registry/marquee-rows.mjs",
@@ -7978,6 +9234,13 @@
       "name": "Shatter Type",
       "group": "Typography",
       "slug": "shatter-type",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#shatter-type",
       "thumbnail": "177.webp",
       "module": "registry/shatter-type.mjs",
@@ -8023,6 +9286,13 @@
       "name": "Odometer",
       "group": "Typography",
       "slug": "odometer",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#odometer",
       "thumbnail": "178.webp",
       "module": "registry/odometer.mjs",
@@ -8068,6 +9338,13 @@
       "name": "Marker Notes",
       "group": "Typography",
       "slug": "marker-notes",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#marker-notes",
       "thumbnail": "179.webp",
       "module": "registry/marker-notes.mjs",
@@ -8113,6 +9390,12 @@
       "name": "Glitch Type",
       "group": "Typography",
       "slug": "glitch-type",
+      "controls": [
+        "speed",
+        "intensity",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#glitch-type",
       "thumbnail": "180.webp",
       "module": "registry/glitch-type.mjs",
@@ -8158,6 +9441,13 @@
       "name": "Cube Turn",
       "group": "Transitions",
       "slug": "cube-turn",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#cube-turn",
       "thumbnail": "181.webp",
       "module": "registry/cube-turn.mjs",
@@ -8203,6 +9493,13 @@
       "name": "Page Turn",
       "group": "Transitions",
       "slug": "page-turn",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#page-turn",
       "thumbnail": "182.webp",
       "module": "registry/page-turn.mjs",
@@ -8248,6 +9545,13 @@
       "name": "Spring Push",
       "group": "Transitions",
       "slug": "spring-push",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#spring-push",
       "thumbnail": "183.webp",
       "module": "registry/spring-push.mjs",
@@ -8293,6 +9597,13 @@
       "name": "Zoom Blur",
       "group": "Transitions",
       "slug": "zoom-blur",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#zoom-blur",
       "thumbnail": "184.webp",
       "module": "registry/zoom-blur.mjs",
@@ -8338,6 +9649,13 @@
       "name": "Venetian Blinds",
       "group": "Transitions",
       "slug": "venetian-blinds",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#venetian-blinds",
       "thumbnail": "185.webp",
       "module": "registry/venetian-blinds.mjs",
@@ -8383,6 +9701,13 @@
       "name": "Liquid Morph",
       "group": "Transitions",
       "slug": "liquid-morph",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#liquid-morph",
       "thumbnail": "186.webp",
       "module": "registry/liquid-morph.mjs",
@@ -8428,6 +9753,13 @@
       "name": "Tile Fall",
       "group": "Transitions",
       "slug": "tile-fall",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#tile-fall",
       "thumbnail": "187.webp",
       "module": "registry/tile-fall.mjs",
@@ -8473,6 +9805,13 @@
       "name": "Ink Spread",
       "group": "Transitions",
       "slug": "ink-spread",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#ink-spread",
       "thumbnail": "188.webp",
       "module": "registry/ink-spread.mjs",
@@ -8518,6 +9857,13 @@
       "name": "Split Doors",
       "group": "Transitions",
       "slug": "split-doors",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#split-doors",
       "thumbnail": "189.webp",
       "module": "registry/split-doors.mjs",
@@ -8563,6 +9909,13 @@
       "name": "Glitch Cut",
       "group": "Transitions",
       "slug": "glitch-cut",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#glitch-cut",
       "thumbnail": "190.webp",
       "module": "registry/glitch-cut.mjs",
@@ -8608,6 +9961,13 @@
       "name": "Strip Cascade",
       "group": "Transitions",
       "slug": "strip-cascade",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#strip-cascade",
       "thumbnail": "191.webp",
       "module": "registry/strip-cascade.mjs",
@@ -8653,6 +10013,13 @@
       "name": "Light Leak",
       "group": "Transitions",
       "slug": "light-leak",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#light-leak",
       "thumbnail": "192.webp",
       "module": "registry/light-leak.mjs",
@@ -8698,6 +10065,13 @@
       "name": "Tilt Card",
       "group": "Interactions",
       "slug": "tilt-card",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#tilt-card",
       "thumbnail": "193.webp",
       "module": "registry/tilt-card.mjs",
@@ -8743,6 +10117,13 @@
       "name": "Googly Eyes",
       "group": "Interactions",
       "slug": "googly-eyes",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#googly-eyes",
       "thumbnail": "194.webp",
       "module": "registry/googly-eyes.mjs",
@@ -8788,6 +10169,13 @@
       "name": "Dot Text",
       "group": "Interactions",
       "slug": "dot-text",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#dot-text",
       "thumbnail": "195.webp",
       "module": "registry/dot-text.mjs",
@@ -8833,6 +10221,13 @@
       "name": "Glow Cards",
       "group": "Interactions",
       "slug": "glow-cards",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#glow-cards",
       "thumbnail": "196.webp",
       "module": "registry/glow-cards.mjs",
@@ -8878,6 +10273,13 @@
       "name": "Hover Columns",
       "group": "Interactions",
       "slug": "hover-columns",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#hover-columns",
       "thumbnail": "197.webp",
       "module": "registry/hover-columns.mjs",
@@ -8923,6 +10325,13 @@
       "name": "Needle Field",
       "group": "Interactions",
       "slug": "needle-field",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#needle-field",
       "thumbnail": "198.webp",
       "module": "registry/needle-field.mjs",
@@ -8968,6 +10377,13 @@
       "name": "Elastic Divider",
       "group": "Interactions",
       "slug": "elastic-divider",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#elastic-divider",
       "thumbnail": "199.webp",
       "module": "registry/elastic-divider.mjs",
@@ -9013,6 +10429,13 @@
       "name": "Floating UI",
       "group": "Interactions",
       "slug": "floating-ui",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#floating-ui",
       "thumbnail": "200.webp",
       "module": "registry/floating-ui.mjs",
@@ -9058,6 +10481,13 @@
       "name": "Dial Control",
       "group": "Interactions",
       "slug": "dial-control",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#dial-control",
       "thumbnail": "201.webp",
       "module": "registry/dial-control.mjs",
@@ -9103,6 +10533,13 @@
       "name": "Dock Magnify",
       "group": "Interactions",
       "slug": "dock-magnify",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#dock-magnify",
       "thumbnail": "202.webp",
       "module": "registry/dock-magnify.mjs",
@@ -9148,6 +10585,13 @@
       "name": "Liquid Trail",
       "group": "Interactions",
       "slug": "liquid-trail",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#liquid-trail",
       "thumbnail": "203.webp",
       "module": "registry/liquid-trail.mjs",
@@ -9193,6 +10637,13 @@
       "name": "Magnetic List",
       "group": "Interactions",
       "slug": "magnetic-list",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "preview": "library.html#magnetic-list",
       "thumbnail": "204.webp",
       "module": "registry/magnetic-list.mjs",
