@@ -293,7 +293,7 @@ function sync(){
  $('rigBox').hidden=$('camLock').hidden=!usesMesh(id)
  $('rig').value=state.rig
  $('travelBox').hidden=!state.rig&&motion!==3
- $('modelTools').hidden=!usesMesh(id)
+ $('modelTools').hidden=!usesMesh(id);$('shapeSource').value=state.shape||'';$('shapeSource').disabled=!!state.model
  $('removeModel').hidden=!state.model
  $('modelStatus').textContent=state.model?state.model.indices.length/3+' triangles · Stored in this preset':'Local GLB or embedded glTF · 16 MB'
  $('cloudTools').hidden=id<39||id>44
@@ -479,10 +479,13 @@ $('modelFile').onchange=async e=>{
  try{
   const model=await loadModel(file)
   if(state!==before)return
-  loadPreset({...defaults(0),model,tint:state.tint,finish:state.finish,material:state.material,paused:state.paused,physics:0,blend:0})
+  // Any 3D template can wear the model: it keeps its own material, finish and camera. A 2D template falls back to template 0.
+  const keepTemplate=usesMesh(state.id),{shape,...rest}=state
+  loadPreset(keepTemplate?{...rest,model,physics:0,blend:0}:{...defaults(0),model,tint:state.tint,finish:state.finish,material:state.material,paused:state.paused,physics:0,blend:0})
   notify('Model loaded locally. Export a preset to keep the geometry.')
  }catch(error){$('modelStatus').textContent='Cannot import. '+error.message.slice(0,120)}
 }
+$('shapeSource').onchange=e=>{const value=e.target.value;if(value)apply({shape:value});else{const {shape,...config}=state;loadPreset(config)}}
 $('removeModel').onclick=()=>{const {model,...config}=state;loadPreset(config)}
 
 for(const [id,[name]] of presets.entries()){

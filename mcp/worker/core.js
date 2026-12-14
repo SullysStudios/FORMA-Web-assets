@@ -15,7 +15,7 @@ const settings={
  interactive:{type:'boolean'},reverse:{type:'boolean'},frameCap:{type:'integer',enum:[0,15,24,30,60]},
  quality:num(.4,1.5,'number'),text:str('Editable text. Separate multiple labels with |.',250),font:{type:'string',pattern:'^[- A-Za-z0-9_]{1,56}$'},
  finish:choice(finishNames),angle:num(0,180),grain:num(0,100),sheen:num(0,100),camera:choice(rigs),travel:num(0,100),
- density:num(10,100),radius:num(0,100),material:choice(['Chrome','Satin','Wireframe','Bright','Soft','Fine','Luminous','Outline'])
+ shape:choice(['Template','Sphere','Cube','Torus','Cylinder','Cone']),density:num(10,100),radius:num(0,100),material:choice(['Chrome','Satin','Wireframe','Bright','Soft','Fine','Luminous','Outline'])
 }
 const personalityNames=Object.keys(catalogue.motion.personalities),recipeNames=Object.keys(catalogue.motion.recipes)
 const mix={template,settings:obj(settings),personality:{...choice(personalityNames),description:'Motion personality applied before settings'},recipe:{...choice(recipeNames),description:'Named bundle of personality, tint and font. Settings still win.'}}
@@ -57,7 +57,7 @@ const summary=t=>({name:t.name,slug:t.slug,group:t.group,mood:t.mood,colour:t.co
 function supported(t){
  let fields={...settings}
  if(!t.solid)for(const k of ['finish','angle','grain','sheen'])delete fields[k]
- if(t.kind!=='mesh'){delete fields.camera;delete fields.travel}
+ if(t.kind!=='mesh'){delete fields.camera;delete fields.travel;delete fields.shape}
  if(t.group!=='Particles'){delete fields.radius;delete fields.density}
  if(!t.defaults.text){delete fields.text;delete fields.font}
  fields.material=choice(t.solid?['Chrome','Satin','Wireframe']:t.kind==='mesh'?['Bright','Soft','Fine']:['Luminous','Soft','Outline'])
@@ -83,7 +83,8 @@ function customise(t,overrides,style={}){
  for(const key of ['motion','physics','camera','material','finish'])if(Object.hasOwn(overrides,key)){
   o[key==='camera'?'rig':key]=allowed[key].enum.indexOf(overrides[key])
  }
- delete o.camera
+ delete o.camera;delete o.shape
+ if(overrides.shape&&overrides.shape!=='Template')o.shape=overrides.shape.toLowerCase()
  if(overrides.physics!==undefined&&overrides.blend===undefined)o.blend=68
  if(overrides.material!==undefined&&overrides.finish===undefined)o.finish=0
  if(o.finish&&o.material===2)throw Error('Choose a solid material for a lab finish.')

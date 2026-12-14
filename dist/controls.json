@@ -24,28 +24,32 @@
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "tidal-field": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "ribbon-bloom": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "orbital-core": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "liquid-type": [
    "speed",
@@ -220,112 +224,128 @@
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "nautilus": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "solar-flare": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "twin-strand": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "bellows": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "lattice-bloom": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "ripple-disc": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "gyroscope": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "spindle": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "silk-canopy": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "spiral-galaxy": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "ion-shell": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "gravity-well": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "firefly-drift": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "lorenz-wings": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "wave-loom": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "orbit-type": [
    "speed",
@@ -374,7 +394,8 @@
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "lens-array": [
    "speed",
@@ -927,42 +948,48 @@
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "studio-bottle": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "airflow-sneaker": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "glass-phone": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "folded-continuum": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "prism-crystal": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand"
+   "brand",
+   "shape"
   ],
   "clinic-kit": [
    "speed",
