@@ -1,0 +1,89 @@
+*{box-sizing:border-box}
+:root{--paper:#111117;--ink:#d7c9ff;font:100%/1.55 system-ui,sans-serif;background:var(--paper);color:#fff;scroll-behavior:smooth}
+body{margin:auto;max-width:1440px;padding:0 clamp(1rem,5vw,5rem);background:radial-gradient(ellipse at 80% 10%,color-mix(in srgb,var(--ink) 9%,transparent),transparent 32%)}
+a,button{display:inline-flex;align-items:center;min-height:44px;font:inherit;color:inherit;text-underline-offset:5px;cursor:pointer;transition:transform var(--fx-dur,300ms) var(--fx-spring,ease)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+header,footer,nav,.stats,dl div,ol,.pair,.previews,.hero{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header,footer{padding:1rem 0;border-block-end:1px solid #ffffff38;font-size:.9rem}
+.word{font-weight:800;letter-spacing:-.06em;font-size:1.5rem;color:var(--ink);text-decoration:none}
+.hero{padding:clamp(2rem,6vw,7rem) 0;gap:4vw}
+.intro,.art,.pair section{flex:1 1 20rem;min-width:0}
+h1,h2,strong{line-height:.99;letter-spacing:-.055em;text-wrap:balance;margin:.3em 0}
+h1{font-size:clamp(2.75rem,6vw,6.3rem)}
+h2{font-size:clamp(2rem,4vw,4rem);margin-bottom:.8em}
+small,ol b{text-transform:uppercase;font:600 .78rem/1.6 monospace;letter-spacing:.12em;color:var(--ink)}
+p{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:52ch}
+.cta,.catalogue button{background:var(--ink);color:var(--paper);padding:.85em 1.3em;text-decoration:none;font-weight:700;border-radius:99px;margin:.5rem 0;border:0}
+.cta:hover,.catalogue button:hover,ol li:hover{transform:translateY(-5px)}
+.cta:focus-visible,.catalogue button:focus-visible{outline-color:white}
+.art{isolation:isolate;position:relative;box-shadow:0 30px 60px #0006;border-radius:2rem;background:#111118}
+forma-motion{display:block;overflow:hidden;border-radius:inherit;height:clamp(18rem,40vw,36rem)}
+.art span{position:absolute;top:-1rem;left:-.45rem;display:grid;place-items:center;background:var(--ink);color:var(--paper);border-radius:100%;font-size:2.6rem;width:1.7em;aspect-ratio:1;box-shadow:0 10px 24px #0005;animation:turn 1.6s var(--fx-spring)}
+.proof{text-align:center;max-width:none;padding:1.5rem 0;border-block:1px solid #ffffff38;color:var(--ink)}
+section{padding:clamp(2.5rem,6vw,6rem) 0}
+ol,.stats{padding:0;list-style:none}
+ol li,.stats li{flex:1 1 12rem;padding:1.4rem;font-size:1.2rem}
+ol li{border-top:1px solid var(--ink);background:linear-gradient(#ffffff0d,transparent);transition:transform var(--fx-dur) var(--fx-spring)}
+ol b,.stats strong{display:block;margin-bottom:1rem}
+.stats{background:var(--ink);color:var(--paper);text-align:center;border-radius:1rem}
+.stats strong{font-size:3.4rem;font-variant-numeric:tabular-nums}
+dl div{border-bottom:1px solid #ffffff38;font-size:clamp(1.1rem,2vw,1.8rem);padding:1.3rem 0}
+dd{margin:0;color:var(--ink);font-weight:650}
+.pair{align-items:start;gap:5%}
+.end{text-align:center;border-block:1px solid var(--ink)}
+.end p{margin:1rem auto}
+.end h2{color:var(--ink);margin:0}
+:is(.cinderfig,.reedmews,.velvetchalk) :is(h1,h2,.word){font-family:Georgia,serif;font-weight:400}
+.cinderfig .art,.velvetchalk .art{border-radius:50% 50% 1rem 1rem}
+.cinderfig .art span,.velvetchalk .art span{top:12%;left:4%}
+:is(.repflint,.phasequay) :is(h1,h2,.word){text-transform:uppercase;font-style:italic;font-weight:950}
+:is(.repflint,.oddpleat,.phasequay) :is(.art,.cta,.stats){border-radius:0}
+:is(.oddpleat,.reedmews,.phasequay) .hero{flex-direction:row-reverse}
+.oddpleat :is(small,ol li,.word){font-family:monospace}
+.littleorbitry .art{transform:rotate(2deg);border:3px solid var(--ink)}
+.relayfern .art{outline:1px solid var(--ink);outline-offset:6px}
+.velvetchalk h1{font-style:italic}
+.phasequay .art{box-shadow:12px 12px var(--ink)}
+.catalogue main{padding:4rem 0}
+.previews{align-items:stretch;margin-top:3rem;gap:2rem}
+.previews article{width:calc(50% - 1rem);padding:1.15rem;background:#ffffff09;border:1px solid #fff3;border-radius:20px}
+.preview{height:330px;overflow:hidden;border-radius:12px;margin-bottom:1rem}
+iframe{border:0;width:200%;height:200%;transform:scale(.5);transform-origin:top left}
+.catalogue button{float:right;margin:0}
+.catalogue output{display:block;clear:both}
+.arrive{animation:arrive var(--fx-dur) var(--fx-spring)}
+@keyframes turn{from{transform:rotate(-150deg) scale(.6)}}
+@keyframes arrive{from{opacity:.4;transform:translateY(18px)}}
+@media(max-width:780px){.previews article{width:100%}.hero{gap:2.5rem}.stats{gap:0}.stats li{flex-basis:50%;font-size:1rem}.stats strong{font-size:2.4rem}header{gap:.2rem}.pair section{padding-block:1.5rem}.phasequay .art{box-shadow:5px 5px var(--ink)}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+dt button{border:0;background:none;text-align:left;padding:0;gap:.65em}
+dt button::before{content:"+";color:var(--ink);transition:transform var(--fx-dur) var(--fx-spring)}
+dt button[aria-pressed=true]{color:var(--ink)}
+dt button[aria-pressed=true]::before{content:"✓";transform:scale(1.35)}
+#offer output{color:var(--ink)}
+.phasequay .stats,.repflint .stats{border-radius:0;transform:skewY(-2deg)}
+.cinderfig #offer,.velvetchalk #offer{max-width:52rem;margin:auto}
+.relayfern dl,.reedmews dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
+.relayfern dl div,.reedmews dl div{display:grid;padding:1.5rem;background:#ffffff0a;border:1px solid #ffffff42;border-radius:1rem}
+.relayfern dd,.reedmews dd{font-size:1.3em;font-weight:700}
+.oddpleat ol{display:grid;gap:0}
+.oddpleat ol li{display:flex;gap:2rem;align-items:baseline}
+.littleorbitry ol li{border-radius:2rem;background:#ffffff0f}
+@media(min-width:850px){
+ .phasequay .hero{display:grid;grid-template-columns:1fr 1fr;gap:0}
+ .phasequay .intro{grid-area:1/1/2/3;z-index:1;max-width:58%;pointer-events:none;text-shadow:0 2px 18px black}
+ .phasequay .intro p{background:var(--paper);padding:.6em}
+ .phasequay .intro a{pointer-events:auto;text-shadow:none}
+ .phasequay .art{grid-area:1/2}
+ .relayfern .hero,.littleorbitry .hero{display:block;text-align:center}
+ .relayfern .intro p,.littleorbitry .intro p{margin-inline:auto}
+ .relayfern .art,.littleorbitry .art{max-width:58rem;margin:2rem auto}
+ .oddpleat .art{flex:1.6}
+}
+@media(max-width:720px){
+ .oddpleat .art,.phasequay .art,.reedmews .art{order:-1}
+ .oddpleat forma-motion,.phasequay forma-motion,.reedmews forma-motion{height:14rem}
+ .relayfern .intro,.velvetchalk .intro,.littleorbitry .intro{text-align:center}
+ .repflint h1{font-size:3.8rem}
+ .littleorbitry .art{margin-inline:.5rem}
+}
