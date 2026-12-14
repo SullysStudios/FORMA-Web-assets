@@ -423,7 +423,16 @@ function Forma(canvas,config,signal={}) {
  }
  init()
  if(typeof window==='undefined'){draw();return}
- function resize(){let r=signal.clock?{width:canvas.clientWidth,height:canvas.clientHeight}:canvas.getBoundingClientRect(),dpr=(gl?min(2,devicePixelRatio):min(1.25,890/max(r.width,r.height)))*o.quality;canvas.width=max(1,Math.round(r.width*dpr));canvas.height=max(1,Math.round(r.height*dpr));dirty=true}
+ // Adaptive resolution (Dec 2026): live previews only (never clock, force or frame-capped renders). When the median frame
+ // gap over 30 drawn frames is slow, render at 80% of the previous resolution (floor 50%); step back up after a calm spell.
+ // If a step down brings no gain (a display capped at 30 fps, for example), restore it and stop adapting.
+ let adapt=1,gaps=[],prevDraw=0,calm=0,cool=0,locked=false,before=0
+ function adaptFrame(now,target){if(signal.clock||signal.force||o.frameCap||locked)return;const gap=now-prevDraw;prevDraw=now;if(gap>250||gap<=0)return;gaps.push(gap);if(gaps.length<30)return
+  gaps.sort((a,b)=>a-b);const med=gaps[15];gaps.length=0;if(cool>0)cool--
+  if(before){const was=before;before=0;if(med>was*.93){adapt=min(1,adapt/.8);locked=true;resize();return}}
+  if(med>target*1.15&&adapt>.5){before=med;adapt=max(.5,adapt*.8);calm=0;cool=20;resize()}
+  else if(med<target*1.04&&adapt<1&&!cool){if(++calm>=5){adapt=min(1,adapt*1.15);calm=0;resize()}}else calm=0}
+ function resize(){let r=signal.clock?{width:canvas.clientWidth,height:canvas.clientHeight}:canvas.getBoundingClientRect(),dpr=(gl?min(2,devicePixelRatio):min(1.25,890/max(r.width,r.height)))*o.quality*(signal.clock?1:adapt);canvas.width=max(1,Math.round(r.width*dpr));canvas.height=max(1,Math.round(r.height*dpr));dirty=true}
  function tick(now){
   if(!signal.clock)frame=requestAnimationFrame(tick)
   if(!enabled||document.hidden)return
@@ -433,7 +442,7 @@ function Forma(canvas,config,signal={}) {
   if(o.track?.length>1&&!drag){let pos=signal.sample(o.track,o.reverse?-t:t);rx=pos[0];ry=pos[1];vx=vy=0}
   if(!drag&&(abs(vx)+abs(vy)>.0001)){ry+=vx*dt;rx+=vy*dt;vx*=Math.exp(-(1+o.damping*.09)*dt);vy*=Math.exp(-(1+o.damping*.09)*dt);dirty=true}
   if(abs(tx-px)+abs(ty-py)>.0001){px+=(tx-px)*(1-Math.exp(-7*dt));py+=(ty-py)*(1-Math.exp(-7*dt));dirty=true}
-  if(dirty){draw();signal.frame?.(rx,ry);dirty=false}
+  if(dirty){draw();signal.frame?.(rx,ry);adaptFrame(now,gl?16.7:33.4);dirty=false}
  }
  const events=new AbortController(),on=(type,fn)=>canvas.addEventListener(type,fn,{signal:events.signal})
  on('pointerdown',e=>{if(!o.interactive)return;drag=true;canvas.setPointerCapture(e.pointerId);x0=e.clientX;y0=e.clientY;move=e.timeStamp;vx=vy=0})

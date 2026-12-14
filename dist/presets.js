@@ -228,6 +228,80 @@ groups.push('Art styles','Physics')
  newGroups[i]=24;tips.push(tip)
 })
 
+// Art styles 2 (Mo, 14 Dec 2026): nine more styles, same section as 142–147.
+;[
+ ['Bauhaus Beat','#d8322a','Tempo','Form|Colour|Rhythm','Move to shift the machine'],
+ ['Deco Sunburst','#c9a14a','Rays','The Gilded Room','Move to bend the rays'],
+ ['Memphis Party','#ff5fa2','Bounce','Hello!','Move to scatter the shapes'],
+ ['Vapor Sunset','#29f0ff','Speed','Night Drive','Move to steer'],
+ ['Pop Halftone','#ffd23f','Dot size','POW!','Move the light'],
+ ['Paper Cut','#e98a8a','Layers','','Move to shift the layers'],
+ ['Neon Sign','#ff4fa3','Flicker','Open Late','Move closer to the sign'],
+ ['Op Art','#2f6bff','Bulge','','Move the bulge'],
+ ['Blueprint','#9cc7ff','Blades','Turbine T-04','Move to read coordinates']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=23;if(text)words[i]=text;tips.push(tip)
+})
+
+// Typography 2 (Mo, 14 Dec 2026): nine more type scenes, listed under Typography (group 1).
+;[
+ ['Rubber Stretch','#ff7a6b','Stretch','Stretch','Pull a letter up or down'],
+ ['Weight Wave','#9fb4ff','Wave','Variable','Move to steer the wave'],
+ ['Typewriter','#ffd166','Typing speed','Hello, world.|Typed live, one key at a time.','Watch it type'],
+ ['Letter Drop','#7fd8be','Bounce','GRAVITY','Move under the letters'],
+ ['Marquee Rows','#ff5fa2','Speed','MOVE|MAKE|SHIP','Move to scrub the rows'],
+ ['Shatter Type','#b28cff','Force','BREAK','Move to aim the hit'],
+ ['Odometer','#61e6da','Roll','48,210|happy customers','Watch the count land'],
+ ['Marker Notes','#ff9c59','Ink','Ship faster|with less effort','Watch the notes draw'],
+ ['Glitch Type','#29f0ff','Glitch','GLITCH','Watch for the bursts']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=1;words[i]=text;tips.push(tip)
+})
+
+// Transitions 2 (Mo, 14 Dec 2026): twelve more scene changes, listed under Transitions (group 2). Click to switch.
+;[
+ ['Cube Turn','#9fb4ff','Pull back','Studio|Gallery'],
+ ['Page Turn','#e8c27a','Bend','Chapter one|Chapter two'],
+ ['Spring Push','#ff7a6b','Overshoot','Before|After'],
+ ['Zoom Blur','#5ad1e6','Rush','Here|There'],
+ ['Venetian Blinds','#c9b7fa','Slats','Morning|Evening'],
+ ['Liquid Morph','#ff5fa2','Wobble','Calm|Storm'],
+ ['Tile Fall','#7fd8be','Spread','Old|New'],
+ ['Ink Spread','#2f6bff','Bleed','Draft|Final'],
+ ['Split Doors','#ffd166','Gap','Enter|Inside'],
+ ['Glitch Cut','#29f0ff','Glitch','Signal|Noise'],
+ ['Strip Cascade','#ff9c59','Strips','Spring|Summer'],
+ ['Light Leak','#ffb46b','Burn','Film|Digital']
+].forEach(([name,tint,label,text])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=2;words[i]=text;tips.push('Click to switch')
+})
+
+// Interactions 2 (Mo, 14 Dec 2026): twelve pointer-driven patterns, listed under Interactions (group 3).
+;[
+ ['Tilt Card','#b28cff','Tilt','Aurora Card|•••• 4417','Move to tilt the card'],
+ ['Googly Eyes','#ff84af','Wobble','','Move and they will watch'],
+ ['Dot Text','#5ad1e6','Repel','HELLO','Move through the dots'],
+ ['Glow Cards','#9fb4ff','Glow','Analytics|Automations|Security|Payments|Insights|Support','Move across the cards'],
+ ['Hover Columns','#ff9c59','Expand','Studio|Travel|Food|Music|Sport','Move across the gallery'],
+ ['Needle Field','#ff7a6b','Density','','Move and the needles follow'],
+ ['Elastic Divider','#7fd8be','Stretch','Stretch the line','Pull the line up or down'],
+ ['Floating UI','#91bdff','Depth','','Move to shift the layers'],
+ ['Dial Control','#ffd166','Ticks','Volume','Move around the dial'],
+ ['Dock Magnify','#61e6da','Magnify','','Move along the dock'],
+ ['Liquid Trail','#ff5fa2','Thickness','','Move to draw the trail'],
+ ['Magnetic List','#c9b7fa','Pull','Work|Studio|Journal|Shop|Contact','Move down the list']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=3;if(text)words[i]=text;tips.push(tip)
+})
+
 // Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
 // Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
 const mergedGroups={9:0,21:0,22:18}
