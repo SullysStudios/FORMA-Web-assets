@@ -82,6 +82,8 @@
 
  function stats(){
   const avg=totals.reduce((a,b)=>a+b,0)/totals.length
+  // Sizes arrive asynchronously; the page may have been replaced by then (embeds, tests).
+  if(!$('stats'))return
   $('stats').replaceChildren(...[[essentials.length,'working components'],[essentialGroups.length,'groups'],['0','dependencies'],[kb(avg),'average size, gzipped'],['Built in','reduced motion']].map(([b,t])=>el('li',{},[el('b',{text:String(b)}),document.createTextNode(' '+t)])))
  }
  stats()
