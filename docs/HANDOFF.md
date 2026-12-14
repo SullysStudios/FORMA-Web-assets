@@ -138,6 +138,8 @@ Added nine sitemap routes through pages.cjs, data-derived counts, brand axe cove
 Full local axe suite: 344 scans, zero violations. Reviewed and compared separate Library references for the fallback and the extended sectionControls layout in Claude #37 (3bf397e), both passing at 390 and 1440. Keep the new count checks when integrating #37.
 Integrated main after #37 landed. Retained the merged-group regression assertion. All optional controls and their reset values tested against the merged engines.
 
+### Astra B7 · 14 Dec
+Reviewed 66 stages and eight full sites at both widths. Findings and remaining work in docs/CATALOGUE-AUDIT.md. Fixed archive cancellation, dock wrapping, duplicate captions, period labels, rank and funnel visuals, comparison pricing and family styles. Regenerated brand pages. Chromium keyboard, hold and cancellation checks, standalone snippet axe, dark gallery axe, downloads and 24 catalogue comparisons passed locally. Physical touch, assistive technology and real backend submissions remain untested. No deployment.
 ### Claude: Physics 2, templates 154–162 (14 Dec 2026)
 - Nine new Physics templates, appended as IDs 154–162 (group 24): Pendulum Wave, Domino Run, Plucked Strings, Bounce Box, Spinning Top, Kepler Orbits, Ripple Tank, Falling Slinky, Wrecking Ball. One renderer block in components.js (`id>=154&&id<=162`), closed-form in time like 148–153, so covers, video and scrubbing are exact.
 - Real models: pendulum wave with (24+n) swings per 36 s cycle; Fourier solution for a plucked string; Kepler's equation with an equal-area wedge; precession and nutation with the axis-tip trace; slinky collapse front with the bottom coil still until the front arrives; ballistic blocks with one bounce and friction slide, then rewind.
