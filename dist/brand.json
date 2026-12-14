@@ -1,0 +1,23 @@
+{
+ "_comment": "Single source for the product name. The Swayform switch is: set name, run node scripts/rebrand.mjs --apply, then build, sync and test. Gated on trademark clearance (docs/NAMING.md).",
+ "legacyName": "Forma",
+ "name": "Forma",
+ "candidateName": "Swayform",
+ "status": "Forma is live. Swayform is preferred (13 Dec 2026), pending trademark clearance in classes 9 and 42.",
+ "site": null,
+ "mcpEndpoint": null,
+ "npmPackage": null,
+ "cliCommand": "forma",
+ "frozen": {
+  "why": "Public contracts. Saved projects, exports and embeds in the wild depend on these, so a rename never touches them.",
+  "specEnvelope": "forma/1",
+  "specSchemaId": "https://forma.local/schema/forma-spec.v1.json",
+  "presetMarker": "forma:2",
+  "projectFileExtension": ".forma.json",
+  "customElement": "forma-motion",
+  "events": ["forma:select"],
+  "cssVariablePrefix": "--forma-",
+  "storagePrefixes": ["forma.book.", "forma-transfer", "forma-page-add"],
+  "engineFunctions": ["Forma", "Studio", "startForma"]
+ }
+}
