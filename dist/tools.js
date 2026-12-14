@@ -209,7 +209,8 @@ function validate(c){
  for(let k in p)p[k]=c[k]
  for(const [k,a,b] of [['opacity',.1,1],['tracking',-5,30],['weight',300,900]])if(c[k]!==undefined){if(!Number.isFinite(c[k])||c[k]<a||c[k]>b)throw Error();p[k]=c[k]}
  for(let k of ['time','rx','ry','scroll'])if(Number.isFinite(c[k]))p[k]=c[k]
- if(c.model){if(c.id!==0)throw Error();p.model=checkedModel(c.model)}
+ if(c.model){if(!usesMesh(c.id))throw Error();p.model=checkedModel(c.model)}
+ if(c.shape!==undefined){if(!usesMesh(c.id)||!['sphere','cube','torus','cylinder','cone'].includes(c.shape))throw Error();if(!c.model)p.shape=c.shape}
  if(Number.isFinite(c.morph)&&!c.model)p.morph=Math.max(0,Math.min(1,c.morph))
  return p
 }
@@ -383,6 +384,7 @@ const mixKeys=['tint','material','speed','motion','physics','blend','scale','det
 function mixURL(c){
  const url=new URL('library.html',location.href),params=new URLSearchParams()
  for(const key of mixKeys)params.set(key,String(c[key]))
+ if(c.shape)params.set('shape',c.shape)
  url.hash=slug(presets[c.id][0])+'?'+params.toString()
  return url.href
 }
@@ -397,6 +399,7 @@ function readMix(){
    const v=params.get(key)
    config[key]=typeof config[key]==='number'?Number(v):typeof config[key]==='boolean'?v==='true':v
   }
+  if(params.has('shape'))config.shape=params.get('shape')
   loadPreset(validate(config))
   history.replaceState(null,'',mixURL(config))
  }catch{notify('Invalid mix. Using the original template.')}

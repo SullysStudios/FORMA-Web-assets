@@ -50,6 +50,11 @@ try{
   }
  }
  assert.equal((await get('mix_template',{template:'mobius-fold',settings:{camera:'Crane',finish:'Opal'}})).template.rig,3)
+ assert.equal((await get('mix_template',{template:'ripple-disc',settings:{shape:'Torus'}})).template.shape,'torus')
+ assert.equal((await get('mix_template',{template:'ripple-disc',settings:{shape:'Template'}})).template.shape,undefined)
+ assert((await invoke(tool('mix_template',{template:'echo-press',settings:{shape:'Cube'}}))).isError,'shape on a 2D template')
+ assert((await invoke(tool('mix_template',{template:'ion-shell',settings:{shape:'Cube',density:40}}))).isError,'point cloud settings on a solid shape')
+ assert.equal((await get('mix_template',{template:'ion-shell',settings:{shape:'Cube',material:'Wireframe'}})).template.material,2)
  for(const settings of [{finish:'Opal'},{density:1},{speed:50},{text:'x'},{unknown:true},{tint:'abc'}])assert((await invoke(tool('mix_template',{template:'ion-shell',settings}))).isError)
  const html=await get('export_component',{template:'echo-press',settings:{text:'</script><script>test'},format:'html'})
  assert(!html.source.includes('</script><script>test'))

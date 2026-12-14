@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 const schema=JSON.parse(readFileSync('schema/forma-spec.v1.json','utf8'))
 const js=n=>readFileSync('dist/'+n+'.js','utf8')
 const src=['presets','forma','components','spectra','scenes','gltf','player','portable','spec'].map(js).join('\n')
-const F=new Function('structuredClone',src+'\nreturn {setup,presets,starters,validate,readScene,toSpec,fromSpec,portable,FORMA_SPEC}')(structuredClone)
+const F=new Function('structuredClone',src+'\nreturn {setup,presets,starters,validate,readScene,toSpec,fromSpec,portable,FORMA_SPEC,usesMesh}')(structuredClone)
 // The Library's own export function, evaluated the way the shipped page loads it.
 const tools=js('tools')
 const L=new Function('structuredClone',['presets','components','forma','spec'].map(js).join('\n')+'\n'+tools.slice(0,tools.indexOf('function encodeFile'))+tools.slice(tools.indexOf('function mountTemplate'),tools.indexOf('function current'))+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))+'\nreturn {output,validate,fromSpec,toSpec,setup}')(structuredClone)
@@ -61,6 +61,19 @@ for(const [k,good,bad] of [['opacity',.5,2],['tracking',4,40],['weight',500,1000
 }
 const badScene={...structuredClone(scenes[0]),driver:'Bounce'}
 assert(ok(F.toSpec(badScene)).length>0&&!runtime(()=>F.fromSpec(badScene)),'bad scene driver')
+// Shape source: plain solids on mesh templates only.
+const meshId=35,flatId=10
+assert(F.usesMesh(meshId)&&!F.usesMesh(flatId),'fixture ids')
+for(const shape of ['sphere','cube','torus','cylinder','cone']){
+ const c={...structuredClone(F.setup(meshId)),shape}
+ assert.deepEqual(ok(F.toSpec(c)),[],'schema '+shape)
+ assert.equal(F.fromSpec(JSON.parse(JSON.stringify(F.toSpec(c)))).template.shape,shape,'round trip '+shape)
+}
+for(const bad of ['pyramid','',3]){
+ const c={...structuredClone(F.setup(meshId)),shape:bad}
+ assert(ok(F.toSpec(c)).length>0&&!runtime(()=>F.fromSpec(c)),'bad shape '+bad)
+}
+assert(!runtime(()=>F.fromSpec({...structuredClone(F.setup(flatId)),shape:'cube'})),'shape on a 2D template')
 // 4. Unknown versions and junk are refused.
 assert(!runtime(()=>F.fromSpec({spec:'forma/2',kind:'template',template:base})))
 assert(!runtime(()=>F.fromSpec({hello:1})))
