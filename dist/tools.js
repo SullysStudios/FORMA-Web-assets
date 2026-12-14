@@ -70,9 +70,28 @@ function mountTemplate(canvas,options){
   else if(!host.style.background&&getComputedStyle(host).backgroundImage==='none'&&/^#[0-9a-f]{6}$/i.test(o.tint||''))host.style.background='radial-gradient(ellipse at center,'+o.tint+'32,transparent 74%),#131317'
   if(!preference.matches){
    canvas.style.opacity='0';canvas.style.transition='opacity .5s ease'
-   const show=()=>{canvas.style.opacity='1'}
+   // The still is only a placeholder: once the canvas has faded in, drop it so it never shows through a transparent canvas.
+   const show=()=>{canvas.style.opacity='1';setTimeout(()=>{if(still)still.remove()},600)}
    requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
-  }
+  }else requestAnimationFrame(()=>requestAnimationFrame(()=>{if(still)still.remove()}))
+ }
+ // posterTint (or data-poster-tint) names the still's colour; a different tint skips the still. posterImage and optional posterSet "a.webp 600w, b.webp 1440w" (or data-poster and data-poster-set on the canvas): a real still of the template shown under the canvas until it fades in.
+ // If the file is missing it removes itself and the gradient stays.
+ const posterSrc=options.posterImage||canvas.dataset.poster,posterSet=options.posterSet||canvas.dataset.posterSet
+ // posterTint is the colour the still was rendered in. If the page asks for a different tint, skip the still and keep the tinted gradient.
+ const posterTint=options.posterTint||canvas.dataset.posterTint,retinted=!!(posterTint&&o.tint&&String(o.tint).toLowerCase()!==String(posterTint).toLowerCase())
+ let still=null
+ if(posterSrc&&options.poster!==false&&!retinted){
+  still=document.createElement('img')
+  still.alt='';still.setAttribute('aria-hidden','true');still.decoding='async';still.src=posterSrc
+  if(posterSet){still.srcset=posterSet;still.sizes='100vw'}
+  still.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0'
+  still.onerror=()=>still.remove()
+  host.insertBefore(still,canvas)
+  // Sit one layer below the canvas whatever stacking the page gave it (a negative z-index is common in heroes).
+  const cs=getComputedStyle(canvas),z=parseInt(cs.zIndex,10)
+  if(cs.position==='static'){canvas.style.position='relative';canvas.style.zIndex='1';still.style.zIndex='0'}
+  else if(!isNaN(z))still.style.zIndex=String(z-1)
  }
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
  // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
@@ -99,6 +118,7 @@ function mountTemplate(canvas,options){
   preference.removeEventListener('change',reduce)
   control.remove()
   if(adjust)host.style.position=position
+  if(still)still.remove()
   host.style.background=hostBg;canvas.style.transition=canvasFade;canvas.style.opacity=canvasOpacity
   delete canvas.forma
   destroy()
