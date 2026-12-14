@@ -86,7 +86,7 @@ try{
  assert.match(inApp('init').stdout,/Detected Vue/);assert.deepEqual(JSON.parse(readFileSync(app+'/forma.config.json','utf8')),{format:'vue',dir:'src/motion'})
  assert.notEqual(inApp('init').status,0,'init must not overwrite')
  assert.equal(inApp('add','echo-press').status,0);assert(readdirSync(app+'/src/motion').some(f=>f.endsWith('.vue')))
- assert.equal(inApp('add','echo-press','--out','x','--licence','FORMA1.a.b').status,1);assert(!existsSync(app+'/x'))
+ assert.equal(inApp('add','echo-press','--out','x','--licence','FORMA1.a.b').status,0,'before licensing launches a bad key is tolerated; scripts/check-tiers.mjs covers the enforced case');assert(existsSync(app+'/x'))
  assert.equal(inApp('init','--format','nope','--force').status,1)
  const out=execFileSync(process.execPath,[cli,'mcp'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'})
  assert.equal(JSON.parse(out).result.tools.length,11)

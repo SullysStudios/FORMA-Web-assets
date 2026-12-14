@@ -9,7 +9,9 @@ From a checkout: `node bin/forma.mjs help`, or `npm link` once and then `forma h
 | `forma list [query]` | Search the 154 templates (`--limit`, `--offset`) |
 | `forma show <template>` | Defaults, supported settings, preview link |
 | `forma init` | Detects React, Vue, Svelte or plain HTML from package.json and saves `forma.config.json` (format and folder). `forma add` then uses them when you leave `--format` and `--out` out |
-| `forma licence <key>` | Checks a licence key offline. `add --licence <key>` (or `FORMA_LICENCE`) refuses to write if the key is not valid; with no key everything works as before |
+| `forma list --free` / `--pro` | Filter templates by plan; Pro ones are marked |
+| `forma add <name> --brand brand.json` | Pro: apply a brand kit (colours, radius, headings). See docs/LICENCE-TIERS.md |
+| `forma licence [key]` | Checks a licence key offline. `add --licence <key>` (or `FORMA_LICENCE`) refuses to write if the key is not valid; with no key everything works as before |
 | `forma add <template>` | Write a component into your project. `--format` html, embed, module, react, preset, vue, svelte, webflow, framer, wordpress, shopify. React also writes its companion module |
 | `forma variations <template>` | Reproducible mixes, printed as ready-to-run `forma add` commands (`--count`, `--seed`) |
 | `forma compose <t1> <t2>…` | One to six templates as a spec v1 scene for Composer and builder (`--name`, `--driver`, `--background`) |

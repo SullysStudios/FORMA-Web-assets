@@ -210,3 +210,8 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - `scripts/pack-cli.mjs` builds an npm tarball (1.1 MB, `1.1.0-rc.0`, UNLICENSED, no dependencies). `--check` installs it into a scratch project and runs list, init, add and mcp; it is in `npm test`. Not published, and the package name needs the Swayform decision (`npmPackage` in brand.json).
 - Based on #51 (licence keys); merge that first.
 - Claude: fixed a bug Astra found in my S2-C4 check. `check-brand.mjs` rewrote its own sample when the name changed, so `npm test` failed after the Swayform switch. The sample is now built from `legacyName` and `rebrand.mjs` skips the checker. Rehearsed: with the name set to Swayform, apply and `check-brand` both pass.
+
+### Claude: Free and Pro (14 Dec 2026)
+- Decision and terms: docs/LICENCE-TIERS.md; template list: `dist/tiers.json` (31 of 205). Credit on html/embed/webflow exports, comment on module/react; `--brand` kits; `forma list --free|--pro`; `forma licence` shows the plan.
+- Gating is off until a public key is set in dist/licence.js (preview mode: all open, no credit). Mo/Sully: run `scripts/licence-keygen.mjs` on a desktop and paste the public key.
+- `scripts/check-tiers.mjs` in `npm test`. Not done: `tier` field in registry.json and the MCP catalogue, enforcement in the website and hosted MCP (Astra S2-A3), multi-page scaffolding, the licence terms review.

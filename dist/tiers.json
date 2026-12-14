@@ -1,0 +1,21 @@
+{
+ "_comment": "What Pro unlocks (decision 14 Dec 2026, see docs/LICENCE-TIERS.md). Free keeps the whole Essentials library, every other template, all export formats and the Composer and builder. Pro is rights, polish and speed. Gating is honour-based and only switches on once a licence public key is set in dist/licence.js.",
+ "pro": [
+  "silk-canopy", "product-pedestal", "studio-bottle", "airflow-sneaker", "glass-phone", "folded-continuum", "prism-crystal",
+  "supper-club", "training-studio", "design-practice", "fashion-kit", "counsel-kit", "clinic-kit",
+  "cloth-sheet", "ink-flow", "murmuration", "kepler-orbits",
+  "vapor-sunset", "neon-sign", "blueprint", "risograph",
+  "neon-avenue", "ridge-flight", "solar-horizon",
+  "cube-turn", "page-turn", "liquid-morph",
+  "liquid-trail", "dock-magnify",
+  "logo-dissolve", "logo-extrude"
+ ],
+ "creditFormats": ["html", "embed", "webflow"],
+ "commentFormats": ["module", "react"],
+ "brandKeys": {
+  "accent": "--fx-accent", "ink": "--fx-ink", "muted": "--fx-muted", "line": "--fx-line", "paper": "--fx-paper",
+  "success": "--fx-success", "danger": "--fx-danger", "radius": "--fx-radius", "cardPad": "--fx-card-pad",
+  "cardBg": "--fx-card-bg", "cardInk": "--fx-card-ink", "headingSize": "--fx-heading-size",
+  "headingFont": "--fx-heading-font", "headingMax": "--fx-heading-max"
+ }
+}
