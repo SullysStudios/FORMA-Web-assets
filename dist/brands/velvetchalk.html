@@ -1,16 +1,16 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Velvet Chalk · Salon</title>
 <meta name="description" content="One chair, a quiet appointment and a shape designed around the way your hair dries at home.">
 <link rel="stylesheet" href="site.css">
-<style>:root{--paper:#291922;--ink:#ffc7d9;--fx-paper:var(--paper);--fx-ink:var(--ink);--fx-accent:var(--ink);--fx-line:color-mix(in srgb,var(--ink) 36%,transparent);--fx-dur:600ms;--fx-spring:cubic-bezier(0.33,1.06,0.45,1);--fx-ease:cubic-bezier(0.65,0,0.35,1)}</style>
+<style>:root{--paper:#fff1ed;--ink:#662943;--fx-paper:var(--paper);--fx-ink:var(--ink);--fx-accent:var(--ink);--fx-line:color-mix(in srgb,var(--ink) 36%,transparent);--fx-dur:600ms;--fx-spring:cubic-bezier(0.33,1.06,0.45,1);--fx-ease:cubic-bezier(0.65,0,0.35,1)}</style>
 <script defer src="../element.js"></script></head>
-<body class="velvetchalk"><header><a href="#start" class="word">Velvet Chalk</a><nav aria-label="Page"><a href="#offer">Service menu</a><a href="#questions">FAQ</a></nav></header>
+<body class="velvetchalk"><header><a href="#start" class="word">Velvet Chalk</a><nav aria-label="Page"><a href="#offer">Choose your visit</a><a href="#questions">FAQ</a></nav></header>
 <main id="start"><div class="hero"><div class="intro">
-<small>Salon &nbsp; / &nbsp; Velvet Chalk</small><h1>A cut that grows with you.</h1><p>One chair, a quiet appointment and a shape designed around the way your hair dries at home.</p><a class="cta" href="#offer">View services ↓</a></div>
-<div class="art"><forma-motion template="ribbon-bloom" config='{"tint":"#ffc7d9","motion":0,"interactive":false,"speed":0.72}' aria-label="Abstract motion for Velvet Chalk"></forma-motion><span aria-hidden="true">❀</span></div></div>
-<p class="proof">Independent chair at the fictional Peach Arcade</p>
-<section><h2>Your appointment</h2><ol><li><b>01</b>Talk through your routine</li><li><b>02</b>Shape and finish</li><li><b>03</b>Take home a styling card</li></ol></section>
-<ul class="stats"><li><strong>1</strong> private chair</li><li><strong>75</strong> minute cut</li><li><strong>2</strong> late nights</li></ul>
-<section id="offer"><h2>Service menu</h2><p>Choose an option to include in your email.</p><dl><div><dt><button type="button" aria-pressed="false">Fringe refresh</button></dt><dd>£12</dd></div><div><dt><button type="button" aria-pressed="false">Wash and shape</button></dt><dd>£52</dd></div><div><dt><button type="button" aria-pressed="false">Restyle</button></dt><dd>£70</dd></div></dl><output aria-live="polite"></output></section>
+<small>Salon &nbsp; / &nbsp; Velvet Chalk</small><h1>A cut that grows with you.</h1><p>One chair, a quiet appointment and a shape designed around the way your hair dries at home.</p><a class="cta" href="#offer">Choose your visit ↓</a></div>
+<div class="art"><forma-motion template="ribbon-bloom" config='{"tint":"#ffc7d9","motion":0,"interactive":false,"speed":0.72}' role="group" aria-label="Abstract motion for Velvet Chalk"></forma-motion><span aria-hidden="true">❀</span></div></div>
+<p class="proof">Independent chair at the fictional Peach Arcade</p><div class="spread"><section id="offer"><h2>Service menu</h2><dl><div><dt><button type="button" aria-pressed="false">Fringe refresh</button></dt><dd>£12</dd></div><div><dt><button type="button" aria-pressed="false">Wash and shape</button></dt><dd>£52</dd></div><div><dt><button type="button" aria-pressed="false">Restyle</button></dt><dd>£70</dd></div></dl></section><aside class="mirror"><div class="chapter"><small>One chair / one appointment</small><h2>Your visit</h2></div>
+  <strong id="duration"></strong><label>Time of day<select id="slot"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+  <label><input type="checkbox" id="quiet"> Quiet appointment</label>
+  <p>We’ll agree the cut together, then keep conversation to a minimum if you prefer.</p><div class="receipt"><small>Enquiry preview</small><output id="receipt"></output><a class="cta" data-enquire href="mailto:hello@velvetchalk.invalid?subject=Request%20a%20time">Request a time ↗</a><small>Demo · Opens an email draft</small></div></aside></div><section><h2>Your appointment</h2><ol><li><b>01</b>Talk through your routine</li><li><b>02</b>Shape and finish</li><li><b>03</b>Take home a styling card</li></ol></section><ul class="stats"><li><strong>1</strong> private chair</li><li><strong>75</strong> minute cut</li><li><strong>2</strong> late nights</li></ul>
 <div class="pair"><section><h2>In their words</h2><!-- Forma Essentials · Student stories · no dependencies · respects reduced motion -->
 <style>
 .fx-voices-band{box-sizing:border-box;width:100%;min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:1rem;border:1px solid var(--fx-line,#e4e4ea);border-radius:18px;color:var(--fx-ink,#17171c);background:linear-gradient(130deg,color-mix(in srgb,var(--fx-accent,#6d4aff) 8%,var(--fx-paper,#fff)),var(--fx-paper,#fff));font:inherit;line-height:1.45;box-shadow:0 12px 24px #1411200d}
@@ -100,25 +100,42 @@ document.querySelectorAll('[data-fx="questions-band"]').forEach(root=>(function 
 })();
 </script>
 </section></div>
-<section class="end"><h2>Request a time</h2><p>Tell us what you’re interested in and which dates suit you.</p><a class="cta" href="mailto:hello@velvetchalk.invalid?subject=Request%20a%20time">hello@velvetchalk.invalid ↗</a></section></main>
+<section class="end"><h2>Request a time</h2><p>Your choices are included in the email draft.</p><a class="cta" data-enquire href="mailto:hello@velvetchalk.invalid?subject=Request%20a%20time">hello@velvetchalk.invalid ↗</a></section></main>
 <footer>Velvet Chalk · Fictional demo, sample prices and reviews. Replace the email before publishing. <a href="#start">Back to top ↑</a></footer>
 <script>
-const contact=document.querySelector('.end a'),base=contact.href
-const choices=document.querySelectorAll('dt button')
-for(const button of choices)button.onclick=()=>{
- const active=button.getAttribute('aria-pressed')!=='true'
- for(const other of choices)other.setAttribute('aria-pressed',String(active&&other===button))
- const message=active?'Interested in '+button.textContent+' · '+button.closest('dt').nextElementSibling.textContent:''
- contact.href=base+(active?'&body='+encodeURIComponent(message):'')
- document.querySelector('#offer output').textContent=message||'Selection cleared'
-}
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-if(!reduced.matches&&'IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-  if(!isIntersecting)return
-  observer.unobserve(target)
-  if(!reduced.matches)target.classList.add('arrive')
- }))
- document.querySelectorAll('main section, .stats li').forEach(el=>observer.observe(el))
-}
+;(function activate(update){
+ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+ const choices=all('dt button'),contact=$('.end a'),base=contact.href
+ const value=id=>$('#'+id).value
+ let index=0
+ function refresh(){
+  const choice=choices[index]
+  choices.forEach(b=>b.setAttribute('aria-pressed',String(choice===b)))
+  const label=choice.textContent+' · '+choice.closest('dt').nextElementSibling.textContent
+  const extra=update({$,all,value,index})
+  const message=[label,extra].filter(Boolean).join(' — ')
+  for(const a of all('[data-enquire]'))a.href=base+'&body='+encodeURIComponent(message)
+  const receipt=$('#receipt')
+  receipt.textContent=message
+  receipt.classList.remove('stamp')
+  void receipt.offsetWidth
+  receipt.classList.add('stamp')
+ }
+ choices.forEach((b,i)=>b.onclick=()=>{index=i;refresh()})
+ for(const field of all('main select,main input'))field.onchange=refresh
+ refresh()
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ if(!reduced.matches&&'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+   if(!isIntersecting)return
+   observer.unobserve(target)
+   if(!reduced.matches)target.classList.add('arrive')
+  }))
+  all('main section, .stats li').forEach(el=>observer.observe(el))
+ }
+})(({$,value,index})=>{
+    const time=[20,75,100][index]+' minutes'
+    $('#duration').textContent=time
+    return [time,value('slot'),$('#quiet').checked?'Quiet appointment':'Standard appointment'].join(' · ')
+   })
 </script></body></html>
