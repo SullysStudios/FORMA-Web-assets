@@ -467,6 +467,57 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!b)return note('No brand saved on this device.')
   setBrand(b);note('Saved colour and typeface applied.')
  }
+ // Import from logo: palette and typeface hints from an SVG or image, all in this browser tab. Nothing is uploaded.
+ let logoKit=null,tierKeys=null
+ const logoNote=text=>{$('logoNotes').textContent=text}
+ $('logoPick').onclick=()=>$('logoFile').click()
+ $('logoFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value=''
+  if(!file)return
+  try{
+   if(file.size>8e6)throw Error('That file is larger than 8 MB.')
+   let palette
+   if(file.type==='image/svg+xml'||/\.svg$/i.test(file.name))palette=paletteFromSvg(await file.text())
+   else if(/^image\/(png|jpeg|webp)$/.test(file.type)){
+    const bmp=await createImageBitmap(file),scale=Math.min(1,256/Math.max(bmp.width,bmp.height)),w=Math.max(1,Math.round(bmp.width*scale)),h=Math.max(1,Math.round(bmp.height*scale))
+    const c=document.createElement('canvas');c.width=w;c.height=h
+    const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0,w,h);bmp.close?.()
+    palette=paletteFromPixels(w,h,g.getImageData(0,0,w,h).data)
+   }else throw Error('Choose an SVG, PNG, JPEG or WebP logo.')
+   const {kit,report}=buildBrandKit(palette,{name:file.name.replace(/\.[^.]+$/,'')})
+   logoKit=kit
+   const first=kit.headingFont?kit.headingFont.split(',')[0].trim():null
+   setBrand(first&&validFont(first)?{tint:kit.accent,font:first}:{tint:kit.accent})
+   const list=$('logoSwatches');list.textContent=''
+   for(const [label,key] of [['Accent','accent'],['Ink','ink'],['Muted','muted'],['Page','paper'],['Card','cardBg'],['Line','line']]){
+    const li=document.createElement('li'),sw=document.createElement('i'),name=document.createElement('span'),code=document.createElement('code')
+    sw.style.background=kit[key];sw.setAttribute('aria-hidden','true');name.textContent=label;code.textContent=kit[key]
+    li.append(sw,name,code);list.append(li)
+   }
+   const c=report.contrast
+   $('logoContrast').textContent='Contrast on the '+report.mode+' page: text '+c.inkOnPaper+':1, muted text '+c.mutedOnPaper+':1, accent '+c.accentOnPaper+':1. Text on the accent: '+(c.textOnAccent==='#ffffff'?'white':'black')+' ('+c.textOnAccentRatio+':1).'
+   logoNote(report.notes.join(' '))
+   $('logoResult').hidden=false
+   try{tierKeys=tierKeys||(await (await fetch('tiers.json')).json()).brandKeys}catch{tierKeys=null}
+   const gated=typeof licenceEnforced==='function'&&licenceEnforced()
+   $('logoDownload').setAttribute('aria-disabled',gated||!tierKeys)
+   if(gated)logoNote((report.notes.join(' ')+' Downloading a brand kit file is part of Pro.').trim())
+   note('Colour'+(first?' and typeface':'')+' taken from your logo. Contrast checked.')
+   $('logoHeading').tabIndex=-1;$('logoHeading').focus()
+  }catch(err){
+   logoKit=null;$('logoResult').hidden=true
+   note(err.message&&err.message.length<140?err.message:'That logo could not be read.')
+  }
+ }
+ $('logoDownload').onclick=()=>{
+  if($('logoDownload').getAttribute('aria-disabled')==='true')return logoNote(tierKeys?'Downloading a brand kit file is part of Pro.':'Could not check the kit. Reload and try again.')
+  try{brandKitCss(logoKit,tierKeys)}catch{return logoNote('That kit did not pass validation.')}
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(logoKit,null,2)+'\n'],{type:'application/json'}))
+  a.download='brand.json';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  logoNote('Saved brand.json. Use it with: forma add <template> --brand brand.json')
+ }
  styleReady=true
  syncStyle()
 })

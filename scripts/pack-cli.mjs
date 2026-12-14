@@ -9,7 +9,7 @@ import {execFileSync,spawnSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),brand=JSON.parse(readFileSync(join(root,'dist/brand.json'),'utf8'))
 const check=process.argv.includes('--check'),stage=check?mkdtempSync(join(tmpdir(),'forma-pack-')):join(root,'build/cli')
-const files=['bin/forma.mjs','dist/platforms.js','dist/licence.js','dist/brand.json','dist/tiers.json','mcp/snapshot/catalogue.json','mcp/worker/core.js','mcp/worker/stdio.js','mcp/scripts/local.mjs']
+const files=['bin/forma.mjs','dist/platforms.js','dist/licence.js','dist/brandkit.js','dist/brand.json','dist/tiers.json','mcp/snapshot/catalogue.json','mcp/worker/core.js','mcp/worker/stdio.js','mcp/scripts/local.mjs']
 const pkgDir=join(stage,'pkg')
 rmSync(pkgDir,{recursive:true,force:true})
 for(const f of files){mkdirSync(dirname(join(pkgDir,f)),{recursive:true});copyFileSync(join(root,f),join(pkgDir,f))}

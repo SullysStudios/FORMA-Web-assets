@@ -322,7 +322,7 @@ function fitContrast(L,C,h,against,ratio){
  if(contrast(hex,against)<ratio)hex=oklchToHex(bgDark?1:0,0,0)
  return hex
 }
-const bestOn=(bg,a,b)=>contrast(bg,a)>=contrast(bg,b)?a:b
+const bestOn=(bg,...opts)=>opts.reduce((best,c)=>contrast(bg,c)>contrast(bg,best)?c:best)
 // Choose an accent from the palette: prefer saturated colours; a small vivid mark beats a large pale one.
 function pickAccent(colours){
  const candidates=colours.filter(c=>!c.background).map(c=>({...c,o:hexToOklch(c.hex)}))
@@ -376,7 +376,7 @@ function buildBrandKit(palette,options={}){
  if(font)kit.headingFont=font
  else notes.push('No typeface found. Logos usually have text converted to outlines. Set headingFont yourself if you want one.')
  if(font)notes.push('headingFont comes from the logo file. Load that font on your site, or the browser falls back.')
- const onAccent=bestOn(accent,'#ffffff',ink)
+ const onAccent=bestOn(accent,'#ffffff','#000000')
  const report={
   mode:dark?'dark':'light',
   source:original,

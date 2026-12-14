@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Forma CLI. Uses the same engine as the MCP server, so results match the hosted and local MCP exactly.
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync} from 'node:fs'
-import {resolve,join} from 'node:path'
+import {resolve,join,basename} from 'node:path'
 import {createRequire} from 'node:module'
 
 const root=new URL('../',import.meta.url)
@@ -27,6 +27,8 @@ Usage: forma <command> [options]
       --set key=value          Override a setting (repeatable)
       --personality <p>        calm, luxury, playful or bold
       --recipe <r>             quiet-studio, clear-clinic, launch-night, weekend-club
+  brand <logo.svg|png>         Pro: build a brand kit (brand.json) from a logo's colours and fonts
+                               (--out file, --name text, --mode auto|light|dark, --accent #hex)
   poster <template>            Pro: render a still in your brand colours (--brand kit.json, --set tint=#hex)
                                Needs Playwright with Chromium; the CLI does not install it
   variations <template>        Reproducible setting mixes (--count n, --seed n)
@@ -149,21 +151,36 @@ function credit(source,format){
  if(tiers.commentFormats.includes(format))return '// '+text+' (free plan). A Pro licence removes this note.\n'+source
  return source
 }
-const CSS_SAFE={colour:/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([0-9 ,.%/]+\)|var\(--[a-z0-9-]+\))$/i,length:/^[0-9.]+(px|rem|em|%|ch)?$|^clamp\([0-9a-z.,% ()+*-]+\)$/i,font:/^[A-Za-z0-9 ,'"-]{1,80}$/,gradient:/^(linear|radial)-gradient\([#0-9a-zA-Z .,%()\-]+\)$/}
+const brandLib=()=>createRequire(import.meta.url)(new URL('dist/brandkit.js',root).pathname)
+// One validator for every brand kit: dist/brandkit.js. Reading a kit file never changes it.
 function brandCss(file){
  let b;try{b=JSON.parse(readFileSync(resolve(file),'utf8'))}catch(e){throw Error('Brand kit '+file+' is not valid JSON: '+e.message)}
- const out=[]
- for(const [k,v] of Object.entries(b)){
-  if(k==='name')continue
-  const prop=tiers.brandKeys[k]
-  if(!prop)throw Error('Brand kit key "'+k+'" is not supported. Use: '+Object.keys(tiers.brandKeys).join(', '))
-  const kind=/Font$/.test(k)?'font':/Size$|Max$|Pad$|^radius$/.test(k)?'length':k==='cardBg'?'any':'colour'
-  const ok=kind==='any'?CSS_SAFE.colour.test(String(v))||CSS_SAFE.gradient.test(String(v)):CSS_SAFE[kind].test(String(v))
-  if(!ok)throw Error('Brand kit value for "'+k+'" is not a safe '+(kind==='any'?'colour or gradient':kind)+': '+String(v).slice(0,40))
-  out.push(prop+':'+v)
- }
- if(!out.length)throw Error('Brand kit has no values')
- return ':root{'+out.join(';')+'}'
+ return brandLib().brandKitCss(b,tiers.brandKeys)
+}
+// forma brand <logo.svg|logo.png>: palette and font hints from a logo into a brand kit file. Pro, offline, nothing is uploaded.
+async function brandFromLogo(a,file){
+ const pl=await plan(a)
+ if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits from a logo'))
+ const lib=brandLib(),path=resolve(file),ext=path.split('.').pop().toLowerCase()
+ if(!existsSync(path))throw Error('No such file: '+file)
+ if(!['svg','png'].includes(ext))throw Error('Use an SVG or PNG logo. For JPEG or WebP, open the Library and use Import from logo, or export a PNG.')
+ const bytes=readFileSync(path)
+ if(bytes.length>8e6)throw Error('Logo is larger than 8 MB')
+ const mode=a.mode||'auto'
+ if(!['auto','light','dark'].includes(mode))throw Error('--mode is auto, light or dark')
+ const palette=ext==='svg'?lib.paletteFromSvg(bytes.toString('utf8')):(()=>{const {width,height,data}=lib.decodePng(new Uint8Array(bytes),(b,o)=>createRequire(import.meta.url)('node:zlib').inflateSync(b,o));return lib.paletteFromPixels(width,height,data)})()
+ if(a.accent){const h=String(a.accent);if(!/^#[0-9a-f]{6}$/i.test(h))throw Error('--accent must be #rrggbb');palette.colours.unshift({hex:h.toLowerCase(),share:1,background:false})}
+ const {kit,report}=lib.buildBrandKit(palette,{mode,name:a.name||basename(path).replace(/\.[^.]+$/,'')})
+ lib.brandKitCss(kit,tiers.brandKeys) // the kit we write must pass the same check as one the user writes
+ const out=resolve(a.out||'brand.json')
+ if(existsSync(out)&&!a.force)throw Error(out+' exists. Use --force to overwrite.')
+ writeFileSync(out,JSON.stringify(kit,null,2)+'\n')
+ if(a.json)return console.log(JSON.stringify({file:out,kit,report},null,2))
+ console.log('Wrote '+out)
+ const c=report.contrast
+ console.log('Palette: '+report.palette.slice(0,6).join(' ')+'\nAccent '+kit.accent+' ('+report.mode+' page '+kit.paper+')'+(kit.headingFont?', heading font '+kit.headingFont:'')+'\nContrast: ink '+c.inkOnPaper+':1, muted '+c.mutedOnPaper+':1, accent '+c.accentOnPaper+':1, text on accent '+c.textOnAccent+' '+c.textOnAccentRatio+':1')
+ for(const n of report.notes)console.log('Note: '+n)
+ console.log('Use it: forma add <template> --brand '+(a.out||'brand.json'))
 }
 
 // forma init --pages home,about,work: a plain-HTML multi-page starter sharing one nav, one theme and the same Essentials. Pro.
@@ -263,7 +280,7 @@ async function main(argv){
    if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits'))
    const kit=JSON.parse(readFileSync(resolve(a.brand),'utf8'));brandCss(a.brand)
    if(kit.accent&&set.tint===undefined)set.tint=kit.accent
-   if(kit.headingFont&&set.font===undefined)set.font=String(kit.headingFont).split(',')[0].replace(/['"]/g,'').trim()
+   if(kit.headingFont&&set.font===undefined&&catalogue.templates.find(t=>t.slug===template)?.defaults?.text)set.font=String(kit.headingFont).split(',')[0].replace(/['"]/g,'').trim()
   }
   const base={template,format,settings:set,...style(a)}
   const r=full(base),dir=resolve(a.out||'.'),free=pl.enforced&&!pl.pro
@@ -279,6 +296,10 @@ async function main(argv){
   if(free&&(tiers.creditFormats.includes(format)||tiers.commentFormats.includes(format)))console.log('Free plan: the file carries a small "Made with '+brandInfo.name+'" credit. A Pro licence removes it and covers commercial use.')
   if(r.instructions||r.usage)console.log(r.instructions||r.usage)
   return
+ }
+ if(cmd==='brand'){
+  if(!rest[0])throw Error('Name a logo. Try: forma brand logo.svg')
+  return brandFromLogo(a,rest[0])
  }
  if(cmd==='poster'){
   // Pro, opt-in: render a still in your colours. Needs Playwright and a Chromium with WebGL, which the CLI does not install.
