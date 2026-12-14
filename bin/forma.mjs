@@ -18,6 +18,8 @@ Usage: forma <command> [options]
   essentials [query]           Working UI components (--group name)
   init                         Detect your framework and save forma.config.json
                                (--format f, --dir path, --force)
+  init --pages home,about,work Pro: multi-page plain-HTML starter sharing one nav and
+                               theme (--site "Name", --brand kit.json, --dir path)
   add <template|essential>     Write a ready-to-use component
                                (essentials: --format snippet or split)
       --format <f>             html (default), embed, module, react, preset,
@@ -98,7 +100,7 @@ function loadConfig(){
 }
 const licenceLib=()=>createRequire(import.meta.url)(new URL('dist/licence.js',root).pathname)
 const tiers=JSON.parse(read('dist/tiers.json')),brandInfo=JSON.parse(read('dist/brand.json'))
-const proSlugs=new Set(tiers.pro)
+const proSlugs=new Set(catalogue.templates.filter(t=>t.tier==='pro').map(t=>t.slug)) // registry.json is the single source of truth
 const publicKeyOption=a=>a['public-key']?{publicKey:JSON.parse(readFileSync(resolve(a['public-key']),'utf8'))}:{}
 // Plan for this run. Honour-based and offline. Until a public key exists nothing can be sold, so everything stays open.
 async function plan(a){
@@ -140,11 +142,51 @@ function brandCss(file){
  if(!out.length)throw Error('Brand kit has no values')
  return ':root{'+out.join(';')+'}'
 }
+
+// forma init --pages home,about,work: a plain-HTML multi-page starter sharing one nav, one theme and the same Essentials. Pro.
+const SCAFFOLD_PARTS=['scroll-progress','shrink-header','split-heading','reveal','motion-toggle']
+function scaffold(a,dir,brandCssText){
+ const names=String(a.pages).split(',').map(x=>x.trim().toLowerCase()).filter(Boolean)
+ if(!names.length||names.length>12||new Set(names).size!==names.length||names.some(n=>!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)||n.length>30))throw Error('--pages takes 1 to 12 distinct names like home,about,work (lowercase letters, numbers, hyphens, up to 30 characters)')
+ if(names[0]!=='home')names.unshift('home')
+ const title=n=>n.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()),file=n=>n==='home'?'index.html':n+'.html'
+ const parts=SCAFFOLD_PARTS.map(n=>call('get_essential',{name:n,format:'split'}).files)
+ const pick=ext=>parts.map(f=>Object.entries(f).filter(([k])=>k.endsWith(ext)).map(([,v])=>v).join('\n')).join('\n')
+ const site=(a.site||'Your site').replace(/[<>&"']/g,'').slice(0,40)
+ const css=(brandCssText?brandCssText+'\n':'')+`body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:400 1.0625rem/1.6 system-ui,sans-serif;color:var(--fx-ink,#17171c);background:var(--fx-paper,#fff)}
+main{flex:1;width:min(60rem,100% - 2.5rem);margin:0 auto;padding:7rem 0 5rem;display:grid;gap:2rem}
+main h1{font-size:clamp(2.2rem,6vw,4rem)}main p{max-width:40rem;color:var(--fx-muted,#6b6b78)}
+footer{border-top:1px solid var(--fx-line,#e4e4ea);padding:2rem 1.25rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+a{color:inherit}nav a[aria-current=page]{text-decoration:underline;text-underline-offset:.3em}
+`+pick('.css')
+ const nav=cur=>'<header class="fx-head" data-fx="shrink-header"><a href="index.html" class="fx-head-logo">'+site+'</a><nav aria-label="Main">'+names.map(n=>'<a href="'+file(n)+'"'+(n===cur?' aria-current="page"':'')+'>'+title(n)+'</a>').join('')+'</nav></header>'
+ const page=n=>'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title(n)+' · '+site+'</title><link rel="stylesheet" href="site.css"></head>\n<body>\n<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>\n'+nav(n)+'\n<main id="main">\n<h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1>\n<p>Replace this paragraph with the real copy for the '+title(n)+' page.</p>\n<ul class="fx-reveal" data-fx="reveal"><li>One</li><li>Two</li><li>Three</li></ul>\n</main>\n<footer><span>'+site+'</span><button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button></footer>\n<script src="site.js"></script>\n</body></html>\n'
+ mkdirSync(dir,{recursive:true})
+ save(join(dir,'site.css'),css,a.force);save(join(dir,'site.js'),pick('.js')+'\n',a.force)
+ for(const n of names)save(join(dir,file(n)),page(n),a.force)
+ return names
+}
 async function main(argv){
  const a=parse(argv),[cmd,...rest]=a._
  if(cmd==='add'){const c=loadConfig();if(!a.format&&c.format)a.format=c.format;if(!a.out&&c.dir)a.out=c.dir}
  if(a.version)return console.log(info.version)
  if(!cmd||a.help||cmd==='help')return console.log(help)
+ if(cmd==='init'&&a.pages){
+  const pl=await plan(a)
+  if(pl.enforced&&!pl.pro)throw Error(upgrade('Multi-page scaffolding'))
+  let css='';if(a.brand){if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits'));css=brandCss(a.brand)}
+  const made=scaffold(a,resolve(a.dir||'.'),css)
+  if(pl.preview)console.log('Note: multi-page scaffolding is a Pro feature. It is free while licensing is in preview.')
+  return console.log('Created '+made.length+' pages ('+made.join(', ')+') sharing one nav, one theme and the Essentials. Open index.html, or run: npx http-server')
+ }
+ if(cmd==='init'){
+  const found=detect(process.cwd()),formats=['html','embed','module','react','preset','vue','svelte','webflow','framer','wordpress','shopify']
+  const format=a.format||found.format
+  if(!formats.includes(format))throw Error('Unknown format '+format+'. Use one of: '+formats.join(', '))
+  const dir=a.dir||(existsSync(resolve('src'))?'src/motion':'motion')
+  save(configFile(),JSON.stringify({format,dir},null,2)+'\n',a.force)
+  return console.log((found.via?'Detected '+found.name+' ('+found.via+'). ':'No framework found, using plain HTML. ')+'Next: forma add liquid-knot')
+ }
  if(cmd==='init'){
   const found=detect(process.cwd()),formats=['html','embed','module','react','preset','vue','svelte','webflow','framer','wordpress','shopify']
   const format=a.format||found.format

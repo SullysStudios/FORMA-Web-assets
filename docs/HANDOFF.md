@@ -214,4 +214,4 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 ### Claude: Free and Pro (14 Dec 2026)
 - Decision and terms: docs/LICENCE-TIERS.md; template list: `dist/tiers.json` (31 of 205). Credit on html/embed/webflow exports, comment on module/react; `--brand` kits; `forma list --free|--pro`; `forma licence` shows the plan.
 - Gating is off until a public key is set in dist/licence.js (preview mode: all open, no credit). Mo/Sully: run `scripts/licence-keygen.mjs` on a desktop and paste the public key.
-- `scripts/check-tiers.mjs` in `npm test`. Not done: `tier` field in registry.json and the MCP catalogue, enforcement in the website and hosted MCP (Astra S2-A3), multi-page scaffolding, the licence terms review.
+- `scripts/check-tiers.mjs` in `npm test`. Added after review: `tier` field in registry.json (from tiers.json via build-pack, read by CLI and MCP), `forma init --pages` scaffold, and a guard test that proves the no-key state is fully open (all 31 Pro templates, brand kits, scaffold, bad keys ignored). Not done: enforcement in the website and hosted MCP (Astra S2-A3), React/Vue scaffolds, the licence terms review.

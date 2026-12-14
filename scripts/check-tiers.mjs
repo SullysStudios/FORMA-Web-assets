@@ -5,6 +5,9 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {execFileSync,spawnSync} from 'node:child_process'
 const tiers=JSON.parse(readFileSync('dist/tiers.json','utf8')),all=JSON.parse(readFileSync('dist/registry.json','utf8')).templates
+// registry.json is the single source of truth the CLI, MCP and site read; it must match tiers.json exactly.
+assert.deepEqual(all.filter(t=>t.tier==='pro').map(t=>t.slug).sort(),[...tiers.pro].sort(),'registry tier flags differ from tiers.json; run npm run build')
+assert(all.every(t=>t.tier==='pro'||t.tier==='free'),'every template needs a tier')
 const slugs=new Set(all.map(t=>t.slug)),live=all.filter(t=>!t.retired)
 for(const s of tiers.pro)assert(slugs.has(s),'unknown Pro slug '+s)
 assert.equal(new Set(tiers.pro).size,tiers.pro.length,'duplicate Pro slug')
@@ -42,9 +45,37 @@ try{
  for(const bad of [{accent:'red;}</style><script>alert(1)</script>'},{radius:'1px}body{x:y'},{headingFont:'a</style>'},{nope:'#fff'},{}]){
   writeFileSync(join(dir,'bad.json'),JSON.stringify(bad));r=run(['add','toast','--brand','bad.json','--out','g']);assert.equal(r.status,1,JSON.stringify(bad))
  }
+ // Multi-page scaffold (Pro).
+ r=run(['init','--pages','about,work','--site','A <b>&"Co','--dir','site1']);assert.equal(r.status,0,r.stderr)
+ for(const f of ['index.html','about.html','work.html','site.css','site.js'])assert(existsSync(join(dir,'site1',f)),f)
+ const home=readFileSync(join(dir,'site1','index.html'),'utf8')
+ for(const f of ['about.html','work.html'])assert(home.includes('href="'+f+'"'));assert(!/<b>|&"/.test(home),'site name is sanitised')
+ r=run(['init','--pages','about,work','--dir','site2','--brand','brand.json',...pub,'--licence',key]);assert.equal(r.status,0,r.stderr);assert(readFileSync(join(dir,'site2','site.css'),'utf8').includes('--fx-accent:#c8a46b'))
+ r=run(['init','--pages','about',...pub,'--dir','site3']);assert.equal(r.status,1);assert(/Multi-page scaffolding needs a Pro licence/.test(r.stderr)&&!existsSync(join(dir,'site3')))
+ for(const bad of ['../x','a b','Home,home','a,,a','x'.repeat(31),Array.from({length:13},(_,i)=>'p'+i).join(',')]){r=run(['init','--pages',bad,'--dir','site4']);assert.equal(r.status,1,bad)}
+ assert(!existsSync(join(dir,'site4')))
  // An invalid key never silently downgrades when licensing is live.
  r=run(['add',free,...pub,'--licence','FORMA1.a.b','--out','h']);assert.equal(r.status,1);assert(/Licence not valid/.test(r.stderr))
  r=run(['list','--pro','--limit','200']);assert(r.stdout.includes('silk-canopy'))
  r=run(['list','--free','--limit','200']);assert(!r.stdout.includes('silk-canopy')&&r.stdout.includes('liquid-knot'))
- console.log('Tiers: '+tiers.pro.length+' Pro templates ('+(share*100).toFixed(0)+'%), preview mode open, gating, credit, brand kits and unsafe brand values checked.')
+ // Regression guard: with no public key set, everything is open. Nothing is refused, no credit appears, bad keys are ignored.
+const lib=await import('node:module').then(m=>m.createRequire(import.meta.url)('../dist/licence.js'))
+if(readFileSync('dist/licence.js','utf8').includes('const LICENCE_PUBLIC_KEY=null')){
+ assert.equal(lib.licenceEnforced(),false,'no key must mean not enforced')
+ const open=mkdtempSync(join(tmpdir(),'forma-open-'))
+ try{
+  writeFileSync(join(open,'brand.json'),JSON.stringify({accent:'#123456'}))
+  const go=(args,env={})=>spawnSync('node',[join(process.cwd(),'bin/forma.mjs'),...args],{cwd:open,encoding:'utf8',env:{...process.env,FORMA_LICENCE:'',...env}})
+  let n=0
+  for(const slug of tiers.pro)for(const [fmt,env] of [['html',{}],['module',{FORMA_LICENCE:'garbage'}]]){
+   const r=go(['add',slug,'--format',fmt,'--out',join(open,slug+fmt)],env);assert.equal(r.status,0,slug+' '+fmt+': '+r.stderr)
+   const out=readFileSync(join(open,slug+fmt,slug+(fmt==='html'?'.html':'.mjs')),'utf8');assert(!/Made with/.test(out),slug+' got a credit before licensing launched');n++
+  }
+  assert.equal(go(['add','toast','--brand','brand.json','--out','e']).status,0,'brand kits open before launch')
+  assert.equal(go(['init','--pages','about','--dir','s']).status,0,'scaffold open before launch')
+  assert.equal(go(['add','liquid-knot','--format','html','--licence','FORMA1.junk.junk','--out','j']).status,0,'a bad key is ignored before launch')
+  console.log('Open before launch: all '+n+' Pro template exports, brand kits and scaffolding work with no key, no credit.')
+ }finally{rmSync(open,{recursive:true,force:true})}
+}else console.log('A licence public key is set: skipping the pre-launch openness check.')
+console.log('Tiers: '+tiers.pro.length+' Pro templates ('+(share*100).toFixed(0)+'%), preview mode open, gating, credit, brand kits and unsafe brand values checked.')
 }finally{rmSync(dir,{recursive:true,force:true})}

@@ -11,8 +11,8 @@
 1. **Commercial and client use** (the licence terms; draft below).
 2. **No credit** in exports.
 3. **Brand kits:** `forma add <name> --brand brand.json` applies your colours, radius and heading style to a component or template. Keys: accent, ink, muted, line, paper, success, danger, radius, cardPad, cardBg, cardInk, headingSize, headingFont, headingMax. Values are checked (colours, lengths, font names only), so a kit cannot inject markup or CSS.
-4. **31 showcase templates** (15%): 3D products and objects, six full brand sites, the heaviest physics, art-style, environment, transition and logo pieces. The full list is `dist/tiers.json`; `forma list --pro` shows it.
-5. Not built yet: **multi-page project scaffolding** in the CLI.
+4. **31 showcase templates** (15%): 3D products and objects, six full brand sites, the heaviest physics, art-style, environment, transition and logo pieces. `dist/tiers.json` is edited by hand; `npm run build` copies it into a `tier` field on every template in `registry.json`, which the CLI, the MCP (`search_templates` returns `tier`) and the site read. `forma list --pro` shows them.
+5. **Multi-page scaffolding:** `forma init --pages home,about,work --site "Name" --brand kit.json` writes a plain-HTML starter with one shared nav, one theme, scroll progress, split headings, reveal and the reduce-motion switch. Names are validated and the site name is sanitised. Plain HTML only for now.
 
 ## How it works
 - **Offline and honour-based.** `verifyLicence()` checks an Ed25519 signature. No account, no network, no obfuscation. Anyone can delete a credit from a file; the licence is the permission, not a lock.
