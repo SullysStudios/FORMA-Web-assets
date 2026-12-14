@@ -23,7 +23,13 @@
 <meta name="twitter:title" content="Forma — 3D Motion Library">
 <meta name="twitter:description" content="Browse customisable 3D and 2D motion templates. Filter by mood, use and colour, then share your mix or export it for your website.">
 <meta name="twitter:image" content="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/social.jpg">
-<link rel="stylesheet" href="access.css"></head>
+<link rel="stylesheet" href="access.css"><style>
+#editTabs{max-width:calc(100% - 40px);overflow-x:auto;scrollbar-width:thin}
+#editTabs button{flex:none;min-height:38px}
+#sectionPanel:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
+#sectionPanel input,#sectionPanel button{grid-column:1/-1;min-height:44px;width:100%}
+#sectionPanel output{font-variant-numeric:tabular-nums;color:white}
+</style></head>
 <body><a class="skipForma" href="#mainForma">Skip to content</a>
 <header><div class="wrap bar">
 <a href="./" title="Forma home" style="text-decoration:none;color:inherit" class="brand"><img src="mark.svg" width="34" height="34" alt="">Forma</a><a href="composer.html" style="color:#bfabff" class="tag">Composer</a>
@@ -45,7 +51,7 @@
 <button class="round" id="expand" data-i="expand" aria-label="Full screen"></button></div><div id="recstatus" hidden></div>
 </div>
 <aside>
-<div class="row head"><div id="editTabs"><button data-i="tune" id="customise" aria-pressed="true">Customise</button><button data-i="mix" id="mix" aria-pressed="false">Motion mixer</button><button id="styleTab" aria-controls="stylePanel" aria-pressed="false">Style</button></div><button id="reset" aria-label="Reset" data-i="reset"></button></div>
+<div class="row head"><div id="editTabs"><button data-i="tune" id="customise" aria-pressed="true">Customise</button><button data-i="mix" id="mix" aria-pressed="false">Motion mixer</button><button id="sectionTab" aria-controls="sectionPanel" aria-pressed="false"></button><button id="styleTab" aria-controls="stylePanel" aria-pressed="false">Style</button></div><button id="reset" aria-label="Reset" data-i="reset"></button></div>
 <div class="options" id="basic">
 <div id="modelTools"><div class="row"><button class="action" id="modelPick">Import 3D model</button><button id="removeModel" hidden>Remove</button></div>
 <input type="file" accept=".gltf,.glb" id="modelFile" hidden>
@@ -65,7 +71,7 @@
 <div class="row"><label for="motion">Motion</label><div class="select"><select id="motion"><option>Float</option><option>Spin</option><option>Pulse</option><option>On scroll</option></select></div></div>
 <div class="row"><label for="interactive">Pointer interaction</label><button id="interactive" role="switch" aria-label="Pointer interaction"></button></div>
 </div>
-<div class="options" id="mixer" hidden>
+<div class="options" id="sectionPanel" hidden></div><div class="options" id="mixer" hidden>
 <div class="mixrow"><label for="shape">Geometry or component</label><div class="select"><select id="shape"></select></div></div>
 <div class="mixrow"><label for="behaviour">Physics from</label><div class="select"><select id="behaviour"></select></div></div>
 <div id="solidLab"><button class="action labBtn" id="mixLab">Material Lab</button>

@@ -17,6 +17,7 @@ jobs:
           node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('FORMA_CHROME='+p))" >> "$GITHUB_ENV"
       - run: node scripts/pause-test.cjs && node scripts/element-test.cjs
       - run: node scripts/gesture-test.cjs
+      - run: node scripts/section-test.cjs
       - run: node scripts/essentials-browser.cjs
       - run: node scripts/visual.cjs
       - run: node scripts/axe.cjs
