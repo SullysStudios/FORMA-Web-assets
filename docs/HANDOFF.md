@@ -190,10 +190,23 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - Pack hygiene: build-pack.cjs deletes stale numbered packs (keeps the current one and Forma-118.zip) and points the homepage download at the current pack, which was hard-coded to Forma-154.zip. Removed five stale packs (about 157 MB).
 - Visual baselines updated only for Light Room (28) and Pulse Edge (110), whose glow changed; covers redrawn for the templates whose drawing changed.
 
+### Claude: S2-C4 Brand constants and one-command Swayform switch (14 Dec 2026)
+- `dist/brand.json` holds the product name, the Swayform candidate and the frozen public identifiers (`forma/1`, `forma:2`, `--forma-*`, `forma-motion`, storage keys, `.forma.json`, engine functions).
+- `scripts/rebrand.mjs`: dry run by default; `--apply` rewrites display text only (titles, headings, copy, comments) in source files. Then `npm run build && npm run sync:mcp && npm test`.
+- Rehearsed on a throwaway copy with name set to Swayform: 145 display occurrences in 47 files rewritten, build, sync and the full `npm test` passed. Default name stays Forma, so this PR changes no behaviour.
+- `scripts/check-brand.mjs` is in `npm test`. Not covered: domains, npm package, CLI command and MCP endpoint (left null until clearance and domains exist), and docs/.
+
 ### Astra · 14 Dec 2026 · Device and integration follow-up
 - S2-A2 pending. Linux cloud workspace has no connected iPhone, Android phone or configured hardware WebGL device lab. Safari and Chrome shader/3D, Composer and Builder touch/pinch, pause, reduced motion and exports remain unverified. No device failures or screenshots to record. All nine requested frame costs remain unmeasured on phones.
 - B8 · Updating mcp/scripts/sync.mjs and scripts/cli-test.mjs to check the shared snapshot against both Essentials sources.
-- Swayform rehearsal gated on #49, still open. No rename or deployment.
+- S2-A2 phone frame costs still needed for Liquid Type, Mesh Gradient, Wave Edge, Paper Tear, Logo Extrude, Ink Flow 149, Vapor Sunset 166, Pop Halftone and Op Art.
 - B8 · Correcting stale fixed counts in mcp/scripts/test.mjs so the parity report reflects the current catalogue.
 - B8 · astra/essentials-sync now syncs all 98 Essentials in 12 groups. Sync and npm test passed, including all snippets against source and CLI hold-confirm download. Compared all 205 template ID/slug pairs with main on each branch. ImageMagick regenerated all snapshot thumbnails.
 - Integration · #44 f033b26 and #30 3d6cbb7 both passed build → sync:mcp → test on main d324048. Pinned Chromium passed 24 journey cases, including eight offline replays, plus keyboard token downloads, pause and simulated pinch. These do not measure phone frame costs.
+- After #49 merged, integrated main 1f3dc30 into #44 (8f3bdf1), #30 (5b60b30) and draft #50. All three passed build → sync:mcp → test again. No deployment or access changes.
+
+### Astra · Swayform rehearsal on 1f3dc30 · 14 Dec 2026
+- Detached copy only. Set name to Swayform and ran rebrand --apply. 149 replacements in 47 files. Build and sync passed. The original npm test failed in scripts/check-brand.mjs with “expected exactly one display occurrence in sample, got 0”. The script rewrote its own legacy sample and assertion. Restoring the original checker alone passed that check. A local patch composing the sample from b.legacyName and comparing the exact result against b.name passed the entire npm test. Neither the patch nor the rename was committed.
+- Pinned headless Chromium 138 on Linux, WebGL disabled. 24 catalogue views passed. 203/205 fixed frames passed at 1.2% tolerance. Liquid Type (5, 11.31%) and Logo Sweep (97, 4.47%) show the new wordmark without obvious clipping. Phone Tilt (88) also changed default text but stayed in tolerance. IDs and slugs unchanged. Review the two images before updating baselines.
+- Playback, custom element, gestures, sections, Essentials browser and states, brand journey and offline tests passed. Plus timed out on navigation at 3.5 seconds under parallel load, then passed unchanged on retry for all 66 components at 390 and 1440 px. No phone, external hosting or manual assistive technology checks.
+- Full axe run passed with zero reported violations across 446 scans at 390 and 1440 px.
