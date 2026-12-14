@@ -213,3 +213,6 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 
 ### Astra · 14 Dec 2026 · S1-A7
 - astra/evidence-v0 adds a resumable evidence CLI, schema and failure fixtures. Shared changes in package.json and browser.yml add offline result validation and a 12-template Chromium PR sample. No deployment, phone, hardware GPU or screen-reader run.
+
+### Astra · 14 Dec 2026 · S2-A1 browser matrix
+- astra/evidence-browsers follows evidence-v0. Added pinned browser probes, nightly and manual shards, aggregation and separate performance budgets. Local Playwright CDN attempts for Firefox 141 and WebKit 26 returned HTTP 403 Domain forbidden. Measurements for those engines require CI. No hardware GPU, physical phone, screen reader or deployment.
