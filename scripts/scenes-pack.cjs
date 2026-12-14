@@ -1,7 +1,7 @@
 process.chdir(require('path').join(__dirname,'..','dist'))
 const fs=require('fs'),assert=require('node:assert/strict')
-let source=['presets','forma','components','scenes','spectra','player','portable','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
-let {starters,portable,readScene,elementLayer,pose,presets}=new Function(source+'\nreturn {starters,portable,readScene,elementLayer,pose,presets}')()
+let source=['presets','forma','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
+let {starters,portable,readScene,fromSpec,elementLayer,pose,presets}=new Function(source+'\nreturn {starters,portable,readScene,fromSpec,elementLayer,pose,presets}')()
 const dir=fs.mkdtempSync('/tmp/scenes-')
 let cards=''
 for(const [i,p] of starters().entries()){
@@ -9,7 +9,7 @@ for(const [i,p] of starters().entries()){
  fs.mkdirSync(dir+'/'+folder)
  for(let [f,file] of Object.entries({html:'index.html',embed:'embed.txt',module:'scene.mjs',json:'project.json'})){
   const data=portable(p,f)
-  if(f==='json')assert.deepEqual(readScene(JSON.parse(data)),p)
+  if(f==='json'){const doc=JSON.parse(data);assert.deepEqual([doc.spec,doc.kind],['forma/1','scene']);assert.deepEqual(fromSpec(doc).scene,p)}
   if(f==='module')new Function(data.replaceAll('export ',''))
   if(f==='embed'||f==='html')new Function(data.split('<script>')[1].split('</script>')[0])
   fs.writeFileSync(dir+'/'+folder+'/'+file,data)
@@ -22,7 +22,7 @@ p.layers[0].text='</script><script>alert(1)</script>';p.layers[3].colors[0]='#11
 for(let start=0;start<presets.length;start+=30){
 p.layers.length=5
 for(let i=start;i<Math.min(start+30,presets.length);i++)p.layers.push(elementLayer(i))
-assert.deepEqual(readScene(JSON.parse(portable(p,'json'))),p)
+assert.deepEqual(fromSpec(JSON.parse(portable(p,'json'))).scene,p)
 assert.equal(portable(p,'html').split('</script>').length,2)
 }
 assert.equal(pose(p.layers[3],2).scale,100)

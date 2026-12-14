@@ -10,17 +10,17 @@ for(const entry of catalog.templates){
  assert.equal(typeof mod.mount,'function')
  assert.ok(fs.existsSync(entry.thumbnail))
 }
-const code=['presets','forma','components','scenes','spectra','player','portable','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
-const {pose,starters,portable,readScene,elementLayer}=new Function(code+'\nreturn {pose,starters,portable,readScene,elementLayer}')()
+const code=['presets','forma','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
+const {pose,starters,portable,readScene,fromSpec,elementLayer}=new Function(code+'\nreturn {pose,starters,portable,readScene,fromSpec,elementLayer}')()
 const scene=starters()[0],l=scene.layers[0]
 l.ease='Custom';l.curve=[.4,0,.6,1];l.keys[1].dx=100
 assert.ok(Math.abs(pose(l,2).dx-50)<.01)
 l.curve=[.15,.96,.6,1]
 assert.ok(pose(l,2).dx>80)
 for(let id of [29,40,45,50])scene.layers.push(elementLayer(id))
-assert.deepEqual(readScene(JSON.parse(portable(scene,'json'))),scene)
+assert.deepEqual(fromSpec(JSON.parse(portable(scene,'json'))).scene,scene)
 const page=portable(scene,'html')
 assert(page.includes('function usesMesh(')&&page.includes('function Forma(')&&page.includes('function Studio('))
 assert(page.includes(pose.toString()))
-l.curve=[-4,0,1,7];assert.throws(()=>readScene(JSON.parse(portable(scene,'json'))))
+l.curve=[-4,0,1,7];assert.throws(()=>fromSpec(JSON.parse(portable(scene,'json'))))
 console.log(catalog.templates.length+' module imports and thumbnails verified. Custom curves, bounds and mixed scene exports passed.')

@@ -51,11 +51,18 @@ require('./browser.cjs').run(async({browser,url,root})=>{
   assert.match(await block('trail-pins').locator('article').textContent(),/footbridge/)
   for(const id of ['mobile-drawer','intent-menu']){
    const el=block(id),open=el.locator(id==='intent-menu'?'summary':'button').first()
+   const openSel=id==='intent-menu'?'details':'dialog'
    await open.press('Enter')
+   // wait for the real open state, not a timer: container open and first link visible and focused
+   await el.locator(openSel+'[open]').first().waitFor({state:'attached'})
    const links=el.locator('nav a')
+   await links.first().waitFor({state:'visible'})
    await links.first().focus()
+   await page.waitForFunction(e=>e===document.activeElement,await links.first().elementHandle())
    for(const href of await links.evaluateAll(els=>els.map(e=>e.getAttribute('href'))))assert(fs.existsSync(path.join(root,href)),href)
    await page.keyboard.press('Escape')
+   // wait for the real close condition, then for focus to return to the trigger
+   await page.waitForFunction(e=>!e.querySelector('dialog[open],details[open]'),await el.elementHandle())
    await page.waitForFunction(e=>e===document.activeElement,await open.elementHandle())
   }
   const list=block('page-morph')
