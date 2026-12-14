@@ -9,15 +9,15 @@ groups.forEach((group,i)=>{
  $('pick').append(options)
 })
 kits.forEach(([id],i)=>$('kit').add(new Option(['Restaurant','Fitness','Education','SaaS','Creative studio','Travel'][i]+' · '+presets[id][0],i)))
-function scene(id){
- const a=elementLayer(id)
+function scene(id,cfg){
+ const a=elementLayer(id,cfg)
  Object.assign(a,{w:100,h:100,mobile:{x:50,y:50,w:100,h:100}})
  const p=makeScene(a.name,[a])
  if(a.cfg.motion===3)p.driver='Scroll'
  return p
 }
 function bundle(index,start=0){
- const kit=kits[index].map(scene)
+ const kit=kits[index].map(id=>scene(id))
  const lead=kit[0].layers[0].cfg
  lead.urls=['#section-'+(start+3)]
  const last=kit[2],art=last.layers[0]
@@ -182,12 +182,17 @@ function pageHTML(){
  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(data().title)+'</title><style>body{margin:0;background:#09090c}'+fontCSS+'</style><body>'+pages.map((p,i)=>'<section id="section-'+(i+1)+'" aria-label="'+escapeText(p.name)+'">'+portable(branded(p),'embed')+'</section>').join('\n')+'</body></html>'
 }
 $('htmlB').onclick=()=>withExportFont(()=>download('forma-page.html',pageHTML(),'text/html'))
-$('jsonB').onclick=()=>download('forma-page.json',serial(data()),'application/json')
+$('jsonB').onclick=()=>download((data().title.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'forma-page')+'.forma.json',serial(toSpec(data())),'application/json')
 $('loadB').onclick=()=>$('fileB').click()
 $('fileB').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
- try{let d=JSON.parse(await file.text());if(d.spec&&fromSpec(d).kind==='scene')d=d.scene;if(d.version===3)pages.push(readScene(d));else if(!pages.length||confirm('Replace the current page with this file?'))restore(d);render()}
- catch{note('Choose a valid Forma page or scene JSON file.')}
+ try{
+  const r=fromSpec(JSON.parse(await file.text()))
+  if(r.kind==='scene')pages.push(r.scene)
+  else if(r.kind==='template')pages.push(scene(r.template.id,r.template))
+  else if(!pages.length||confirm('Replace the current page with this file?'))restore(r.project)
+  render()
+ }catch{note('Choose a valid Forma page, scene or preset file.')}
  e.target.value=''
 }
 $('titleB').oninput=save

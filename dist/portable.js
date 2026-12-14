@@ -42,8 +42,8 @@ function readScene(o){
 }
 function imageLayer(src){return base('image','Image',50,50,48,56,{src,alt:'',fit:'cover',radius:0,tone:layerTones[5]})}
 function portable(p,format){
+ if(format==='json')return serial(toSpec(p))
  let data=serial(p)
- if(format==='json')return data
  const has=f=>p.layers.some(f)
  let source=[usesMesh,samplePath,has(l=>l.kind==='light')&&spectra,has(l=>usesMesh(l.cfg?.id))&&Forma,has(l=>l.cfg&&!usesMesh(l.cfg.id))&&Studio,pose,playScene].filter(Boolean).map(x=>x.toString()).join('\n')
  const scroll=p.driver==='Scroll'

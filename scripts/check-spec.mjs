@@ -3,8 +3,11 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const schema=JSON.parse(readFileSync('schema/forma-spec.v1.json','utf8'))
 const js=n=>readFileSync('dist/'+n+'.js','utf8')
-const src=['presets','forma','components','spectra','scenes','gltf','portable','spec'].map(js).join('\n')
-const F=new Function('structuredClone',src+'\nreturn {setup,presets,starters,validate,readScene,toSpec,fromSpec,FORMA_SPEC}')(structuredClone)
+const src=['presets','forma','components','spectra','scenes','gltf','player','portable','spec'].map(js).join('\n')
+const F=new Function('structuredClone',src+'\nreturn {setup,presets,starters,validate,readScene,toSpec,fromSpec,portable,FORMA_SPEC}')(structuredClone)
+// The Library's own export function, evaluated the way the shipped page loads it.
+const tools=js('tools')
+const L=new Function('structuredClone',['presets','components','forma','spec'].map(js).join('\n')+'\n'+tools.slice(0,tools.indexOf('function encodeFile'))+tools.slice(tools.indexOf('function mountTemplate'),tools.indexOf('function current'))+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))+'\nreturn {output,validate,fromSpec,toSpec,setup}')(structuredClone)
 
 // Minimal JSON Schema subset: the keywords this schema uses.
 function check(s,v,path='$'){
@@ -62,4 +65,49 @@ assert(ok(F.toSpec(badScene)).length>0&&!runtime(()=>F.fromSpec(badScene)),'bad 
 assert(!runtime(()=>F.fromSpec({spec:'forma/2',kind:'template',template:base})))
 assert(!runtime(()=>F.fromSpec({hello:1})))
 assert(ok({spec:'forma/1',kind:'template'}).length>0)
-console.log('Forma spec v1: '+n+' templates, '+scenes.length+' scenes, '+Object.keys(mutations).length+' rejection cases agree with runtime.')
+
+// 5. Writers: every file a surface saves is a schema-valid envelope that reads back unchanged.
+for(let id=0;id<n;id++){
+ const text=L.output(L.setup(id),'json'),doc=JSON.parse(text)
+ assert.deepEqual(ok(doc),[],'Library export '+id)
+ assert.deepEqual([doc.spec,doc.kind,'forma' in doc,'options' in doc],[F.FORMA_SPEC,'template',false,false],'Library envelope '+id)
+ assert.deepEqual(L.fromSpec(doc).template,L.validate(L.setup(id)),'Library round trip '+id)
+ assert.equal(L.output(L.setup(id),'json'),text,'deterministic '+id)
+}
+for(const s of scenes){
+ const doc=JSON.parse(F.portable(s,'json'))
+ assert.deepEqual(ok(doc),[],'Composer export '+s.name)
+ assert.equal(doc.kind,'scene')
+ assert.deepEqual(F.fromSpec(doc).scene,F.readScene(structuredClone(s)),'Composer round trip '+s.name)
+ assert(F.portable(s,'html').includes('"version": 3'),'runtime exports still carry the bare scene')
+}
+// 6. Builder pages are a third kind.
+const page={title:'Launch page',sync:true,accent:'#112233',bg:'#445566',pages:scenes.slice(0,3).map(s=>structuredClone(s))}
+const pageDoc=JSON.parse(JSON.stringify(F.toSpec(page)))
+assert.equal(pageDoc.kind,'project')
+assert.deepEqual(ok(pageDoc),[],'page envelope')
+assert.deepEqual(F.fromSpec(pageDoc).project,{...page,pages:page.pages.map(s=>F.readScene(structuredClone(s)))},'page round trip')
+assert.deepEqual(F.fromSpec(JSON.parse(JSON.stringify(page))).project,F.fromSpec(pageDoc).project,'bare page migrates')
+const early={pages:[structuredClone(scenes[0])]}
+assert.deepEqual([F.fromSpec(early).project.title,F.fromSpec(early).project.accent,F.fromSpec(early).project.bg,F.fromSpec(early).project.sync],['My landing page','#ba9bff','#0d0c13',false],'page defaults')
+assert.equal(F.fromSpec({...page,pages:[]}).project.pages.length,0,'empty page is valid')
+const brokenScene={...structuredClone(scenes[0]),driver:'Bounce'}
+for(const [name,bad] of Object.entries({accent:{...page,accent:'red'},bg:{...page,bg:'#12345'},title:{...page,title:'x'.repeat(91)},sync:{...page,sync:'yes'},section:{...page,pages:[brokenScene]},many:{...page,pages:Array(101).fill(scenes[0])}})){
+ assert(ok(F.toSpec(bad)).length>0,'schema accepted bad page '+name)
+ assert(!runtime(()=>F.fromSpec(bad)),'runtime accepted bad page '+name)
+}
+assert(!runtime(()=>F.fromSpec({spec:'forma/1',kind:'project'})),'project body required')
+assert(ok({spec:'forma/1',kind:'project'}).length>0)
+// 7. Every older shape still imports and migrates to the same envelope.
+const cfg=F.setup(12),legacy={'bare config':cfg,'Library export':{forma:2,template:'x',options:cfg},'options only':{options:cfg}}
+for(const [name,file] of Object.entries(legacy)){
+ const doc=F.toSpec(JSON.parse(JSON.stringify(file)))
+ assert.deepEqual(doc,{spec:'forma/1',kind:'template',template:cfg},name)
+ assert.deepEqual(F.fromSpec(file).template,F.validate(structuredClone(cfg)),name)
+}
+assert.deepEqual(F.toSpec(scenes[0]),{spec:'forma/1',kind:'scene',scene:scenes[0]},'bare scene')
+assert.deepEqual(F.toSpec(page).project,page,'bare page')
+assert.equal(F.toSpec(pageDoc),pageDoc,'an envelope is not wrapped twice')
+// 8. Junk, unknown kinds and future versions are refused, never guessed at.
+for(const junk of [null,[],'forma/1',7,{spec:'forma/1',kind:'widget',widget:{}},{spec:'forma/2',kind:'scene',scene:scenes[0]},{forma:3,options:cfg},{pages:'none'},{options:{}}])assert(!runtime(()=>F.fromSpec(junk)),'accepted '+JSON.stringify(junk))
+console.log('Forma spec v1: '+n+' templates, '+scenes.length+' scenes, pages, '+Object.keys(mutations).length+' rejection cases agree with runtime; Library and Composer exports round-trip; 3 legacy shapes migrate.')

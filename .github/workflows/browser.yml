@@ -18,6 +18,7 @@ jobs:
       - run: node scripts/pause-test.cjs && node scripts/element-test.cjs
       - run: node scripts/gesture-test.cjs
       - run: node scripts/section-test.cjs
+      - run: node scripts/spec-roundtrip.cjs
       - run: node scripts/essentials-browser.cjs
       - run: node scripts/plus-test.cjs
       - run: node scripts/essentials-states.cjs

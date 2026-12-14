@@ -288,7 +288,7 @@ async function command(c){
  if(op==='copy'){try{await navigator.clipboard.writeText($('source').value);$('size').textContent='Copied'}catch{$('source').select();$('size').textContent='Select Copy from your browser menu'}return}
  if(op==='download'){
   let a=document.createElement('a'),f=$('format').value
-  a.href=URL.createObjectURL(new Blob([$('source').value],{type:'application/octet-stream'}));a.download=(P.name.replace(/[^a-z0-9]+/gi,'-')||'Forma')+'.'+({html:'html',json:'json',module:'mjs',embed:'txt'})[f];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);return
+  a.href=URL.createObjectURL(new Blob([$('source').value],{type:'application/octet-stream'}));a.download=(P.name.replace(/[^a-z0-9]+/gi,'-')||'Forma')+'.'+({html:'html',json:'forma.json',module:'mjs',embed:'txt'})[f];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);return
  }
  if(op==='scene')return switchScene(structuredClone(demos[i]))
  if(op==='blank'){switchScene(makeScene('Untitled',[]));panel('assets');return}
@@ -354,9 +354,9 @@ $('duration').onchange=e=>{
 $('driver').onchange=e=>{before();P.driver=e.target.value;if(P.driver==='Scroll')toast('Scroll in Preview to scrub the scene')}
 $('file').onchange=async e=>{
  let f=e.target.files[0];e.target.value='';if(!f)return
- try{if(f.size>25000000)throw Error();let o=JSON.parse(await f.text())
- if(o.spec){const r=fromSpec(o);o=r.kind==='scene'?r.scene:{options:r.template}}
- if(o.options){let cfg=validate(o.options);add(elementLayer(cfg.id,cfg))}else switchScene(readScene(o))
+ try{if(f.size>25000000)throw Error();const r=fromSpec(JSON.parse(await f.text()))
+ if(r.kind==='project')return toast('This file is a page. Import it in the page builder.')
+ if(r.kind==='template')add(elementLayer(r.template.id,r.template));else switchScene(r.scene)
  toast('Imported '+f.name)}catch{toast('Use a valid Forma JSON file under 25 MB')}
 }
 $('photo').onchange=async e=>{

@@ -12,7 +12,7 @@ From a checkout: `node bin/forma.mjs help`, or `npm link` once and then `forma h
 | `forma variations <template>` | Reproducible mixes, printed as ready-to-run `forma add` commands (`--count`, `--seed`) |
 | `forma compose <t1> <t2>…` | One to six templates as a spec v1 scene for Composer and builder (`--name`, `--driver`, `--background`) |
 | `forma tokens` | Motion tokens as CSS variables or W3C Design Tokens JSON (`--format css|dtcg`, `--personality`) |
-| `forma validate <file>` | Check a preset, template config or scene against Forma spec v1. Exit code 1 if invalid |
+| `forma validate <file>` | Check a preset, template config, scene or page against Forma spec v1. Exit code 1 if invalid |
 | `forma mcp` | Run the local MCP server on stdio |
 
 Shared options: `--set key=value` (repeatable), `--personality calm|luxury|playful|bold`, `--recipe quiet-studio|clear-clinic|launch-night|weekend-club`, `--out`, `--force`, `--json`.

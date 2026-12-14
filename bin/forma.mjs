@@ -26,7 +26,7 @@ Usage: forma <command> [options]
   compose <template...>        Scene file for Composer and builder
       --name <text>  --driver Loop|Once|Scroll  --background #rrggbb
   tokens                       Motion tokens (--format dtcg|css, --personality p)
-  validate <file>              Check a preset, config or scene against Forma spec v1
+  validate <file>              Check a preset, config, scene or page against Forma spec v1
   mcp                          Start the local MCP server on stdio
 
 Common: --out <dir or file>, --force to overwrite, --json for raw output.

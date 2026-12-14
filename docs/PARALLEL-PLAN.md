@@ -142,7 +142,7 @@ Goal: a release-ready 1.0 that a paying customer could buy, install and trust. E
 ### Claude: engine, product and licence
 
 - [ ] S2-C1 Adaptive quality: measured frame time (not device guesses) steps detail and resolution down and back up, with hysteresis; deterministic in tests
-- [ ] S2-C2 Spec v1 writers: Library, Composer and builder save and export the `forma/1` envelope; older bare files still import; round-trip tests
+- [x] S2-C2 Spec v1 writers: Library, Composer and builder save and export the `forma/1` envelope; older bare files still import; round-trip tests
 - [ ] S2-C3 Licence keys: offline signed keys (Ed25519 via WebCrypto), `verifyLicence()` shared by site, CLI and MCP; key-issuing script kept out of the repo's public paths; no accounts
 - [ ] S2-C4 Brand constants: one file holds product name, domains and package names, so the Swayform switch is a single PR after the trademark filing
 - [ ] S2-C5 CLI 1.1: `forma init` (detects React, Vue, Svelte or plain HTML and picks the export format), `--licence` support, packaging ready for npm under the new name (not published)

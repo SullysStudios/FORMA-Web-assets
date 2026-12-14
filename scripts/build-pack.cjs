@@ -2,8 +2,8 @@ process.chdir(require("path").join(__dirname,"..","dist"))
 const fs=require('fs'),assert=require('assert'),path=require('path'),os=require('os'),{execFileSync}=require('child_process')
 const read=n=>fs.readFileSync(n+'.js','utf8'),root=fs.mkdtempSync(path.join(os.tmpdir(),'forma-export-'))
 let body=read('tools')
-let code=['presets','components','forma'].map(read).join('\n')+'\n'+body.slice(0,body.indexOf('function encodeFile'))+body.slice(body.indexOf('function mountTemplate'),body.indexOf('function current'))+body.slice(body.indexOf('function validate'),body.indexOf('function importPreset'))
-const {output,validate,presets,setup,groups,category,metadata}=new Function(code+'\nreturn {output,validate,presets,setup,groups,category,metadata}')()
+let code=['presets','components','forma','spec'].map(read).join('\n')+'\n'+body.slice(0,body.indexOf('function encodeFile'))+body.slice(body.indexOf('function mountTemplate'),body.indexOf('function current'))+body.slice(body.indexOf('function validate'),body.indexOf('function importPreset'))
+const {output,validate,fromSpec,presets,setup,groups,category,metadata}=new Function(code+'\nreturn {output,validate,fromSpec,presets,setup,groups,category,metadata}')()
 const registry={version:1,usage:'Download a module next to your page. Import { mount } and call mount(canvas, overrides) inside a sized container. Call .destroy() when unmounting. Keep navigation and headings in HTML. Scroll scenes require a sticky container inside a taller section.',templates:[]}
 fs.mkdirSync('registry',{recursive:true})
 let items='',slug=s=>s.toLowerCase().replaceAll(' ','-')
@@ -15,7 +15,7 @@ for(let id=0;id<presets.length;id++){
  fs.mkdirSync(path.join(root,dir))
  for(let format of ['embed','html','module','json']){
   let value=output(c,format,format!=='embed')
-  if(format==='json')assert.deepStrictEqual(validate(JSON.parse(value).options),c)
+  if(format==='json'){const doc=JSON.parse(value);assert.deepStrictEqual([doc.spec,doc.kind],['forma/1','template']);assert.deepStrictEqual(fromSpec(doc).template,c)}
   else if(format==='module')new Function(value.replaceAll('export ',''))
   else {new Function(value.split('<script>')[1].split('</script>')[0]);assert.equal((output({...c,text:'</script>'},format).match(/<\/script>/g)||[]).length,1)}
   let file={html:'index.html',embed:'embed.txt',module:'motion.mjs',json:'preset.json'}[format]

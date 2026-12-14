@@ -38,6 +38,11 @@ assert(refused('compose_scene',{items:[{template:'nope'}]}))
 // validate_file agrees with the runtime.
 for(const s of E.starters())assert(call('validate_file',{file:JSON.stringify(s)}).valid,s.name)
 for(let id=0;id<slugs.length;id+=7)assert(call('validate_file',{file:JSON.stringify({forma:2,options:E.setup(id)})}).valid)
+// Builder pages validate bare and enveloped; bad colours are caught.
+const pageFile={title:'T',sync:false,accent:'#112233',bg:'#445566',pages:E.starters().slice(0,2)}
+assert(call('validate_file',{file:JSON.stringify(pageFile)}).valid)
+assert.equal(call('validate_file',{file:JSON.stringify({spec:'forma/1',kind:'project',project:pageFile})}).kind,'project')
+assert(!call('validate_file',{file:JSON.stringify({spec:'forma/1',kind:'project',project:{...pageFile,accent:'red'}})}).valid)
 const base=E.setup(5)
 for(const [k,v] of Object.entries({density:5,finish:41,tint:'red',frameCap:20,speed:3,font:'<b>',images:Array(8).fill(''),physics:8})){
  const c={...base,[k]:v}
