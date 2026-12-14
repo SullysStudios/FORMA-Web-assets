@@ -234,7 +234,7 @@ ${journey.body}
 </script></body></html>`
  fs.writeFileSync('brands/'+slug+'.html',document)
 }
-fs.writeFileSync('brands.html',header+`<title>Brand templates · Forma</title>
+fs.writeFileSync('brands.html',header+`<title>Brand templates · Forma</title><meta name="description" content="Brand-style motion templates built with Forma: study a site collection, then open it in the composer or download it.">
 <link rel="stylesheet" href="brands/site.css"></head><body class="catalogue">
 <header><a class="word" href="library.html">Forma</a><a href="essentials.html">Essentials ↗</a></header>
 <main><small>Site collection / 02</small><h1>Brand templates</h1><p>Jump to a working feature inside each preview. Choose “Use this” to download a single editable HTML file with its animation built in. Replace the sample details before publishing.</p>
@@ -242,5 +242,5 @@ fs.writeFileSync('brands.html',header+`<title>Brand templates · Forma</title>
 <nav aria-label="${name} preview"><a href="brands/${slug}.html#start" target="frame-${slug}">Intro</a><a href="brands/${slug}.html#${previewLinks[slug].anchor}" target="frame-${slug}">${previewLinks[slug].label} ↓</a></nav>
 <div class="preview"><iframe name="frame-${slug}" loading="lazy" title="${name} live site" src="brands/${slug}.html"></iframe></div>
 <a aria-label="Open site · ${name}" href="brands/${slug}.html">Open site ↗</a> <button type="button" data-site="${slug}" data-motion="${template}" aria-label="Use this · ${name}">Use this ↓</button><output></output></article>`).join('')}</div></main>
-<script src="brands/download.js"></script></body></html>`)
+<script src="brands/download.js"></script><script src="sitenav.js"></script></body></html>`)
 

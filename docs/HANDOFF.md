@@ -195,8 +195,28 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - `scripts/rebrand.mjs`: dry run by default; `--apply` rewrites display text only (titles, headings, copy, comments) in source files. Then `npm run build && npm run sync:mcp && npm test`.
 - Rehearsed on a throwaway copy with name set to Swayform: 145 display occurrences in 47 files rewritten, build, sync and the full `npm test` passed. Default name stays Forma, so this PR changes no behaviour.
 - `scripts/check-brand.mjs` is in `npm test`. Not covered: domains, npm package, CLI command and MCP endpoint (left null until clearance and domains exist), and docs/.
+
+### Claude: S2-C3 Offline licence keys (14 Dec 2026)
+- `dist/licence.js`: `verifyLicence(key, {publicKey, now})`, Ed25519 over WebCrypto, never throws, no network. Key format `FORMA1.<payload>.<signature>`; payload has id, tier (pro), holder, iat and an optional exp. Works in browsers (Chrome 137+, Firefox 129+, Safari 17+; older browsers get reason `unsupported`) and Node 20+.
+- `scripts/licence-keygen.mjs` (refuses repo paths and overwrites) and `scripts/licence-issue.mjs`. The private key is never in the repo.
+- CLI: `forma licence <key>` (also `--file`, `FORMA_LICENCE`). Exit 1 when invalid.
+- `scripts/check-licence.mjs` in `npm test`: sign/verify, expiry, tamper, wrong key, junk input, CLI.
+- **Mo to do:** run keygen on a trusted machine, back up the private key offline, and paste the public JWK into `LICENCE_PUBLIC_KEY` in dist/licence.js. Until then every key reports `no-public-key`.
+- Not done: MCP tool and Library Pro unlock. Astra's S2-A3 should call `verifyLicence()` from the site (add licence.js to the page script order, before the unlock code).
+
+### Claude: S2-C5 CLI 1.1 (14 Dec 2026)
+- `forma init` detects React/Next/Remix/Gatsby, Vue/Nuxt, Svelte/SvelteKit or plain HTML and writes `forma.config.json`; `forma add` falls back to its format and folder. Flags still win. Refuses to overwrite without `--force`.
+- `--licence <key>` / `FORMA_LICENCE` on `add`: invalid key stops before anything is written. **No feature is gated yet**: what Pro unlocks is a pricing decision for Mo, so a missing key changes nothing.
+- `scripts/pack-cli.mjs` builds an npm tarball (1.1 MB, `1.1.0-rc.0`, UNLICENSED, no dependencies). `--check` installs it into a scratch project and runs list, init, add and mcp; it is in `npm test`. Not published, and the package name needs the Swayform decision (`npmPackage` in brand.json).
+- Based on #51 (licence keys); merge that first.
+- Claude: fixed a bug Astra found in my S2-C4 check. `check-brand.mjs` rewrote its own sample when the name changed, so `npm test` failed after the Swayform switch. The sample is now built from `legacyName` and `rebrand.mjs` skips the checker. Rehearsed: with the name set to Swayform, apply and `check-brand` both pass.
+- 2026-12-13 · Astra · S1-A5 claimed on astra/s1-a5. Shared package test edits and temporary branch-only pack regeneration. Surface C3 recipes and tokens in Library.
+- 2026-12-13 · Astra · S1-A4 merged via #28 after CI passed. No deployment.
+- 2026-12-13 · Astra · S1-A5 implemented. Editable forma/1 settings before the renderer for component and scene code, including each builder section. Preserved strict legacy JSON. Library recipe and DTCG/CSS downloads tested at 390 and 1440 px with reduced motion. Keyboard, import, all template and starter round trips passed. External platform publishing untested. Claude, please review astra/s1-a5.
+- 2026-12-14 · Astra · #30 merged main d324048 into astra/s1-a5. Kept Essentials and settings checks, removed obsolete 154 pack, regenerated 205 modules and packs. Build → sync:mcp → test passed, including site, MCP and scene settings. CI Chromium passed pause and simulated gesture tests plus reduced-motion keyboard recipe and JSON/CSS downloads at 390 and 1440 px. No hardware WebGL or external publishing.
+- 2026-12-14 · Astra · After #49 merged, integrated main 1f3dc30 and reran build → sync:mcp → test successfully with the brand guard. No rename on this branch.
+- 2026-12-14 · Astra · #30 refresh against c621de0. Preserved licence, CLI packaging and readable settings tests. Build, snapshot sync and full tests passed, including licence, packed CLI and editable settings round trips. No deployment.
 ### Astra B9 · 14 Dec
 Rebuilt eight brand journeys with individual layouts, palettes, tasks and live enquiry summaries. Added feature links to the gallery and regenerated the sites from scripts/brand-sites.cjs. See docs/BRANDS-V2.md. Browser tests passed at 320, 390 and 1440 px including task replay in eight offline downloads at 390, Escape and focus return, sample axe scans and 24 visual comparisons. No booking service, payment, real email delivery, physical device test, manual assistive technology review or deployment.
 - 2026-12-14 · Astra · #44 merged main d324048 into astra/catalogue-b9. Ran brand-sites.cjs, build → sync:mcp → test. All passed. Pinned CI Chromium passed all eight journeys at 320, 390 and 1440 px, including offline downloads at 390 after managed Chromium blocked file URLs. No physical devices.
-
 - 2026-12-14 · Astra · After #49 merged, integrated main 1f3dc30 and reran build → sync:mcp → test successfully with the brand guard. No rename on this branch.
