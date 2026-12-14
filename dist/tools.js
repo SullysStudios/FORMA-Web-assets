@@ -62,12 +62,47 @@ function mountTemplate(canvas,options){
  const position=host.style.position
  const adjust=getComputedStyle(host).position==='static'
  if(adjust)host.style.position='relative'
+ const hostBg=host.style.background,canvasFade=canvas.style.transition,canvasOpacity=canvas.style.opacity
+ // poster: undefined paints a gradient from the template tint behind the canvas until the first frame, then fades the canvas in.
+ // Pass a CSS background string to use your own, or false to skip it.
+ if(options.poster!==false){
+  if(typeof options.poster==='string')host.style.background=options.poster
+  else if(!host.style.background&&getComputedStyle(host).backgroundImage==='none'&&/^#[0-9a-f]{6}$/i.test(o.tint||''))host.style.background='radial-gradient(ellipse at center,'+o.tint+'32,transparent 74%),#131317'
+  if(!preference.matches){
+   canvas.style.opacity='0';canvas.style.transition='opacity .5s ease'
+   // The still is only a placeholder: once the canvas has faded in, drop it so it never shows through a transparent canvas.
+   const show=()=>{canvas.style.opacity='1';setTimeout(()=>{if(still)still.remove()},600)}
+   requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
+  }else requestAnimationFrame(()=>requestAnimationFrame(()=>{if(still)still.remove()}))
+ }
+ // posterTint (or data-poster-tint) names the still's colour; a different tint skips the still. posterImage and optional posterSet "a.webp 600w, b.webp 1440w" (or data-poster and data-poster-set on the canvas): a real still of the template shown under the canvas until it fades in.
+ // If the file is missing it removes itself and the gradient stays.
+ const posterSrc=options.posterImage||canvas.dataset.poster,posterSet=options.posterSet||canvas.dataset.posterSet
+ // posterTint is the colour the still was rendered in. If the page asks for a different tint, skip the still and keep the tinted gradient.
+ const posterTint=options.posterTint||canvas.dataset.posterTint,retinted=!!(posterTint&&o.tint&&String(o.tint).toLowerCase()!==String(posterTint).toLowerCase())
+ let still=null
+ if(posterSrc&&options.poster!==false&&!retinted){
+  still=document.createElement('img')
+  still.alt='';still.setAttribute('aria-hidden','true');still.decoding='async';still.src=posterSrc
+  if(posterSet){still.srcset=posterSet;still.sizes='100vw'}
+  still.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0'
+  still.onerror=()=>still.remove()
+  host.insertBefore(still,canvas)
+  // Sit one layer below the canvas whatever stacking the page gave it (a negative z-index is common in heroes).
+  const cs=getComputedStyle(canvas),z=parseInt(cs.zIndex,10)
+  if(cs.position==='static'){canvas.style.position='relative';canvas.style.zIndex='1';still.style.zIndex='0'}
+  else if(!isNaN(z))still.style.zIndex=String(z-1)
+ }
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
+ // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
+ // or false to supply your own and call canvas.forma.set({paused}). Style it with --forma-pause-* custom properties.
+ const slot=options.controls===false?null:typeof options.controls==='string'?document.querySelector(options.controls):options.controls instanceof Element?options.controls:host
  const control=document.createElement('button')
  control.type='button'
  control.dataset.formaPlayback=''
- control.style.cssText='position:absolute;z-index:12;bottom:12px;right:12px;min-height:44px;padding:9px 15px;background:#191623;color:#fff;border:1px solid #bdb3d1;border-radius:22px;font:600 14px/1.3 system-ui;cursor:pointer'
- control.onfocus=()=>{control.style.outline='3px solid #ffdf86'}
+ control.className='forma-playback'
+ control.style.cssText=(slot===host?'position:absolute;z-index:var(--forma-pause-z,12);bottom:var(--forma-pause-bottom,12px);right:var(--forma-pause-right,12px);':'')+'min-height:44px;padding:9px 15px;background:var(--forma-pause-bg,#191623);color:var(--forma-pause-ink,#fff);border:1px solid var(--forma-pause-border,#bdb3d1);border-radius:var(--forma-pause-radius,22px);font:var(--forma-pause-font,600 14px/1.3 system-ui);cursor:pointer'
+ control.onfocus=()=>{control.style.outline='3px solid var(--forma-pause-focus,#ffdf86)'}
  control.onblur=()=>{control.style.outline=''}
  const label=()=>{control.textContent=o.paused?'Play animation':'Pause animation'}
  const set=effect.set,destroy=effect.destroy
@@ -78,11 +113,13 @@ function mountTemplate(canvas,options){
  const reduce=e=>{if(e.matches)effect.set({paused:true})}
  preference.addEventListener('change',reduce)
  control.onclick=()=>effect.set({paused:!o.paused})
- label();host.appendChild(control)
+ label();if(slot)slot.appendChild(control)
  effect.destroy=()=>{
   preference.removeEventListener('change',reduce)
   control.remove()
   if(adjust)host.style.position=position
+  if(still)still.remove()
+  host.style.background=hostBg;canvas.style.transition=canvasFade;canvas.style.opacity=canvasOpacity
   delete canvas.forma
   destroy()
  }
@@ -91,10 +128,10 @@ function mountTemplate(canvas,options){
 }
 function output(c,format='embed',bg=true){
  let title=presets[c.id][0],back=bg?'radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317':'transparent',full=format==='html',story=c.motion===3
- if(format==='json')return JSON.stringify({forma:2,template:title,options:c},null,2)
+ if(format==='json')return JSON.stringify(toSpec(c),null,2)
  const settings='// Forma settings — edit the JSON below or copy it into Forma.\nconst formaSettings = '+serial({spec:'forma/1',kind:'template',template:c})+';\n// End Forma settings\n'
  let bundle=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
- if(format==='module')return settings+'// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\nexport const preset=formaSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
+ if(format==='module')return settings+'// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\n// Poster: a tint gradient shows until the first frame (poster:\"css background\" to change, poster:false to skip).\n// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).\n// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.\nexport const preset=formaSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
  let block='<div style="width:100%;position:relative;'+(story?'height:300vh;':'')+'"><div style="width:100%;height:'+(full||story?'100dvh':'clamp(320px,60vh,840px)')+';'+(story?'position:sticky;top:0;':'')+'background:'+back+'">'+
  '<canvas aria-label="'+escapeText(c.text||title)+'"></canvas>\n<script>\n(()=>{\n'+settings+bundle+'\nmountTemplate(document.currentScript.previousElementSibling,formaSettings.template);\n})();\n<\/script>\n</div></div>'
  if(!full)return block
@@ -133,7 +170,7 @@ $('export').onclick=()=>{
  Array.from($('formats').children).forEach((b,j)=>b.onclick=()=>{format=formats[j];update()})
  $('bg').onclick=()=>{bg=!bg;update()};update()
  $('copy').onclick=async()=>{let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
- $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Forma'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):'forma-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Forma'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):format==='json'?slug(presets[c.id][0]):'forma-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.forma.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 }
 function validate(c){
  if(!c||!Number.isInteger(c.id)||!presets[c.id])throw Error()
@@ -156,10 +193,10 @@ function validate(c){
  return p
 }
 function importPreset(){
- modal('Import a preset','<label for="uploadPreset">Select a Forma JSON export</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
+ modal('Import a preset','<label for="uploadPreset">Select a Forma preset file (.forma.json)</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
  $('uploadPreset').onchange=async e=>{
   let f=e.target.files[0];if(!f)return
-  try{if(f.size>23000000)throw Error();let data=JSON.parse(await f.text());if(data.forma!==2)throw Error();if(Array.isArray(data.options?.images))data.options.images=data.options.images.map(v=>v??'');let o=validate(data.options);o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma 2 JSON preset under 23 MB.'}
+  try{if(f.size>23000000)throw Error();let doc=toSpec(JSON.parse(await f.text()));if(doc.kind!=='template'){$('status').textContent='This file is a '+(doc.kind==='scene'?'scene. Import it in Composer or the page builder.':'page. Import it in the page builder.');return}let o=fromSpec(doc).template;o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma preset (.forma.json) under 23 MB.'}
  }
 }
 function webPreview(){
