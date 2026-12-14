@@ -6,9 +6,9 @@
 <title>Forma Essentials: working motion components</title>
 <link rel="icon" href="mark.svg"><link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/essentials.html">
-<meta name="description" content="32 interface components with motion that actually work: real HTML, keyboard ready, reduced-motion aware, no dependencies. Change one setting and every component follows.">
+<meta name="description" content="Interface components with motion that actually work: real HTML, keyboard ready, reduced-motion aware, no dependencies. Change one setting and every component follows.">
 <meta property="og:title" content="Forma Essentials: working motion components">
-<meta property="og:description" content="32 working interface components. Real HTML, keyboard ready, no dependencies, one shared motion system.">
+<meta property="og:description" content="Working interface components. Real HTML, keyboard ready, no dependencies, one shared motion system.">
 <meta property="og:image" content="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/social.jpg">
 <style>
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -60,8 +60,8 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.5rem 4rem}
 .card header{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:1rem 1.1rem .7rem}
 .card h2{margin:0;font-size:1.02rem}
 .card h2 a{text-decoration:none}
-.tag{flex:none;color:var(--muted);font-size:.75rem}
-.stage{position:relative;display:grid;place-items:center;min-height:13rem;margin:0 .6rem;padding:1.6rem 1rem;border-radius:14px;background:var(--fx-paper,#fff);color:var(--fx-ink,#17171c);overflow:hidden;isolation:isolate}
+.tag{overflow-wrap:anywhere;max-width:44%;color:var(--muted);font-size:.75rem}
+.stage{grid-template-columns:minmax(0,1fr);position:relative;display:grid;place-items:center;min-height:13rem;margin:0 .6rem;padding:1.6rem 1rem;border-radius:14px;background:var(--fx-paper,#fff);color:var(--fx-ink,#17171c);overflow:hidden;isolation:isolate}
 .stage[data-wide]{place-items:stretch}
 .fx-demo-scroll{width:100%;height:13rem;overflow:auto;border:1px solid var(--fx-line,#e4e4ea);border-radius:12px;background:var(--fx-paper,#fff)}
 .fx-demo-scroll>p{margin:1rem 1.5rem;color:var(--fx-muted,#6b6b78)}
@@ -73,7 +73,7 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.5rem 4rem}
 .size{margin-right:auto;color:var(--muted);font:500 .78rem ui-monospace,SFMono-Regular,Menlo,monospace}
 .act{height:2.1rem;padding:0 .8rem;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--text);font:inherit;font-size:.83rem;font-weight:600;cursor:pointer}
 .act.primary{background:var(--accent);border-color:var(--accent);color:#1a1326}
-.act.is-done{background:#1f9d61;border-color:#1f9d61;color:#fff}
+.act.is-done{background:#10663e;border-color:#1f9d61;color:#fff}
 .code{margin:0 .6rem .8rem;border:1px solid var(--line);border-radius:12px;background:#0b0b0e}
 .code summary{padding:.6rem .8rem;color:var(--muted);font-size:.83rem;cursor:pointer}
 .code pre{max-height:20rem;margin:0;padding:0 .8rem .8rem;overflow:auto;font:400 .74rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#d9d7e2}
@@ -112,12 +112,13 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.5rem 4rem}
 </div>
 <main id="components" tabindex="-1"><div class="grid" id="grid"></div></main>
 <section class="cli" aria-labelledby="cli-title">
-<h2 id="cli-title">Add any of them from your terminal</h2>
-<p>The Forma CLI writes the component straight into your project as one self-contained file. Your AI assistant can do the same through the Forma MCP server.</p>
+<h2 id="cli-title">Original collection in the terminal</h2>
+<p>For the original collection, the Forma CLI writes the component straight into your project as one self-contained file. Your AI assistant can do the same through the Forma MCP server.</p>
 <p><code>npx forma add submit-states --out components</code></p>
 </section>
 <script src="recipes.js"></script>
 <script src="essentials.js"></script>
+<script src="essentials-plus.js"></script>
 <script src="essentials-page.js"></script>
 </body>
 </html>
