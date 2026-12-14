@@ -128,7 +128,7 @@ function mountTemplate(canvas,options){
 }
 function output(c,format='embed',bg=true){
  let title=presets[c.id][0],back=bg?'radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317':'transparent',full=format==='html',story=c.motion===3
- if(format==='json')return JSON.stringify({forma:2,template:title,options:c},null,2)
+ if(format==='json')return JSON.stringify(toSpec(c),null,2)
  const settings='// Forma settings — edit the JSON below or copy it into Forma.\nconst formaSettings = '+serial({spec:'forma/1',kind:'template',template:c})+';\n// End Forma settings\n'
  let bundle=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
  if(format==='module')return settings+'// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\n// Poster: a tint gradient shows until the first frame (poster:\"css background\" to change, poster:false to skip).\n// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).\n// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.\nexport const preset=formaSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
@@ -170,7 +170,7 @@ $('export').onclick=()=>{
  Array.from($('formats').children).forEach((b,j)=>b.onclick=()=>{format=formats[j];update()})
  $('bg').onclick=()=>{bg=!bg;update()};update()
  $('copy').onclick=async()=>{let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
- $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Forma'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):'forma-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Forma'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):format==='json'?slug(presets[c.id][0]):'forma-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.forma.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 }
 function validate(c){
  if(!c||!Number.isInteger(c.id)||!presets[c.id])throw Error()
@@ -193,10 +193,10 @@ function validate(c){
  return p
 }
 function importPreset(){
- modal('Import a preset','<label for="uploadPreset">Select a Forma JSON export</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
+ modal('Import a preset','<label for="uploadPreset">Select a Forma preset file (.forma.json)</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
  $('uploadPreset').onchange=async e=>{
   let f=e.target.files[0];if(!f)return
-  try{if(f.size>23000000)throw Error();let data=JSON.parse(await f.text());if(data.forma!==2)throw Error();if(Array.isArray(data.options?.images))data.options.images=data.options.images.map(v=>v??'');let o=validate(data.options);o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma 2 JSON preset under 23 MB.'}
+  try{if(f.size>23000000)throw Error();let doc=toSpec(JSON.parse(await f.text()));if(doc.kind!=='template'){$('status').textContent='This file is a '+(doc.kind==='scene'?'scene. Import it in Composer or the page builder.':'page. Import it in the page builder.');return}let o=fromSpec(doc).template;o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma preset (.forma.json) under 23 MB.'}
  }
 }
 function webPreview(){

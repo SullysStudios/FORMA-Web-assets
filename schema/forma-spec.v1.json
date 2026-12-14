@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://forma.local/schema/forma-spec.v1.json",
  "title": "Forma spec v1",
- "description": "Versioned envelope for anything Forma saves or exports. Legacy files without `spec` are migrated by fromSpec() in dist/spec.js. The runtime validators stay the source of truth; scripts/check-spec.mjs keeps this schema in step with them.",
+ "description": "Versioned envelope for anything Forma saves or exports: a template, a Composer scene or a builder page. Legacy files without `spec` (a bare template config, a `forma:2` Library export, a bare scene or a bare page) are migrated by fromSpec() in dist/spec.js. The runtime validators stay the source of truth; scripts/check-spec.mjs keeps this schema in step with them.",
  "type": "object",
  "required": [
   "spec",
@@ -15,7 +15,8 @@
   "kind": {
    "enum": [
     "template",
-    "scene"
+    "scene",
+    "project"
    ]
   },
   "template": {
@@ -23,6 +24,9 @@
   },
   "scene": {
    "$ref": "#/$defs/scene"
+  },
+  "project": {
+   "$ref": "#/$defs/project"
   }
  },
  "oneOf": [
@@ -44,6 +48,16 @@
    },
    "required": [
     "scene"
+   ]
+  },
+  {
+   "properties": {
+    "kind": {
+     "const": "project"
+    }
+   },
+   "required": [
+    "project"
    ]
   }
  ],
@@ -458,6 +472,37 @@
     },
     "cfg": {
      "$ref": "#/$defs/template"
+    }
+   }
+  },
+  "project": {
+   "type": "object",
+   "description": "A builder page: ordered sections (scenes) plus its title and brand sync settings. Mirrors readProject() in dist/spec.js. Files that predate accent or bg get the builder defaults.",
+   "required": [
+    "pages"
+   ],
+   "properties": {
+    "title": {
+     "type": "string",
+     "maxLength": 90
+    },
+    "sync": {
+     "type": "boolean",
+     "description": "Brand sync: apply accent and bg to every section on export."
+    },
+    "accent": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "bg": {
+     "type": "string",
+     "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "pages": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/scene"
+     }
     }
    }
   }
