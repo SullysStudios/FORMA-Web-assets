@@ -210,3 +210,6 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - `scripts/pack-cli.mjs` builds an npm tarball (1.1 MB, `1.1.0-rc.0`, UNLICENSED, no dependencies). `--check` installs it into a scratch project and runs list, init, add and mcp; it is in `npm test`. Not published, and the package name needs the Swayform decision (`npmPackage` in brand.json).
 - Based on #51 (licence keys); merge that first.
 - Claude: fixed a bug Astra found in my S2-C4 check. `check-brand.mjs` rewrote its own sample when the name changed, so `npm test` failed after the Swayform switch. The sample is now built from `legacyName` and `rebrand.mjs` skips the checker. Rehearsed: with the name set to Swayform, apply and `check-brand` both pass.
+
+### Astra · 14 Dec 2026 · S1-A7
+- astra/evidence-v0 adds a resumable evidence CLI, schema and failure fixtures. Shared changes in package.json and browser.yml add offline result validation and a 12-template Chromium PR sample. No deployment, phone, hardware GPU or screen-reader run.
