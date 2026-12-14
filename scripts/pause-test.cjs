@@ -48,6 +48,9 @@ require('./browser.cjs').run(async({browser,url,api})=>{
   assert.equal(await page.locator('#h img[aria-hidden]').count(),1,'poster image placed behind the canvas')
   await page.evaluate(()=>document.querySelector('canvas').forma.destroy())
   assert.equal(await page.locator('#h img').count(),0,'destroy removes the poster image')
+  const gif='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+  await fresh('posterImage:"'+gif+'",posterSet:"'+gif+' 600w, '+gif+' 1440w"')
+  assert.equal(await page.locator('#h img').getAttribute('sizes'),'100vw');assert.match(await page.locator('#h img').getAttribute('srcset'),/1440w/)
   await fresh('posterImage:"missing.webp"')
   await page.waitForFunction(()=>!document.querySelector('#h img'))
   await fresh('poster:false')

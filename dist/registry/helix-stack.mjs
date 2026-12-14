@@ -536,13 +536,14 @@ function mountTemplate(canvas,options){
    requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
   }
  }
- // posterImage (or data-poster on the canvas): a real still of the template shown under the canvas until it fades in.
+ // posterImage and optional posterSet "a.webp 600w, b.webp 1440w" (or data-poster and data-poster-set on the canvas): a real still of the template shown under the canvas until it fades in.
  // If the file is missing it removes itself and the gradient stays.
- const posterSrc=options.posterImage||canvas.dataset.poster
+ const posterSrc=options.posterImage||canvas.dataset.poster,posterSet=options.posterSet||canvas.dataset.posterSet
  let still=null
  if(posterSrc&&options.poster!==false){
   still=document.createElement('img')
   still.alt='';still.setAttribute('aria-hidden','true');still.decoding='async';still.src=posterSrc
+  if(posterSet){still.srcset=posterSet;still.sizes='100vw'}
   still.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0'
   still.onerror=()=>still.remove()
   host.insertBefore(still,canvas)
