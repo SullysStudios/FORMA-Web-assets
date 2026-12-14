@@ -14,6 +14,7 @@ From a checkout: `node bin/forma.mjs help`, or `npm link` once and then `forma h
 | `forma add <name> --brand brand.json` | Pro: apply a brand kit (colours, radius, headings). See docs/LICENCE-TIERS.md |
 | `forma licence [key]` | Checks a licence key offline. `add --licence <key>` (or `FORMA_LICENCE`) refuses to write if the key is not valid; with no key everything works as before |
 | `forma add <template>` | Write a component into your project. `--format` html, embed, module, react, preset, vue, svelte, webflow, framer, wordpress, shopify. React also writes its companion module |
+| `forma poster <template>` | Pro, opt-in: render a still of the template in your colours (`--brand kit.json`, `--set tint=#hex`) as `<template>.jpg` and `-600.jpg`, and print the `data-poster` or `posterImage` wiring. Needs Playwright with a WebGL-capable Chromium (`npm i -D playwright && npx playwright install chromium`; `FORMA_CHROME` points at your own browser). The CLI never installs it, and `add` never needs it. |
 | `forma variations <template>` | Reproducible mixes, printed as ready-to-run `forma add` commands (`--count`, `--seed`) |
 | `forma compose <t1> <t2>…` | One to six templates as a spec v1 scene for Composer and builder (`--name`, `--driver`, `--background`) |
 | `forma tokens` | Motion tokens as CSS variables or W3C Design Tokens JSON (`--format css|dtcg`, `--personality`) |
