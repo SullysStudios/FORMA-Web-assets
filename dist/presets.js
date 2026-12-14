@@ -262,6 +262,26 @@ groups.push('Art styles','Physics')
  newGroups[i]=1;words[i]=text;tips.push(tip)
 })
 
+// Transitions 2 (Mo, 14 Dec 2026): twelve more scene changes, listed under Transitions (group 2). Click to switch.
+;[
+ ['Cube Turn','#9fb4ff','Pull back','Studio|Gallery'],
+ ['Page Turn','#e8c27a','Bend','Chapter one|Chapter two'],
+ ['Spring Push','#ff7a6b','Overshoot','Before|After'],
+ ['Zoom Blur','#5ad1e6','Rush','Here|There'],
+ ['Venetian Blinds','#c9b7fa','Slats','Morning|Evening'],
+ ['Liquid Morph','#ff5fa2','Wobble','Calm|Storm'],
+ ['Tile Fall','#7fd8be','Spread','Old|New'],
+ ['Ink Spread','#2f6bff','Bleed','Draft|Final'],
+ ['Split Doors','#ffd166','Gap','Enter|Inside'],
+ ['Glitch Cut','#29f0ff','Glitch','Signal|Noise'],
+ ['Strip Cascade','#ff9c59','Strips','Spring|Summer'],
+ ['Light Leak','#ffb46b','Burn','Film|Digital']
+].forEach(([name,tint,label,text])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=2;words[i]=text;tips.push('Click to switch')
+})
+
 // Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
 // Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
 const mergedGroups={9:0,21:0,22:18}
