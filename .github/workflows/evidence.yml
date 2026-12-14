@@ -33,6 +33,17 @@ jobs:
           node scripts/evidence.mjs --browser ${{ matrix.browser }} --ids 0,5,20 --out reports/probe || test "$?" = 1
           node scripts/check-evidence.mjs reports/probe
           test "$(find reports/probe -name '*.json' | wc -l)" -eq 3
+      - name: Show the measured outcomes even when artifact downloads are unavailable
+        run: |
+          node scripts/evidence-summary.cjs reports/probe > reports/probe-summary.json
+          node - <<'JS'
+          const {browsers}=require('./reports/probe-summary.json')
+          for(const [name,{tested,checks}] of Object.entries(browsers)){
+            if(!tested)continue
+            const counts=Object.entries(checks).map(([key,c])=>key+' '+c.passed+'/'+tested)
+            console.log('::notice title='+name+' evidence::'+counts.join(', '))
+          }
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
