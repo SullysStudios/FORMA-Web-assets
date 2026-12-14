@@ -147,3 +147,10 @@ Reviewed 66 stages and eight full sites at both widths. Findings and remaining w
 - "Gyroscope" already exists (ID 46 area), so the new top is "Spinning Top".
 - Frame cost at 390 px, 3x DPR, 4x CPU throttle (headless Chromium, 240 frames): all nine at a median of 16.7 ms. Ripple Tank 9/240 frames over 20 ms; existing Cloth Sheet (148) 29/240 and Ink Flow (149) 138/240, so 149 is the one to optimise next.
 - Covers 154–162 rendered (`studies.cjs` capture times for 155, 161, 162); visual baselines added for the new IDs only (frames-128 additions, new frames-160.json).
+
+### Claude: Art styles 2, templates 163–171 (14 Dec 2026)
+- Nine new Art styles, IDs 163–171 (group 23): Bauhaus Beat, Deco Sunburst, Memphis Party, Vapor Sunset, Pop Halftone, Paper Cut, Neon Sign, Op Art, Blueprint. One renderer block in components.js (`id>=163&&id<=171`), closed-form in time.
+- Each has a beat or event: Bauhaus shapes land on a tempo with squash and type kicks; the Deco fan opens with overshoot and a glint crosses the lettering; Memphis shapes spring in elastically and letters bounce; the halftone burst pops and the frame jolts; the neon sign hums, one letter sputters with sparks and an arrow chases; Blueprint drafts a turbine with a glowing pen, dimensions it, spins it up and erases.
+- Phone cost: headless canvas time is in raster, not JS (under 1 ms of calls per frame). Removed clip masks and blend modes from the heaviest styles: halftone uses cached dot tiles in even-odd rings, the op-art rings are a cached image, the vaporwave sun stripes are computed chords. At card size (390×240, 4x CPU throttle) every new style drops at most 12/240 frames. At full-screen portrait (canvas 780×1688) Vapor Sunset, Pop Halftone and Op Art still drop roughly 20–30% of frames in software raster; Chrome on phones normally rasterises canvas on the GPU, so this is the pessimistic case. Not measured on a physical phone.
+- Pattern fills under a fractional transform were slower than rects in software raster; avoid `createPattern` for full-frame overlays.
+- Covers 163–171 (capture times for 165 and 171); visual baselines added for the new IDs only.

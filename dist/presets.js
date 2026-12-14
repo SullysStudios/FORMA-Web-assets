@@ -228,6 +228,23 @@ groups.push('Art styles','Physics')
  newGroups[i]=24;tips.push(tip)
 })
 
+// Art styles 2 (Mo, 14 Dec 2026): nine more styles, same section as 142–147.
+;[
+ ['Bauhaus Beat','#d8322a','Tempo','Form|Colour|Rhythm','Move to shift the machine'],
+ ['Deco Sunburst','#c9a14a','Rays','The Gilded Room','Move to bend the rays'],
+ ['Memphis Party','#ff5fa2','Bounce','Hello!','Move to scatter the shapes'],
+ ['Vapor Sunset','#29f0ff','Speed','Night Drive','Move to steer'],
+ ['Pop Halftone','#ffd23f','Dot size','POW!','Move the light'],
+ ['Paper Cut','#e98a8a','Layers','','Move to shift the layers'],
+ ['Neon Sign','#ff4fa3','Flicker','Open Late','Move closer to the sign'],
+ ['Op Art','#2f6bff','Bulge','','Move the bulge'],
+ ['Blueprint','#9cc7ff','Blades','Turbine T-04','Move to read coordinates']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=23;if(text)words[i]=text;tips.push(tip)
+})
+
 // Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
 // Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
 const mergedGroups={9:0,21:0,22:18}
