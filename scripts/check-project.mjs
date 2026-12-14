@@ -4,7 +4,8 @@ import {execFileSync} from 'node:child_process'
 const json=f=>JSON.parse(readFileSync(f,'utf8'))
 const web=json('dist/registry.json'),mcp=json('mcp/snapshot/catalogue.json')
 assert.equal(web.templates.length,154)
-assert.equal(new Set(web.templates.map(t=>t.group)).size,25)
+assert.equal(new Set(web.templates.map(t=>t.group)).size,22)
+assert(web.templates.some(t=>t.group==="Brand Templates")&&!web.templates.some(t=>["Sculptures","Studio objects","Brand kits","Industry kits"].includes(t.group)))
 assert.equal(mcp.images.length,154)
 assert.equal(mcp.templates.length,154)
 for(const t of web.templates){

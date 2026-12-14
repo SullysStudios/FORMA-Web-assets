@@ -52,6 +52,10 @@ for(const [k,v] of Object.entries(mutations)){
  assert(ok(F.toSpec(c)).length>0,'schema accepted bad '+k)
  assert(!runtime(()=>F.fromSpec(c)),'runtime accepted bad '+k)
 }
+for(const [k,good,bad] of [['opacity',.5,2],['tracking',4,40],['weight',500,1000]]){
+ assert.equal(F.fromSpec({...structuredClone(base),[k]:good}).template[k],good,k)
+ assert(ok(F.toSpec({...structuredClone(base),[k]:bad})).length>0&&!runtime(()=>F.fromSpec({...structuredClone(base),[k]:bad})),k)
+}
 const badScene={...structuredClone(scenes[0]),driver:'Bounce'}
 assert(ok(F.toSpec(badScene)).length>0&&!runtime(()=>F.fromSpec(badScene)),'bad scene driver')
 // 4. Unknown versions and junk are refused.

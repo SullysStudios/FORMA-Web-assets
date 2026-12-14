@@ -8,7 +8,7 @@ const presets=[
 const groups=['3D objects','Typography','Transitions','Interactions','Products','Scroll','Shaders','Navigation','Environments','Sculptures','Particles']
 // Retired templates stay loadable for saved projects and old links, but are hidden from listings.
 const retired=new Set([21,22,73]),liveCount=()=>presets.length-retired.size
-const category=i=>i>=51?newGroups[i]:i>=48?2:i>=45?1:i>=39?10:i>=29?9:i<5?0:1+Math.floor((i-5)/3)
+const rawCategory=i=>i>=51?newGroups[i]:i>=48?2:i>=45?1:i>=39?10:i>=29?9:i<5?0:1+Math.floor((i-5)/3)
 presets.push(
  ['Liquid Type','#b699ff',0,0,48,'Ripple','Forma'],
  ['Glyph Storm','#7bf4dd',0,0,65,'Scatter','FLUX'],
@@ -210,3 +210,28 @@ groups.push('Art styles','Physics')
  presets.push([name,tint,0,0,58,label,text])
  newGroups[i]=g;if(text)words[i]=text;tips.push(tip)
 })
+
+// Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
+// Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
+const mergedGroups={9:0,21:0,22:18}
+const category=i=>{const g=rawCategory(i);return g in mergedGroups?mergedGroups[g]:g}
+groups[18]='Brand Templates'
+const liveGroup=g=>!(g in mergedGroups)&&presets.some((v,i)=>category(i)===g&&!retired.has(i))
+
+// Section-specific mixer controls. The Library always shows the template's own detail control and speed;
+// these are the extra controls for each section. Keys are template config keys the engines read.
+// value is the neutral default to show when a config does not set the key (opacity, tracking, weight are optional).
+const sectionControls=(()=>{
+ const size={key:'scale',label:'Size',min:40,max:160,step:1,unit:'%'},motion={key:'blend',label:'Motion amount',min:0,max:100,step:1},follow={key:'damping',label:'Pointer follow',min:0,max:100,step:1}
+ const opacity={key:'opacity',label:'Opacity',min:.1,max:1,step:.05,value:1},tracking={key:'tracking',label:'Letter spacing',min:-5,max:30,step:.5,unit:'px',value:0},weight={key:'weight',label:'Weight',min:300,max:900,step:100,value:600}
+ const res={key:'quality',label:'Resolution',min:.4,max:1.5,step:.05,unit:'×'}
+ const mesh=[size,{key:'finish',label:'Gloss',min:0,max:40,step:1},{key:'sheen',label:'Sheen',min:0,max:100,step:1},{key:'grain',label:'Grain',min:0,max:100,step:1},{key:'angle',label:'Camera angle',min:0,max:180,step:1,unit:'°'},{key:'rig',label:'Lighting rig',min:0,max:5,step:1},{key:'travel',label:'Float',min:0,max:100,step:1}]
+ const ui=[size,motion,follow],type=[size,weight,tracking,motion]
+ return {
+  '3D objects':mesh,'Products':mesh,'Particles':[{key:'density',label:'Density',min:10,max:100,step:1},size,{key:'travel',label:'Drift',min:0,max:100,step:1},opacity],
+  'Shaders':[opacity,res],'Environments':[opacity,size,motion],'Hero backgrounds':[opacity,size,motion],'Art styles':[opacity,size,motion],
+  'Typography':type,'Logo reveals':type,'Brand Templates':type,'Page sections':[...type.slice(0,3),follow],'Content blocks':[...type.slice(0,3),follow],
+  'Transitions':[size,motion],'Interactions':ui,'Navigation':ui,'Buttons & micro-interactions':ui,'Cursors':[size,follow],'Scroll':[size,motion],
+  'Device mockups':[size,motion],'Data & stats':ui,'Section dividers':[opacity,motion],'Physics':[size,{key:'blend',label:'Wobble',min:0,max:100,step:1},follow]
+ }
+})()

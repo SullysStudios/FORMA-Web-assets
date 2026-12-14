@@ -120,6 +120,7 @@ function tile(i){
  return el
 }
 groups.forEach((name,i)=>{
+ if(typeof liveGroup==='function'&&!liveGroup(i))return
  let button=document.createElement('button')
  button.innerHTML=icon(['cube','type','transitions','cursor','product','scroll','waves','nav','mountains','palette','wand','waves','cursor','mouse','monitor','star','gauge','layers','grid','sections','list'][i]||'cube')+name
  button.onclick=()=>{if(group!==i)choose(presets.findIndex((v,j)=>category(j)===i&&!retired.has(j)))}
@@ -228,7 +229,8 @@ function syncSection(){
  const fallback=[{key:'detail',label:presets[state.id][5],min:0,max:100,step:1},
   ...(name==='Particles'?[{key:'density',label:'Density',min:10,max:100,step:1}]:[]),
   {key:'speed',label:'Speed',min:.1,max:2.5,step:.05,unit:'×'}]
- const defs=(typeof sectionControls!=='undefined'&&sectionControls[name])||fallback
+ const extra=typeof sectionControls!=='undefined'&&sectionControls[name]
+ const defs=extra?[fallback[0],...extra.filter(d=>d.key!=='detail'&&d.key!=='speed'),fallback[fallback.length-1]]:fallback
  if(panel.dataset.template!==String(state.id)){
   panel.dataset.template=state.id
   panel.replaceChildren()
@@ -237,7 +239,7 @@ function syncSection(){
   reset.className='action';reset.textContent='Reset '+name
   reset.onclick=()=>{
    const original=defaults(state.id)
-   apply(Object.fromEntries(defs.map(({key})=>[key,original[key]])))
+   apply(Object.fromEntries(defs.map(({key,value})=>[key,original[key]??value])))
    notify(name+' reset')
   }
   for(const {key,label,min,max,step} of defs){
@@ -250,9 +252,9 @@ function syncSection(){
   }
   panel.append(reset)
  }
- for(const {key,unit=''} of defs){
+ for(const {key,unit='',value:neutral} of defs){
   const input=$('section-'+key)
-  input.value=state[key]
+  input.value=state[key]??neutral
   input.previousElementSibling.value=input.value+unit
   input.setAttribute('aria-valuetext',input.value+unit)
   input.style.setProperty('--fill',100*(input.value-input.min)/(input.max-input.min)+'%')

@@ -496,7 +496,7 @@ function Forma(canvas,config,signal={}) {
   if(p.quality)resize();if(geo||p.quality&&!gl)make()
   if(p.tint||['material','finish','grain','angle','sheen'].some(key=>p[key]!=null))light()
   canvas.style.touchAction=o.interactive&&o.motion!==3?'none':'pan-y';canvas.style.cursor=o.interactive?'grab':'default'
-  canvas.tabIndex=o.interactive?0:-1;dirty=true
+  canvas.tabIndex=o.interactive?0:-1;canvas.style.opacity=o.opacity==null?'':String(o.opacity);dirty=true
  }
  set({});resize();draw()
  observer=new ResizeObserver(resize);if(!signal.clock)observer.observe(canvas)
