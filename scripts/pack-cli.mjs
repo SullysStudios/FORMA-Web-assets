@@ -1,0 +1,36 @@
+// Stage and pack the CLI as an installable npm package (S2-C5). Never publishes.
+//   node scripts/pack-cli.mjs            writes build/cli and a .tgz beside it
+//   node scripts/pack-cli.mjs --check    packs to a temp folder, installs it in a scratch project and runs it
+import {readFileSync,writeFileSync,mkdirSync,rmSync,copyFileSync,mkdtempSync,existsSync,readdirSync} from 'node:fs'
+import {join,dirname,resolve} from 'node:path'
+import {tmpdir} from 'node:os'
+import {fileURLToPath} from 'node:url'
+import {execFileSync,spawnSync} from 'node:child_process'
+import assert from 'node:assert/strict'
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),brand=JSON.parse(readFileSync(join(root,'dist/brand.json'),'utf8'))
+const check=process.argv.includes('--check'),stage=check?mkdtempSync(join(tmpdir(),'forma-pack-')):join(root,'build/cli')
+const files=['bin/forma.mjs','dist/platforms.js','dist/licence.js','dist/brand.json','mcp/snapshot/catalogue.json','mcp/worker/core.js','mcp/worker/stdio.js','mcp/scripts/local.mjs']
+const pkgDir=join(stage,'pkg')
+rmSync(pkgDir,{recursive:true,force:true})
+for(const f of files){mkdirSync(dirname(join(pkgDir,f)),{recursive:true});copyFileSync(join(root,f),join(pkgDir,f))}
+const name=brand.npmPackage||'forma-motion'
+writeFileSync(join(pkgDir,'package.json'),JSON.stringify({name,version:'1.1.0-rc.0',description:'Website motion from the terminal: add 3D templates and working components to any project.',type:'module',license:'UNLICENSED',bin:{[brand.cliCommand||'forma']:'bin/forma.mjs'},files,engines:{node:'>=20'}},null,2)+'\n')
+writeFileSync(join(pkgDir,'README.md'),'# '+name+'\n\nRun `npx '+name+' init`, then `npx '+name+' add liquid-knot`. Offline; nothing is sent over the network. Commands: `forma help`.\n')
+const out=execFileSync('npm',['pack','--silent','--pack-destination',stage],{cwd:pkgDir,encoding:'utf8'}).trim().split('\n').pop()
+const tgz=join(stage,out)
+console.log('Packed '+tgz+' ('+Math.round(readFileSync(tgz).length/1024)+' KB)')
+if(check){
+ try{
+  const proj=mkdtempSync(join(tmpdir(),'forma-proj-'));writeFileSync(join(proj,'package.json'),JSON.stringify({name:'demo',private:true}))
+  execFileSync('npm',['install','--no-audit','--no-fund','--ignore-scripts','--offline',tgz],{cwd:proj,stdio:'pipe'})
+  writeFileSync(join(proj,'package.json'),JSON.stringify({name:'demo',private:true,dependencies:{react:'18.0.0'}}))
+  const bin=join(proj,'node_modules/.bin/'+(brand.cliCommand||'forma')),run=(...a)=>spawnSync(bin,a,{cwd:proj,encoding:'utf8'})
+  assert.match(run('list','knot').stdout,/liquid-knot/)
+  assert.equal(run('init').status,0);assert.equal(JSON.parse(readFileSync(join(proj,'forma.config.json'),'utf8')).format,'react')
+  assert.equal(run('add','liquid-knot').status,0);assert(existsSync(join(proj,'motion/liquid-knot.jsx'))||readdirSync(join(proj,'motion')).some(f=>f.startsWith('liquid-knot')))
+  const mcp=spawnSync(bin,['mcp'],{cwd:proj,input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'})
+  assert(JSON.parse(mcp.stdout).result.tools.length>0,'packed MCP server answers')
+  console.log('Packed CLI installs from the tarball and runs: list, init, add and mcp passed.')
+  rmSync(proj,{recursive:true,force:true})
+ }finally{rmSync(stage,{recursive:true,force:true})}
+}
