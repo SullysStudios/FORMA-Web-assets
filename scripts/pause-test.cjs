@@ -22,6 +22,24 @@ require('./browser.cjs').run(async({browser,url,api})=>{
   }
   await page.close()
  }
+ // Module exports: the pause button can be placed, styled with --forma-pause-* variables, or supplied by the caller.
+ {
+  let page=await browser.newPage({viewport:{width:900,height:600}})
+  const code=api.output(api.setup(6),'module').replace('export const preset','const preset').replace('export function mount','function mount')
+  const mounted=extra=>'<style>:root{--forma-pause-bg:#c8a46b;--forma-pause-ink:#111;--forma-pause-radius:4px;--forma-pause-right:40px;--forma-pause-bottom:30px}</style><div id=h style="width:600px;height:400px;position:relative"><canvas id=c></canvas></div><div id=slot></div><script>'+code+'\nwindow.e=mount(document.getElementById("c"),{'+extra+'})</script>'
+  await page.setContent(mounted(''))
+  const b=page.getByRole('button',{name:'Pause animation'})
+  assert.equal(await b.evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(200, 164, 107)')
+  assert.equal(await b.evaluate(n=>getComputedStyle(n).borderRadius),'4px')
+  assert.equal(await b.evaluate(n=>getComputedStyle(n).right),'40px')
+  const fresh=async extra=>{await page.close();page=await browser.newPage({viewport:{width:900,height:600}});await page.setContent(mounted(extra))}
+  await fresh('controls:"#slot"')
+  assert.equal(await page.locator('#slot > button.forma-playback').count(),1,'controls selector places the button')
+  await fresh('controls:false')
+  assert.equal(await page.locator('button').count(),0,'controls:false adds no button')
+  await page.evaluate(()=>e.set({paused:true}));assert(await page.locator('canvas').evaluate(c=>c.forma.state().paused))
+  await page.close()
+ }
  for(let id=0;id<api.presets.length;id++){
   const o=api.setup(id)
   for(const s of [api.output(o,'embed'),api.output(o,'html'),api.reactCode(o,true)])assert(s.includes('Pause animation'))
