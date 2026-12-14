@@ -20,6 +20,14 @@
  }
  function add(group,slug,name,summary,body,run,extra=''){
   const scope='fx-'+slug,S='.'+scope
+  const family=[
+   '&{justify-content:center;border:none;box-shadow:none;background:transparent;padding:.4rem}& button{border-radius:99px;box-shadow:0 3px 0 color-mix(in srgb,var(--fx-ink,#17171c) 25%,transparent)}& button:active{transform:translateY(3px);box-shadow:none}& output{text-align:center}',
+   '&{font-variant-numeric:tabular-nums;background:var(--fx-paper,#fff);border-top:3px solid var(--fx-accent,#7452ef)}& input[type=range]{width:100%}& strong{font-weight:630}',
+   '&{border-radius:14px;gap:.5rem}& button{font-size:.93em;padding-inline:.62em}',
+   '&{padding:.65rem;background:transparent;box-shadow:none;border:none}& summary{border-radius:5px;border-width:0 0 1px}',
+   '&{padding:1.25rem;border-radius:0;background:var(--fx-paper,#fff);border:0;border-left:4px solid var(--fx-accent,#7452ef)}& h3{font-size:1.7em}& form button{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}'
+  ][group]
+  const quiet=['bottom-dock','period-switch','page-morph','order-steps','locale-change','partner-wall','story-shift','session-prices','impact-band','leader-sort','bar-race','sales-funnel','quote-wheel','review-stack','project-history','feature-tiles','read-rest','release-notes','feature-tour','voices-band','questions-band','people-band'].includes(slug)
   const css=`${S}{box-sizing:border-box;width:100%;min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:1rem;border:1px solid ${LINE};border-radius:18px;color:${INK};background:linear-gradient(130deg,color-mix(in srgb,${A} 8%,${PAPER}),${PAPER});font:inherit;line-height:1.45;box-shadow:0 12px 24px #1411200d}
 ${S} *{box-sizing:border-box;max-width:100%;min-width:0}
 ${S} :is(h3,p,output,figure,details,progress,article,form,table,svg){width:100%;margin:0}
@@ -35,31 +43,58 @@ ${S} dialog::backdrop{background:#100e20bd}
 ${S} [hidden]{display:none!important}
 ${S} .fx-land{animation:fx-land ${D} ${SP}}
 @keyframes fx-land{0%{transform:translateY(5px) scale(.91);opacity:.55}75%{transform:translateY(-2px) scale(1.025)}}
-${extra.replaceAll('&',S)}`
+${S} output:empty{position:absolute}
+${(family+extra).replaceAll('&',S)}
+${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}':''}`
   essentials.push({slug,name,group:groups[group],scope,summary,css,api:'Listen for fx-change on the component.',
    html:'<div class="'+scope+'" data-fx="'+slug+'">'+body+'<output aria-live="polite"></output></div>',
    js:`document.querySelectorAll('[data-fx="${slug}"]').forEach(root=>(${install})(root,${run}))`})
  }
- add(0,'hold-confirm','Hold to confirm','Hold for a second or activate twice. Escape cancels.',button('Hold to archive')+'<progress max="100" value="0" aria-label="Hold progress"></progress>',({b:[btn],say,one})=>{
-  let timer,armed=false,done=false
-  const stop=()=>{clearInterval(timer);timer=null;one('progress').value=0}
-  function finish(){stop();done=true;armed=false;btn.textContent='Restore';say('Archived',btn)}
-  btn.onpointerdown=e=>{
-   delete btn.dataset.skip
-   if(done||e.button!==0)return
-   btn.setPointerCapture(e.pointerId)
-   let start=Date.now()
-   timer=setInterval(()=>{if((one('progress').value=(Date.now()-start)/10)>=100){btn.dataset.skip='1';finish()}},25)
+ add(0,'hold-confirm','Hold to confirm','Hold for a second and release, or activate twice. Escape cancels.',button('Hold to archive')+'<progress max="100" value="0" aria-label="Hold progress"></progress>',({b:[btn],say,one})=>{
+  let frame,armed=false,done=false,contact=null,ignore=false
+  const meter=one('progress')
+  function clear(){
+   cancelAnimationFrame(frame);contact=null;meter.value=0;delete btn.dataset.holding
   }
-  btn.onpointerup=btn.onpointercancel=stop
+  function cancel(){
+   if(contact===null&&!armed)return
+   ignore=contact!==null;armed=false;clear();say('Cancelled')
+  }
+  function finish(){clear();done=true;armed=false;btn.textContent='Restore';say('Archived',btn)}
+  btn.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   ignore=false
+   if(done)return
+   btn.setPointerCapture(e.pointerId);contact=e.pointerId
+   const start=performance.now()
+   function tick(){
+    meter.value=(performance.now()-start)/10
+    if(meter.value>=100){btn.dataset.holding='ready';say('Release to archive')}
+    else frame=requestAnimationFrame(tick)
+   }
+   tick()
+  }
+  btn.onpointermove=e=>{
+   if(contact!==e.pointerId)return
+   const r=btn.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cancel()
+  }
+  btn.onpointerup=e=>{
+   if(e.pointerId!==contact)return
+   if(btn.dataset.holding){ignore=true;finish()}
+   else if(meter.value>25)cancel()
+   else clear()
+  }
+  btn.onpointercancel=btn.onlostpointercapture=e=>{if(contact===e.pointerId)cancel()}
+  btn.onblur=cancel
   btn.onclick=e=>{
-   if(done&&e.detail&&btn.dataset.skip){delete btn.dataset.skip;return}
+   if(ignore&&e.detail){ignore=false;return}
    if(done){done=false;btn.textContent='Hold to archive';say('Restored')}
    else if(armed)finish()
    else{armed=true;say('Activate again to archive')}
   }
-  btn.onkeydown=e=>{if(e.key==='Escape'){armed=false;stop();say('Cancelled')}}
- })
+  btn.onkeydown=e=>{if(e.key==='Escape')cancel()}
+ },'& progress{width:100%;height:.7rem}& button{touch-action:none;user-select:none;width:100%}& button[data-holding]{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}')
  add(0,'basket-morph','Basket counter','Switch from a purchase button to quantity controls.',buttons('Add to bag','Remove one'),({b,say})=>{
   let n=0;b[1].hidden=true
   b.forEach((el,i)=>el.onclick=()=>{n+=i?-1:1;b[0].textContent=n?'＋ Add another':'Add to bag';b[1].hidden=!n;if(!n)b[0].focus();say(n+' in bag',b[0])})
@@ -124,7 +159,7 @@ ${extra.replaceAll('&',S)}`
    },'& svg{max-width:10rem;margin:auto}& circle{transition:stroke-dasharray var(--fx-dur,320ms)}')
  }
  for(const [slug,name,labels] of [['bar-race','Regional race',['North','West','East']],['leader-sort','League standings',['Orbit','Mica','Flock']],['sales-funnel','Conversion funnel',['Visits','Trials','Paid']]]){
-  add(1,slug,name,'Compare two periods with exact totals and relative bars.',labels.map((l,i)=>'<article data-title="'+l+'" data-values="'+(slug==='sales-funnel'?['100,100','68,81','22,41']:['95,44','74,82','49,96'])[i]+'"><strong></strong><div></div></article>').join('')+button('Compare periods'),({all,b,root,say})=>{
+  add(1,slug,name,'Compare two periods with exact totals and relative bars.','<b></b>'+labels.map((l,i)=>'<article data-title="'+l+'" data-values="'+(slug==='sales-funnel'?['100,100','68,81','22,41']:['95,44','74,82','49,96'])[i]+'"><strong></strong><div></div></article>').join('')+button('Compare periods'),({all,b,root,say,one})=>{
    let index=1
    b[0].onclick=()=>{
     index=1-index
@@ -137,9 +172,11 @@ ${extra.replaceAll('&',S)}`
     }
     rows.slice().sort((x,y)=>y.dataset.score-x.dataset.score).forEach(r=>root.insertBefore(r,b[0]))
     if(!calm())rows.forEach((r,i)=>r.animate([{transform:'translateY('+(old[i]-r.getBoundingClientRect().top)+'px)'},{transform:'none'}],350))
+    one('b').textContent=(index?'June':'May')+' / '+({'leader-sort':'Standings','sales-funnel':'Conversion','bar-race':'Regions'})[root.dataset.fx]
+    b[0].textContent=index?'View May':'View June'
     say((index?'June':'May')+' · '+all('strong').map(s=>s.textContent).join(', '))
    };b[0].click()
-  },'& article div{height:.65rem;background:var(--fx-accent,#7452ef);border-radius:9px;transform-origin:left;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}')
+  },slug==='leader-sort'?'&{counter-reset:rank}& article{counter-increment:rank;display:flex;align-items:center;gap:.6em;padding:.4em;border-bottom:1px solid}& article:before{content:counter(rank,decimal-leading-zero);font:600 1rem monospace}& article:first-of-type{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff);border-radius:8px}':slug==='sales-funnel'?'& article{text-align:center}& article div{height:1.3rem;background:var(--fx-accent,#7452ef);clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);transition:transform var(--fx-dur,320ms)}':'& article div{height:.65rem;background:var(--fx-accent,#7452ef);border-radius:9px;transform-origin:left;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}')
  }
  add(1,'week-heat','Week heatmap','Inspect the busiest days without relying on colour.',[3,8,2,5,9,7,1].map((v,i)=>button(['Mo','Tu','We','Th','Fr','Sa','Su'][i]+' '+v,'style="box-shadow:inset 0 -'+v+'px var(--fx-accent,#7452ef)"')).join(''),({b,say})=>b.forEach(el=>el.onclick=()=>say(el.textContent+' visits · peak 9',el)))
  add(1,'kpi-delta','Revenue change','Switch between gross and net against last month.',section('£1,240','Gross · up 24%')+button('Show net'),({one,b,say})=>{
@@ -216,11 +253,11 @@ ${extra.replaceAll('&',S)}`
     el.onclick=()=>{
      b.forEach(x=>x.setAttribute('aria-pressed',x===el));panel.textContent=el.dataset.copy
      if(root.dataset.fx==='locale-change')panel.lang=['en','fr','es'][i]
-     say(el.textContent,panel)
+     say(panel.textContent,panel)
     }
     el.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const next=b[(i+(e.key==='ArrowRight'?1:-1)+b.length)%b.length];next.focus();next.click()}}
    });b[0].click()
-  },'& article{padding:1em;background:var(--fx-paper,#fff);border-radius:14px}& [aria-pressed=true]{transform:translateY(-3px)}'+(slug==='bottom-dock'?'& article{order:-1}& button{flex:1}':''))
+  },'& article{padding:1em;background:var(--fx-paper,#fff);border-radius:14px}& [aria-pressed=true]{transform:translateY(-3px)}'+(slug==='bottom-dock'?'& article{order:-1}& button{flex:1 0 auto;padding-inline:.36em;white-space:nowrap}&{gap:.35rem}':''))
  }
  switcher(2,'bottom-dock','Bottom dock',[['Inbox','Two new messages'],['Saved','Five saved articles'],['Profile','Member since May']])
  switcher(2,'period-switch','Reporting period',[['Day','18 visits'],['Week','135 visits'],['Month','612 visits']])
@@ -267,7 +304,22 @@ ${extra.replaceAll('&',S)}`
  switcher(3,'partner-wall','Partner wall',[['ELL / O','Identity · 2024'],['Nøra 7','Print · 2025'],['KIVV','Digital · 2026']])
  rotate(3,'review-stack','Client stack',['“The proofs came in a day.” · Kim','“A perfect match for the paper.” · Lou'])
  switcher(3,'story-shift','Before and after',[['Before','Four queues and a 26 minute wait.'],['After','One numbered ticket and a 6 minute wait.']])
- switcher(3,'price-grid','Plan comparison',[['Monthly','Solo £9 · Team £21'],['Annual','Solo £90 · Team £210 · Two months free']])
+ add(3,'price-grid','Plan comparison','Compare the full cost of each billing period and yearly savings.',
+  buttons('Monthly','Annual')+'<table><caption>Plan costs</caption><thead><tr><th scope="col">Plan</th><th scope="col">Due now</th><th scope="col">Save / yr</th></tr></thead><tbody>'+
+  ['Solo','Team'].map((name,i)=>'<tr data-rate="'+[9,21][i]+'"><th scope="row">'+name+'</th><td></td><td></td></tr>').join('')+'</tbody></table>',
+  ({b,one,all,say})=>{
+   b.forEach((el,i)=>el.onclick=()=>{
+    b.forEach(x=>x.setAttribute('aria-pressed',x===el))
+    one('caption').textContent=i?'One annual payment':'Monthly payments'
+    for(const row of all('tbody tr')){
+     const rate=Number(row.dataset.rate)
+     row.cells[1].textContent='£'+rate*(i?10:1)
+     row.cells[2].textContent='£'+rate*(i?2:0)
+    }
+    say(i?'Two months free per year':'Cancel each month',one('tbody'))
+   });b[0].click()
+  },'& table{border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}& caption{text-align:left;padding:.6rem 0;font-weight:650}& th,& td{padding:.6em .25em;border-bottom:1px solid;font-size:.9em}& th:first-child{text-align:left}')
+
  add(4,'launch-hero','Workshop hero', 'Choose a session directly from the introduction.',art+section('Print after dark','An evening of handmade posters. Choose a start time.')+buttons('18:00','20:00'),({b,say})=>b.forEach(el=>el.onclick=()=>say('Selected '+el.textContent+' · £28 per person',el)))
  disclosures(4,'feature-tour','Workshop features',[['Ink bench','Mix your colours with a tutor.'],['Type case','Set a line from our wood type collection.'],['Drying racks','Collect the next morning or arrange delivery.']])
  switcher(4,'session-prices','Group pricing',[['One place','£28 including paper and two prints.'],['Pair','£50 for two places. Save £6.'],['Group','£138 for six places. Save £30.']])
