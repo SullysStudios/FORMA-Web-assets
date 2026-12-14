@@ -17,11 +17,12 @@ function Studio(canvas,config,signal={}){
  // Adaptive resolution (Dec 2026): live previews only (never clock, force or frame-capped renders). When the median frame
  // gap over 30 drawn frames is slow, render at 80% of the previous resolution (floor 50%); step back up after a calm spell.
  // If a step down brings no gain (a display capped at 30 fps, for example), restore it and stop adapting.
- let adapt=1,gaps=[],prevDraw=0,calm=0,cool=0,locked=false,before=0
+ // The last step to the 50% floor is small, so it is not judged: a slow device stays at the floor instead of locking above it.
+ let adapt=1,gaps=[],prevDraw=0,calm=0,cool=0,locked=false,before=0,step=.8
  function adaptFrame(now,target){if(signal.clock||signal.force||o.frameCap||locked)return;const gap=now-prevDraw;prevDraw=now;if(gap>250||gap<=0)return;gaps.push(gap);if(gaps.length<30)return
   gaps.sort((a,b)=>a-b);const med=gaps[15];gaps.length=0;if(cool>0)cool--
-  if(before){const was=before;before=0;if(med>was*.93){adapt=min(1,adapt/.8);locked=true;size();return}}
-  if(med>target*1.15&&adapt>.5){before=med;adapt=max(.5,adapt*.8);calm=0;cool=20;size()}
+  if(before){const was=before;before=0;if(step<.9&&med>was*.93){adapt=min(1,adapt/.8);locked=true;size();return}}
+  if(med>target*1.15&&adapt>.5){before=med;const prior=adapt;adapt=max(.5,adapt*.8);step=adapt/prior;calm=0;cool=20;size()}
   else if(med<target*1.04&&adapt<1&&!cool){if(++calm>=5){adapt=min(1,adapt*1.15);calm=0;size()}}else calm=0}
  function size(){let box=signal.clock?{width:canvas.clientWidth,height:canvas.clientHeight}:canvas.getBoundingClientRect(),ratio=min(devicePixelRatio,2,1800/max(1,box.width))*o.quality*(signal.clock?1:adapt);canvas.width=max(1,Math.round(box.width*ratio));canvas.height=max(1,Math.round(box.height*ratio));dirty=true}
  function set(p){

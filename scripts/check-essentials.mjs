@@ -21,4 +21,8 @@ for(const e of X.essentials){
 }
 assert.equal(X.essentials.length,slugs.size)
 for(const g of X.essentialGroups)assert(X.essentials.some(e=>e.group===g),g)
+// Shape and type variables listed in the file header are really read, each with a fallback (so the default look is unchanged).
+const themeVars=['--fx-radius','--fx-card-pad','--fx-card-bg','--fx-card-ink','--fx-card-width','--fx-card-ratio','--fx-heading-size','--fx-heading-max','--fx-heading-font','--fx-reveal-width','--fx-reveal-gap','--fx-reveal-min','--fx-weight']
+const allCss=X.essentials.map(e=>X.essentialParts(e).css).join('\n')
+for(const v of themeVars)assert(new RegExp('var\\('+v+',[^)]').test(allCss),v+' is documented but no component reads it with a fallback')
 console.log('Essentials: '+slugs.size+' components in '+X.essentialGroups.length+' groups, scoped, reduced-motion aware, no external URLs, all under 9 KB.')
