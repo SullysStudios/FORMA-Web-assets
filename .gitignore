@@ -7,3 +7,8 @@ node_modules/
 .sites-checkout/
 .wrangler/
 reports/
+
+# Licence signing keys never belong here
+*.licence-private*
+private.jwk
+build/

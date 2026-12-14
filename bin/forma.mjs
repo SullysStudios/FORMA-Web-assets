@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Forma CLI. Uses the same engine as the MCP server, so results match the hosted and local MCP exactly.
-import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync} from 'node:fs'
 import {resolve,join} from 'node:path'
+import {createRequire} from 'node:module'
 
 const root=new URL('../',import.meta.url)
 const read=f=>readFileSync(new URL(f,root),'utf8')
@@ -15,6 +16,8 @@ Usage: forma <command> [options]
   list [query]                 Search templates (--limit n, --offset n)
   show <template>              Defaults and supported settings
   essentials [query]           Working UI components (--group name)
+  init                         Detect your framework and save forma.config.json
+                               (--format f, --dir path, --force)
   add <template|essential>     Write a ready-to-use component
                                (essentials: --format snippet or split)
       --format <f>             html (default), embed, module, react, preset,
@@ -27,9 +30,12 @@ Usage: forma <command> [options]
       --name <text>  --driver Loop|Once|Scroll  --background #rrggbb
   tokens                       Motion tokens (--format dtcg|css, --personality p)
   validate <file>              Check a preset, config or scene against Forma spec v1
+  licence <key>                Check a licence key offline (or --file <path>, or FORMA_LICENCE)
   mcp                          Start the local MCP server on stdio
 
-Common: --out <dir or file>, --force to overwrite, --json for raw output.
+Common: --out <dir or file>, --force to overwrite, --json for raw output,
+--licence <key> (or FORMA_LICENCE) to check a Pro licence before writing.
+With forma.config.json, add uses its format and folder when you leave them out.
 Examples:
   forma list particles
   forma add submit-states --out components
@@ -78,10 +84,48 @@ function full(args){
 const style=a=>({...(a.personality&&{personality:a.personality}),...(a.recipe&&{recipe:a.recipe})})
 const show=(a,v,text)=>console.log(a.json?JSON.stringify(v,null,2):text)
 
+const FRAMEWORKS=[['React','react',['react','next','@remix-run/react','gatsby']],['Vue','vue',['vue','nuxt']],['Svelte','svelte',['svelte','@sveltejs/kit']]]
+function detect(dir){
+ let pkg={}
+ try{pkg=JSON.parse(readFileSync(join(dir,'package.json'),'utf8'))}catch{}
+ const deps={...pkg.dependencies,...pkg.devDependencies}
+ for(const [name,format,keys] of FRAMEWORKS){const hit=keys.find(k=>deps[k]);if(hit)return {name,format,via:hit}}
+ return {name:'plain HTML',format:'html',via:null}
+}
+function configFile(){return resolve('forma.config.json')}
+function loadConfig(){
+ try{return JSON.parse(readFileSync(configFile(),'utf8'))}catch(e){if(e.code==='ENOENT')return {};throw Error('forma.config.json is not valid JSON: '+e.message)}
+}
+async function checkLicence(a){
+ const key=a.licence||process.env.FORMA_LICENCE
+ if(!key)return
+ const {verifyLicence}=createRequire(import.meta.url)(new URL('dist/licence.js',root).pathname)
+ const r=await verifyLicence(key)
+ if(!r.valid)throw Error('Licence not valid ('+r.reason+'). Remove --licence to continue without one.')
+ console.log('Licence OK: '+r.tier+' '+r.id)
+}
 async function main(argv){
  const a=parse(argv),[cmd,...rest]=a._
+ if(cmd==='add'){const c=loadConfig();if(!a.format&&c.format)a.format=c.format;if(!a.out&&c.dir)a.out=c.dir;await checkLicence(a)}
  if(a.version)return console.log(info.version)
  if(!cmd||a.help||cmd==='help')return console.log(help)
+ if(cmd==='init'){
+  const found=detect(process.cwd()),formats=['html','embed','module','react','preset','vue','svelte','webflow','framer','wordpress','shopify']
+  const format=a.format||found.format
+  if(!formats.includes(format))throw Error('Unknown format '+format+'. Use one of: '+formats.join(', '))
+  const dir=a.dir||(existsSync(resolve('src'))?'src/motion':'motion')
+  save(configFile(),JSON.stringify({format,dir},null,2)+'\n',a.force)
+  return console.log((found.via?'Detected '+found.name+' ('+found.via+'). ':'No framework found, using plain HTML. ')+'Next: forma add liquid-knot')
+ }
+ if(cmd==='licence'||cmd==='license'){
+  const {verifyLicence}=createRequire(import.meta.url)(new URL('dist/licence.js',root).pathname)
+  const key=a.file?readFileSync(resolve(a.file),'utf8'):rest[0]||process.env.FORMA_LICENCE
+  if(!key)throw Error('Give a key, --file <path> or set FORMA_LICENCE')
+  const r=await verifyLicence(key,a['public-key']?{publicKey:JSON.parse(readFileSync(resolve(a['public-key']),'utf8'))}:{})
+  show(a,r,r.valid?'Valid '+r.tier+' licence '+r.id+(r.holder?' for '+r.holder:'')+(r.expires?', expires '+new Date(r.expires*1000).toISOString().slice(0,10):', no expiry'):'Not valid: '+r.reason)
+  if(!r.valid)process.exitCode=1
+  return
+ }
  if(cmd==='mcp'){await import(new URL('mcp/scripts/local.mjs',root));return}
  if(cmd==='list'){
   const r=call('search_templates',{...(rest.length&&{query:rest.join(' ')}),limit:Number(a.limit||20),...(a.offset&&{offset:Number(a.offset)})})

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Nine · Made-to-measure coats</title>
+<meta name="description" content="Atelier Nine cuts and finishes one coat at a time over nine fittings. A fictional studio used to show a complete site built from Forma output.">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Components exactly as `forma add` wrote them. */
+/*{{components-css}}*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>
+
+<header class="fx-head" data-fx="shrink-header">
+ <a href="#top" class="fx-head-logo">Atelier Nine</a>
+ <nav aria-label="Main"><a href="#coats">Coats</a><a href="#process">Process</a><a href="#questions">Questions</a><a href="#enquire">Enquire</a></nav>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="top" aria-labelledby="hero-title">
+ <canvas id="hero-canvas" aria-hidden="true"></canvas>
+ <div class="hero-copy">
+  <p class="kicker">Made-to-measure coats · Porto</p>
+  <h1 id="hero-title" class="fx-split display" data-fx="split-heading">Nine fittings. One coat.</h1>
+  <p class="lede">We cut, baste and finish a single coat at a time. It is ready when the ninth fitting says it is.</p>
+  <div class="hero-actions"><a href="#enquire" class="fx-mag" data-fx="magnetic"><span>Book a first fitting</span></a><a class="quiet" href="#process">See how it is made</a></div>
+ </div>
+</section>
+
+<section class="mills" aria-label="Cloth mills we work with">
+ <div class="fx-mq" data-fx="marquee"><div class="fx-mq-track"><ul aria-label="Cloth mills"><li>Harlow Mill</li><li>Bastide Wool</li><li>Calder &amp; Voss</li><li>Moorgate Tweed</li><li>Sentier Cashmere</li><li>Linnet Weavers</li></ul></div><button type="button" class="fx-mq-btn" aria-pressed="false">Pause</button></div>
+</section>
+
+<section class="facts wrap" aria-label="The studio in numbers">
+ <p class="fx-count"><span data-fx="count-up" data-to="9" data-suffix="">9</span><small>fittings per coat</small></p>
+ <p class="fx-count"><span data-fx="count-up" data-to="112" data-suffix=" h">112 h</span><small>of hand work</small></p>
+ <p class="fx-count"><span data-fx="count-up" data-to="14" data-suffix=" wk">14 wk</span><small>from first fitting</small></p>
+ <p class="fx-count"><span data-fx="count-up" data-to="6" data-suffix="">6</span><small>coats a month, no more</small></p>
+</section>
+
+<section class="wrap block" id="process" aria-labelledby="process-title">
+ <p class="kicker">Process</p>
+ <h2 id="process-title" class="fx-split" data-fx="split-heading">Slow on purpose</h2>
+ <ol class="fx-reveal steps" data-fx="reveal" data-stagger="120">
+  <li><span class="n">01</span><h3>Conversation</h3><p>An hour on how you move, what you carry and where the coat will live. We take 31 measurements.</p></li>
+  <li><span class="n">02</span><h3>Pattern</h3><p>A paper pattern is drafted for you alone and kept. Reorders never start from zero.</p></li>
+  <li><span class="n">03</span><h3>Fittings</h3><p>Three baste fittings, three forward fittings, then three to finish. The coat is adjusted on you each time.</p></li>
+  <li><span class="n">04</span><h3>Finish</h3><p>Buttonholes by hand, lining pressed in, a label with your pattern number inside the left pocket.</p></li>
+ </ol>
+</section>
+
+<section class="wrap block" id="coats" aria-labelledby="coats-title">
+ <p class="kicker">The coats</p>
+ <h2 id="coats-title" class="fx-split" data-fx="split-heading">Three to start from</h2>
+ <div class="coats">
+  <article class="fx-tilt" data-fx="tilt-card" tabindex="0"><span class="fx-tilt-tag">Overcoat</span><h3>The Ninth Street</h3><p>Single-breasted, six-ounce Harlow wool, shoulder built for a scarf. From £1,850.</p><span class="fx-tilt-glare" aria-hidden="true"></span></article>
+  <article class="fx-tilt" data-fx="tilt-card" tabindex="0"><span class="fx-tilt-tag">Raincoat</span><h3>The Night Tram</h3><p>Waxed cotton shell with a detachable wool liner, taped seams, deep pockets. From £1,420.</p><span class="fx-tilt-glare" aria-hidden="true"></span></article>
+  <article class="fx-tilt" data-fx="tilt-card" tabindex="0"><span class="fx-tilt-tag">Topcoat</span><h3>The Salt Quay</h3><p>Double-faced cashmere, no lining, edges turned by hand. From £2,300.</p><span class="fx-tilt-glare" aria-hidden="true"></span></article>
+ </div>
+</section>
+
+<section class="wrap block narrow" id="questions" aria-labelledby="q-title">
+ <p class="kicker">Questions</p>
+ <h2 id="q-title" class="fx-split" data-fx="split-heading">Before you book</h2>
+ <div class="fx-acc" data-fx="accordion">
+  <details><summary>How long does a coat take?</summary><div><p>Fourteen weeks from the first fitting. We take six commissions a month, so the diary fills early in autumn.</p></div></details>
+  <details><summary>What if my size changes?</summary><div><p>Your pattern is kept on file. Alterations in the first two years are free; after that they are charged at cost.</p></div></details>
+  <details><summary>Can I bring my own cloth?</summary><div><p>Yes, if it is at least 3.2 metres and we can see it first. We will tell you honestly if it will not hold a canvas.</p></div></details>
+  <details><summary>Do you ship?</summary><div><p>Fittings are in person in Porto. Finished coats travel insured to anywhere in Europe.</p></div></details>
+ </div>
+</section>
+
+<section class="wrap block enquire" id="enquire" aria-labelledby="e-title">
+ <div>
+  <p class="kicker">Enquire</p>
+  <h2 id="e-title" class="fx-split" data-fx="split-heading">Book a first fitting</h2>
+  <p class="lede">Tell us where you are and we will suggest two dates. This is a demonstration form: nothing is sent.</p>
+ </div>
+ <form id="enquiry" novalidate>
+  <div class="fx-field" data-fx="field-validate"><input id="fx-field-name" type="text" required placeholder=" " autocomplete="name" aria-describedby="fx-field-name-msg"><label for="fx-field-name">Your name</label><svg class="fx-field-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p id="fx-field-name-msg" class="fx-field-msg"></p></div>
+  <div class="fx-field" data-fx="field-validate"><input id="fx-field-email" type="email" required placeholder=" " autocomplete="email" aria-describedby="fx-field-email-msg"><label for="fx-field-email">Email address</label><svg class="fx-field-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p id="fx-field-email-msg" class="fx-field-msg"></p></div>
+  <span class="fx-submit"><button type="submit" class="fx-submit-btn" data-fx="submit-states" data-manual data-done="Thank you. This was a demonstration, nothing was sent."><span class="fx-submit-label">Request a fitting</span><span class="fx-submit-spin" aria-hidden="true"></span><svg class="fx-submit-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><span class="fx-sr" role="status"></span></span>
+ </form>
+</section>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <p><strong>Atelier Nine</strong><br>Rua das Flores 9, Porto<br><span class="muted">A fictional studio. This page was assembled from Forma command-line output to show what a complete site takes.</span></p>
+  <button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button>
+ </div>
+</footer>
+
+<script type="module" src="site.js"></script>
+<script>
+/* Components exactly as `forma add` wrote them. */
+/*{{components-js}}*/
+</script>
+</body>
+</html>
