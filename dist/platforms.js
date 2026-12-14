@@ -12,14 +12,17 @@ function platformExport(format,options,runtime,title,background=false){
  const outer=story?'position:relative;height:300vh':'position:relative'
  const inner=(story?'position:sticky;top:0;height:100dvh':'position:relative;height:clamp(320px,60vh,840px)')+
   (background?';background:radial-gradient(ellipse at center,'+options.tint+'32,transparent 74%),#131317':'')
- const literal=value=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('{%','\\u007b%').replaceAll('{{','\\u007b{')
+ const literal=value=>JSON.stringify(value,null,2).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('{%','\\u007b%').replaceAll('{{','\\u007b{')
  const label=literal(options.text||title)
- const settings=literal(options)
+ const settings=literal({spec:'forma/1',kind:'template',template:options})
  const mount=`function startForma(host,overrides={}){
+// Forma settings — edit the JSON below or copy it into Forma.
+const formaSettings = ${settings};
+// End Forma settings
  const canvas=document.createElement('canvas')
  canvas.setAttribute('aria-label',${label})
  host.appendChild(canvas)
- const effect=mountTemplate(canvas,{...${settings},...overrides})
+ const effect=mountTemplate(canvas,{...formaSettings.template,...overrides})
  return ()=>{effect.destroy();canvas.remove()}
 }
 ${runtime}`

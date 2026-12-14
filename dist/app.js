@@ -130,6 +130,7 @@ groups.forEach((name,i)=>{
 // Keep keyboard order identical to the featured collection order.
 const categoryButtons=Array.from($('categories').children)
 $('categories').prepend(...[0,9,10].map(i=>categoryButtons[i]))
+{const bar=$('categories'),edge=()=>{bar.dataset.more=bar.scrollLeft+bar.clientWidth<bar.scrollWidth-2?'end':'';bar.dataset.less=bar.scrollLeft>2?'start':''};bar.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);requestAnimationFrame(edge)}
 function renderTiles(){
  let index=category(state.id)
  if(index===group)return
@@ -398,6 +399,26 @@ document.addEventListener('DOMContentLoaded',()=>{
    apply(motionValues(applyPersonality({...state,...baseline},name)))
   }
   $('personalities').append(button)
+ }
+ for(const [key,r] of Object.entries(recipes))$('recipe').add(new Option(r.label,key))
+ $('recipe').onchange=e=>{
+  const key=e.target.value
+  if(!key)return
+  clearTimeout(paintTimer)
+  const baseline=motionChoice?.baseline||motionValues(state)
+  const c=applyRecipe({...state,...baseline},key)
+  motionChoice={name:recipes[key].personality,baseline}
+  apply({...motionValues(c),tint:c.tint,font:c.font})
+  e.target.value=''
+ }
+ for(const ext of ['JSON','CSS'])$('token'+ext).onclick=()=>{
+  const name=motionChoice?.name
+  const data=ext==='CSS'?motionCSS(name):JSON.stringify(motionTokens(name),null,2)
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([data],{type:ext==='CSS'?'text/css':'application/json'}))
+  a.download='forma-'+(name||'all')+'.'+ext.toLowerCase()
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }
  $('originalMotion').onclick=()=>{const {baseline}=motionChoice;motionChoice=null;apply(baseline)}
  $('styleTab').onclick=()=>switchTab('style')
