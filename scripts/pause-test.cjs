@@ -38,6 +38,16 @@ require('./browser.cjs').run(async({browser,url,api})=>{
   await fresh('controls:false')
   assert.equal(await page.locator('button').count(),0,'controls:false adds no button')
   await page.evaluate(()=>e.set({paused:true}));assert(await page.locator('canvas').evaluate(c=>c.forma.state().paused))
+  // poster: tint gradient behind the canvas, canvas fades in after the first frame, poster:false skips it, destroy restores.
+  await fresh('')
+  assert.match(await page.locator('#h').evaluate(n=>n.style.background),/radial-gradient/,'poster gradient painted')
+  await page.waitForFunction(()=>document.querySelector('canvas').style.opacity==='1')
+  await page.evaluate(()=>document.querySelector('canvas').forma.destroy())
+  assert.equal(await page.locator('#h').evaluate(n=>n.style.background),'','destroy restores the host background')
+  await fresh('poster:false')
+  assert.equal(await page.locator('canvas').evaluate(c=>c.style.opacity),'','poster:false leaves the canvas alone')
+  await fresh('poster:"#123456"')
+  assert.match(await page.locator('#h').evaluate(n=>n.style.background),/rgb\(18, 52, 86\)/,'custom poster')
   await page.close()
  }
  for(let id=0;id<api.presets.length;id++){
