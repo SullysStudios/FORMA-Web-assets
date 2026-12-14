@@ -2,6 +2,10 @@
 // Real HTML (not canvas), keyboard accessible, no dependencies, a few KB each.
 // Every component reads shared variables, so one change restyles them all:
 //   --fx-accent --fx-ink --fx-muted --fx-line --fx-paper --fx-dur --fx-ease --fx-spring --fx-success --fx-danger
+// Shape and type variables, all optional (each has the previous look as its default):
+//   --fx-radius (cards)  --fx-card-pad  --fx-card-bg  --fx-card-ink  --fx-card-width  --fx-card-ratio (tilt card)
+//   --fx-heading-size  --fx-heading-max  --fx-heading-font  (split heading)
+//   --fx-reveal-width  --fx-reveal-gap  --fx-reveal-min  --fx-weight (reveal list)
 // Every component honours prefers-reduced-motion and a site switch: <html data-motion="reduce">.
 
 const essentialGroups=['Feedback & forms','Loading','Numbers & data','Navigation','Reveal & content','Shop & social','Pointer & attention','Site-wide']
@@ -424,8 +428,8 @@ document.querySelectorAll('[data-fx="toast"]').forEach(function(b){if(b.fxReady)
  summary:'Items rise into place one after another as they enter the screen. Content stays visible if scripts fail.',
  api:'Put data-fx="reveal" on a list or grid. Optional data-stagger in ms.',
  html:`<ul class="fx-reveal" data-fx="reveal"><li>Plan</li><li>Design</li><li>Build</li><li>Launch</li></ul>`,
- css:`.fx-reveal{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.6rem;width:min(100%,26rem);margin:0;padding:0;list-style:none}
-.fx-reveal>li{padding:1.1rem;border-radius:14px;background:${PAPER};border:1px solid ${LINE};color:${INK};font-weight:600}
+ css:`.fx-reveal{display:grid;grid-template-columns:repeat(auto-fit,minmax(var(--fx-reveal-min,7rem),1fr));gap:var(--fx-reveal-gap,.6rem);width:var(--fx-reveal-width,min(100%,26rem));margin:0;padding:0;list-style:none}
+.fx-reveal>li{padding:var(--fx-card-pad,1.1rem);border-radius:var(--fx-radius,14px);background:${PAPER};border:1px solid ${LINE};color:${INK};font-weight:var(--fx-weight,600)}
 .fx-reveal.is-armed>*{opacity:0;transform:translateY(18px)}
 .fx-reveal.is-in>*{opacity:1;transform:none;transition:opacity 600ms ${EZ},transform 700ms ${SP};transition-delay:calc(var(--i,0)*var(--stagger,80ms))}`,
  js:`document.querySelectorAll('[data-fx="reveal"]').forEach(function(l){
@@ -465,7 +469,7 @@ document.querySelectorAll('[data-fx="toast"]').forEach(function(b){if(b.fxReady)
 {slug:'split-heading',name:'Word-by-word heading',group:'Reveal & content',scope:'fx-split',
  summary:'A headline whose words rise in turn. The full sentence stays readable to search engines and screen readers.',
  html:`<h2 class="fx-split" data-fx="split-heading">Motion that earns its place</h2>`,
- css:`.fx-split{max-width:20ch;margin:0;color:${INK};font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.08;letter-spacing:-.02em}
+ css:`.fx-split{max-width:var(--fx-heading-max,20ch);margin:0;color:${INK};font-family:var(--fx-heading-font,inherit);font-size:var(--fx-heading-size,clamp(1.8rem,5vw,2.8rem));line-height:1.08;letter-spacing:-.02em}
 .fx-split .fx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
 .fx-split .fx-w>span{display:inline-block;transform:translateY(105%);transition:transform 800ms ${SP};transition-delay:calc(var(--i)*70ms)}
 .fx-split.is-in .fx-w>span{transform:none}`,
@@ -637,7 +641,7 @@ document.querySelectorAll('[data-fx="toast"]').forEach(function(b){if(b.fxReady)
 {slug:'tilt-card',name:'Tilt card with glare',group:'Pointer & attention',scope:'fx-tilt',
  summary:'A card that tilts towards the pointer with a moving highlight, then settles back. Touch and reduced motion get a still card.',
  html:`<article class="fx-tilt" data-fx="tilt-card" tabindex="0"><span class="fx-tilt-tag">Case study</span><h3>Saltmarsh rebrand</h3><p>Identity, site and motion system in six weeks.</p><span class="fx-tilt-glare" aria-hidden="true"></span></article>`,
- css:`.fx-tilt{position:relative;display:grid;align-content:end;gap:.35rem;width:min(100%,17rem);aspect-ratio:4/5;padding:1.4rem;border-radius:20px;background:linear-gradient(150deg,color-mix(in srgb,${A} 85%,#fff),color-mix(in srgb,${A} 70%,#000));color:#fff;overflow:hidden;transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform 600ms ${SP};box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+ css:`.fx-tilt{position:relative;display:grid;align-content:end;gap:.35rem;width:var(--fx-card-width,min(100%,17rem));aspect-ratio:var(--fx-card-ratio,4/5);padding:var(--fx-card-pad,1.4rem);border-radius:var(--fx-radius,20px);background:var(--fx-card-bg,linear-gradient(150deg,color-mix(in srgb,${A} 85%,#fff),color-mix(in srgb,${A} 70%,#000)));color:var(--fx-card-ink,#fff);overflow:hidden;transform:perspective(800px) rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform 600ms ${SP};box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
 .fx-tilt.is-live{transition-duration:80ms}
 .fx-tilt:focus-visible{${FOCUS}}
 .fx-tilt h3{margin:0;font-size:1.4rem}
