@@ -265,3 +265,7 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - New `kits/` folder (no overlap with Essentials, exports or brand-from-logo). Eight designed pages for `forma init --pages`: 404, coming-soon, maintenance, link-in-bio, event, menu, case-study, waitlist. See docs/PAGE-KITS.md. `forma kits` lists them.
 - Touched shared files in small ways: bin/forma.mjs (scaffold reads kits), scripts/pack-cli.mjs (ships kits/), package.json (check-kits.mjs in npm test), .github/workflows/browser.yml (kits-browser.cjs), docs/CLI.md.
 - Checks: scripts/check-kits.mjs (static, in npm test) and scripts/kits-browser.cjs (CI browser job: axe at 1440 and 390 px with motion on and reduced, console errors, overflow, forms, tabs, keyboard).
+### Claude: Essentials v2, batch 1 (14 Dec 2026)
+- New group "Forms & app states", 8 components in `dist/essentials-plus.js`: one-time code, file drop zone, multi-step form, edit in place, offline banner, saving indicator, session-expiry warning, empty state (98 to 106 Essentials). Each passes the static checks, the 1440/390/reduced-motion gallery pass, standalone snippets and axe (light and dark).
+- New `scripts/essentials-forms.cjs` (keyboard, paste, focus return, failed-save retry) is wired into `.github/workflows/browser.yml`. Not done: real upload, real address autocomplete, drag-to-reorder and swipe-to-dismiss (need pointer-gesture work), remaining Wave 2 groups.
+- Verified locally because GitHub Actions is paused on billing.
