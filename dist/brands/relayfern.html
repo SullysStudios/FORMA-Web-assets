@@ -1,16 +1,16 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relayfern · SaaS</title>
 <meta name="description" content="Give incoming teams a short, searchable handover. Every open task has an owner and a due time.">
 <link rel="stylesheet" href="site.css">
-<style>:root{--paper:#0c1a20;--ink:#84ebde;--fx-paper:var(--paper);--fx-ink:var(--ink);--fx-accent:var(--ink);--fx-line:color-mix(in srgb,var(--ink) 36%,transparent);--fx-dur:480ms;--fx-spring:cubic-bezier(0.3,1.12,0.6,1);--fx-ease:cubic-bezier(0.33,0,0.2,1)}</style>
+<style>:root{--paper:#eff7f7;--ink:#0b4847;--fx-paper:var(--paper);--fx-ink:var(--ink);--fx-accent:var(--ink);--fx-line:color-mix(in srgb,var(--ink) 36%,transparent);--fx-dur:480ms;--fx-spring:cubic-bezier(0.3,1.12,0.6,1);--fx-ease:cubic-bezier(0.33,0,0.2,1)}</style>
 <script defer src="../element.js"></script></head>
-<body class="relayfern"><header><a href="#start" class="word">Relayfern</a><nav aria-label="Page"><a href="#offer">Monthly plans</a><a href="#questions">FAQ</a></nav></header>
+<body class="relayfern"><header><a href="#start" class="word">Relayfern</a><nav aria-label="Page"><a href="#handover">Try a handover</a><a href="#questions">FAQ</a></nav></header>
 <main id="start"><div class="hero"><div class="intro">
-<small>SaaS &nbsp; / &nbsp; Relayfern</small><h1>The next shift starts here.</h1><p>Give incoming teams a short, searchable handover. Every open task has an owner and a due time.</p><a class="cta" href="#offer">Compare plans ↓</a></div>
+<small>SaaS &nbsp; / &nbsp; Relayfern</small><h1>The next shift starts here.</h1><p>Give incoming teams a short, searchable handover. Every open task has an owner and a due time.</p><a class="cta" href="#handover">Try a handover ↓</a></div>
 <div class="art"><forma-motion template="orbital-core" config='{"tint":"#84ebde","motion":0,"interactive":false,"speed":0.72}' aria-label="Abstract motion for Relayfern"></forma-motion><span aria-hidden="true">⇄</span></div></div>
-<p class="proof">In use at fictional teams Elm Transit and Grove Works</p>
-<section><h2>From desk to desk</h2><ol><li><b>01</b>Collect notes from the floor</li><li><b>02</b>Flag blockers before clock out</li><li><b>03</b>Confirm receipt on the next shift</li></ol></section>
-<ul class="stats"><li><strong>14</strong> day trial</li><li><strong>5</strong> guest seats</li><li><strong>90</strong> day history</li></ul>
-<section id="offer"><h2>Monthly plans</h2><p>Choose an option to include in your email.</p><dl><div><dt><button type="button" aria-pressed="false">One team</button></dt><dd>£18</dd></div><div><dt><button type="button" aria-pressed="false">Three teams</button></dt><dd>£42</dd></div><div><dt><button type="button" aria-pressed="false">Unlimited guests</button></dt><dd>£79</dd></div></dl><output aria-live="polite"></output></section>
+<div class="spread"><section id="handover" class="board"><div class="chapter"><small>Try the demo / Grove Works</small><h2>Evening handover</h2></div>
+  <output id="openCount"></output><progress max="3" value="0" aria-label="Tasks acknowledged"></progress>
+  <label><input type="checkbox"><span>Confirm collection window<small>Mila · 17:00</small></span></label><label><input type="checkbox"><span>Check stock in bay 4<small>Jan · 17:30</small></span></label><label><input type="checkbox"><span>Share closing notes<small>Lee · 18:00</small></span></label>
+  <p>Tick a task to acknowledge it. Changes stay in this preview.</p></section><section><h2>From desk to desk</h2><ol><li><b>01</b>Collect notes from the floor</li><li><b>02</b>Flag blockers before clock out</li><li><b>03</b>Confirm receipt on the next shift</li></ol></section></div><p class="proof">In use at fictional teams Elm Transit and Grove Works</p><section id="offer"><h2>Monthly plans</h2><dl><div><dt><button type="button" aria-pressed="false">One team</button></dt><dd>£18</dd></div><div><dt><button type="button" aria-pressed="false">Three teams</button></dt><dd>£42</dd></div><div><dt><button type="button" aria-pressed="false">Unlimited guests</button></dt><dd>£79</dd></div></dl></section><div class="receipt"><small>Enquiry preview</small><output id="receipt"></output><a class="cta" data-enquire href="mailto:hello@relayfern.invalid?subject=Request%20a%20demo">Request a demo ↗</a><small>Demo · Opens an email draft</small></div><ul class="stats"><li><strong>14</strong> day trial</li><li><strong>5</strong> guest seats</li><li><strong>90</strong> day history</li></ul>
 <div class="pair"><section><h2>In their words</h2><!-- Forma Essentials · Student stories · no dependencies · respects reduced motion -->
 <style>
 .fx-voices-band{box-sizing:border-box;width:100%;min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:1rem;border:1px solid var(--fx-line,#e4e4ea);border-radius:18px;color:var(--fx-ink,#17171c);background:linear-gradient(130deg,color-mix(in srgb,var(--fx-accent,#6d4aff) 8%,var(--fx-paper,#fff)),var(--fx-paper,#fff));font:inherit;line-height:1.45;box-shadow:0 12px 24px #1411200d}
@@ -100,25 +100,43 @@ document.querySelectorAll('[data-fx="questions-band"]').forEach(root=>(function 
 })();
 </script>
 </section></div>
-<section class="end"><h2>Request a demo</h2><p>Tell us what you’re interested in and which dates suit you.</p><a class="cta" href="mailto:hello@relayfern.invalid?subject=Request%20a%20demo">hello@relayfern.invalid ↗</a></section></main>
+<section class="end"><h2>Request a demo</h2><p>Your choices are included in the email draft.</p><a class="cta" data-enquire href="mailto:hello@relayfern.invalid?subject=Request%20a%20demo">hello@relayfern.invalid ↗</a></section></main>
 <footer>Relayfern · Fictional demo, sample prices and reviews. Replace the email before publishing. <a href="#start">Back to top ↑</a></footer>
 <script>
-const contact=document.querySelector('.end a'),base=contact.href
-const choices=document.querySelectorAll('dt button')
-for(const button of choices)button.onclick=()=>{
- const active=button.getAttribute('aria-pressed')!=='true'
- for(const other of choices)other.setAttribute('aria-pressed',String(active&&other===button))
- const message=active?'Interested in '+button.textContent+' · '+button.closest('dt').nextElementSibling.textContent:''
- contact.href=base+(active?'&body='+encodeURIComponent(message):'')
- document.querySelector('#offer output').textContent=message||'Selection cleared'
-}
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-if(!reduced.matches&&'IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-  if(!isIntersecting)return
-  observer.unobserve(target)
-  if(!reduced.matches)target.classList.add('arrive')
- }))
- document.querySelectorAll('main section, .stats li').forEach(el=>observer.observe(el))
-}
+;(function activate(update){
+ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+ const choices=all('dt button'),contact=$('.end a'),base=contact.href
+ const value=id=>$('#'+id).value
+ let index=0
+ function refresh(){
+  const choice=choices[index]
+  choices.forEach(b=>b.setAttribute('aria-pressed',String(choice===b)))
+  const label=choice.textContent+' · '+choice.closest('dt').nextElementSibling.textContent
+  const extra=update({$,all,value,index})
+  const message=[label,extra].filter(Boolean).join(' — ')
+  for(const a of all('[data-enquire]'))a.href=base+'&body='+encodeURIComponent(message)
+  const receipt=$('#receipt')
+  receipt.textContent=message
+  receipt.classList.remove('stamp')
+  void receipt.offsetWidth
+  receipt.classList.add('stamp')
+ }
+ choices.forEach((b,i)=>b.onclick=()=>{index=i;refresh()})
+ for(const field of all('main select,main input'))field.onchange=refresh
+ refresh()
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ if(!reduced.matches&&'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+   if(!isIntersecting)return
+   observer.unobserve(target)
+   if(!reduced.matches)target.classList.add('arrive')
+  }))
+  all('main section, .stats li').forEach(el=>observer.observe(el))
+ }
+})(({$,all})=>{
+    const total=all('#handover input').length,done=all('#handover :checked').length
+    $('progress').value=done
+    $('#openCount').textContent=done===total?'Shift ready to close':(total-done)+' outstanding'
+    return 'Product demonstration'
+   })
 </script></body></html>

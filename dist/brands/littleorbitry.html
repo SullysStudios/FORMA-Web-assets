@@ -3,14 +3,15 @@
 <link rel="stylesheet" href="site.css">
 <style>:root{--paper:#171b38;--ink:#ffe795;--fx-paper:var(--paper);--fx-ink:var(--ink);--fx-accent:var(--ink);--fx-line:color-mix(in srgb,var(--ink) 36%,transparent);--fx-dur:320ms;--fx-spring:cubic-bezier(0.34,1.7,0.6,1);--fx-ease:cubic-bezier(0.34,1.56,0.64,1)}</style>
 <script defer src="../element.js"></script></head>
-<body class="littleorbitry"><header><a href="#start" class="word">Little Orbitry</a><nav aria-label="Page"><a href="#offer">Family tickets</a><a href="#questions">FAQ</a></nav></header>
+<body class="littleorbitry"><header><a href="#start" class="word">Little Orbitry</a><nav aria-label="Page"><a href="#calendar">See family dates</a><a href="#questions">FAQ</a></nav></header>
 <main id="start"><div class="hero"><div class="intro">
-<small>Education &nbsp; / &nbsp; Little Orbitry</small><h1>Look up after school.</h1><p>Join a family astronomy class. Build a star dial and map the night sky from your own window.</p><a class="cta" href="#offer">Choose a class ↓</a></div>
+<small>Education &nbsp; / &nbsp; Little Orbitry</small><h1>Look up after school.</h1><p>Join a family astronomy class. Build a star dial and map the night sky from your own window.</p><a class="cta" href="#calendar">See family dates ↓</a></div>
 <div class="art"><forma-motion template="spiral-galaxy" config='{"tint":"#ffe795","motion":0,"interactive":false,"speed":0.72}' aria-label="Abstract motion for Little Orbitry"></forma-motion><span aria-hidden="true">✧</span></div></div>
-<p class="proof">A programme by the fictional Skylight Learning Circle</p>
-<section><h2>Inside the class</h2><ol><li><b>01</b>Find north without a phone</li><li><b>02</b>Turn a paper star dial</li><li><b>03</b>Keep a seven night moon diary</li></ol></section>
-<ul class="stats"><li><strong>8</strong> families</li><li><strong>60</strong> minutes</li><li><strong>1</strong> take home kit</li></ul>
-<section id="offer"><h2>Family tickets</h2><p>Choose an option to include in your email.</p><dl><div><dt><button type="button" aria-pressed="false">Moon mapping</button></dt><dd>£12</dd></div><div><dt><button type="button" aria-pressed="false">Planets at dusk</button></dt><dd>£16</dd></div><div><dt><button type="button" aria-pressed="false">Three week club</button></dt><dd>£36</dd></div></dl><output aria-live="polite"></output></section>
+<div id="calendar"><div class="chapter"><small>Family calendar / October 2027</small><h2>Autumn sky club</h2></div><p>For children aged eight and over with an adult. In wet weather we use our indoor sky projector.</p>
+  <div class="spread"><div><section id="offer"><h2>Family tickets</h2><dl><div><dt><button type="button" aria-pressed="false">Sat 2 · Moon mapping</button></dt><dd>£12</dd></div><div><dt><button type="button" aria-pressed="false">Sat 9 · Planets at dusk</button></dt><dd>£16</dd></div><div><dt><button type="button" aria-pressed="false">Sat 16, 23 & 30 · Three week club</button></dt><dd>£36</dd></div></dl></section><div class="receipt"><small>Enquiry preview</small><output id="receipt"></output><a class="cta" data-enquire href="mailto:hello@littleorbitry.invalid?subject=Ask%20about%20places">Ask about places ↗</a><small>Demo · Opens an email draft</small></div></div><aside class="sky"><div class="chapter"><small>At the window / activity 01</small><h2>Your moon dial</h2></div>
+   <div class="moon" aria-hidden="true"></div>
+   <label>Choose a phase<select id="phase"><option>First quarter</option><option>Full moon</option><option>Last quarter</option></select></label>
+   <p id="activity"></p></aside></div></div><section><h2>Inside the class</h2><ol><li><b>01</b>Find north without a phone</li><li><b>02</b>Turn a paper star dial</li><li><b>03</b>Keep a seven night moon diary</li></ol></section><ul class="stats"><li><strong>8</strong> families</li><li><strong>60</strong> minutes</li><li><strong>1</strong> take home kit</li></ul><p class="proof">A programme by the fictional Skylight Learning Circle</p>
 <div class="pair"><section><h2>In their words</h2><!-- Forma Essentials · Student stories · no dependencies · respects reduced motion -->
 <style>
 .fx-voices-band{box-sizing:border-box;width:100%;min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:1rem;border:1px solid var(--fx-line,#e4e4ea);border-radius:18px;color:var(--fx-ink,#17171c);background:linear-gradient(130deg,color-mix(in srgb,var(--fx-accent,#6d4aff) 8%,var(--fx-paper,#fff)),var(--fx-paper,#fff));font:inherit;line-height:1.45;box-shadow:0 12px 24px #1411200d}
@@ -100,25 +101,43 @@ document.querySelectorAll('[data-fx="questions-band"]').forEach(root=>(function 
 })();
 </script>
 </section></div>
-<section class="end"><h2>Ask about places</h2><p>Tell us what you’re interested in and which dates suit you.</p><a class="cta" href="mailto:hello@littleorbitry.invalid?subject=Ask%20about%20places">hello@littleorbitry.invalid ↗</a></section></main>
+<section class="end"><h2>Ask about places</h2><p>Your choices are included in the email draft.</p><a class="cta" data-enquire href="mailto:hello@littleorbitry.invalid?subject=Ask%20about%20places">hello@littleorbitry.invalid ↗</a></section></main>
 <footer>Little Orbitry · Fictional demo, sample prices and reviews. Replace the email before publishing. <a href="#start">Back to top ↑</a></footer>
 <script>
-const contact=document.querySelector('.end a'),base=contact.href
-const choices=document.querySelectorAll('dt button')
-for(const button of choices)button.onclick=()=>{
- const active=button.getAttribute('aria-pressed')!=='true'
- for(const other of choices)other.setAttribute('aria-pressed',String(active&&other===button))
- const message=active?'Interested in '+button.textContent+' · '+button.closest('dt').nextElementSibling.textContent:''
- contact.href=base+(active?'&body='+encodeURIComponent(message):'')
- document.querySelector('#offer output').textContent=message||'Selection cleared'
-}
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-if(!reduced.matches&&'IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-  if(!isIntersecting)return
-  observer.unobserve(target)
-  if(!reduced.matches)target.classList.add('arrive')
- }))
- document.querySelectorAll('main section, .stats li').forEach(el=>observer.observe(el))
-}
+;(function activate(update){
+ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+ const choices=all('dt button'),contact=$('.end a'),base=contact.href
+ const value=id=>$('#'+id).value
+ let index=0
+ function refresh(){
+  const choice=choices[index]
+  choices.forEach(b=>b.setAttribute('aria-pressed',String(choice===b)))
+  const label=choice.textContent+' · '+choice.closest('dt').nextElementSibling.textContent
+  const extra=update({$,all,value,index})
+  const message=[label,extra].filter(Boolean).join(' — ')
+  for(const a of all('[data-enquire]'))a.href=base+'&body='+encodeURIComponent(message)
+  const receipt=$('#receipt')
+  receipt.textContent=message
+  receipt.classList.remove('stamp')
+  void receipt.offsetWidth
+  receipt.classList.add('stamp')
+ }
+ choices.forEach((b,i)=>b.onclick=()=>{index=i;refresh()})
+ for(const field of all('main select,main input'))field.onchange=refresh
+ refresh()
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ if(!reduced.matches&&'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+   if(!isIntersecting)return
+   observer.unobserve(target)
+   if(!reduced.matches)target.classList.add('arrive')
+  }))
+  all('main section, .stats li').forEach(el=>observer.observe(el))
+ }
+})(({$,value})=>{
+    const phase=$('#phase').selectedIndex
+    $('.moon').dataset.phase=phase
+    $('#activity').textContent=['Sketch the bright right half. Mark the straight edge where day meets night.','Find the dark patches on the full Moon. Draw the largest three.','Draw the bright left half. Compare it with your first quarter sketch.'][phase]
+    return 'Family ticket · '+value('phase')+' activity'
+   })
 </script></body></html>
