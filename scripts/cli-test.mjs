@@ -1,5 +1,5 @@
 // MCP tools and CLI must agree with the app's own engine.
-import {readFileSync,mkdtempSync,rmSync,readdirSync,existsSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,readdirSync,existsSync} from 'node:fs'
 import {execFileSync,spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import assert from 'node:assert/strict'
@@ -80,6 +80,14 @@ try{
  assert.equal(sh('add','tab-indicator','--format','split','--out','ess').status,0);for(const x of ['html','css','js'])assert(existsSync(dir+'/ess/tab-indicator.'+x),x)
  assert.match(sh('essentials','password').stdout,/password-strength/)
  assert.notEqual(sh('add','no-such-template').status,0)
+ // init detects the framework, add follows forma.config.json, and a bad licence stops add.
+ const app=dir+'/app';mkdirSync(app,{recursive:true});writeFileSync(app+'/package.json',JSON.stringify({devDependencies:{vue:'3'}}));mkdirSync(app+'/src')
+ const inApp=(...a)=>spawnSync(process.execPath,[cli,...a],{cwd:app,encoding:'utf8'})
+ assert.match(inApp('init').stdout,/Detected Vue/);assert.deepEqual(JSON.parse(readFileSync(app+'/forma.config.json','utf8')),{format:'vue',dir:'src/motion'})
+ assert.notEqual(inApp('init').status,0,'init must not overwrite')
+ assert.equal(inApp('add','echo-press').status,0);assert(readdirSync(app+'/src/motion').some(f=>f.endsWith('.vue')))
+ assert.equal(inApp('add','echo-press','--out','x','--licence','FORMA1.a.b').status,1);assert(!existsSync(app+'/x'))
+ assert.equal(inApp('init','--format','nope','--force').status,1)
  const out=execFileSync(process.execPath,[cli,'mcp'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'})
  assert.equal(JSON.parse(out).result.tools.length,11)
  console.log('MCP and CLI: '+n+' personality and recipe mixes match the app, 18 composed scenes open, validation agrees with runtime, 11 CLI export formats written.')

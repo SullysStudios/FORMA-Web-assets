@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.
 // Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).
 // Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.
@@ -30,7 +31,46 @@ export const preset={
   "images": [],
   "track": [],
   "paused": false
+=======
+// Forma settings — edit the JSON below or copy it into Forma.
+const formaSettings = {
+  "spec": "forma/1",
+  "kind": "template",
+  "template": {
+    "density": 65,
+    "radius": 55,
+    "finish": 0,
+    "grain": 50,
+    "angle": 0,
+    "sheen": 50,
+    "rig": 0,
+    "travel": 50,
+    "id": 174,
+    "tint": "#ffd166",
+    "material": 0,
+    "motion": 0,
+    "detail": 58,
+    "text": "Hello, world.|Typed live, one key at a time.",
+    "scale": 100,
+    "speed": 1,
+    "interactive": true,
+    "physics": 0,
+    "blend": 0,
+    "damping": 48,
+    "reverse": false,
+    "font": "Inter",
+    "quality": 1,
+    "frameCap": 0,
+    "urls": [],
+    "images": [],
+    "track": [],
+    "paused": false
+  }
+>>>>>>> origin/main
 };
+// End Forma settings
+// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.
+export const preset=formaSettings.template;
 export function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}
 function usesMesh(id){return id===51||id<5||(id>=29&&id<=44)||(id>=130&&id<=135)}
 function samplePath(track,t){
