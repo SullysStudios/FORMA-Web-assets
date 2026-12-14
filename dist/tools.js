@@ -145,6 +145,27 @@ $('export').onclick=()=>{
  still.className='action';still.textContent='Download PNG poster'
  still.onclick=async()=>{const a=document.createElement('a'),blob=await engine.poster();if(!blob){still.textContent='Try again';return}a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  $('inside').append(still)
+ // Practical exports: 1200x630 social card from the live frame, and a favicon in the template colour (see social.js).
+ const saveBlob=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ const card=document.createElement('button')
+ card.className='action';card.textContent='Download social card (1200×630)'
+ card.onclick=async()=>{
+  try{
+   const frame=await engine.poster(),href=frame?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(frame)}):''
+   const svg=socialCardSvg({title:presets[c.id][0],subtitle:c.text||'',tint:/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff',imageHref:/^data:image\/png;base64,/.test(href)?href:''})
+   const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})
+   const cv=document.createElement('canvas');cv.width=1200;cv.height=630;cv.getContext('2d').drawImage(img,0,0,1200,630)
+   const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob)throw Error('no blob')
+   saveBlob(blob,slug(presets[c.id][0])+'-social.png');card.textContent='Download social card (1200×630)'
+  }catch{card.textContent='Try again'}
+ }
+ const fav=document.createElement('button')
+ fav.className='action';fav.textContent='Download animated favicon'
+ fav.onclick=()=>{const tint=/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff';saveBlob(new Blob([faviconSvg({tint,animated:true})],{type:'image/svg+xml'}),'favicon.svg')}
+ const touch=document.createElement('button')
+ touch.className='action';touch.textContent='Download favicon PNG (180)'
+ touch.onclick=()=>{const tint=/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff';saveBlob(new Blob([encodePng(faviconPixels(180,tint),180)],{type:'image/png'}),'apple-touch-icon.png')}
+ $('inside').append(card,fav,touch)
  addExtras(c)
  const formats=['embed','html','module','json','react',...Object.keys(platformFormats)]
  for(const [name] of Object.values(platformFormats)){
