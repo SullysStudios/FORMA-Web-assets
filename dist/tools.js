@@ -164,7 +164,7 @@ $('export').onclick=()=>{
  fav.onclick=()=>{const tint=/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff';saveBlob(new Blob([faviconSvg({tint,animated:true})],{type:'image/svg+xml'}),'favicon.svg')}
  const touch=document.createElement('button')
  touch.className='action';touch.textContent='Download favicon PNG (180)'
- touch.onclick=()=>{const tint=/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff';saveBlob(new Blob([encodePng(faviconPixels(180,tint),180)],{type:'image/png'}),'apple-touch-icon.png')}
+ touch.onclick=()=>{const tint=/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff';saveBlob(new Blob([encodePng(faviconPixels(180,tint,true),180)],{type:'image/png'}),'apple-touch-icon.png')}
  $('inside').append(card,fav,touch)
  addExtras(c)
  const formats=['embed','html','module','json','react',...Object.keys(platformFormats)]

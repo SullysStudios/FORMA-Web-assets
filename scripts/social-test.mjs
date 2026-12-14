@@ -1,5 +1,5 @@
 // Social card and favicon exports: pure helpers (dist/social.js) and the CLI commands. No browser needed.
-import {readFileSync,existsSync,mkdtempSync,rmSync,statSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,existsSync,mkdtempSync,rmSync,statSync} from 'node:fs'
 import {join,dirname,resolve} from 'node:path'
 import {tmpdir} from 'node:os'
 import {fileURLToPath} from 'node:url'
@@ -47,6 +47,13 @@ try{
  const meta=m.socialMeta({title:'T "q"',description:'a & b',image:'c.png',url:'https://site.test/'})
  assert.match(meta,/og:image" content="https:\/\/site\.test\/c\.png"/);assert.match(meta,/og:image:width" content="1200"/);assert.match(meta,/twitter:card" content="summary_large_image"/);assert.match(meta,/&quot;q&quot;/);assert.match(meta,/a &amp; b/)
  assert.throws(()=>m.socialMeta({title:'x',url:'javascript:alert(1)'}),/http/)
+ // review fixes: rgb() colours, opaque touch icon, long unbroken words, wrapped subtitle, sizes=any
+ assert.equal(m.parseTint('rgb(10, 200, 30)'),'#0ac81e');assert.equal(m.parseTint('rgba(255,0,0,.5)'),'#ff0000');assert.throws(()=>m.parseTint('rgb(300,0,0)'),/hex/);assert.throws(()=>m.parseTint('hsl(10,50%,50%)'),/hex/)
+ assert.equal(m.faviconPixels(64,'#a886ff',true)[3],255,'opaque icon has no transparent corner')
+ assert.match(m.faviconHtml(),/favicon\.svg" type="image\/svg\+xml" sizes="any"/)
+ {const long=m.socialCardSvg({title:'Supercalifragilisticexpialidocious_'.repeat(3),subtitle:'M'.repeat(90)})
+  assert((long.match(/<tspan/g)||[]).length<=5);assert.match(long,/…/)
+  const sub=m.socialCardSvg({title:'Hi',subtitle:'A fairly long subtitle that explains the template in a sentence or two for the reader'});assert.equal((sub.match(/<tspan/g)||[]).length,3,'title plus a two-line subtitle')}
  // CLI: social
  {const r=sh('social','liquid-knot','--subtitle','Motion for heroes','--url','https://site.test','--out','out');assert.equal(r.status,0,r.stderr)
   const svg=readFileSync(dir+'/out/liquid-knot-social.svg','utf8');assert.match(svg,/<image href="data:image\/webp;base64,/);assert.match(svg,/Liquid Knot/);assert.match(r.stdout,/og:image" content="https:\/\/site\.test\/liquid-knot-social\.svg"/);assert.match(r.stdout,/PNG or JPEG/)
@@ -54,7 +61,10 @@ try{
   const re=sh('social','liquid-knot','--set','tint=#c8a46b','--out','re');assert.equal(re.status,0,re.stderr);assert(!/<image/.test(readFileSync(dir+'/re/liquid-knot-social.svg','utf8')),'a retinted card does not use the wrong-coloured still');assert.match(re.stdout,/forma poster/)
   const plain=sh('social','echo-press','--out','plain');assert.equal(plain.status,0,plain.stderr);assert(!/<image/.test(readFileSync(dir+'/plain/echo-press-social.svg','utf8')))
   assert.notEqual(sh('social','nope-template').status,0);assert.notEqual(sh('social','liquid-knot','--set','tint=red','--out','bad').status,0)
-  assert.notEqual(sh('social','liquid-knot','--url','javascript:x','--out','bad2').status,0)
+  assert.notEqual(sh('social','liquid-knot','--url','javascript:x','--out','bad2').status,0);assert(!existsSync(dir+'/bad2/liquid-knot-social.svg'),'a bad --url writes nothing')
+  writeFileSync(dir+'/fake.png','notpng');assert.match(sh('social','liquid-knot','--image','fake.png','--out','bad3').stderr,/real webp, png or jpg/);mkdirSync(dir+'/x.png');assert.match(sh('social','liquid-knot','--image','x.png','--out','bad3').stderr,/not a file/)
+  writeFileSync(dir+'/kit.json','{"accent":"rgb(10,200,30)"}');assert.equal(sh('social','liquid-knot','--brand','kit.json','--out','kit').status,0);assert.equal(sh('favicon','--brand','kit.json','--out','kitfav').status,0);assert.match(readFileSync(dir+'/kitfav/favicon.svg','utf8'),/#0ac81e/)
+  assert.equal(sh('social','liquid-knot','--image',root+'/dist/posters/liquid-knot.webp','--out','img').status,0)
   const p=sh('social','liquid-knot','--png','--out','png');if(/needs Playwright/.test(p.stderr)){assert.notEqual(p.status,0);assert.match(p.stderr,/npx playwright install chromium/);assert(existsSync(dir+'/png/liquid-knot-social.svg'),'the SVG is still written')}
   else if(p.status===0){const buf=readFileSync(dir+'/png/liquid-knot-social.png');assert.equal(buf.readUInt32BE(16),1200);assert.equal(buf.readUInt32BE(20),630)}
   else assert.match(p.stderr,/Chromium/)

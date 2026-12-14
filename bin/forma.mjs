@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Forma CLI. Uses the same engine as the MCP server, so results match the hosted and local MCP exactly.
-import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync,statSync} from 'node:fs'
 import {resolve,join} from 'node:path'
 import {createRequire} from 'node:module'
 import {deflateSync} from 'node:zlib'
@@ -329,20 +329,23 @@ async function main(argv){
   let imageHref,imageNote=''
   const stillFile=new URL('dist/posters/'+template+'.webp',root)
   if(a.image){
-   const f=resolve(a.image),mime={'.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg'}[(f.match(/\.[a-z]+$/i)||[''])[0].toLowerCase()]
-   if(!mime)throw Error('--image must be a .webp, .png or .jpg file')
-   if(!existsSync(f))throw Error(f+' not found')
-   imageHref='data:'+mime+';base64,'+readFileSync(f).toString('base64')
+   const f=resolve(a.image)
+   if(!existsSync(f)||!statSync(f).isFile())throw Error(f+' is not a file')
+   if(statSync(f).size>5*1024*1024)throw Error('--image is larger than 5 MB. Use a smaller webp, png or jpg.')
+   const bytes=readFileSync(f),head=bytes.subarray(0,12)
+   const mime=head.subarray(0,4).toString('latin1')==='RIFF'&&head.subarray(8,12).toString('latin1')==='WEBP'?'image/webp':head[0]===0x89&&head.toString('latin1',1,4)==='PNG'?'image/png':head[0]===0xff&&head[1]===0xd8&&head[2]===0xff?'image/jpeg':''
+   if(!mime)throw Error('--image must be a real webp, png or jpg file')
+   imageHref='data:'+mime+';base64,'+bytes.toString('base64')
   }else if(existsSync(stillFile)&&!retinted)imageHref='data:image/webp;base64,'+readFileSync(stillFile).toString('base64')
   else if(retinted&&existsSync(stillFile))imageNote='The shipped still is in the default colours, so this card uses a '+tint+' wash instead. Render one in your colours with forma poster, then pass it with --image.'
   else imageNote=entry.use==='hero'?'':'This template has no shipped still, so the card is a colour wash. Pass your own screenshot with --image.'
   const free=pl.enforced&&!pl.pro
+  const meta=social.socialMeta({title:a.title||entry.name,description:a.subtitle,image:a.png?template+'-social.png':template+'-social.svg',url:a.url}) // validates --url before anything is written
   const svg=social.socialCardSvg({title:a.title||entry.name,subtitle:a.subtitle,tint,imageHref,credit:free?'Made with '+brandInfo.name:''})
   const dir=resolve(a.out||'.');mkdirSync(dir,{recursive:true})
   const svgPath=join(dir,template+'-social.svg'),pngPath=join(dir,template+'-social.png')
   if(a.png&&existsSync(pngPath)&&!a.force)throw Error(pngPath+' exists. Use --force to overwrite.')
   save(svgPath,svg,a.force)
-  console.log('Wrote '+svgPath)
   if(a.png){
    let chromium
    try{({chromium}=createRequire(import.meta.url)('playwright'))}catch{throw Error('forma social --png needs Playwright, which is not installed here. Run: npm i -D playwright && npx playwright install chromium\nThe SVG card was written. Open it in a browser or any design tool to export a PNG, or install Playwright and run this again.')}
@@ -356,7 +359,7 @@ async function main(argv){
    console.log('Wrote '+pngPath)
   }
   if(imageNote)console.log('Note: '+imageNote)
-  console.log('\nAdd to <head>'+(a.url?'':' (pass --url https://yoursite.com for absolute image links, which social networks require)')+':\n'+social.socialMeta({title:a.title||entry.name,description:a.subtitle,image:a.png?template+'-social.png':template+'-social.svg',url:a.url}))
+  console.log('\nAdd to <head>'+(a.url?'':' (pass --url https://yoursite.com for absolute image links, which social networks require)')+':\n'+meta)
   if(!a.png)console.log('\nNote: most networks only read PNG or JPEG for link previews. Re-run with --png, or export the SVG to PNG, before using these tags.')
   return
  }
@@ -370,7 +373,7 @@ async function main(argv){
    brandCss(a.brand);const kit=JSON.parse(readFileSync(resolve(a.brand),'utf8'));if(kit.accent&&set.tint===undefined)set.tint=kit.accent
   }
   const tint=social.parseTint(set.tint||entry?.defaults?.tint||'#a886ff'),dir=resolve(a.out||'.');mkdirSync(dir,{recursive:true})
-  const png=n=>social.encodePng(social.faviconPixels(n,tint),n,deflateSync)
+  const png=n=>social.encodePng(social.faviconPixels(n,tint,n===180),n,deflateSync)
   const files={'favicon.svg':social.faviconSvg({tint,animated:true}),'favicon-static.svg':social.faviconSvg({tint,animated:false}),
    'favicon.ico':Buffer.from(social.encodeIco([{size:32,png:png(32)},{size:48,png:png(48)}])),'apple-touch-icon.png':Buffer.from(png(180)),'icon-192.png':Buffer.from(png(192))}
   for(const f of Object.keys(files))if(existsSync(join(dir,f))&&!a.force)throw Error(join(dir,f)+' exists. Use --force to overwrite.')

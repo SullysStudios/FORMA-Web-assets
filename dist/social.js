@@ -6,20 +6,43 @@ const xmlEscape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(
 // Colours end up inside SVG attributes, so accept only a plain hex colour and normalise it.
 function parseTint(value){
  let v=String(value||'').trim().toLowerCase()
+ const m=v.match(/^rgba?\(\s*(\d{1,3})\s*[ ,]\s*(\d{1,3})\s*[ ,]\s*(\d{1,3})\s*(?:[,/]\s*[0-9.]+%?\s*)?\)$/)
+ if(m&&[m[1],m[2],m[3]].every(n=>+n<=255))v='#'+[m[1],m[2],m[3]].map(n=>(+n).toString(16).padStart(2,'0')).join('')
  if(/^#[0-9a-f]{3}$/.test(v))v='#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3]
- if(!/^#[0-9a-f]{6}$/.test(v))throw Error('Colour must be a hex value like #a886ff, got "'+String(value).slice(0,40)+'"')
+ if(!/^#[0-9a-f]{6}$/.test(v))throw Error('Colour must be a hex value like #a886ff (or rgb(10,200,30)), got "'+String(value).slice(0,40)+'"')
  return v
 }
 const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))
 const hex2=n=>Math.round(Math.max(0,Math.min(255,n))).toString(16).padStart(2,'0')
 const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return '#'+[0,1,2].map(i=>hex2(x[i]+(y[i]-x[i])*t)).join('')}
 const clip=(s,n)=>{s=String(s==null?'':s).replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1).trimEnd()+'…':s}
-function wrapLines(text,max){
- const lines=[];let line=''
- for(const word of text.split(' ')){
-  if(line&&(line+' '+word).length>max){lines.push(line);line=word}else line=line?line+' '+word:word
+// Rough text width in em by character class (Inter-like): enough to keep text inside the card without measuring a font.
+function textWidth(text,size){
+ let w=0
+ for(const ch of text){
+  const c=ch.codePointAt(0)
+  w+=c>0x2e80?1:/[MWmw@%]/.test(ch)?.9:/[A-Z0-9]/.test(ch)?.68:/[iljt.,:;'!|() ]/.test(ch)?.3:.56
  }
- if(line)lines.push(line)
+ return w*size
+}
+// Greedy wrap that also hard-breaks a word longer than the line. Returns lines; the last is ellipsised when text was dropped.
+function wrapLines(text,size,width,maxLines){
+ const lines=[];let line=''
+ const push=()=>{if(line)lines.push(line);line=''}
+ for(let word of text.split(' ')){
+  while(textWidth(word,size)>width){
+   let cut=1;while(cut<word.length&&textWidth(word.slice(0,cut+1),size)<=width)cut++
+   push();lines.push(word.slice(0,cut));word=word.slice(cut)
+  }
+  if(!word)continue
+  if(line&&textWidth(line+' '+word,size)>width){push();line=word}else line=line?line+' '+word:word
+ }
+ push()
+ if(lines.length>maxLines){
+  const kept=lines.slice(0,maxLines);let last=kept[maxLines-1]
+  while(last.length>1&&textWidth(last+'…',size)>width)last=last.slice(0,-1)
+  kept[maxLines-1]=last.replace(/\s+$/,'')+'…';return kept
+ }
  return lines
 }
 
@@ -40,7 +63,7 @@ function faviconSvg(options={}){
   '<g class="o"><circle cx="'+(c+r(FAV.orbit)*Math.cos(rad)).toFixed(2)+'" cy="'+(c+r(FAV.orbit)*Math.sin(rad)).toFixed(2)+'" r="'+r(FAV.dot)+'" fill="'+lite+'"/></g></svg>'
 }
 // Software raster of the static icon: RGBA, 3x3 supersampled so edges are smooth at 32 px.
-function faviconPixels(size,tintValue){
+function faviconPixels(size,tintValue,opaque){
  const tint=parseTint(tintValue||'#a886ff'),lite=rgb(mix(tint,'#ffffff',.55)),base=rgb(tint),deep=rgb(mix(tint,'#000000',.62)),bg=rgb(FAV.bg)
  const px=new Uint8Array(size*size*4),N=3
  const a=FAV.start*Math.PI/180,dx=.5+FAV.orbit*Math.cos(a),dy=.5+FAV.orbit*Math.sin(a)
@@ -50,7 +73,7 @@ function faviconPixels(size,tintValue){
    const u=(x+(sx+.5)/N)/size,v=(y+(sy+.5)/N)/size
    // rounded square mask
    const q=FAV.radius,ex=Math.max(Math.abs(u-.5)-(.5-q),0),ey=Math.max(Math.abs(v-.5)-(.5-q),0)
-   if(Math.hypot(ex,ey)>q)continue
+   if(!opaque&&Math.hypot(ex,ey)>q)continue
    let c=bg,alpha=1
    const d=Math.hypot(u-.5,v-.5)
    // faint orbit ring
@@ -113,23 +136,26 @@ function encodeIco(entries){
  return out
 }
 function faviconHtml(prefix=''){
- return ['<link rel="icon" href="'+prefix+'favicon.svg" type="image/svg+xml" media="(prefers-reduced-motion: no-preference)">',
-  '<link rel="icon" href="'+prefix+'favicon-static.svg" type="image/svg+xml" media="(prefers-reduced-motion: reduce)">',
+ return ['<link rel="icon" href="'+prefix+'favicon.svg" type="image/svg+xml" sizes="any" media="(prefers-reduced-motion: no-preference)">',
+  '<link rel="icon" href="'+prefix+'favicon-static.svg" type="image/svg+xml" sizes="any" media="(prefers-reduced-motion: reduce)">',
   '<link rel="icon" href="'+prefix+'favicon.ico" sizes="48x48 32x32">',
   '<link rel="apple-touch-icon" href="'+prefix+'apple-touch-icon.png">'].join('\n')
 }
 // The 1200x630 card. imageHref is an optional data: URI (webp, png or jpeg) shown cover-cropped on the right; otherwise a tint wash.
 function socialCardSvg(options={}){
- const tint=parseTint(options.tint||'#a886ff'),title=clip(options.title||'Untitled',56),subtitle=clip(options.subtitle,96),credit=clip(options.credit,60)
+ const tint=parseTint(options.tint||'#a886ff'),title=clip(options.title||'Untitled',56),subtitle=clip(options.subtitle,140),credit=clip(options.credit,60)
  let image=''
  if(options.imageHref){
   if(!/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(options.imageHref))throw Error('The card image must be a base64 webp, png or jpeg data URI')
   image='<image href="'+options.imageHref+'" x="300" y="0" width="'+(SOCIAL_W-300)+'" height="'+SOCIAL_H+'" preserveAspectRatio="xMidYMid slice"/>'
  }
- const size=title.length>34?52:title.length>20?64:76,lines=wrapLines(title,Math.floor(560/(size*.54))).slice(0,3),lh=Math.round(size*1.08)
- const top=SOCIAL_H/2-((lines.length-1)*lh)/2-(subtitle?24:0)+size*.3
+ const TEXT_W=540,sizes=[76,64,52,44]
+ let size=44,lines=wrapLines(title,44,TEXT_W,3)
+ for(const sz of sizes){const l=wrapLines(title,sz,TEXT_W,4);if(l.length<=3&&!l.some(x=>x.endsWith('…'))){size=sz;lines=l;break}}
+ const lh=Math.round(size*1.08),subLines=subtitle?wrapLines(subtitle,28,TEXT_W,2):[]
+ const top=SOCIAL_H/2-((lines.length-1)*lh)/2-(subLines.length?18*subLines.length:0)+size*.3
  const text=lines.map((l,i)=>'<tspan x="72" y="'+Math.round(top+i*lh)+'">'+xmlEscape(l)+'</tspan>').join('')
- const sub=subtitle?'<text x="72" y="'+Math.round(top+(lines.length-1)*lh+52)+'" font-size="28" fill="#fff" fill-opacity=".74" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">'+xmlEscape(subtitle)+'</text>':''
+ const sub=subLines.length?'<text font-size="28" fill="#fff" fill-opacity=".74" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">'+subLines.map((l,i)=>'<tspan x="72" y="'+Math.round(top+(lines.length-1)*lh+52+i*38)+'">'+xmlEscape(l)+'</tspan>').join('')+'</text>':''
  const foot=credit?'<text x="72" y="'+(SOCIAL_H-44)+'" font-size="20" fill="#fff" fill-opacity=".55" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">'+xmlEscape(credit)+'</text>':''
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+SOCIAL_W+' '+SOCIAL_H+'" width="'+SOCIAL_W+'" height="'+SOCIAL_H+'" role="img" aria-label="'+xmlEscape(title+(subtitle?': '+subtitle:''))+'">'+
   '<defs><radialGradient id="w" cx=".78" cy=".45" r=".7"><stop offset="0" stop-color="'+tint+'" stop-opacity=".55"/><stop offset="1" stop-color="'+tint+'" stop-opacity="0"/></radialGradient>'+
