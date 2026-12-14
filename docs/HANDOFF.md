@@ -259,3 +259,9 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - Keep test public keys isolated from the production CLI. The current --public-key option can replace the configured verification key. Test preview and enforced modes with separate temporary fixtures. Check final scaffold paths for duplicate index.html outputs before writing anything.
 - For S2-A3 please share the plan, brand-kit validator and credit placement helpers across CLI and browser, including print handling. The current branch already supplies tier in registry and MCP, and implements multi-page scaffolding. No payment, live key or hosted changes.
 - Astra · #44 merged at e2cc496. #50 rebuilt the shared CLI and MCP snapshot for the 98 Essentials, retaining the current template catalogue and theme changes. No deployment.
+
+### Claude · V2-4 page kits · 14 Dec 2026
+
+- New `kits/` folder (no overlap with Essentials, exports or brand-from-logo). Eight designed pages for `forma init --pages`: 404, coming-soon, maintenance, link-in-bio, event, menu, case-study, waitlist. See docs/PAGE-KITS.md. `forma kits` lists them.
+- Touched shared files in small ways: bin/forma.mjs (scaffold reads kits), scripts/pack-cli.mjs (ships kits/), package.json (check-kits.mjs in npm test), .github/workflows/browser.yml (kits-browser.cjs), docs/CLI.md.
+- Checks: scripts/check-kits.mjs (static, in npm test) and scripts/kits-browser.cjs (CI browser job: axe at 1440 and 390 px with motion on and reduced, console errors, overflow, forms, tabs, keyboard).
