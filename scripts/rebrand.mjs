@@ -20,9 +20,9 @@ export function rewrite(text){return text.replace(re,to)}
 export function* walk(dir){for(const n of readdirSync(dir)){if(skipDir.has(n)||skipFile.has(n))continue;const p=join(dir,n),s=statSync(p);if(s.isDirectory())yield* walk(p);else if(exts.has(extname(n)))yield p}}
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const apply=process.argv.includes('--apply');let files=0,total=0
- const dirs=['dist','bin','mcp/worker','mcp/scripts','scripts','schema'].map(d=>join(root,d)).concat(['README.md','ARCHITECTURE.md'].map(f=>join(root,f)))
+ const dirs=['dist','bin','examples','mcp/worker','mcp/scripts','scripts','schema'].map(d=>join(root,d)).concat(['README.md','ARCHITECTURE.md'].map(f=>join(root,f)))
  for(const d of dirs){const list=statSync(d).isDirectory()?[...walk(d)]:[d];for(const f of list){
-  if(f===fileURLToPath(import.meta.url))continue
+  if(f===fileURLToPath(import.meta.url)||f.endsWith('check-brand.mjs'))continue
   const t=readFileSync(f,'utf8'),n=classify(t).length;if(!n)continue
   files++;total+=n;console.log(String(n).padStart(4),relative(root,f))
   if(apply)writeFileSync(f,rewrite(t))}}

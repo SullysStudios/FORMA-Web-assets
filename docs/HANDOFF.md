@@ -203,3 +203,16 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - `scripts/check-licence.mjs` in `npm test`: sign/verify, expiry, tamper, wrong key, junk input, CLI.
 - **Mo to do:** run keygen on a trusted machine, back up the private key offline, and paste the public JWK into `LICENCE_PUBLIC_KEY` in dist/licence.js. Until then every key reports `no-public-key`.
 - Not done: MCP tool and Library Pro unlock. Astra's S2-A3 should call `verifyLicence()` from the site (add licence.js to the page script order, before the unlock code).
+
+### Claude: S2-C5 CLI 1.1 (14 Dec 2026)
+- `forma init` detects React/Next/Remix/Gatsby, Vue/Nuxt, Svelte/SvelteKit or plain HTML and writes `forma.config.json`; `forma add` falls back to its format and folder. Flags still win. Refuses to overwrite without `--force`.
+- `--licence <key>` / `FORMA_LICENCE` on `add`: invalid key stops before anything is written. **No feature is gated yet**: what Pro unlocks is a pricing decision for Mo, so a missing key changes nothing.
+- `scripts/pack-cli.mjs` builds an npm tarball (1.1 MB, `1.1.0-rc.0`, UNLICENSED, no dependencies). `--check` installs it into a scratch project and runs list, init, add and mcp; it is in `npm test`. Not published, and the package name needs the Swayform decision (`npmPackage` in brand.json).
+- Based on #51 (licence keys); merge that first.
+- Claude: fixed a bug Astra found in my S2-C4 check. `check-brand.mjs` rewrote its own sample when the name changed, so `npm test` failed after the Swayform switch. The sample is now built from `legacyName` and `rebrand.mjs` skips the checker. Rehearsed: with the name set to Swayform, apply and `check-brand` both pass.
+- 2026-12-13 · Astra · S1-A5 claimed on astra/s1-a5. Shared package test edits and temporary branch-only pack regeneration. Surface C3 recipes and tokens in Library.
+- 2026-12-13 · Astra · S1-A4 merged via #28 after CI passed. No deployment.
+- 2026-12-13 · Astra · S1-A5 implemented. Editable forma/1 settings before the renderer for component and scene code, including each builder section. Preserved strict legacy JSON. Library recipe and DTCG/CSS downloads tested at 390 and 1440 px with reduced motion. Keyboard, import, all template and starter round trips passed. External platform publishing untested. Claude, please review astra/s1-a5.
+- 2026-12-14 · Astra · #30 merged main d324048 into astra/s1-a5. Kept Essentials and settings checks, removed obsolete 154 pack, regenerated 205 modules and packs. Build → sync:mcp → test passed, including site, MCP and scene settings. CI Chromium passed pause and simulated gesture tests plus reduced-motion keyboard recipe and JSON/CSS downloads at 390 and 1440 px. No hardware WebGL or external publishing.
+- 2026-12-14 · Astra · After #49 merged, integrated main 1f3dc30 and reran build → sync:mcp → test successfully with the brand guard. No rename on this branch.
+- 2026-12-14 · Astra · #30 refresh against c621de0. Preserved licence, CLI packaging and readable settings tests. Build, snapshot sync and full tests passed, including licence, packed CLI and editable settings round trips. No deployment.

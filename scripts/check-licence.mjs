@@ -25,7 +25,7 @@ try{
  const [p,body,sig]=life.split('.')
  const forged=Buffer.from(JSON.stringify({...JSON.parse(Buffer.from(body,'base64url')),tier:'pro',holder:'Mallory'})).toString('base64url')
  assert.equal((await verifyLicence([p,forged,sig].join('.'),{publicKey})).reason,'bad-signature')
- assert.equal((await verifyLicence([p,body,sig.slice(0,-2)+'AA'].join('.'),{publicKey})).valid,false)
+ assert.equal((await verifyLicence([p,body,sig.slice(0,10)+(sig[10]==='A'?'B':'A')+sig.slice(11)].join('.'),{publicKey})).valid,false)
  const other=JSON.parse(execFileSync('node',['scripts/licence-keygen.mjs',join(dir,'other.jwk')],{encoding:'utf8'}).trim().split('\n').pop())
  assert.equal((await verifyLicence(life,{publicKey:other})).reason,'bad-signature','a different key must not verify')
  writeFileSync(join(dir,'pub.json'),JSON.stringify(publicKey))
