@@ -47,8 +47,12 @@ for(const [k,v] of Object.entries({density:5,finish:41,tint:'red',frameCap:20,sp
 assert.deepEqual(call('validate_file',{file:'nope'}).valid,false)
 assert(call('validate_file',{file:JSON.stringify({id:2})}).errors.length)
 // Essentials through MCP.
-const found=call('search_essentials',{});assert.equal(found.total,32)
-for(const e of found.results){const g=call('get_essential',{name:e.slug});assert(g.source.includes('prefers-reduced-motion'),e.slug)}
+const site=new Function(['essentials','essentials-plus'].map(js).join('\n')+'\nreturn {essentials,essentialGroups,essentialSource}')()
+const found=call('search_essentials',{})
+assert.equal(found.total,site.essentials.length)
+assert.deepEqual(found.groups,site.essentialGroups)
+assert.deepEqual(found.results.map(e=>e.slug),site.essentials.map(e=>e.slug))
+for(const e of site.essentials)assert.equal(call('get_essential',{name:e.slug}).source,site.essentialSource(e),e.slug)
 assert.equal(call('search_essentials',{group:'Loading'}).total,4)
 assert(call('get_essential',{name:'Toast notifications',format:'split'}).files['toast.js'])
 assert(refused('get_essential',{name:'nope'}))
@@ -78,6 +82,8 @@ try{
  assert.equal(sh('tokens','--format','css','--out','m.css').status,0)
  assert.equal(sh('add','toast','--out','ess').status,0);assert(readFileSync(dir+'/ess/toast.html','utf8').includes('fxToast'))
  assert.equal(sh('add','tab-indicator','--format','split','--out','ess').status,0);for(const x of ['html','css','js'])assert(existsSync(dir+'/ess/tab-indicator.'+x),x)
+ assert.equal(sh('add','hold-confirm','--out','ess').status,0)
+ assert.equal(readFileSync(dir+'/ess/hold-confirm.html','utf8').trim(),site.essentialSource(site.essentials.find(e=>e.slug==='hold-confirm')).trim())
  assert.match(sh('essentials','password').stdout,/password-strength/)
  assert.notEqual(sh('add','no-such-template').status,0)
  const out=execFileSync(process.execPath,[cli,'mcp'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'})

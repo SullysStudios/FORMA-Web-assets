@@ -22,6 +22,6 @@ const E=new Function(engine+'\nreturn {elementLayer,personalities,quietUses,moti
 const layer=E.elementLayer(0);delete layer.cfg;delete layer.name
 const motion={tokens:E.motionTokens(),css:Object.fromEntries(Object.keys(E.motionScale).map(n=>[n,E.motionCSS(n)])),allCSS:E.motionCSS(),personalities:E.personalities,quietUses:E.quietUses,recipes:E.recipes}
 const schema=JSON.parse(fs.readFileSync(path.join(dir,'../schema/forma-spec.v1.json'),'utf8'))
-const X=new Function(read('essentials.js')+'\nreturn {essentials,essentialGroups,essentialParts,essentialSource}')()
+const X=new Function(read('essentials.js')+'\n'+read('essentials-plus.js')+'\nreturn {essentials,essentialGroups,essentialParts,essentialSource}')()
 const kit=X.essentials.map(e=>({slug:e.slug,name:e.name,group:e.group,summary:e.summary,api:e.api||'',source:X.essentialSource(e),...X.essentialParts(e)}))
 fs.writeFileSync('snapshot/catalogue.json',JSON.stringify({...registry,finishNames,rigs,images,bundles,motion,layer,schema,essentials:{groups:X.essentialGroups,items:kit}}))

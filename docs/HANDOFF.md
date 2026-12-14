@@ -189,3 +189,11 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - Remaining (2D): Liquid Type, Mesh Gradient, Wave Edge, Paper Tear, Logo Extrude and a few others. Not measured on a physical phone.
 - Pack hygiene: build-pack.cjs deletes stale numbered packs (keeps the current one and Forma-118.zip) and points the homepage download at the current pack, which was hard-coded to Forma-154.zip. Removed five stale packs (about 157 MB).
 - Visual baselines updated only for Light Room (28) and Pulse Edge (110), whose glow changed; covers redrawn for the templates whose drawing changed.
+
+### Astra · 14 Dec 2026 · Device and integration follow-up
+- S2-A2 pending. Linux cloud workspace has no connected iPhone, Android phone or configured hardware WebGL device lab. Safari and Chrome shader/3D, Composer and Builder touch/pinch, pause, reduced motion and exports remain unverified. No device failures or screenshots to record. All nine requested frame costs remain unmeasured on phones.
+- B8 · Updating mcp/scripts/sync.mjs and scripts/cli-test.mjs to check the shared snapshot against both Essentials sources.
+- Swayform rehearsal gated on #49, still open. No rename or deployment.
+- B8 · Correcting stale fixed counts in mcp/scripts/test.mjs so the parity report reflects the current catalogue.
+- B8 · astra/essentials-sync now syncs all 98 Essentials in 12 groups. Sync and npm test passed, including all snippets against source and CLI hold-confirm download. Compared all 205 template ID/slug pairs with main on each branch. ImageMagick regenerated all snapshot thumbnails.
+- Integration · #44 f033b26 and #30 3d6cbb7 both passed build → sync:mcp → test on main d324048. Pinned Chromium passed 24 journey cases, including eight offline replays, plus keyboard token downloads, pause and simulated pinch. These do not measure phone frame costs.
