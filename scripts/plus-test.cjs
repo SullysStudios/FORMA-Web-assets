@@ -19,7 +19,8 @@ require('./browser.cjs').run(async({browser,url})=>{
    }
    if(id==='faq-filter')await root.locator('input').fill('repair')
    else if(await root.locator('[type=range]').count())await root.locator('input').press('ArrowRight')
-   else if(id==='command-search')await page.keyboard.press('Control+k')
+   else if(id==="page-morph")await root.locator("button").nth(2).press("Enter")
+   else if(id==="command-search")await page.keyboard.press('Control+k')
    else await root.locator('button:visible,summary:visible').nth(id==='chapter-spy'?1:0).press('Enter')
    if(['command-search','mobile-drawer','zoom-print'].includes(id)){
     assert(await root.locator('dialog').isVisible(),id)
@@ -66,7 +67,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   const steps=page.locator('[data-fx="order-steps"]')
   await steps.locator('button').first().press('ArrowRight')
   assert.equal(await steps.locator('article').textContent(),'Next day · £4')
-  assert.equal(await page.locator('[data-fx="faq-filter"] p:visible').count(),1)
+  assert.equal(await page.locator('[data-fx="faq-filter"] details:visible').count(),1)
   assert.equal(await page.locator('[data-fx="storage-choice"] button').first().getAttribute('aria-pressed'),'true')
   assert(await page.locator('[data-fx="contact-panel"] a').evaluate(a=>a.href.includes('Dates%3F')))
   console.log(ids.length,'components exercised at',width)
