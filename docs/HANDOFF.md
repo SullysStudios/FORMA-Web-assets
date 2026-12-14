@@ -195,3 +195,11 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - `scripts/rebrand.mjs`: dry run by default; `--apply` rewrites display text only (titles, headings, copy, comments) in source files. Then `npm run build && npm run sync:mcp && npm test`.
 - Rehearsed on a throwaway copy with name set to Swayform: 145 display occurrences in 47 files rewritten, build, sync and the full `npm test` passed. Default name stays Forma, so this PR changes no behaviour.
 - `scripts/check-brand.mjs` is in `npm test`. Not covered: domains, npm package, CLI command and MCP endpoint (left null until clearance and domains exist), and docs/.
+
+### Claude: S2-C3 Offline licence keys (14 Dec 2026)
+- `dist/licence.js`: `verifyLicence(key, {publicKey, now})`, Ed25519 over WebCrypto, never throws, no network. Key format `FORMA1.<payload>.<signature>`; payload has id, tier (pro), holder, iat and an optional exp. Works in browsers (Chrome 137+, Firefox 129+, Safari 17+; older browsers get reason `unsupported`) and Node 20+.
+- `scripts/licence-keygen.mjs` (refuses repo paths and overwrites) and `scripts/licence-issue.mjs`. The private key is never in the repo.
+- CLI: `forma licence <key>` (also `--file`, `FORMA_LICENCE`). Exit 1 when invalid.
+- `scripts/check-licence.mjs` in `npm test`: sign/verify, expiry, tamper, wrong key, junk input, CLI.
+- **Mo to do:** run keygen on a trusted machine, back up the private key offline, and paste the public JWK into `LICENCE_PUBLIC_KEY` in dist/licence.js. Until then every key reports `no-public-key`.
+- Not done: MCP tool and Library Pro unlock. Astra's S2-A3 should call `verifyLicence()` from the site (add licence.js to the page script order, before the unlock code).

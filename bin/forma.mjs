@@ -2,6 +2,7 @@
 // Forma CLI. Uses the same engine as the MCP server, so results match the hosted and local MCP exactly.
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {resolve,join} from 'node:path'
+import {createRequire} from 'node:module'
 
 const root=new URL('../',import.meta.url)
 const read=f=>readFileSync(new URL(f,root),'utf8')
@@ -27,6 +28,7 @@ Usage: forma <command> [options]
       --name <text>  --driver Loop|Once|Scroll  --background #rrggbb
   tokens                       Motion tokens (--format dtcg|css, --personality p)
   validate <file>              Check a preset, config or scene against Forma spec v1
+  licence <key>                Check a licence key offline (or --file <path>, or FORMA_LICENCE)
   mcp                          Start the local MCP server on stdio
 
 Common: --out <dir or file>, --force to overwrite, --json for raw output.
@@ -82,6 +84,15 @@ async function main(argv){
  const a=parse(argv),[cmd,...rest]=a._
  if(a.version)return console.log(info.version)
  if(!cmd||a.help||cmd==='help')return console.log(help)
+ if(cmd==='licence'||cmd==='license'){
+  const {verifyLicence}=createRequire(import.meta.url)(new URL('dist/licence.js',root).pathname)
+  const key=a.file?readFileSync(resolve(a.file),'utf8'):rest[0]||process.env.FORMA_LICENCE
+  if(!key)throw Error('Give a key, --file <path> or set FORMA_LICENCE')
+  const r=await verifyLicence(key,a['public-key']?{publicKey:JSON.parse(readFileSync(resolve(a['public-key']),'utf8'))}:{})
+  show(a,r,r.valid?'Valid '+r.tier+' licence '+r.id+(r.holder?' for '+r.holder:'')+(r.expires?', expires '+new Date(r.expires*1000).toISOString().slice(0,10):', no expiry'):'Not valid: '+r.reason)
+  if(!r.valid)process.exitCode=1
+  return
+ }
  if(cmd==='mcp'){await import(new URL('mcp/scripts/local.mjs',root));return}
  if(cmd==='list'){
   const r=call('search_templates',{...(rest.length&&{query:rest.join(' ')}),limit:Number(a.limit||20),...(a.offset&&{offset:Number(a.offset)})})
