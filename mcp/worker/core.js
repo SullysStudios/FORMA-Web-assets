@@ -25,7 +25,7 @@ function add(name,title,description,properties={},required=[]){
  tools.push({name,title,description,inputSchema:obj(properties,required),annotations:{title,readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}})
 }
 add('search_templates','Search Forma','Find reusable website animations by name, collection, interaction, mood, colour or use. Omit query to browse.',{query:str('Try particles, typography, scroll or sculpture'),limit:num(1,templates.length),offset:num(0,templates.length-1)})
-add('get_template','Inspect a template','Get default values, supported controls, interaction hints and original module link.',{template},['template'])
+add('get_template','Inspect a template','Get default values, supported settings, which public controls (speed, intensity, colour, personality, brand, shape) change this template, interaction hints and original module link.',{template},['template'])
 add('preview_template','Preview a template','Return a static image of the original template and its live gallery link. Custom settings are not rendered.',{template},['template'])
 add('mix_template','Mix a preset','Make an editable Forma JSON preset with validated overrides. No changes to saved projects.',mix,['template'])
 add('generate_variations','Generate variations','Generate reproducible settings for one template. Supplied settings stay locked. Pass a result to export_component.',{...mix,seed:num(1,999999999),count:num(1,8)},['template'])
@@ -204,7 +204,7 @@ function run(name,args){
  const t=templates.find(t=>norm(t.name)===norm(args.template))
  if(!t)throw Error('Unknown template. Call search_templates to find its slug.')
  if(name==='preview_template')return {content:[textBlock(summary(t)),{type:'image',mimeType:'image/jpeg',data:images[t.id]}]}
- if(name==='get_template')return reply({...summary(t),module:home+t.module,interaction:t.interaction,detailLabel:t.detailLabel,defaults:t.defaults,controls:supported(t)})
+ if(name==='get_template')return reply({...summary(t),module:home+t.module,interaction:t.interaction,detailLabel:t.detailLabel,defaults:t.defaults,controls:supported(t),compatibility:t.controls})
  const overrides=args.settings||{},style={personality:args.personality,recipe:args.recipe},preset=customise(t,overrides,style)
  if(name==='mix_template')return reply(preset)
  if(name==='generate_variations'){

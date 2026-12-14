@@ -13,6 +13,14 @@
       "name": "Liquid Knot",
       "group": "3D objects",
       "slug": "liquid-knot",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand",
+        "shape"
+      ],
       "tier": "free",
       "preview": "library.html#liquid-knot",
       "thumbnail": "0.webp",
@@ -63,6 +71,13 @@
       "name": "Helix Stack",
       "group": "3D objects",
       "slug": "helix-stack",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#helix-stack",
       "thumbnail": "1.webp",
@@ -113,6 +128,13 @@
       "name": "Tidal Field",
       "group": "3D objects",
       "slug": "tidal-field",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#tidal-field",
       "thumbnail": "2.webp",
@@ -163,6 +185,13 @@
       "name": "Ribbon Bloom",
       "group": "3D objects",
       "slug": "ribbon-bloom",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#ribbon-bloom",
       "thumbnail": "3.webp",
@@ -213,6 +242,13 @@
       "name": "Orbital Core",
       "group": "3D objects",
       "slug": "orbital-core",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#orbital-core",
       "thumbnail": "4.webp",
@@ -263,6 +299,13 @@
       "name": "Liquid Type",
       "group": "Typography",
       "slug": "liquid-type",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#liquid-type",
       "thumbnail": "5.webp",
@@ -309,6 +352,13 @@
       "name": "Glyph Storm",
       "group": "Typography",
       "slug": "glyph-storm",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#glyph-storm",
       "thumbnail": "6.webp",
@@ -355,6 +405,13 @@
       "name": "Cascade",
       "group": "Typography",
       "slug": "cascade",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#cascade",
       "thumbnail": "7.webp",
@@ -401,6 +458,13 @@
       "name": "Iris Portal",
       "group": "Transitions",
       "slug": "iris-portal",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#iris-portal",
       "thumbnail": "8.webp",
@@ -447,6 +511,13 @@
       "name": "Concertina",
       "group": "Transitions",
       "slug": "concertina",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#concertina",
       "thumbnail": "9.webp",
@@ -493,6 +564,13 @@
       "name": "Pixel Dissolve",
       "group": "Transitions",
       "slug": "pixel-dissolve",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#pixel-dissolve",
       "thumbnail": "10.webp",
@@ -539,6 +617,13 @@
       "name": "Magnetic CTA",
       "group": "Interactions",
       "slug": "magnetic-cta",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#magnetic-cta",
       "thumbnail": "11.webp",
@@ -585,6 +670,13 @@
       "name": "Elastic Mesh",
       "group": "Interactions",
       "slug": "elastic-mesh",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#elastic-mesh",
       "thumbnail": "12.webp",
@@ -631,6 +723,13 @@
       "name": "Spotlight Lens",
       "group": "Interactions",
       "slug": "spotlight-lens",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#spotlight-lens",
       "thumbnail": "13.webp",
@@ -677,6 +776,13 @@
       "name": "Exploded Lens",
       "group": "Products",
       "slug": "exploded-lens",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#exploded-lens",
       "thumbnail": "14.webp",
@@ -723,6 +829,13 @@
       "name": "Tilt Showcase",
       "group": "Products",
       "slug": "tilt-showcase",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#tilt-showcase",
       "thumbnail": "15.webp",
@@ -769,6 +882,13 @@
       "name": "Split Compare",
       "group": "Products",
       "slug": "split-compare",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#split-compare",
       "thumbnail": "16.webp",
@@ -815,6 +935,13 @@
       "name": "Depth Journey",
       "group": "Scroll",
       "slug": "depth-journey",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#depth-journey",
       "thumbnail": "17.webp",
@@ -861,6 +988,13 @@
       "name": "Tile Assembly",
       "group": "Scroll",
       "slug": "tile-assembly",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#tile-assembly",
       "thumbnail": "18.webp",
@@ -907,6 +1041,13 @@
       "name": "Story Stack",
       "group": "Scroll",
       "slug": "story-stack",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#story-stack",
       "thumbnail": "19.webp",
@@ -953,6 +1094,13 @@
       "name": "Aurora Drift",
       "group": "Shaders",
       "slug": "aurora-drift",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#aurora-drift",
       "thumbnail": "20.webp",
@@ -999,6 +1147,13 @@
       "name": "Oil Slick",
       "group": "Shaders",
       "slug": "oil-slick",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#oil-slick",
       "thumbnail": "21.webp",
@@ -1045,6 +1200,13 @@
       "name": "Ripple Glass",
       "group": "Shaders",
       "slug": "ripple-glass",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#ripple-glass",
       "thumbnail": "22.webp",
@@ -1091,6 +1253,13 @@
       "name": "Orbit Menu",
       "group": "Navigation",
       "slug": "orbit-menu",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#orbit-menu",
       "thumbnail": "23.webp",
@@ -1137,6 +1306,13 @@
       "name": "Depth Deck",
       "group": "Navigation",
       "slug": "depth-deck",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#depth-deck",
       "thumbnail": "24.webp",
@@ -1183,6 +1359,13 @@
       "name": "Globe Links",
       "group": "Navigation",
       "slug": "globe-links",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#globe-links",
       "thumbnail": "25.webp",
@@ -1229,6 +1412,13 @@
       "name": "Ridge Flight",
       "group": "Environments",
       "slug": "ridge-flight",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#ridge-flight",
       "thumbnail": "26.webp",
@@ -1275,6 +1465,13 @@
       "name": "Star Tunnel",
       "group": "Environments",
       "slug": "star-tunnel",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#star-tunnel",
       "thumbnail": "27.webp",
@@ -1321,6 +1518,13 @@
       "name": "Light Room",
       "group": "Environments",
       "slug": "light-room",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#light-room",
       "thumbnail": "28.webp",
@@ -1367,6 +1571,13 @@
       "name": "Mobius Fold",
       "group": "3D objects",
       "slug": "mobius-fold",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#mobius-fold",
       "thumbnail": "29.webp",
@@ -1417,6 +1628,13 @@
       "name": "Nautilus",
       "group": "3D objects",
       "slug": "nautilus",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#nautilus",
       "thumbnail": "30.webp",
@@ -1467,6 +1685,13 @@
       "name": "Solar Flare",
       "group": "3D objects",
       "slug": "solar-flare",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#solar-flare",
       "thumbnail": "31.webp",
@@ -1517,6 +1742,13 @@
       "name": "Twin Strand",
       "group": "3D objects",
       "slug": "twin-strand",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#twin-strand",
       "thumbnail": "32.webp",
@@ -1567,6 +1799,13 @@
       "name": "Bellows",
       "group": "3D objects",
       "slug": "bellows",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#bellows",
       "thumbnail": "33.webp",
@@ -1617,6 +1856,13 @@
       "name": "Lattice Bloom",
       "group": "3D objects",
       "slug": "lattice-bloom",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#lattice-bloom",
       "thumbnail": "34.webp",
@@ -1667,6 +1913,13 @@
       "name": "Ripple Disc",
       "group": "3D objects",
       "slug": "ripple-disc",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#ripple-disc",
       "thumbnail": "35.webp",
@@ -1717,6 +1970,13 @@
       "name": "Gyroscope",
       "group": "3D objects",
       "slug": "gyroscope",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#gyroscope",
       "thumbnail": "36.webp",
@@ -1767,6 +2027,13 @@
       "name": "Spindle",
       "group": "3D objects",
       "slug": "spindle",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#spindle",
       "thumbnail": "37.webp",
@@ -1817,6 +2084,13 @@
       "name": "Silk Canopy",
       "group": "3D objects",
       "slug": "silk-canopy",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#silk-canopy",
       "thumbnail": "38.webp",
@@ -1867,6 +2141,13 @@
       "name": "Spiral Galaxy",
       "group": "Particles",
       "slug": "spiral-galaxy",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#spiral-galaxy",
       "thumbnail": "39.webp",
@@ -1913,6 +2194,13 @@
       "name": "Ion Shell",
       "group": "Particles",
       "slug": "ion-shell",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#ion-shell",
       "thumbnail": "40.webp",
@@ -1959,6 +2247,13 @@
       "name": "Gravity Well",
       "group": "Particles",
       "slug": "gravity-well",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#gravity-well",
       "thumbnail": "41.webp",
@@ -2005,6 +2300,13 @@
       "name": "Firefly Drift",
       "group": "Particles",
       "slug": "firefly-drift",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#firefly-drift",
       "thumbnail": "42.webp",
@@ -2051,6 +2353,13 @@
       "name": "Lorenz Wings",
       "group": "Particles",
       "slug": "lorenz-wings",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#lorenz-wings",
       "thumbnail": "43.webp",
@@ -2097,6 +2406,13 @@
       "name": "Wave Loom",
       "group": "Particles",
       "slug": "wave-loom",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#wave-loom",
       "thumbnail": "44.webp",
@@ -2143,6 +2459,13 @@
       "name": "Orbit Type",
       "group": "Typography",
       "slug": "orbit-type",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#orbit-type",
       "thumbnail": "45.webp",
@@ -2189,6 +2512,13 @@
       "name": "Echo Press",
       "group": "Typography",
       "slug": "echo-press",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#echo-press",
       "thumbnail": "46.webp",
@@ -2235,6 +2565,13 @@
       "name": "Split Flap",
       "group": "Typography",
       "slug": "split-flap",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#split-flap",
       "thumbnail": "47.webp",
@@ -2281,6 +2618,13 @@
       "name": "Torn Edge",
       "group": "Transitions",
       "slug": "torn-edge",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#torn-edge",
       "thumbnail": "48.webp",
@@ -2327,6 +2671,13 @@
       "name": "Radial Sweep",
       "group": "Transitions",
       "slug": "radial-sweep",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#radial-sweep",
       "thumbnail": "49.webp",
@@ -2373,6 +2724,13 @@
       "name": "Diamond Grid",
       "group": "Transitions",
       "slug": "diamond-grid",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#diamond-grid",
       "thumbnail": "50.webp",
@@ -2419,6 +2777,13 @@
       "name": "Torus Tide",
       "group": "3D objects",
       "slug": "torus-tide",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#torus-tide",
       "thumbnail": "51.webp",
@@ -2469,6 +2834,13 @@
       "name": "Lens Array",
       "group": "Interactions",
       "slug": "lens-array",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#lens-array",
       "thumbnail": "52.webp",
@@ -2515,6 +2887,13 @@
       "name": "Gravity Tiles",
       "group": "Interactions",
       "slug": "gravity-tiles",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#gravity-tiles",
       "thumbnail": "53.webp",
@@ -2561,6 +2940,13 @@
       "name": "Ripple Touch",
       "group": "Interactions",
       "slug": "ripple-touch",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#ripple-touch",
       "thumbnail": "54.webp",
@@ -2607,6 +2993,13 @@
       "name": "Gallery Fan",
       "group": "Products",
       "slug": "gallery-fan",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#gallery-fan",
       "thumbnail": "55.webp",
@@ -2653,6 +3046,13 @@
       "name": "Floating Label",
       "group": "Products",
       "slug": "floating-label",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#floating-label",
       "thumbnail": "56.webp",
@@ -2699,6 +3099,13 @@
       "name": "Colour Carousel",
       "group": "Products",
       "slug": "colour-carousel",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#colour-carousel",
       "thumbnail": "57.webp",
@@ -2745,6 +3152,13 @@
       "name": "Chapter Rail",
       "group": "Scroll",
       "slug": "chapter-rail",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#chapter-rail",
       "thumbnail": "58.webp",
@@ -2791,6 +3205,13 @@
       "name": "Aperture Zoom",
       "group": "Scroll",
       "slug": "aperture-zoom",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#aperture-zoom",
       "thumbnail": "59.webp",
@@ -2837,6 +3258,13 @@
       "name": "Layer Ascent",
       "group": "Scroll",
       "slug": "layer-ascent",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#layer-ascent",
       "thumbnail": "60.webp",
@@ -2883,6 +3311,13 @@
       "name": "Silk Noise",
       "group": "Shaders",
       "slug": "silk-noise",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#silk-noise",
       "thumbnail": "61.webp",
@@ -2929,6 +3364,13 @@
       "name": "Plasma Rings",
       "group": "Shaders",
       "slug": "plasma-rings",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#plasma-rings",
       "thumbnail": "62.webp",
@@ -2975,6 +3417,13 @@
       "name": "Light Caustics",
       "group": "Shaders",
       "slug": "light-caustics",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#light-caustics",
       "thumbnail": "63.webp",
@@ -3021,6 +3470,13 @@
       "name": "Index Rail",
       "group": "Navigation",
       "slug": "index-rail",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#index-rail",
       "thumbnail": "64.webp",
@@ -3067,6 +3523,13 @@
       "name": "Ribbon Tabs",
       "group": "Navigation",
       "slug": "ribbon-tabs",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#ribbon-tabs",
       "thumbnail": "65.webp",
@@ -3113,6 +3576,13 @@
       "name": "Compass Dial",
       "group": "Navigation",
       "slug": "compass-dial",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#compass-dial",
       "thumbnail": "66.webp",
@@ -3159,6 +3629,13 @@
       "name": "Solar Horizon",
       "group": "Environments",
       "slug": "solar-horizon",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#solar-horizon",
       "thumbnail": "67.webp",
@@ -3205,6 +3682,13 @@
       "name": "Mist Forest",
       "group": "Environments",
       "slug": "mist-forest",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#mist-forest",
       "thumbnail": "68.webp",
@@ -3251,6 +3735,13 @@
       "name": "Neon Avenue",
       "group": "Environments",
       "slug": "neon-avenue",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#neon-avenue",
       "thumbnail": "69.webp",
@@ -3297,6 +3788,13 @@
       "name": "Mesh Gradient",
       "group": "Hero backgrounds",
       "slug": "mesh-gradient",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#mesh-gradient",
       "thumbnail": "70.webp",
@@ -3343,6 +3841,13 @@
       "name": "Rolling Fog",
       "group": "Hero backgrounds",
       "slug": "rolling-fog",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#rolling-fog",
       "thumbnail": "71.webp",
@@ -3389,6 +3894,13 @@
       "name": "Slow Terrain",
       "group": "Hero backgrounds",
       "slug": "slow-terrain",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#slow-terrain",
       "thumbnail": "72.webp",
@@ -3435,6 +3947,13 @@
       "name": "Polar Haze",
       "group": "Hero backgrounds",
       "slug": "polar-haze",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#polar-haze",
       "thumbnail": "73.webp",
@@ -3481,6 +4000,13 @@
       "name": "Light Folds",
       "group": "Hero backgrounds",
       "slug": "light-folds",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#light-folds",
       "thumbnail": "74.webp",
@@ -3527,6 +4053,13 @@
       "name": "Orbital Glow",
       "group": "Hero backgrounds",
       "slug": "orbital-glow",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#orbital-glow",
       "thumbnail": "75.webp",
@@ -3573,6 +4106,13 @@
       "name": "Press Bloom",
       "group": "Buttons & micro-interactions",
       "slug": "press-bloom",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#press-bloom",
       "thumbnail": "76.webp",
@@ -3619,6 +4159,13 @@
       "name": "Success Check",
       "group": "Buttons & micro-interactions",
       "slug": "success-check",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#success-check",
       "thumbnail": "77.webp",
@@ -3665,6 +4212,13 @@
       "name": "Spring Toggle",
       "group": "Buttons & micro-interactions",
       "slug": "spring-toggle",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#spring-toggle",
       "thumbnail": "78.webp",
@@ -3711,6 +4265,13 @@
       "name": "Orbit Loader",
       "group": "Buttons & micro-interactions",
       "slug": "orbit-loader",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#orbit-loader",
       "thumbnail": "79.webp",
@@ -3757,6 +4318,13 @@
       "name": "Progress Pill",
       "group": "Buttons & micro-interactions",
       "slug": "progress-pill",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#progress-pill",
       "thumbnail": "80.webp",
@@ -3803,6 +4371,13 @@
       "name": "Slide Confirm",
       "group": "Buttons & micro-interactions",
       "slug": "slide-confirm",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#slide-confirm",
       "thumbnail": "81.webp",
@@ -3849,6 +4424,13 @@
       "name": "Comet Trail",
       "group": "Cursors",
       "slug": "comet-trail",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#comet-trail",
       "thumbnail": "82.webp",
@@ -3895,6 +4477,13 @@
       "name": "Magnetic Blobs",
       "group": "Cursors",
       "slug": "magnetic-blobs",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#magnetic-blobs",
       "thumbnail": "83.webp",
@@ -3941,6 +4530,13 @@
       "name": "Spotlight Reveal",
       "group": "Cursors",
       "slug": "spotlight-reveal",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#spotlight-reveal",
       "thumbnail": "84.webp",
@@ -3987,6 +4583,13 @@
       "name": "Ribbon Ink",
       "group": "Cursors",
       "slug": "ribbon-ink",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#ribbon-ink",
       "thumbnail": "85.webp",
@@ -4033,6 +4636,13 @@
       "name": "Pixel Wake",
       "group": "Cursors",
       "slug": "pixel-wake",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#pixel-wake",
       "thumbnail": "86.webp",
@@ -4079,6 +4689,13 @@
       "name": "Orbit Halo",
       "group": "Cursors",
       "slug": "orbit-halo",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#orbit-halo",
       "thumbnail": "87.webp",
@@ -4125,6 +4742,13 @@
       "name": "Phone Tilt",
       "group": "Device mockups",
       "slug": "phone-tilt",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#phone-tilt",
       "thumbnail": "88.webp",
@@ -4171,6 +4795,13 @@
       "name": "Laptop Lift",
       "group": "Device mockups",
       "slug": "laptop-lift",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#laptop-lift",
       "thumbnail": "89.webp",
@@ -4217,6 +4848,13 @@
       "name": "Twin Screens",
       "group": "Device mockups",
       "slug": "twin-screens",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#twin-screens",
       "thumbnail": "90.webp",
@@ -4263,6 +4901,13 @@
       "name": "Tablet Float",
       "group": "Device mockups",
       "slug": "tablet-float",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#tablet-float",
       "thumbnail": "91.webp",
@@ -4309,6 +4954,13 @@
       "name": "Desktop Stage",
       "group": "Device mockups",
       "slug": "desktop-stage",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#desktop-stage",
       "thumbnail": "92.webp",
@@ -4355,6 +5007,13 @@
       "name": "Pocket Stack",
       "group": "Device mockups",
       "slug": "pocket-stack",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#pocket-stack",
       "thumbnail": "93.webp",
@@ -4401,6 +5060,13 @@
       "name": "Logo Assembly",
       "group": "Logo reveals",
       "slug": "logo-assembly",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#logo-assembly",
       "thumbnail": "94.webp",
@@ -4447,6 +5113,13 @@
       "name": "Logo Extrude",
       "group": "Logo reveals",
       "slug": "logo-extrude",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#logo-extrude",
       "thumbnail": "95.webp",
@@ -4493,6 +5166,13 @@
       "name": "Logo Dissolve",
       "group": "Logo reveals",
       "slug": "logo-dissolve",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#logo-dissolve",
       "thumbnail": "96.webp",
@@ -4539,6 +5219,13 @@
       "name": "Logo Sweep",
       "group": "Logo reveals",
       "slug": "logo-sweep",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#logo-sweep",
       "thumbnail": "97.webp",
@@ -4585,6 +5272,13 @@
       "name": "Logo Echo",
       "group": "Logo reveals",
       "slug": "logo-echo",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#logo-echo",
       "thumbnail": "98.webp",
@@ -4631,6 +5325,13 @@
       "name": "Logo Spin",
       "group": "Logo reveals",
       "slug": "logo-spin",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#logo-spin",
       "thumbnail": "99.webp",
@@ -4677,6 +5378,13 @@
       "name": "Stat Counter",
       "group": "Data & stats",
       "slug": "stat-counter",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#stat-counter",
       "thumbnail": "100.webp",
@@ -4723,6 +5431,13 @@
       "name": "Column Rise",
       "group": "Data & stats",
       "slug": "column-rise",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#column-rise",
       "thumbnail": "101.webp",
@@ -4769,6 +5484,13 @@
       "name": "Globe Routes",
       "group": "Data & stats",
       "slug": "globe-routes",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#globe-routes",
       "thumbnail": "102.webp",
@@ -4815,6 +5537,13 @@
       "name": "Growth Line",
       "group": "Data & stats",
       "slug": "growth-line",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#growth-line",
       "thumbnail": "103.webp",
@@ -4861,6 +5590,13 @@
       "name": "Radial Target",
       "group": "Data & stats",
       "slug": "radial-target",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#radial-target",
       "thumbnail": "104.webp",
@@ -4907,6 +5643,13 @@
       "name": "Dot Ledger",
       "group": "Data & stats",
       "slug": "dot-ledger",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#dot-ledger",
       "thumbnail": "105.webp",
@@ -4953,6 +5696,13 @@
       "name": "Wave Edge",
       "group": "Section dividers",
       "slug": "wave-edge",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#wave-edge",
       "thumbnail": "106.webp",
@@ -4999,6 +5749,13 @@
       "name": "Paper Tear",
       "group": "Section dividers",
       "slug": "paper-tear",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#paper-tear",
       "thumbnail": "107.webp",
@@ -5045,6 +5802,13 @@
       "name": "Liquid Divide",
       "group": "Section dividers",
       "slug": "liquid-divide",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#liquid-divide",
       "thumbnail": "108.webp",
@@ -5091,6 +5855,13 @@
       "name": "Folded Peak",
       "group": "Section dividers",
       "slug": "folded-peak",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#folded-peak",
       "thumbnail": "109.webp",
@@ -5137,6 +5908,13 @@
       "name": "Pulse Edge",
       "group": "Section dividers",
       "slug": "pulse-edge",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#pulse-edge",
       "thumbnail": "110.webp",
@@ -5183,6 +5961,13 @@
       "name": "Scallop",
       "group": "Section dividers",
       "slug": "scallop",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#scallop",
       "thumbnail": "111.webp",
@@ -5229,6 +6014,13 @@
       "name": "Supper Club",
       "group": "Brand Templates",
       "slug": "supper-club",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#supper-club",
       "thumbnail": "112.webp",
@@ -5275,6 +6067,13 @@
       "name": "Training Studio",
       "group": "Brand Templates",
       "slug": "training-studio",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#training-studio",
       "thumbnail": "113.webp",
@@ -5321,6 +6120,13 @@
       "name": "Course Finder",
       "group": "Brand Templates",
       "slug": "course-finder",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#course-finder",
       "thumbnail": "114.webp",
@@ -5367,6 +6173,13 @@
       "name": "Cloud Desk",
       "group": "Brand Templates",
       "slug": "cloud-desk",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#cloud-desk",
       "thumbnail": "115.webp",
@@ -5413,6 +6226,13 @@
       "name": "Design Practice",
       "group": "Brand Templates",
       "slug": "design-practice",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#design-practice",
       "thumbnail": "116.webp",
@@ -5459,6 +6279,13 @@
       "name": "Travel Journal",
       "group": "Brand Templates",
       "slug": "travel-journal",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#travel-journal",
       "thumbnail": "117.webp",
@@ -5505,6 +6332,13 @@
       "name": "Pricing Lift",
       "group": "Page sections",
       "slug": "pricing-lift",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#pricing-lift",
       "thumbnail": "118.webp",
@@ -5551,6 +6385,13 @@
       "name": "Quote Stack",
       "group": "Page sections",
       "slug": "quote-stack",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#quote-stack",
       "thumbnail": "119.webp",
@@ -5597,6 +6438,13 @@
       "name": "Logo Marquee",
       "group": "Page sections",
       "slug": "logo-marquee",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#logo-marquee",
       "thumbnail": "120.webp",
@@ -5643,6 +6491,13 @@
       "name": "Bento Glow",
       "group": "Page sections",
       "slug": "bento-glow",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#bento-glow",
       "thumbnail": "121.webp",
@@ -5689,6 +6544,13 @@
       "name": "Launch Countdown",
       "group": "Page sections",
       "slug": "launch-countdown",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#launch-countdown",
       "thumbnail": "122.webp",
@@ -5735,6 +6597,13 @@
       "name": "Lost in Space",
       "group": "Page sections",
       "slug": "lost-in-space",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#lost-in-space",
       "thumbnail": "123.webp",
@@ -5781,6 +6650,13 @@
       "name": "FAQ Accordion",
       "group": "Content blocks",
       "slug": "faq-accordion",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#faq-accordion",
       "thumbnail": "124.webp",
@@ -5827,6 +6703,13 @@
       "name": "Newsletter Signup",
       "group": "Content blocks",
       "slug": "newsletter-signup",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#newsletter-signup",
       "thumbnail": "125.webp",
@@ -5873,6 +6756,13 @@
       "name": "Compare Table",
       "group": "Content blocks",
       "slug": "compare-table",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#compare-table",
       "thumbnail": "126.webp",
@@ -5919,6 +6809,13 @@
       "name": "Team Grid",
       "group": "Content blocks",
       "slug": "team-grid",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#team-grid",
       "thumbnail": "127.webp",
@@ -5965,6 +6862,13 @@
       "name": "Roadmap Line",
       "group": "Content blocks",
       "slug": "roadmap-line",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#roadmap-line",
       "thumbnail": "128.webp",
@@ -6011,6 +6915,13 @@
       "name": "Rating Summary",
       "group": "Content blocks",
       "slug": "rating-summary",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#rating-summary",
       "thumbnail": "129.webp",
@@ -6057,6 +6968,13 @@
       "name": "Product Pedestal",
       "group": "3D objects",
       "slug": "product-pedestal",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#product-pedestal",
       "thumbnail": "130.webp",
@@ -6107,6 +7025,13 @@
       "name": "Studio Bottle",
       "group": "3D objects",
       "slug": "studio-bottle",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#studio-bottle",
       "thumbnail": "131.webp",
@@ -6157,6 +7082,13 @@
       "name": "Airflow Sneaker",
       "group": "3D objects",
       "slug": "airflow-sneaker",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#airflow-sneaker",
       "thumbnail": "132.webp",
@@ -6207,6 +7139,13 @@
       "name": "Glass Phone",
       "group": "3D objects",
       "slug": "glass-phone",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#glass-phone",
       "thumbnail": "133.webp",
@@ -6257,6 +7196,13 @@
       "name": "Folded Continuum",
       "group": "3D objects",
       "slug": "folded-continuum",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#folded-continuum",
       "thumbnail": "134.webp",
@@ -6307,6 +7253,13 @@
       "name": "Prism Crystal",
       "group": "3D objects",
       "slug": "prism-crystal",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#prism-crystal",
       "thumbnail": "135.webp",
@@ -6357,6 +7310,13 @@
       "name": "Clinic Kit",
       "group": "Brand Templates",
       "slug": "clinic-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#clinic-kit",
       "thumbnail": "136.webp",
@@ -6403,6 +7363,13 @@
       "name": "Property Kit",
       "group": "Brand Templates",
       "slug": "property-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#property-kit",
       "thumbnail": "137.webp",
@@ -6449,6 +7416,13 @@
       "name": "Counsel Kit",
       "group": "Brand Templates",
       "slug": "counsel-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#counsel-kit",
       "thumbnail": "138.webp",
@@ -6495,6 +7469,13 @@
       "name": "Gig Kit",
       "group": "Brand Templates",
       "slug": "gig-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#gig-kit",
       "thumbnail": "139.webp",
@@ -6541,6 +7522,13 @@
       "name": "Charity Kit",
       "group": "Brand Templates",
       "slug": "charity-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#charity-kit",
       "thumbnail": "140.webp",
@@ -6587,6 +7575,13 @@
       "name": "Fashion Kit",
       "group": "Brand Templates",
       "slug": "fashion-kit",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#fashion-kit",
       "thumbnail": "141.webp",
@@ -6633,6 +7628,13 @@
       "name": "Swiss Grid",
       "group": "Art styles",
       "slug": "swiss-grid",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#swiss-grid",
       "thumbnail": "142.webp",
@@ -6679,6 +7681,13 @@
       "name": "Brutalist Stack",
       "group": "Art styles",
       "slug": "brutalist-stack",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#brutalist-stack",
       "thumbnail": "143.webp",
@@ -6725,6 +7734,13 @@
       "name": "Y2K Chrome",
       "group": "Art styles",
       "slug": "y2k-chrome",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#y2k-chrome",
       "thumbnail": "144.webp",
@@ -6771,6 +7787,13 @@
       "name": "Risograph",
       "group": "Art styles",
       "slug": "risograph",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#risograph",
       "thumbnail": "145.webp",
@@ -6817,6 +7840,13 @@
       "name": "Glass Panels",
       "group": "Art styles",
       "slug": "glass-panels",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#glass-panels",
       "thumbnail": "146.webp",
@@ -6863,6 +7893,13 @@
       "name": "Girih Tiles",
       "group": "Art styles",
       "slug": "girih-tiles",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#girih-tiles",
       "thumbnail": "147.webp",
@@ -6909,6 +7946,13 @@
       "name": "Cloth Sheet",
       "group": "Physics",
       "slug": "cloth-sheet",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#cloth-sheet",
       "thumbnail": "148.webp",
@@ -6955,6 +7999,13 @@
       "name": "Ink Flow",
       "group": "Physics",
       "slug": "ink-flow",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#ink-flow",
       "thumbnail": "149.webp",
@@ -7001,6 +8052,13 @@
       "name": "Murmuration",
       "group": "Physics",
       "slug": "murmuration",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#murmuration",
       "thumbnail": "150.webp",
@@ -7047,6 +8105,13 @@
       "name": "Ball Cradle",
       "group": "Physics",
       "slug": "ball-cradle",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#ball-cradle",
       "thumbnail": "151.webp",
@@ -7093,6 +8158,13 @@
       "name": "Magnetic Field",
       "group": "Physics",
       "slug": "magnetic-field",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#magnetic-field",
       "thumbnail": "152.webp",
@@ -7139,6 +8211,13 @@
       "name": "Jelly Bounce",
       "group": "Physics",
       "slug": "jelly-bounce",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#jelly-bounce",
       "thumbnail": "153.webp",
@@ -7185,6 +8264,13 @@
       "name": "Pendulum Wave",
       "group": "Physics",
       "slug": "pendulum-wave",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#pendulum-wave",
       "thumbnail": "154.webp",
@@ -7231,6 +8317,13 @@
       "name": "Domino Run",
       "group": "Physics",
       "slug": "domino-run",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#domino-run",
       "thumbnail": "155.webp",
@@ -7277,6 +8370,13 @@
       "name": "Plucked Strings",
       "group": "Physics",
       "slug": "plucked-strings",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#plucked-strings",
       "thumbnail": "156.webp",
@@ -7323,6 +8423,13 @@
       "name": "Bounce Box",
       "group": "Physics",
       "slug": "bounce-box",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#bounce-box",
       "thumbnail": "157.webp",
@@ -7369,6 +8476,13 @@
       "name": "Spinning Top",
       "group": "Physics",
       "slug": "spinning-top",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#spinning-top",
       "thumbnail": "158.webp",
@@ -7415,6 +8529,13 @@
       "name": "Kepler Orbits",
       "group": "Physics",
       "slug": "kepler-orbits",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#kepler-orbits",
       "thumbnail": "159.webp",
@@ -7461,6 +8582,13 @@
       "name": "Ripple Tank",
       "group": "Physics",
       "slug": "ripple-tank",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#ripple-tank",
       "thumbnail": "160.webp",
@@ -7507,6 +8635,13 @@
       "name": "Falling Slinky",
       "group": "Physics",
       "slug": "falling-slinky",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#falling-slinky",
       "thumbnail": "161.webp",
@@ -7553,6 +8688,13 @@
       "name": "Wrecking Ball",
       "group": "Physics",
       "slug": "wrecking-ball",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#wrecking-ball",
       "thumbnail": "162.webp",
@@ -7599,6 +8741,12 @@
       "name": "Bauhaus Beat",
       "group": "Art styles",
       "slug": "bauhaus-beat",
+      "controls": [
+        "speed",
+        "intensity",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#bauhaus-beat",
       "thumbnail": "163.webp",
@@ -7645,6 +8793,12 @@
       "name": "Deco Sunburst",
       "group": "Art styles",
       "slug": "deco-sunburst",
+      "controls": [
+        "speed",
+        "intensity",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#deco-sunburst",
       "thumbnail": "164.webp",
@@ -7691,6 +8845,13 @@
       "name": "Memphis Party",
       "group": "Art styles",
       "slug": "memphis-party",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#memphis-party",
       "thumbnail": "165.webp",
@@ -7737,6 +8898,13 @@
       "name": "Vapor Sunset",
       "group": "Art styles",
       "slug": "vapor-sunset",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#vapor-sunset",
       "thumbnail": "166.webp",
@@ -7783,6 +8951,13 @@
       "name": "Pop Halftone",
       "group": "Art styles",
       "slug": "pop-halftone",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#pop-halftone",
       "thumbnail": "167.webp",
@@ -7829,6 +9004,13 @@
       "name": "Paper Cut",
       "group": "Art styles",
       "slug": "paper-cut",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#paper-cut",
       "thumbnail": "168.webp",
@@ -7875,6 +9057,13 @@
       "name": "Neon Sign",
       "group": "Art styles",
       "slug": "neon-sign",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#neon-sign",
       "thumbnail": "169.webp",
@@ -7921,6 +9110,13 @@
       "name": "Op Art",
       "group": "Art styles",
       "slug": "op-art",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#op-art",
       "thumbnail": "170.webp",
@@ -7967,6 +9163,12 @@
       "name": "Blueprint",
       "group": "Art styles",
       "slug": "blueprint",
+      "controls": [
+        "speed",
+        "intensity",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#blueprint",
       "thumbnail": "171.webp",
@@ -8013,6 +9215,13 @@
       "name": "Rubber Stretch",
       "group": "Typography",
       "slug": "rubber-stretch",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#rubber-stretch",
       "thumbnail": "172.webp",
@@ -8059,6 +9268,13 @@
       "name": "Weight Wave",
       "group": "Typography",
       "slug": "weight-wave",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#weight-wave",
       "thumbnail": "173.webp",
@@ -8105,6 +9321,13 @@
       "name": "Typewriter",
       "group": "Typography",
       "slug": "typewriter",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#typewriter",
       "thumbnail": "174.webp",
@@ -8151,6 +9374,13 @@
       "name": "Letter Drop",
       "group": "Typography",
       "slug": "letter-drop",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#letter-drop",
       "thumbnail": "175.webp",
@@ -8197,6 +9427,13 @@
       "name": "Marquee Rows",
       "group": "Typography",
       "slug": "marquee-rows",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#marquee-rows",
       "thumbnail": "176.webp",
@@ -8243,6 +9480,13 @@
       "name": "Shatter Type",
       "group": "Typography",
       "slug": "shatter-type",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#shatter-type",
       "thumbnail": "177.webp",
@@ -8289,6 +9533,13 @@
       "name": "Odometer",
       "group": "Typography",
       "slug": "odometer",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#odometer",
       "thumbnail": "178.webp",
@@ -8335,6 +9586,13 @@
       "name": "Marker Notes",
       "group": "Typography",
       "slug": "marker-notes",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#marker-notes",
       "thumbnail": "179.webp",
@@ -8381,6 +9639,13 @@
       "name": "Glitch Type",
       "group": "Typography",
       "slug": "glitch-type",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#glitch-type",
       "thumbnail": "180.webp",
@@ -8427,6 +9692,13 @@
       "name": "Cube Turn",
       "group": "Transitions",
       "slug": "cube-turn",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#cube-turn",
       "thumbnail": "181.webp",
@@ -8473,6 +9745,13 @@
       "name": "Page Turn",
       "group": "Transitions",
       "slug": "page-turn",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#page-turn",
       "thumbnail": "182.webp",
@@ -8519,6 +9798,13 @@
       "name": "Spring Push",
       "group": "Transitions",
       "slug": "spring-push",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#spring-push",
       "thumbnail": "183.webp",
@@ -8565,6 +9851,13 @@
       "name": "Zoom Blur",
       "group": "Transitions",
       "slug": "zoom-blur",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#zoom-blur",
       "thumbnail": "184.webp",
@@ -8611,6 +9904,13 @@
       "name": "Venetian Blinds",
       "group": "Transitions",
       "slug": "venetian-blinds",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#venetian-blinds",
       "thumbnail": "185.webp",
@@ -8657,6 +9957,13 @@
       "name": "Liquid Morph",
       "group": "Transitions",
       "slug": "liquid-morph",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#liquid-morph",
       "thumbnail": "186.webp",
@@ -8703,6 +10010,13 @@
       "name": "Tile Fall",
       "group": "Transitions",
       "slug": "tile-fall",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#tile-fall",
       "thumbnail": "187.webp",
@@ -8749,6 +10063,13 @@
       "name": "Ink Spread",
       "group": "Transitions",
       "slug": "ink-spread",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#ink-spread",
       "thumbnail": "188.webp",
@@ -8795,6 +10116,13 @@
       "name": "Split Doors",
       "group": "Transitions",
       "slug": "split-doors",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#split-doors",
       "thumbnail": "189.webp",
@@ -8841,6 +10169,13 @@
       "name": "Glitch Cut",
       "group": "Transitions",
       "slug": "glitch-cut",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#glitch-cut",
       "thumbnail": "190.webp",
@@ -8887,6 +10222,13 @@
       "name": "Strip Cascade",
       "group": "Transitions",
       "slug": "strip-cascade",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#strip-cascade",
       "thumbnail": "191.webp",
@@ -8933,6 +10275,13 @@
       "name": "Light Leak",
       "group": "Transitions",
       "slug": "light-leak",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#light-leak",
       "thumbnail": "192.webp",
@@ -8979,6 +10328,13 @@
       "name": "Tilt Card",
       "group": "Interactions",
       "slug": "tilt-card",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#tilt-card",
       "thumbnail": "193.webp",
@@ -9025,6 +10381,13 @@
       "name": "Googly Eyes",
       "group": "Interactions",
       "slug": "googly-eyes",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#googly-eyes",
       "thumbnail": "194.webp",
@@ -9071,6 +10434,13 @@
       "name": "Dot Text",
       "group": "Interactions",
       "slug": "dot-text",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#dot-text",
       "thumbnail": "195.webp",
@@ -9117,6 +10487,13 @@
       "name": "Glow Cards",
       "group": "Interactions",
       "slug": "glow-cards",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#glow-cards",
       "thumbnail": "196.webp",
@@ -9163,6 +10540,13 @@
       "name": "Hover Columns",
       "group": "Interactions",
       "slug": "hover-columns",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#hover-columns",
       "thumbnail": "197.webp",
@@ -9209,6 +10593,13 @@
       "name": "Needle Field",
       "group": "Interactions",
       "slug": "needle-field",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#needle-field",
       "thumbnail": "198.webp",
@@ -9255,6 +10646,13 @@
       "name": "Elastic Divider",
       "group": "Interactions",
       "slug": "elastic-divider",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#elastic-divider",
       "thumbnail": "199.webp",
@@ -9301,6 +10699,13 @@
       "name": "Floating UI",
       "group": "Interactions",
       "slug": "floating-ui",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#floating-ui",
       "thumbnail": "200.webp",
@@ -9347,6 +10752,13 @@
       "name": "Dial Control",
       "group": "Interactions",
       "slug": "dial-control",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#dial-control",
       "thumbnail": "201.webp",
@@ -9393,6 +10805,13 @@
       "name": "Dock Magnify",
       "group": "Interactions",
       "slug": "dock-magnify",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#dock-magnify",
       "thumbnail": "202.webp",
@@ -9439,6 +10858,13 @@
       "name": "Liquid Trail",
       "group": "Interactions",
       "slug": "liquid-trail",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "pro",
       "preview": "library.html#liquid-trail",
       "thumbnail": "203.webp",
@@ -9485,6 +10911,13 @@
       "name": "Magnetic List",
       "group": "Interactions",
       "slug": "magnetic-list",
+      "controls": [
+        "speed",
+        "intensity",
+        "colour",
+        "personality",
+        "brand"
+      ],
       "tier": "free",
       "preview": "library.html#magnetic-list",
       "thumbnail": "204.webp",
