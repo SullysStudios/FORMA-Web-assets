@@ -4,14 +4,16 @@ const root=path.resolve(__dirname,'../dist'),out=path.join(root,'t')
 const {templates}=JSON.parse(fs.readFileSync(path.join(root,'registry.json'),'utf8'))
 const base=new URL('./',fs.readFileSync(path.join(root,'index.html'),'utf8').match(/property="og:url" content="([^"]+)"/)[1]).href
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const urls=['','library.html','builder.html','composer.html','gallery.html']
+const urls=['','library.html','essentials.html','builder.html','composer.html','gallery.html']
+urls.push('brands.html',...fs.readdirSync(path.join(root,'brands')).filter(n=>n.endsWith('.html')).sort().map(n=>'brands/'+n))
 fs.mkdirSync(out,{recursive:true})
+const made=[]
 for(const item of templates){
  const {id,slug,name,group,colour,mood,use,thumbnail,defaults}=item
  if(!/^[a-z0-9-]+$/.test(slug)||urls.includes('t/'+slug+'.html'))throw Error('Invalid or duplicate slug '+slug)
  const route='t/'+slug+'.html',url=base+route,title=esc(name+' · '+group+' | Forma'),desc=esc('Preview '+name+' in motion. Customise the '+colour+' palette and timing for your '+use+', then export the design for your website.')
- urls.push(route)
- const related=templates.filter(t=>t.group===group&&t.id!==id).slice(0,3)
+ made.push(route);if(!item.retired)urls.push(route)
+ const related=templates.filter(t=>t.group===group&&t.id!==id&&!t.retired).slice(0,3)
  const page=`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${base+thumbnail}"><meta property="og:image:alt" content="${esc(name)} preview">
@@ -25,6 +27,6 @@ for(const item of templates){
 <script src="../discovery.js"></script></body></html>\n`
  fs.writeFileSync(path.join(root,route),page)
 }
-for(const name of fs.readdirSync(out))if(/^[a-z0-9-]+\.html$/.test(name)&&!urls.includes('t/'+name))fs.unlinkSync(path.join(out,name))
+for(const name of fs.readdirSync(out))if(/^[a-z0-9-]+\.html$/.test(name)&&!made.includes('t/'+name))fs.unlinkSync(path.join(out,name))
 fs.writeFileSync(path.join(root,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(p=>'<url><loc>'+base+p+'</loc></url>').join('\n')+'\n</urlset>\n')
 console.log(templates.length+' landing pages and '+urls.length+' sitemap URLs')

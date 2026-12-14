@@ -3,7 +3,8 @@ const out=path.resolve(__dirname,'../reports/axe')
 fs.mkdirSync(out,{recursive:true})
 require('./browser.cjs').run(async({browser,url,root})=>{
  const templates=JSON.parse(fs.readFileSync(path.join(root,'registry.json'))).templates
- const pages=['/library.html','/composer.html','/builder.html','/export','/gallery.html','/element.html','/index.html','/404.html']
+ const pages=['/library.html','/composer.html','/builder.html','/export','/gallery.html','/essentials.html','/element.html','/index.html','/404.html']
+ pages.push('/brands.html',...fs.readdirSync(path.join(root,'brands')).filter(f=>f.endsWith('.html')).map(f=>'/brands/'+f))
  const results=[]
  const rules=['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']
  const quick=process.argv.includes('--sample')

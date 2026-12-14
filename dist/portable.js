@@ -15,6 +15,7 @@ function validate(c){
  for(let [k,a,b] of [['material',0,2],['physics',0,7],['motion',0,3],['quality',.4,1.5],['damping',0,100],['detail',0,100],['speed',.1,2.5],['scale',40,160],['blend',0,100]])if(!Number.isFinite(c[k])||c[k]<a||c[k]>b)throw Error()
  if(![c.material,c.physics,c.motion].every(Number.isInteger))throw Error()
  for(let k in p)p[k]=c[k]
+ for(const [k,a,b] of [['opacity',.1,1],['tracking',-5,30],['weight',300,900]])if(c[k]!==undefined){if(!Number.isFinite(c[k])||c[k]<a||c[k]>b)throw Error();p[k]=c[k]}
  for(let k of ['time','rx','ry','scroll'])if(Number.isFinite(c[k]))p[k]=c[k]
  if(c.model){if(c.id!==0)throw Error();p.model=checkedModel(c.model)}
  if(!c.model&&Number.isFinite(c.morph))p.morph=Math.max(0,Math.min(1,c.morph))

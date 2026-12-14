@@ -120,9 +120,10 @@ function tile(i){
  return el
 }
 groups.forEach((name,i)=>{
+ if(typeof liveGroup==='function'&&!liveGroup(i))return
  let button=document.createElement('button')
  button.innerHTML=icon(['cube','type','transitions','cursor','product','scroll','waves','nav','mountains','palette','wand','waves','cursor','mouse','monitor','star','gauge','layers','grid','sections','list'][i]||'cube')+name
- button.onclick=()=>{if(group!==i)choose(presets.findIndex((v,j)=>category(j)===i))}
+ button.onclick=()=>{if(group!==i)choose(presets.findIndex((v,j)=>category(j)===i&&!retired.has(j)))}
  button.dataset.category=i
  $('categories').append(button)
 })
@@ -133,14 +134,14 @@ function renderTiles(){
  let index=category(state.id)
  if(index===group)return
  group=index;$('tiles').replaceChildren();$('tiles').classList.toggle('three',group!==0&&group!==9)
- presets.forEach((v,i)=>{if(category(i)===group)$('tiles').append(tile(i))})
+ presets.forEach((v,i)=>{if(category(i)===group&&!retired.has(i))$('tiles').append(tile(i))})
  $('collection').textContent=groups[group];document.querySelector('.count').textContent=$('tiles').childElementCount
  Array.from($('categories').children).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.category===group))
  const bar=$('categories'),b=bar.querySelector('[data-category="'+group+'"]');bar.scrollLeft=b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2
 }
 function centreTile(){let el=$('tiles').querySelector('[aria-pressed=true]');if(el)$('tiles').scrollLeft=el.offsetLeft-$('tiles').offsetLeft-($('tiles').clientWidth-el.offsetWidth)/2}
 $('browse').onclick=()=>{
- modal('Browse all '+presets.length+' templates','<div class="row"><button id="downloadAll">Download all '+presets.length+'</button></div><input id="query" type="search" placeholder="Search by name, mood, colour or use" aria-label="Search templates"><div id="results"></div>',true)
+ modal('Browse all '+liveCount()+' templates','<div class="row"><button id="downloadAll">Download all '+presets.length+'</button></div><input id="query" type="search" placeholder="Search by name, mood, colour or use" aria-label="Search templates"><div id="results"></div>',true)
  const filters=document.createElement('div');filters.className='filters'
  $('query').after(filters)
  const meta=presets.map((_,i)=>metadata(i))
@@ -156,7 +157,7 @@ $('browse').onclick=()=>{
   const q=$('query').value.toLowerCase().trim().split(/\s+/)
   $('results').replaceChildren()
   meta.forEach((m,i)=>{
-   if(!q.every(t=>m.tags.includes(t))||($('lightOnly').checked&&!m.light)||selects.some((el,j)=>el.value&&m[fields[j]]!==el.value))return
+   if(m.retired||!q.every(t=>m.tags.includes(t))||($('lightOnly').checked&&!m.light)||selects.some((el,j)=>el.value&&m[fields[j]]!==el.value))return
    const item=tile(i),info=document.createElement('small')
    info.textContent=m.use+' · '+m.colour+(m.light?' · Mobile-safe':'')
    item.title=m.tags;item.append(info);$('results').append(item)
@@ -166,7 +167,7 @@ $('browse').onclick=()=>{
  filters.onchange=$('lightOnly').onchange=show
  $('downloadAll').onclick=downloadPack;$('query').oninput=show;show();$('query').focus()
 }
-function fillSelect(el,values){values.forEach((v,i)=>el.add(new Option(v,i)))}
+function fillSelect(el,values){values.forEach((v,i)=>{if(el.id==='behaviour'||!retired.has(i))el.add(new Option(v,i))})}
 fillSelect($('shape'),presets.map(v=>v[0]));fillSelect($('behaviour'),behaviours.map((n,i)=>n+' · '+['Drift','Spring','Wave','Twist','Orbit','Magnet','Elastic','Vortex'][i]))
 fillSelect($('surface'),presets.map((v,i)=>v[0]+' · '+(setup(i).finish?finishNames[setup(i).finish]:['Chrome','Satin','Wire'][v[2]])));$('surface').add(new Option('Custom finish','custom'))
 $('shape').onchange=e=>choose(+e.target.value,true)
@@ -223,9 +224,46 @@ $('repeatSeed').onclick=remix
 
 $('reverse').onclick=()=>apply({reverse:!state.reverse})
 $('saveMix').onclick=()=>$('save').click()
+function syncSection(){
+ const name=groups[category(state.id)],panel=$('sectionPanel')
+ const fallback=[{key:'detail',label:presets[state.id][5],min:0,max:100,step:1},
+  ...(name==='Particles'?[{key:'density',label:'Density',min:10,max:100,step:1}]:[]),
+  {key:'speed',label:'Speed',min:.1,max:2.5,step:.05,unit:'×'}]
+ const extra=typeof sectionControls!=='undefined'&&sectionControls[name]
+ const defs=extra?[fallback[0],...extra.filter(d=>d.key!=='detail'&&d.key!=='speed'),fallback[fallback.length-1]]:fallback
+ if(panel.dataset.template!==String(state.id)){
+  panel.dataset.template=state.id
+  panel.replaceChildren()
+  $('sectionTab').textContent=name
+  const reset=document.createElement('button')
+  reset.className='action';reset.textContent='Reset '+name
+  reset.onclick=()=>{
+   const original=defaults(state.id)
+   apply(Object.fromEntries(defs.map(({key,value})=>[key,original[key]??value])))
+   notify(name+' reset')
+  }
+  for(const {key,label,min,max,step} of defs){
+   const input=document.createElement('input'),caption=document.createElement('label'),value=document.createElement('output')
+   Object.assign(input,{type:'range',id:'section-'+key,min,max,step})
+   caption.htmlFor=input.id;caption.textContent=label
+   value.htmlFor.add(input.id)
+   input.oninput=()=>apply({[key]:input.valueAsNumber})
+   panel.append(caption,value,input)
+  }
+  panel.append(reset)
+ }
+ for(const {key,unit='',value:neutral} of defs){
+  const input=$('section-'+key)
+  input.value=state[key]??neutral
+  input.previousElementSibling.value=input.value+unit
+  input.setAttribute('aria-valuetext',input.value+unit)
+  input.style.setProperty('--fill',100*(input.value-input.min)/(input.max-input.min)+'%')
+ }
+}
+$('sectionTab').onclick=()=>switchTab('section')
 function switchTab(m){
- const tab=m==='style'?'styleTab':m?'mix':'customise'
- for(const [key,panel] of [['customise','basic'],['mix','mixer'],['styleTab','stylePanel']]){
+ const tab=m==='section'?'sectionTab':m==='style'?'styleTab':m?'mix':'customise'
+ for(const [key,panel] of [['customise','basic'],['mix','mixer'],['sectionTab','sectionPanel'],['styleTab','stylePanel']]){
   $(panel).hidden=key!==tab
   $(key).setAttribute('aria-pressed',key===tab)
  }
@@ -240,6 +278,7 @@ for(let [name,tint] of Object.entries(colours)){
 }
 const sliders=['density','radius','grain','angle','sheen','travel','speed','scale','detail','blend','damping']
 function sync(){
+ syncSection()
  syncStyle()
  const {id,tint,paused,interactive,motion,material}=state
  $('detailsLink').href='t/'+slug(presets[id][0])+'.html'
@@ -258,7 +297,7 @@ function sync(){
  $('modelStatus').textContent=state.model?state.model.indices.length/3+' triangles · Stored in this preset':'Local GLB or embedded glTF · 16 MB'
  $('cloudTools').hidden=id<39||id>44
  $('shape').value=id;$('behaviour').value=state.physics
- let donor=presets.findIndex((v,i)=>v[1]===tint&&v[2]===material&&(!solid(id)||setup(i).finish===state.finish));$('surface').value=donor<0?'custom':donor
+ let donor=presets.findIndex((v,i)=>!retired.has(i)&&v[1]===tint&&v[2]===material&&(!solid(id)||setup(i).finish===state.finish));$('surface').value=donor<0?'custom':donor
  $('reverse').setAttribute('aria-checked',state.reverse)
  $('edit').hidden=!presets[id][6]&&id!==22
  $('record').classList.toggle('hasPath',!!state.track.length)
@@ -327,7 +366,7 @@ function list(){
 $('saved').onclick=list
 let motionChoice=null,styleReady=false
 mount();renderTiles();sync();centreTile()
-{const b=$('browse');if(b){b.querySelector('span').textContent='Browse all '+presets.length;b.ariaLabel=b.title='Browse all '+presets.length+' templates'}}
+{const b=$('browse');if(b){b.querySelector('span').textContent='Browse all '+liveCount();b.ariaLabel=b.title='Browse all '+liveCount()+' templates'}}
 
 // Store the motion fields before the first choice so mesh blend never compounds.
 function motionValues({speed,damping,physics,blend}){return {speed,damping,physics,blend}}
@@ -445,7 +484,8 @@ $('modelFile').onchange=async e=>{
 }
 $('removeModel').onclick=()=>{const {model,...config}=state;loadPreset(config)}
 
-for(const [name] of presets){
+for(const [id,[name]] of presets.entries()){
+ if(retired.has(id))continue
  const link=document.createElement('a')
  link.href='t/'+slug(name)+'.html';link.textContent=name
  $('pageIndex').append(link)

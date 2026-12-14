@@ -29,5 +29,9 @@ const readme='Open index.html to browse the '+presets.length+' previews. Each fo
 fs.writeFileSync(path.join(root,'README.txt'),readme)
 fs.writeFileSync(path.join(root,'index.html'),'<!doctype html><html lang="en"><meta charset="utf-8"><title>Forma | '+presets.length+' motion templates</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#101014;color:white;font:16px system-ui;margin:5vw}h1{font-weight:600;letter-spacing:-.04em}main{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:30px}main a{border:1px solid #34343d;padding:18px;border-radius:16px;color:white;text-decoration:none;background:#1a1a21;font-size:19px}img{width:100%;height:160px;object-fit:contain}small{display:block;color:#bcb0eb;font-size:14px}a{color:#d0bbff}a:hover{border-color:#bea8ff}</style><h1>Forma · Motion Library</h1><a href="README.txt">How to use these components</a><main>'+items+'</main></html>')
 execFileSync('python',['-c','import sys,shutil;shutil.make_archive(sys.argv[2],"zip",sys.argv[1])',root,'Forma-'+presets.length])
+// Keep only the current pack and the legacy 118 pack; older numbered packs are stale build output (about 30 MB each).
+// Point the homepage download at the current pack (it was hard-coded to an older one).
+fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(/Forma-\d+\.zip/g,m=>m==='Forma-118.zip'?m:'Forma-'+presets.length+'.zip'))
+for(const f of fs.readdirSync('.'))if(/^Forma-\d+\.zip$/.test(f)&&f!=='Forma-'+presets.length+'.zip'&&f!=='Forma-118.zip')fs.rmSync(f)
 console.log(presets.length+' preset round trips, '+presets.length+' modules and '+presets.length*2+' script blocks passed.',root)
 fs.rmSync(root,{recursive:true,force:true})

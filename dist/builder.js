@@ -3,8 +3,9 @@ const storageKey='forma.page.1', kits=[[112,106,55],[113,110,104],[114,107,89],[
 let pages=[],players=[]
 const note=s=>$('saved').textContent=s
 groups.forEach((group,i)=>{
+ if(typeof liveGroup==='function'&&!liveGroup(i))return
  const options=document.createElement('optgroup');options.label=group
- presets.forEach(([name],id)=>{if(category(id)===i)options.append(new Option(name,id))})
+ presets.forEach(([name],id)=>{if(category(id)===i&&!retired.has(id))options.append(new Option(name,id))})
  $('pick').append(options)
 })
 kits.forEach(([id],i)=>$('kit').add(new Option(['Restaurant','Fitness','Education','SaaS','Creative studio','Travel'][i]+' · '+presets[id][0],i)))
@@ -135,7 +136,35 @@ function render(focus){
   btn('Remove',()=>{pages.splice(i,1);render(Math.min(i,pages.length-1));if(!pages.length)$('add').focus()})
   const view=branded(p)
   for(const l of view.layers)if(l.cfg)l.cfg.urls=[]
-  players.push(playScene(host,view))
+  const pick=document.createElement('select')
+  pick.setAttribute('aria-label','Move layer in section '+(i+1))
+  pick.add(new Option('Select layer to move',''))
+  view.layers.forEach((l,j)=>{if(!l.locked&&!l.hidden)pick.add(new Option(l.name,j))})
+  bar.append(pick)
+  const hint='Drag or pinch. Arrows move, + and − resize.'
+  const player=playScene(host,view),stage=player.stage
+  Object.assign(stage.querySelector(".access").style,{width:"auto",height:"auto"})
+  players.push(player)
+  function options(){
+   const j=Number(pick.value),phone=stage.classList.contains('phone')
+   return {layer:p.layers[j],phone,begin(){},end:()=>save(),paint(box){
+    if(phone)view.layers[j].mobile=box
+    else Object.assign(view.layers[j],box)
+    player.refresh()
+   }}
+  }
+  pick.onchange=()=>{
+   const selected=pick.value!==''
+   player.highlight(selected?+pick.value:-1,false)
+   stage.style.touchAction=selected?'none':'pan-y'
+   stage.tabIndex=selected?0:-1
+   stage.setAttribute('aria-label',selected?pick.selectedOptions[0].text+'. '+hint:p.name)
+   if(selected){note(hint);stage.focus({preventScroll:true})}
+  }
+  stage.addEventListener('pointerdown',e=>{
+   if(pick.value!==''&&!e.target.closest('button.access'))layerGesture.start(e,stage,options)
+  },true)
+  stage.onkeydown=e=>{if(e.target===stage&&pick.value!=='')layerGesture.key(e,stage,options())}
   host.shadowRoot.addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()})
  })
  save();$('htmlB').disabled=!pages.length

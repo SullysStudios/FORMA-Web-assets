@@ -1,0 +1,552 @@
+// Each installer is serialised with its own markup. Keep callbacks free of outer bindings.
+;(()=>{
+ const groups=['Buttons & micro-interactions','Data & stats','Navigation','Content blocks','Page sections']
+ for(const g of groups)if(!essentialGroups.includes(g))essentialGroups.push(g)
+ const button=(label,attrs='')=>'<button type="button" '+attrs+'>'+label+'</button>'
+ const buttons=(...names)=>names.map(n=>button(n)).join('')
+ const section=(title,copy)=>'<h3>'+title+'</h3><p>'+copy+'</p>'
+ function install(root,run){
+  if(root.dataset.ready)return
+  root.dataset.ready='true'
+  const one=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)]
+  function say(message,target=one('output')){
+   one('output').textContent=message
+   target.classList.remove('fx-land')
+   void target.offsetWidth
+   target.classList.add('fx-land')
+   root.dispatchEvent(new CustomEvent('fx-change',{bubbles:true,detail:message}))
+  }
+  run({root,one,all,say,b:all('button')})
+ }
+ function add(group,slug,name,summary,body,run,extra=''){
+  const scope='fx-'+slug,S='.'+scope
+  const family=[
+   '&{justify-content:center;border:none;box-shadow:none;background:transparent;padding:.4rem}& button{border-radius:99px;box-shadow:0 3px 0 color-mix(in srgb,var(--fx-ink,#17171c) 25%,transparent)}& button:active{transform:translateY(3px);box-shadow:none}& output{text-align:center}',
+   '&{font-variant-numeric:tabular-nums;background:var(--fx-paper,#fff);border-top:3px solid var(--fx-accent,#7452ef)}& input[type=range]{width:100%}& strong{font-weight:630}',
+   '&{border-radius:14px;gap:.5rem}& button{font-size:.93em;padding-inline:.62em}',
+   '&{padding:.65rem;background:transparent;box-shadow:none;border:none}& summary{border-radius:5px;border-width:0 0 1px}',
+   '&{padding:1.25rem;border-radius:0;background:var(--fx-paper,#fff);border:0;border-left:4px solid var(--fx-accent,#7452ef)}& h3{font-size:1.7em}& form button{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}'
+  ][group]
+  const quiet=['partner-wall','story-shift','bottom-dock','period-switch','order-steps','locale-change','session-prices','impact-band','leader-sort','bar-race','sales-funnel','quote-wheel','review-stack','project-history','feature-tiles','read-rest','release-notes','feature-tour','voices-band','questions-band'].includes(slug)
+  const css=`${S}{box-sizing:border-box;width:100%;min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:1rem;border:1px solid ${LINE};border-radius:18px;color:${INK};background:linear-gradient(130deg,color-mix(in srgb,${A} 8%,${PAPER}),${PAPER});font:inherit;line-height:1.45;box-shadow:0 12px 24px #1411200d}
+${S} *{box-sizing:border-box;max-width:100%;min-width:0}
+${S} :is(h3,p,output,figure,details,progress,article,form,table,svg){width:100%;margin:0}
+${S} h3{font-size:1.45em;letter-spacing:-.035em;line-height:1.15}
+${S} :is(input,textarea,button,select,a,summary){font:inherit;color:inherit;min-height:44px;padding:.55em .8em;border:1px solid currentColor;border-radius:12px;background:${PAPER}}
+${S} :is(button,summary,a){cursor:pointer;font-weight:600;transition:transform ${D} ${SP}}
+${S} :is(button:active,[aria-pressed=true],[aria-current],summary:hover){background:${INK};color:${PAPER}}
+${S} :focus-visible{outline:3px solid ${INK};outline-offset:3px}
+${S} :is(input,progress){accent-color:${A}}
+${S} output{font-size:.92em;font-variant-numeric:tabular-nums}
+${S} dialog{background:${PAPER};color:${INK};max-width:min(90vw,32rem);border:1px solid;border-radius:20px;padding:1.5rem}
+${S} dialog::backdrop{background:#100e20bd}
+${S} [hidden]{display:none!important}
+${S} .fx-land{animation:fx-land ${D} ${SP}}
+@keyframes fx-land{0%{transform:translateY(5px) scale(.91);opacity:.55}75%{transform:translateY(-2px) scale(1.025)}}
+${S} output:empty{position:absolute}
+${(family+extra).replaceAll('&',S)}
+${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}':''}`
+  essentials.push({slug,name,group:groups[group],scope,summary,css,api:'Listen for fx-change on the component.',
+   html:'<div class="'+scope+'" data-fx="'+slug+'">'+body+'<output aria-live="polite"></output></div>',
+   js:`document.querySelectorAll('[data-fx="${slug}"]').forEach(root=>(${install})(root,${run}))`})
+ }
+ add(0,'hold-confirm','Hold to confirm','Hold for a second and release, or activate twice. Escape cancels.',button('Hold to archive')+'<progress max="100" value="0" aria-label="Hold progress"></progress>',({b:[btn],say,one})=>{
+  let frame,armed=false,done=false,contact=null,ignore=false
+  const meter=one('progress')
+  function clear(){
+   cancelAnimationFrame(frame);contact=null;meter.value=0;delete btn.dataset.holding
+  }
+  function cancel(){
+   if(contact===null&&!armed)return
+   ignore=contact!==null;armed=false;clear();say('Cancelled')
+  }
+  function finish(){clear();done=true;armed=false;btn.textContent='Restore';say('Archived',btn)}
+  btn.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return
+   ignore=false
+   if(done)return
+   btn.setPointerCapture(e.pointerId);contact=e.pointerId
+   const start=performance.now()
+   function tick(){
+    meter.value=(performance.now()-start)/10
+    if(meter.value>=100){btn.dataset.holding='ready';say('Release to archive')}
+    else frame=requestAnimationFrame(tick)
+   }
+   tick()
+  }
+  btn.onpointermove=e=>{
+   if(contact!==e.pointerId)return
+   const r=btn.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cancel()
+  }
+  btn.onpointerup=e=>{
+   if(e.pointerId!==contact)return
+   if(btn.dataset.holding){ignore=true;finish()}
+   else if(meter.value>25)cancel()
+   else clear()
+  }
+  btn.onpointercancel=btn.onlostpointercapture=e=>{if(contact===e.pointerId)cancel()}
+  btn.onblur=cancel
+  btn.onclick=e=>{
+   if(ignore&&e.detail){ignore=false;return}
+   if(done){done=false;btn.textContent='Hold to archive';say('Restored')}
+   else if(armed)finish()
+   else{armed=true;say('Activate again to archive')}
+  }
+  btn.onkeydown=e=>{if(e.key==='Escape')cancel()}
+ },'& progress{width:100%;height:.7rem}& button{touch-action:none;user-select:none;width:100%}& button[data-holding]{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}')
+ add(0,'basket-morph','Basket counter','Switch from a purchase button to quantity controls.',buttons('Add to bag','Remove one'),({b,say})=>{
+  let n=0;b[1].hidden=true
+  b.forEach((el,i)=>el.onclick=()=>{n+=i?-1:1;b[0].textContent=n?'＋ Add another':'Add to bag';b[1].hidden=!n;if(!n)b[0].focus();say(n+' in bag',b[0])})
+ })
+ add(0,'split-export','Split download','Pick a format then save a local file.',button('Download')+'<select aria-label="Format"><option>CSV</option><option>JSON</option></select>',({one,b,say})=>{
+  b[0].onclick=()=>{const f=one('select').value,a=document.createElement('a');a.download='items.'+f.toLowerCase();a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(f==='CSV'?'item,total\nTickets,2':'{"Tickets":2}');a.click();say(f+' prepared')}
+ })
+ add(0,'echo-tap','Ripple counter','A pulse expands from the contact point and settles.',button('Count tap')+'<span aria-hidden="true"></span>',({one,b,say})=>{
+  let n=0;b[0].onclick=e=>{const ring=one('span');ring.style.left=(e.detail?e.offsetX:b[0].offsetWidth/2)+'px';ring.style.top=(e.detail?e.offsetY:b[0].offsetHeight/2)+'px';say(++n+' taps',ring)}
+  b[0].append(one('span'))
+ },'& button{position:relative;overflow:hidden}& span{position:absolute;pointer-events:none;opacity:0;border:2px solid;border-radius:50%;width:16px;height:16px}& span.fx-land{animation-name:fx-wave}@keyframes fx-wave{from{opacity:1;transform:scale(.3)}70%{opacity:.3;transform:scale(9)}to{opacity:0;transform:scale(7)}}')
+ function choice(slug,name,labels,values){
+  add(0,slug,name,values.join(' · '),labels.map((l,i)=>button(l,'aria-pressed="false" data-value="'+values[i]+'"')).join(''),({b,say,root})=>{
+   for(const el of b){
+    el.onclick=()=>{b.forEach(x=>x.setAttribute('aria-pressed',x===el));say(el.dataset.value,el)}
+    if(root.dataset.fx==='magnet-cluster'){
+     el.onpointermove=e=>{if(!calm()){const r=el.getBoundingClientRect();el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2)+'px,'+((e.clientY-r.top-r.height/2)*.2)+'px)'}}
+     el.onpointerleave=()=>el.style.transform=''
+    }
+   }
+  })
+ }
+ choice('magnet-cluster','Magnetic dispatch',['Bike','Van','Post'],['Today · £8','Tomorrow · £4','Friday · Free'])
+ add(0,'copy-diff','Copy with changes','Compare your draft against the last successful copy.','<textarea aria-label="Draft">Hello</textarea>'+button('Copy'),({one,b,say})=>{
+  let last='';const field=one('textarea')
+  field.oninput=()=>say(field.value===last?'Unchanged':(field.value.length-last.length)+' characters vs last copy')
+  b[0].onclick=async()=>{const text=field.value;try{await navigator.clipboard.writeText(text);last=text;say('Copied')}catch{field.select();say('Selected. Copy with your device controls.')}}
+ })
+ function toggle(slug,name,a,z,tip){
+  const paths={
+   'follow-morph':'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21q0-6 8-6t8 6M21 6v6m-3-3h6',
+   'pin-toggle':'M8 3h9m-8 0v7l-4 5h15l-4-5V3m-4 12v7',
+   'watch-toggle':'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0'
+  }
+  const icon='<svg aria-hidden="true" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="'+paths[slug]+'"/></svg>'
+  add(0,slug,name,tip,button(icon+'<span>'+a+'</span>','aria-pressed="false" data-off="'+a+'" data-on="'+z+'"'),({root,b:[el],one,say})=>{
+   function render(on){
+    el.setAttribute('aria-pressed',on)
+   }
+   el.onclick=async()=>{
+    if(el.hasAttribute('aria-busy'))return
+    const old=el.getAttribute('aria-pressed')==='true'
+    render(!old)
+    try{
+     if(root.fxSave){
+      el.setAttribute('aria-busy','true')
+      el.setAttribute('aria-disabled','true')
+      one('output').textContent='Saving…'
+      const result=await root.fxSave(!old)
+      if(result===false||result?.ok===false)throw Error()
+     }
+     say(old?el.dataset.off+' · off':el.dataset.on,el)
+    }catch{
+     render(old);say('Could not save. Previous choice restored. Try again.')
+    }finally{
+     el.removeAttribute('aria-busy');el.removeAttribute('aria-disabled')
+    }
+   }
+  },'& button{display:inline-flex;align-items:center;gap:.65rem;padding-inline:1.25rem}& button svg{width:1.35rem;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}& button[aria-busy]{cursor:progress}& output{text-align:center}& button[aria-pressed=true] svg{transform:'+({'follow-morph':'scale(1.18)','pin-toggle':'rotate(36deg)','watch-toggle':'rotate(-22deg)'})[slug]+'}& button[aria-pressed=true]:after{content:"";width:.55em;height:.3em;border-left:2px solid;border-bottom:2px solid;transform:rotate(-45deg)}')
+  essentials.at(-1).api='Assign root.fxSave = async enabled => { … }. Reject to restore the last choice. fx-change reports the outcome.'
+ }
+ toggle('follow-morph','Follow morph','Follow','Following','Keep focus while a subscription saves. A rejected change rolls back.')
+ add(0,'rating-burst','Rate this visit','Select a score with the arrow keys or tap a star.',
+  '<div role="radiogroup" aria-label="Visit rating">'+[1,2,3,4,5].map(n=>button('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.5-6.2 3.5 1.2-7-5-5 7-1z"/></svg>','role="radio" aria-checked="false" aria-label="'+n+' of 5" tabindex="'+(n===1?0:-1)+'"')).join('')+'</div>',({b,say,root})=>{
+   b.forEach((el,i)=>{
+    el.onclick=()=>{
+     el.focus({preventScroll:true})
+     b.forEach((x,j)=>{x.tabIndex=i===j?0:-1;x.setAttribute('aria-checked',i===j);x.toggleAttribute('data-lit',j<=i)})
+     say((i+1)+' of 5 · '+['Poor','Fair','Good','Great','Excellent'][i],el)
+     for(const dot of root.querySelectorAll('button i')){dot.getAnimations().forEach(animation=>animation.cancel());dot.remove()}
+     if(calm()||!el.animate)return
+     const duration=parseFloat(getComputedStyle(el).animationDuration)*1000||320
+     for(let j=0;j<8;j++){
+      const dot=document.createElement('i'),angle=j*Math.PI/4
+      el.append(dot)
+      const a=dot.animate([{transform:'scale(.6)'},{transform:'translate('+32*Math.cos(angle)+'px,'+32*Math.sin(angle)+'px)',opacity:0}],{duration,easing:'ease-out'})
+      a.onfinish=a.oncancel=()=>dot.remove()
+     }
+    }
+    el.onkeydown=e=>{
+     const delta={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key]
+     if(!delta)return
+     e.preventDefault();const next=b[(i+delta+b.length)%b.length];next.focus();next.click()
+    }
+   })
+  },'& [role=radiogroup]{display:flex;width:100%;justify-content:center}& button[role=radio]{position:relative;border:0;box-shadow:none;padding:.35em;width:20%;max-width:3rem;background:transparent;color:inherit}& svg{stroke:currentColor;fill:none}& [data-lit] svg{fill:currentColor}& [aria-checked=true]{border-bottom:3px solid currentColor!important}& i{position:absolute;pointer-events:none;top:50%;left:50%;width:5px;height:5px;border-radius:50%;background:var(--fx-accent,#7452ef)}')
+
+ add(0,'remove-undo','Delete with undo','Remove a row and recover it without a timer.','<p>Draft proposal</p>'+button('Delete'),({b,one,say})=>{
+  b[0].onclick=()=>{const p=one('p');p.hidden=!p.hidden;b[0].textContent=p.hidden?'Undo':'Delete';say(p.hidden?'Draft removed':'Draft recovered',b[0])}
+ })
+ toggle('pin-toggle','Pin to top','Pin item','Pinned','A reversible priority flag.')
+ toggle('watch-toggle','Stock alerts','Notify me','Alerts on','Subscribe to restock events.')
+ choice('size-fit','Size advice',['S','M','L'],['Chest 86–91 cm','Chest 92–99 cm','Chest 100–107 cm'])
+ choice('delivery-window','Delivery slots',['Morning','Afternoon','Evening'],['08:00–11:00','12:00–16:00','18:00–20:00'])
+ add(0,'tip-picker','Tip calculator','See the total before committing to a tip.','<input aria-label="Bill in pounds" type="number" min="0" value="30">'+buttons('0%','10%','15%'),({one,b,say})=>{
+  let rate=0;const update=()=>say('Total £'+(Math.max(0,+one('input').value)*(1+rate/100)).toFixed(2))
+  b.forEach(el=>el.onclick=()=>{rate=parseFloat(el.textContent);update()});one('input').oninput=update
+ })
+ add(0,'step-quantity','Limited quantity','Enforce a stock ceiling with visible feedback.',buttons('− Remove','＋ Add'),({b,say})=>{
+  let n=1;b.forEach((el,i)=>el.onclick=()=>{n=Math.max(0,Math.min(5,n+(i?1:-1)));say(n===5?'All 5 reserved':n+' reserved')})
+ })
+ add(1,'live-ticker','Live ticket count','Play a sample feed or push a real count through fxUpdate.',section('124 tickets','Doors open at 19:00')+button('Start feed'),({one,b,root,say})=>{
+  let n=124,t
+  root.fxUpdate=value=>{n=value;one('h3').textContent=n+' tickets'}
+  b[0].onclick=()=>{if(t){clearInterval(t);t=null}else t=setInterval(()=>root.isConnected?root.fxUpdate(n+1):clearInterval(t),2000)
+   b[0].textContent=t?'Pause':'Start feed';say(t?'Live':'Paused at '+n)}
+ })
+ for(const [slug,name,arc] of [['goal-gauge','Capacity gauge',50],['donut-fill','Budget ring',100]]){
+  add(1,slug,name,'Adjust the allocation and see what remains.',
+   '<svg viewBox="0 0 110 '+(arc===50?60:110)+'" aria-hidden="true"><g fill="none" stroke-width="10" transform="rotate('+(arc===50?180:-90)+' 55 55)"><circle cx="55" cy="55" r="47" stroke="currentColor" opacity=".15"/><circle cx="55" cy="55" r="47" stroke="var(--fx-accent,#744aff)" pathLength="100" stroke-linecap="round"/></g></svg><input type="range" value="64" data-arc="'+arc+'" aria-label="'+name+' percentage">',({one,say})=>{
+    const field=one('input')
+    field.oninput=()=>{one('circle:last-child').style.strokeDasharray=field.value*field.dataset.arc/100+' 100';say(field.value+'% used · '+(100-field.value)+'% free')}
+    field.oninput()
+   },'& svg{max-width:10rem;margin:auto}& circle{transition:stroke-dasharray var(--fx-dur,320ms)}')
+ }
+ for(const [slug,name,labels] of [['bar-race','Regional race',['North','West','East']],['leader-sort','League standings',['Orbit','Mica','Flock']],['sales-funnel','Conversion funnel',['Visits','Trials','Paid']]]){
+  add(1,slug,name,'Compare two periods with exact totals and relative bars.','<b></b>'+labels.map((l,i)=>'<article data-title="'+l+'" data-values="'+(slug==='sales-funnel'?['100,100','68,81','22,41']:['95,44','74,82','49,96'])[i]+'"><strong></strong><div></div></article>').join('')+button('Compare periods'),({all,b,root,say,one})=>{
+   let index=1
+   b[0].onclick=()=>{
+    index=1-index
+    const rows=all('article'),old=rows.map(r=>r.getBoundingClientRect().top)
+    for(const row of rows){
+     const v=row.dataset.values.split(',')[index]
+     row.querySelector('strong').textContent=row.dataset.title+' · '+v+(root.dataset.fx==='sales-funnel'?'%':'')
+     row.querySelector('div').style.transform='scaleX('+v/100+')'
+     row.dataset.score=v
+    }
+    rows.slice().sort((x,y)=>y.dataset.score-x.dataset.score).forEach(r=>root.insertBefore(r,b[0]))
+    if(!calm())rows.forEach((r,i)=>r.animate([{transform:'translateY('+(old[i]-r.getBoundingClientRect().top)+'px)'},{transform:'none'}],350))
+    one('b').textContent=(index?'June':'May')+' / '+({'leader-sort':'Standings','sales-funnel':'Conversion','bar-race':'Regions'})[root.dataset.fx]
+    b[0].textContent=index?'View May':'View June'
+    say((index?'June':'May')+' · '+all('strong').map(s=>s.textContent).join(', '))
+   };b[0].click()
+  },slug==='leader-sort'?'&{counter-reset:rank}& article{counter-increment:rank;display:flex;align-items:center;gap:.6em;padding:.4em;border-bottom:1px solid}& article:before{content:counter(rank,decimal-leading-zero);font:600 1rem monospace}& article:first-of-type{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff);border-radius:8px}':slug==='sales-funnel'?'& article{text-align:center}& article div{height:1.3rem;background:var(--fx-accent,#7452ef);clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);transition:transform var(--fx-dur,320ms)}':'& article div{height:.65rem;background:var(--fx-accent,#7452ef);border-radius:9px;transform-origin:left;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}')
+ }
+ add(1,'week-heat','Week heatmap','Compare any two days. Each cell shows its exact count.',
+  '<h3>Weekly visits</h3><div>'+[3,8,2,5,9,7,1].map((v,i)=>button(['Mo','Tu','We','Th','Fr','Sa','Su'][i]+'<strong>'+v+'</strong>','data-day="'+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]+'" aria-pressed="false" style="--heat:'+v*2+'px"')).join('')+'</div><p></p>',({one,b,say})=>{
+   const count=el=>Number(el.querySelector('strong').textContent)
+   const peak=b.reduce((x,y)=>count(x)>count(y)?x:y)
+   one('p').textContent=b.reduce((sum,x)=>sum+count(x),0)+' total · Peak '+peak.dataset.day+' ('+count(peak)+')'
+   let chosen=[]
+   for(const el of b){
+    el.setAttribute('aria-label',el.dataset.day+', '+count(el)+' visits')
+    el.onclick=()=>{
+     chosen=chosen.includes(el)?chosen.filter(x=>x!==el):[...chosen,el].slice(-2)
+     b.forEach(x=>x.setAttribute('aria-pressed',chosen.includes(x)))
+     const [a,z]=chosen
+     say(z?z.dataset.day+' vs '+a.dataset.day+': '+(count(z)-count(a)>0?'+':'')+(count(z)-count(a))+' visits':a?a.dataset.day+' selected. Choose another day.':'Selection cleared')
+    }
+   }
+  },'& div{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:100%}& div button{font-size:.8em;padding:6px 0 24px;border-radius:7px;box-shadow:inset 0 calc(-1 * var(--heat)) var(--fx-accent,#7452ef)}& strong{display:block;font-size:1.2em}')
+ add(1,'trail-pins','Route pins','Explore the riverside walk by stop, including access and elapsed time.',
+  '<figure aria-label="Riverside route diagram"><svg aria-hidden="true" viewBox="0 0 300 170"><path d="M-20 140Q90 160 140 85T320 25" stroke="#589cc6" stroke-width="34" fill="none" opacity=".42"/><path d="M32 113L92 104L150 60L201 76L263 52" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 4"/></svg>'+['Pier','Mill','Lock'].map((n,i)=>button(n,'aria-pressed="false" data-min="'+[0,12,27][i]+'" data-note="'+['Start at the ferry gate. Level boarding ramp.','Cross the footbridge. Step free via the towpath.','Finish at the lock café. Accessible toilets.'][i]+'"')).join('')+'</figure><article></article>',({one,b,say})=>{
+   b.forEach(el=>el.onclick=()=>{
+    b.forEach(x=>x.setAttribute('aria-pressed',x===el))
+    one('article').textContent=el.dataset.note
+    say(el.textContent+' · '+el.dataset.min+' minutes from start',el)
+   });b[0].click()
+  },'& figure{position:relative;background:repeating-linear-gradient(45deg,transparent 0 16px,#80808018 16px 17px);border-radius:12px}& figure button{position:absolute;font-size:.86em;padding:.4em;min-width:44px;border-radius:50% 50% 50% 6px}& button:first-of-type{left:2%;bottom:5%}& button:nth-of-type(2){left:40%;top:15%}& button:last-of-type{right:2%;top:4%}& [aria-pressed=true]{transform:translateY(-4px)}')
+
+ add(1,'kpi-delta','Revenue change','Switch between gross and net against last month.',section('£1,240','Gross · up 24%')+button('Show net'),({one,b,say})=>{
+  let net=false;b[0].onclick=()=>{net=!net;one('h3').textContent=net?'£840':'£1,240';one('p').textContent=net?'Net · down 16%':'Gross · up 24%';b[0].textContent=net?'Show gross':'Show net';say('Previous month £1,000',one('h3'))}
+ })
+ add(1,'spark-compare','Trend comparison','Inspect weekly readings against a dashed baseline.','<svg aria-hidden="true" viewBox="0 0 120 50"><path d="M5 35L40 17L75 24L110 8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 26L40 28L75 14L110 18" fill="none" stroke="currentColor" stroke-dasharray="4"/><circle r="4" fill="var(--fx-accent,#7452ef)"/></svg><input type="range" min="1" max="4" value="1" aria-label="Week">',({one,say})=>{
+  const f=one('input');f.oninput=()=>{const i=f.value-1,y=[35,17,24,8][i];one('circle').style.transform='translate('+(5+i*35)+'px,'+y+'px)';say('Week '+f.value+' · '+(50-y)+' vs '+[24,22,36,32][i])};f.oninput()
+ },'& circle{transition:transform var(--fx-dur,320ms)}')
+ add(1,'milestone-track','Milestones','Toggle each task to recalculate completion.','<progress max="3" value="0" aria-label="Project completion"></progress>'+buttons('Brief','Build','Review'),({b,one,say})=>{
+  b.forEach(el=>{el.setAttribute('aria-pressed','false');el.onclick=()=>{el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');const n=b.filter(x=>x.getAttribute('aria-pressed')==='true').length;one('progress').value=n;say(n===3?'Ready to ship':n+' of 3 complete')}})
+ })
+ add(1,'target-clock','Deadline clock','Enter a local deadline. Pause the display without losing time.','<input type="datetime-local" aria-label="Target time"><h3>Set a target</h3>'+button('Start'),({one,b,say,root})=>{
+  let timer;const f=one('input')
+  function stop(){clearInterval(timer);timer=null;b[0].textContent='Start'}
+  b[0].onclick=()=>{
+   if(timer){stop();say('Paused');return}
+   if(!f.value||new Date(f.value)<=new Date())return say('Choose a future time')
+   timer=setInterval(()=>{const s=Math.ceil((new Date(f.value)-Date.now())/1000);if(!root.isConnected||!(s>0)){stop();say('Finished');one('h3').textContent='0 s'}else one('h3').textContent=Math.floor(s/60)+' min '+s%60+' s'},500)
+   b[0].textContent='Pause';say('Counting down')
+  }
+ })
+ const art='<svg viewBox="0 0 320 190" aria-hidden="true"><rect width="320" height="190" fill="#252343"/><circle cx="204" cy="78" r="52" fill="#ffbb77"/><path d="M0 140L100 50L250 190H0" fill="#9889ee"/><path d="M0 190L250 80L320 150V190" fill="#4c4283"/></svg>'
+ for(const [slug,name,inside] of [
+  ['command-search','Command palette','<input type="search" aria-label="Filter actions">'+buttons('Print','Back to top','Select text')],
+  ['zoom-print','Print lightbox',art+'<p>Evening over the pass · Screen print</p>']
+ ]){
+  add(slug==='zoom-print'?3:2,slug,name,slug==='command-search'?'Ctrl or ⌘ K opens search. Escape returns focus.':'Open, explore and return with Escape.',
+   button(slug==='zoom-print'?art+' Enlarge sunset':name)+'<dialog aria-label="'+name+'">'+inside+button('Close')+'</dialog>',({root,one,b,say})=>{
+    const d=one('dialog'),f=one('input')
+    let prior
+    b[0].onclick=()=>{
+     prior=document.activeElement;d.showModal();say('Opened',d)
+     if(f){f.value='';f.oninput();f.focus()}
+     if(root.dataset.fx==='zoom-print'&&!calm()){
+      const a=b[0].getBoundingClientRect(),z=d.getBoundingClientRect()
+      d.animate([{transform:'translate('+(a.left-z.left)+'px,'+(a.top-z.top)+'px) scale('+a.width/z.width+')'},{transform:'none'}],300)
+     }
+    }
+    if(f){
+     f.oninput=()=>{let count=0;for(const el of b.slice(1,-1)){el.hidden=!el.textContent.toLowerCase().includes(f.value.toLowerCase());if(!el.hidden)count++}f.placeholder=count?'Filter actions':'No results';d.querySelector('small').textContent=count+' results'}
+     const info=document.createElement('small');info.setAttribute('role','status');f.after(info)
+     document.addEventListener('keydown',e=>{if(!e.defaultPrevented&&root.getClientRects().length&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!d.open)b[0].click()}})
+    }
+    d.onclose=()=>prior?.focus()
+    b.slice(1).forEach(el=>el.onclick=()=>{
+     d.close();say(el.textContent)
+     if(f&&el===b[1])window.print()
+     if(f&&el===b[2])window.scrollTo(0,0)
+     if(f&&el===b[3])getSelection().selectAllChildren(root)
+    })
+   },'& dialog button{margin:.3rem}')
+ }
+ const destinations=(items)=>items.map(([name,url,desc])=>'<a href="'+url+'"><strong>'+name+'</strong><small>'+desc+'</small></a>').join('')
+ const directory=destinations([['Components','./essentials.html','Accessible interface patterns'],['Motion library','./library.html','Find and customise a scene'],['Brand sites','./brands.html','Explore complete sites']])
+ add(2,'mobile-drawer','Menu drawer','Open a navigation sheet. Escape or Close returns to the trigger.',
+  button('☰ Menu','aria-haspopup="dialog" aria-expanded="false"')+'<dialog aria-label="Site navigation">'+button('Close')+'<nav aria-label="Site links">'+directory+'</nav></dialog>',({b,one,say})=>{
+   const dialog=one('dialog')
+   b[0].onclick=()=>{dialog.showModal();b[0].setAttribute('aria-expanded','true');say('Navigation opened',one('nav'))}
+   b[1].onclick=()=>dialog.close()
+   dialog.onclose=()=>{b[0].setAttribute('aria-expanded','false');b[0].focus();say('Navigation closed')}
+  },'& dialog{margin:0;height:100dvh;max-height:none;width:min(85vw,21rem);border-radius:0 20px 20px 0}& dialog[open]{animation:fx-slide-in var(--fx-dur,320ms) var(--fx-ease,ease)}@keyframes fx-slide-in{from{transform:translateX(-100%)}}& nav{margin-top:1.5rem;display:grid;gap:.6rem}& a{text-decoration:none}& small{display:block;font-weight:400}')
+ add(2,'intent-menu','Product mega menu','Preview on hover or open with Enter. Escape returns to the summary.',
+  '<details><summary>Explore Forma</summary><nav aria-label="Product links">'+directory+destinations([['Page builder','./builder.html','Arrange and export sections'],['Composer','./composer.html','Edit a layered scene']])+'</nav></details>',({one,say})=>{
+   const d=one('details'),summary=one('summary')
+   let timer,preview=false
+   function close(){clearTimeout(timer);preview=false;d.open=false}
+   d.onpointerenter=e=>{
+    if(e.pointerType==='mouse'&&!d.open&&!calm())timer=setTimeout(()=>{preview=true;d.open=true},320)
+   }
+   d.onpointerleave=()=>{clearTimeout(timer);if(preview&&!d.contains(document.activeElement))close()}
+   summary.onclick=e=>{clearTimeout(timer);if(preview){e.preventDefault();preview=false}}
+   d.onfocusout=e=>{if(!d.contains(e.relatedTarget))close()}
+   d.ontoggle=()=>say(d.open?'Explore links expanded':'Links closed',summary)
+   d.onkeydown=e=>{if(e.key==='Escape'){close();summary.focus()}}
+  },'& nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.5rem;padding-block:.8rem}& nav a{display:block;text-decoration:none}& nav a:hover{text-decoration:underline}& small{display:block;font-weight:400}')
+ add(2,'page-morph','Result pages','Filter a collection and move through matching results without losing your place.',
+  '<input type="search" aria-label="Filter trees" placeholder="Find a tree"><ul>'+['Cedar','Pine','Elm','Ash','Oak','Beech','Maple','Birch','Willow','Lime','Yew'].map(t=>'<li>'+t+'</li>').join('')+'</ul><nav aria-label="Results">'+button('‹','aria-label="Previous results"')+button('›','aria-label="Next results"')+'</nav>',({all,one,b,say})=>{
+   const rows=all('li'),input=one('input'),size=3
+   let current=0
+   const pages=Array.from({length:Math.ceil(rows.length/size)},(_,i)=>{
+    const el=document.createElement('button');el.type='button';el.textContent=i+1
+    el.setAttribute('aria-label','Page '+(i+1));el.onclick=()=>show(i);b[1].before(el);return el
+   })
+   function show(n){
+    const hits=rows.filter(x=>x.textContent.toLowerCase().includes(input.value.trim().toLowerCase()))
+    const total=Math.ceil(hits.length/size)
+    current=Math.max(0,Math.min(n,total-1))
+    const visible=hits.slice(current*size,current*size+size)
+    rows.forEach(x=>x.hidden=!visible.includes(x))
+    pages.forEach((x,i)=>{x.hidden=i>=total;if(i===current&&total)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})
+    b[0].setAttribute('aria-disabled',current===0);b[1].setAttribute('aria-disabled',current>=total-1)
+    one('nav').hidden=total<2
+    say(total?'Page '+(current+1)+' of '+total+' · '+hits.length+' results':'No matches. Clear the search to start again.',one('ul'))
+   }
+   input.oninput=()=>show(0)
+   b.forEach((x,i)=>x.onclick=()=>{if(x.getAttribute('aria-disabled')==='false')show(current+(i?1:-1))})
+   show(0)
+  },'& input,& ul,& nav{width:100%;margin:0;padding-inline:.4rem}& li{list-style:none;padding:.4em;border-bottom:1px solid var(--fx-line,#ccc)}& nav{display:flex;gap:3px;flex-wrap:wrap}& nav button{padding:.3em;min-width:30px;flex:1}& [aria-disabled=true]{border-style:dashed}')
+
+ add(2,'chapter-spy','Chapter spy','Scroll inside the reader or jump by chapter.',buttons('Brief','Trial','Result')+'<div tabindex="0" role="region" aria-label="Case study">'+['Brief · Cut the wait for late trains.','Trial · Test a smaller platform display.','Result · Six more services fit the board.'].map(t=>'<article>'+t+'</article>').join('')+'</div>',({one,b,say})=>{
+  const box=one('div');b.forEach((el,i)=>el.onclick=()=>box.scrollTop=i*box.clientHeight)
+  box.onscroll=()=>{const i=Math.round(box.scrollTop/box.clientHeight);b.forEach((el,j)=>j===i?el.setAttribute('aria-current','location'):el.removeAttribute('aria-current'));say(b[i].textContent)};box.onscroll()
+ },'& div{height:8rem;overflow:auto;scroll-snap-type:y mandatory}& article{height:100%;scroll-snap-align:start;padding:1rem}')
+ add(2,'path-collapse','Short breadcrumbs','Expand intermediate folders in place.','<nav aria-label="Folder path"><a href="./">Home</a> '+button('…','aria-label="Show folders" aria-expanded="false"')+' <span hidden><a href="./work/">Work</a> / <a href="./work/art/">Art</a></span> / Prints</nav>',({one,b,say})=>{
+  b[0].onclick=()=>{const x=one('span');x.hidden=!x.hidden;b[0].setAttribute('aria-expanded',!x.hidden);say(x.hidden?'Collapsed':'Folders shown')}
+ },'& nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}& a{display:inline-block}')
+ function switcher(group,slug,name,items){
+  add(group,slug,name,'Select a view. Arrow keys move between choices.',items.map(([label,copy])=>button(label,'data-copy="'+copy+'" aria-pressed="false"')).join('')+'<article></article>',({root,one,b,say})=>{
+   const panel=one('article')
+   b.forEach((el,i)=>{
+    el.onclick=()=>{
+     b.forEach(x=>x.setAttribute('aria-pressed',x===el));panel.textContent=el.dataset.copy
+     if(root.dataset.fx==='locale-change')panel.lang=['en','fr','es'][i]
+     say(panel.textContent,panel)
+    }
+    el.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const next=b[(i+(e.key==='ArrowRight'?1:-1)+b.length)%b.length];next.focus();next.click()}}
+   });b[0].click()
+  },'& article{padding:1em;background:var(--fx-paper,#fff);border-radius:14px}& [aria-pressed=true]{transform:translateY(-3px)}'+(slug==='bottom-dock'?'& article{order:-1}& button{flex:1 0 auto;padding-inline:.36em;white-space:nowrap}&{gap:.35rem}':''))
+ }
+ switcher(2,'bottom-dock','Bottom dock',[['Inbox','Two new messages'],['Saved','Five saved articles'],['Profile','Member since May']])
+ switcher(2,'period-switch','Reporting period',[['Day','18 visits'],['Week','135 visits'],['Month','612 visits']])
+ switcher(2,'order-steps','Order steps',[['Bag','2 items · £48'],['Post','Next day · £4'],['Review','Total · £52']])
+ add(2,'fold-rail','Folding sidebar','Collapse labels while preserving accessible names.',button('Collapse','aria-expanded="true"')+'<nav aria-label="Project tools">'+button('⌂ <span>Home</span>','aria-label="Home"')+button('☆ <span>Saved</span>','aria-label="Saved"')+'</nav>',({all,b,say})=>{
+  b[0].onclick=()=>{const open=b[0].getAttribute('aria-expanded')!=='true';b[0].setAttribute('aria-expanded',open);b[0].textContent=open?'Collapse':'Expand';all('span').forEach(s=>s.hidden=!open);say(b[0].textContent)}
+  b.slice(1).forEach(el=>el.onclick=()=>say(el.getAttribute('aria-label')))
+ },'& nav{display:grid;gap:.4rem}')
+ add(2,'expand-find','Expandable search','Find a city or clear an empty result.',button('Find city','aria-expanded="false"')+'<input hidden type="search" aria-label="City"><p>Leeds · York · Bristol</p>',({one,b,say})=>{
+  const f=one('input'),p=one('p'),cities=p.textContent.split(' · ')
+  b[0].onclick=()=>{f.hidden=!f.hidden;b[0].setAttribute('aria-expanded',!f.hidden);if(!f.hidden)f.focus();else{f.value='';b[0].focus()}f.oninput()}
+  f.oninput=()=>{const a=cities.filter(c=>c.toLowerCase().includes(f.value.toLowerCase()));p.textContent=a.join(' · ');say(a.length+' matches')}
+  f.onkeydown=e=>{if(e.key==='Escape')b[0].click()}
+ })
+ switcher(2,'locale-change','Language switcher',[['EN','Welcome back'],['FR','Bon retour'],['ES','Te damos la bienvenida']])
+ add(3,'snap-journal','Snap journal','Swipe or use buttons to read each stop.','<div tabindex="0" role="region" aria-label="Journey">'+['Depart · 08:15','Summit · 12:40','Return · 16:00'].map(t=>'<article>'+t+'</article>').join('')+'</div><progress aria-label="Journey progress" max="3" value="1"></progress>'+buttons('Previous','Next'),({one,b,say})=>{
+  const rail=one('div'),p=one('progress')
+  rail.onscroll=()=>{p.value=1+Math.round(rail.scrollLeft/rail.clientWidth);say(p.value+' of '+p.max)}
+  b.forEach((el,i)=>el.onclick=()=>rail.scrollLeft=((p.value-1+(i?1:-1)+p.max)%p.max)*rail.clientWidth)
+ },'& div{display:flex;overflow:auto;scroll-snap-type:x mandatory;width:100%;scroll-behavior:smooth}& article{flex:0 0 100%;padding:2rem 1rem;scroll-snap-align:start;border-left:4px solid}')
+ function disclosures(group,slug,name,rows){
+  add(group,slug,name,'Open each entry independently. Expanded content stays in reading order.',rows.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join(''),({all,say})=>{
+   for(const d of all('details'))d.ontoggle=()=>say(d.querySelector('summary').textContent+(d.open?' expanded':' collapsed'),d)
+  },'& details p{padding:1rem;border-left:3px solid var(--fx-accent,#7452ef)}')
+ }
+ disclosures(3,'project-history','Project timeline',[['March · Research','Twelve interviews mapped the gaps.'],['May · Prototype','Tested the first paper guide.'],['July · Release','Delivered to six neighbourhoods.']])
+ disclosures(3,'read-rest','Read more',[['A town built around water','The old canal runs beneath the market. Every winter the lock gates open for repairs, revealing the original brickwork.']])
+ add(3,'note-pop','Footnote popover','Read a reference without leaving the paragraph.','<p>Times are measured at the gate. '+button('[1]','aria-label="Reference 1" aria-expanded="false"')+'</p><aside hidden>1. Field notes, Tuesday, 08:00–10:00.</aside>',({one,b,say,root})=>{
+  const note=one('aside');b[0].onclick=()=>{note.hidden=!note.hidden;b[0].setAttribute('aria-expanded',!note.hidden);say(note.hidden?'Closed':note.textContent)}
+  root.onkeydown=e=>{if(e.key==='Escape'&&!note.hidden)b[0].click()}
+ },'& aside{box-shadow:0 8px 24px #0002;padding:1em;border-radius:12px;background:var(--fx-paper,#fff)}')
+ function rotate(group,slug,name,items){
+  add(group,slug,name,'Browse at your own pace with wraparound controls.',items.map((t,i)=>'<article '+(i?'hidden':'')+'>'+t+'</article>').join('')+buttons('Previous','Next'),({all,b,say})=>{
+   const cards=all('article');let n=0
+   b.forEach((el,i)=>el.onclick=()=>{cards[n].hidden=true;n=(n+(i?1:-1)+cards.length)%cards.length;cards[n].hidden=false;say((n+1)+' of '+cards.length+' · '+cards[n].textContent,cards[n])})
+  },'& article{font:italic 1.35em/1.35 Georgia,serif;background:var(--fx-paper,#fff);padding:1rem;border-radius:14px;box-shadow:0 5px 0 #87849844,0 9px 0 #87849822}')
+ }
+ rotate(3,'quote-wheel','Rotating quotes',['“Draw the gaps first.” · Mara','“Start with one line.” · Teo','“Leave some air.” · Kit'])
+ add(3,'faq-filter','Searchable answers','Match words in any order. Clear the filter without losing expanded answers.',
+  '<input type="search" aria-label="Find answers" placeholder="Search help">'+button('Clear')+
+  [['Shipping','Your parcel leaves within two working days.'],['Returns','Return unused items within 30 days.'],['Repairs','Replacement parts are included during the first year.'],['Collection','Collect your order at the studio on Fridays.'],['Gift orders','Add a message at checkout.']].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join(''),
+  ({one,all,b,say})=>{
+   const f=one('input')
+   f.oninput=()=>{
+    const words=f.value.toLowerCase().trim().split(/\s+/)
+    let n=0
+    for(const row of all('details')){
+     const source=[...row.children].map(x=>x.textContent).join(' ').toLowerCase()
+     row.hidden=!words.every(w=>source.includes(w))
+     if(!row.hidden)n++
+    }
+    say(n?n+(n===1?' answer':' answers'):'Nothing matched. Clear the search or try “returns”.')
+   }
+   b[0].onclick=()=>{f.value='';f.oninput();f.focus()}
+  },'& input{flex:1}& details p{padding:.8em}')
+ add(3,'partner-wall','Partner wall','Select a mark to explore the project and its deliverables.',
+  ['ELL / O','Nøra 7','KIVV'].map((n,i)=>button('<svg aria-hidden="true" viewBox="0 0 60 40"><path fill="currentColor" fill-rule="evenodd" d="'+['M5 2h41v8H15v6h24v8H15v6h31v8H5z','M10 38V2h8l22 21V2h10v36h-8L20 17v21z','M6 3h14v12L35 3h18L30 20l23 17H35L20 25v12H6z'][i]+'"/></svg>'+n,'aria-pressed="false" data-project="'+['Identity · 2024|A stencil alphabet and shopfront lettering.','Print · 2025|A two colour catalogue and numbered editions.','Digital · 2026|A responsive type system for a cinema archive.'][i]+'"')).join('')+'<article><strong></strong><p></p></article>',({one,b,say})=>{
+   b.forEach(el=>el.onclick=()=>{
+    b.forEach(x=>x.setAttribute('aria-pressed',x===el))
+    const [title,body]=el.dataset.project.split('|')
+    one('strong').textContent=title;one('p').textContent=body;say(el.textContent+' '+title+' '+body,one('article'))
+   });b[0].click()
+  },'& button{flex:1 0 26%;font-size:.8rem;padding:.6em .2em}& svg{display:block;height:2rem;margin-bottom:.5em}& article{border-top:1px solid;padding-top:.6rem}')
+ add(3,'story-shift','Before and after','Compare waiting times with labels and a common scale.',
+  buttons('Before','After')+'<article><h3></h3><figure aria-hidden="true"><div></div></figure><p></p></article>',({b,one,say})=>{
+   b.forEach((el,i)=>el.onclick=()=>{
+    b.forEach(x=>x.setAttribute('aria-pressed',x===el))
+    one('h3').textContent=(i?6:26)+' min wait'
+    one('figure div').style.transform='scaleX('+(i?6/26:1)+')'
+    one('p').textContent=i?'One numbered ticket saves 20 minutes per visit.':'Four separate queues for one visit.'
+    say(one('h3').textContent+'. '+one('p').textContent,one('h3'))
+   });b[0].click()
+  },'& figure{margin-block:.8rem;background:#8883;border-radius:18px;overflow:hidden}& figure div{height:1.6rem;background:var(--fx-accent,#7452ef);transform-origin:left;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}')
+
+ disclosures(3,'feature-tiles','Feature grid',[['Sync','Pick up on another device.'],['Share','Send a read only link.'],['Restore','Roll back any edit.'],['Archive','Keep a private copy.']])
+ rotate(3,'review-stack','Client stack',['“The proofs came in a day.” · Kim','“A perfect match for the paper.” · Lou'])
+ add(3,'price-grid','Plan comparison','Compare the full cost of each billing period and yearly savings.',
+  buttons('Monthly','Annual')+'<table><caption>Plan costs</caption><thead><tr><th scope="col">Plan</th><th scope="col">Due now</th><th scope="col">Save / yr</th></tr></thead><tbody>'+
+  ['Solo','Team'].map((name,i)=>'<tr data-rate="'+[9,21][i]+'"><th scope="row">'+name+'</th><td></td><td></td></tr>').join('')+'</tbody></table>',
+  ({b,one,all,say})=>{
+   b.forEach((el,i)=>el.onclick=()=>{
+    b.forEach(x=>x.setAttribute('aria-pressed',x===el))
+    one('caption').textContent=i?'One annual payment':'Monthly payments'
+    for(const row of all('tbody tr')){
+     const rate=Number(row.dataset.rate)
+     row.cells[1].textContent='£'+rate*(i?10:1)
+     row.cells[2].textContent='£'+rate*(i?2:0)
+    }
+    say(i?'Two months free per year':'Cancel each month',one('tbody'))
+   });b[0].click()
+  },'& table{border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}& caption{text-align:left;padding:.6rem 0;font-weight:650}& th,& td{padding:.6em .25em;border-bottom:1px solid;font-size:.9em}& th:first-child{text-align:left}')
+
+ add(4,'launch-hero','Workshop hero', 'Choose a session directly from the introduction.',art+section('Print after dark','An evening of handmade posters. Choose a start time.')+buttons('18:00','20:00'),({b,say})=>b.forEach(el=>el.onclick=()=>say('Selected '+el.textContent+' · £28 per person',el)))
+ disclosures(4,'feature-tour','Workshop features',[['Ink bench','Mix your colours with a tutor.'],['Type case','Set a line from our wood type collection.'],['Drying racks','Collect the next morning or arrange delivery.']])
+ switcher(4,'session-prices','Group pricing',[['One place','£28 including paper and two prints.'],['Pair','£50 for two places. Save £6.'],['Group','£138 for six places. Save £30.']])
+ rotate(4,'voices-band','Student stories',['“I came with a sketch and left with a show poster.” · Noor','“We printed our own invitations in one night.” · Ana'])
+ disclosures(4,'questions-band','Visitor FAQ',[['Do I need experience?','No. Your tutor will guide your first print.'],['Can I change dates?','Yes, up to two days before.'],['Is the studio accessible?','The ground floor has step free access.']])
+ add(4,'invite-band','Invitation band','Share the current page with a friend.',section('Make it a night for two','Send the workshop link to your print partner.')+button('Share invitation'),({b,say})=>{
+  b[0].onclick=async()=>{try{if(navigator.share)await navigator.share({url:location.href});else await navigator.clipboard.writeText(location.href);say(navigator.share?'Shared':'Link copied')}catch{say('Share cancelled. Use the page address.')}}
+ })
+ switcher(4,'impact-band','Impact report',[['2025','14 classes · 84 artists · 196 prints'],['2026','32 classes · 192 artists · 540 prints']])
+ add(4,'people-band','Meet the team','Filter tutors by the day you can attend.',
+  '<label>Available on <select><option>Any day</option><option>Tuesday</option><option>Friday</option><option>Saturday</option></select></label>'+
+  [['Ada','Letterpress','Friday','10:00'],['Rae','Paper making','Tuesday','14:00'],['Jo','Studio support','Saturday','11:30']].map(([name,role,day,time])=>'<article data-day="'+day+'"><b>'+name+'</b><p>'+role+' · '+day+' '+time+'</p>'+button('Enquire about '+name)+'</article>').join('')+'<a hidden>Open email draft</a>',({one,all,b,say})=>{
+   const field=one('select'),link=one('a')
+   field.onchange=()=>{
+    let n=0;link.hidden=true
+    for(const card of all('article')){card.hidden=field.selectedIndex>0&&card.dataset.day!==field.value;if(!card.hidden)n++}
+    say(n+(n===1?' tutor available':' tutors available'))
+   }
+   for(const el of b)el.onclick=()=>{
+    const text=el.closest('article').querySelector('p').textContent
+    link.href='mailto:studio@example.invalid?subject='+encodeURIComponent(el.textContent)+'&body='+encodeURIComponent(text)
+    link.hidden=false;say(text);link.focus()
+   }
+  },'& article{padding:.8em;border-radius:12px;background:color-mix(in srgb,var(--fx-ink,#17171c) 6%,transparent)}& b{font-size:1.3em}& article button{margin-top:.55em}')
+ for(const [slug,title,copy,choice,action] of [
+  ['mail-signup','Studio newsletter','Choose what arrives in your inbox.','<label>Frequency <select name="frequency"><option>Monthly</option><option>Quarterly</option></select></label>','Subscribe'],
+  ['contact-panel','Contact the studio','Ask about group bookings.','<label>Question <textarea name="message" required maxlength="600" aria-label="Question"></textarea></label>','Send question'],
+  ['opening-list','Opening soon','Choose a preview for our second studio.','<label>Preview <select name="preview"><option>Saturday morning</option><option>Thursday evening</option></select></label>','Join waiting list']
+ ]){
+  add(4,slug,title,'Prepare a draft locally or connect a submission handler. Unsent details survive a retry.',
+   section(title,copy)+'<form><label>Email <input name="email" type="email" required maxlength="254" autocomplete="email" aria-label="Your email"></label>'+choice+button('Prepare email','data-action="'+action+'"')+'</form><a hidden>Open email app</a>',({root,one,b:[submit],say})=>{
+    const form=one('form'),link=one('a'),fields=[...form.querySelectorAll('input,select,textarea')]
+    let handler,busy=false
+    function reset(){
+     link.hidden=true;link.removeAttribute('href')
+     submit.textContent=handler?submit.dataset.action:'Prepare email'
+     one('output').textContent=''
+    }
+    root.fxConnect=fn=>{
+     if(busy||typeof fn!=='function')throw Error('Provide a submit function while idle')
+     handler=fn;reset()
+    }
+    form.oninput=reset
+    submit.onclick=()=>{if(!busy)form.requestSubmit()}
+    form.onsubmit=async e=>{
+     e.preventDefault()
+     if(busy)return
+     const data=Object.fromEntries(new FormData(form))
+     if(!handler){
+      link.href='mailto:studio@example.invalid?subject='+encodeURIComponent(one('h3').textContent)+'&body='+encodeURIComponent(Object.values(data).join('\n'))
+      link.hidden=false;say('Draft ready. Send it from your email app.');link.focus();return
+     }
+     busy=true
+     submit.setAttribute('aria-disabled','true')
+     form.setAttribute('aria-busy','true')
+     fields.forEach(x=>x.disabled=true)
+     submit.textContent='Sending…';one('output').textContent='Sending…'
+     try{
+      const result=await handler(data)
+      if(result===false||result?.ok===false)throw Error()
+      form.reset();reset();say('Request received.',submit)
+     }catch{
+      submit.textContent='Retry';say('Could not send. Your details are still here.')
+     }finally{
+      busy=false;fields.forEach(x=>x.disabled=false)
+      form.removeAttribute('aria-busy');submit.removeAttribute('aria-disabled')
+     }
+    }
+   },'& form,& label{display:grid;gap:.6rem;width:100%}& form{gap:1rem}& input,& textarea,& select{width:100%}& textarea{min-height:6em}& form[aria-busy] button{cursor:progress}')
+   essentials.at(-1).api='root.fxConnect(async fields => …) enables submission. Reject or return a failed response for retry. Listen for fx-change.'
+ }
+
+ add(4,'studio-footer','Studio footer','Contact and keyboard return to the start.',section('Ink room','Open Thursday to Saturday · 10–18')+'<a href="mailto:studio@example.invalid">Email studio</a>'+button('Back to top'),({b,say})=>{
+  b[0].onclick=()=>{const el=document.querySelector('h1')||document.body;el.tabIndex=-1;el.focus({preventScroll:true});window.scrollTo(0,0);say('Top of page')}
+ })
+ add(4,'missing-route','404 recovery','Find a way back even with no site history.',section('404 · Off the press','That page is missing.')+'<a href="./">Home</a>'+button('Copy missing address'),({b,say})=>{
+  b[0].onclick=async()=>{try{await navigator.clipboard.writeText(location.href);say('Address copied')}catch{say(location.href)}}
+ })
+ add(4,'storage-choice','Cookie notice','Optional storage stays off until explicitly accepted.',section('Optional analytics','Allow anonymous visit counts? Change your choice at any time.')+buttons('Reject','Allow'),({b,say})=>{
+  function show(value){b.forEach(el=>el.setAttribute('aria-pressed',el.textContent===value));say(value==='Allow'?'Analytics permitted':'Analytics off')}
+  try{show(localStorage.getItem('fx-analytics'))}catch{show(null)}
+  b.forEach(el=>el.onclick=()=>{show(el.textContent);try{localStorage.setItem('fx-analytics',el.textContent)}catch{say('Choice applies to this visit only')}})
+ })
+ disclosures(4,'release-notes','Changelog',[['2.1 · Easier booking','Move a reservation to another date without calling.'],['2.0 · Group passes','Invite five friends with one link.']])
+ // Wide layouts adapt to the embedding container, including narrow gallery cards.
+ for(const e of essentials.filter(x=>x.slug==="feature-tiles"||x.slug==="feature-tour"))e.css+="."+e.scope+" details{flex:1 1 10rem}"
+})()

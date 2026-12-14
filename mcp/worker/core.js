@@ -1,7 +1,7 @@
 const home='https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/'
 const {templates,finishNames,rigs,images,bundles}=catalogue
 const physics=['Drift','Spring','Wave','Twist','Orbit','Magnet','Elastic','Vortex'],motion=['Float','Spin','Pulse','Scroll']
-const info={name:'forma-motion',title:'Forma Motion',version:'1.2.0'}
+const info={name:'forma-motion',title:'Forma Motion',version:'1.3.0'}
 const versions=['2026-07-28','2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 const capabilities={tools:{}}
 const str=(description,maxLength=120)=>({type:'string',description,maxLength})
@@ -32,6 +32,8 @@ add('generate_variations','Generate variations','Generate reproducible settings 
 add('get_motion_tokens','Get motion tokens','Return Forma motion tokens as W3C Design Tokens JSON (dtcg) or CSS custom properties, plus the named recipes. Durations shorten to 1ms under prefers-reduced-motion in CSS.',{personality:choice(personalityNames),format:choice(['dtcg','css'])})
 add('compose_scene','Compose a scene','Combine up to six templates into one Forma scene (spec v1) that opens in Composer and builder. Layout is a responsive grid; mobile stacks vertically.',{name:str('Scene name',100),driver:choice(['Loop','Once','Scroll']),background:colour,items:{type:'array',minItems:1,maxItems:6,items:obj({template,settings:obj(settings),personality:mix.personality,recipe:mix.recipe},['template'])}},['items'])
 add('validate_file','Validate a Forma file','Check a Forma preset, template config, scene or spec v1 file against the Forma spec schema. Returns the detected format and any errors. Forma runs a fuller check when the file is imported.',{file:str('The file contents as text',3000000)},['file'])
+add('search_essentials','Search Forma Essentials','Find working interface components with motion: real HTML, keyboard accessible, no dependencies (forms, loading, numbers, navigation, reveals, shop, pointer, site-wide). Omit query to list all.',{query:str('Try toast, password, tabs or pricing'),group:choice(catalogue.essentials.groups)})
+add('get_essential','Get an essential','Return a ready-to-paste component. snippet is one self-contained block (style, markup, script); split returns html, css and js separately. All honour prefers-reduced-motion and <html data-motion="reduce">. Restyle with --fx-accent, --fx-ink, --fx-paper, --fx-line, --fx-muted, --fx-dur, --fx-ease and --fx-spring.',{name:str('Essential slug or name from search_essentials'),format:choice(['snippet','split'])},['name'])
 add('export_component','Export a component','Generate a ready-to-save website component. Use preset for Forma import, module for local JavaScript, html for a standalone page, embed for inline HTML or react for a React component with a companion module. Vue, Svelte, Framer, Webflow, WordPress and Shopify exports include their renderer. Join source parts in order without separators.',{...mix,format:choice(['preset','module','html','embed','react',...Object.keys(platformFormats)]),part:num(1,20)},['template','format'])
 function check(s,v,path='arguments'){
  const fail=reason=>{throw Error(path+' '+reason)}
@@ -179,9 +181,19 @@ function run(name,args){
    const title=norm(t.name),group=norm(t.group),tags=norm([t.tags,t.detailLabel,t.interaction,t.solid?'3d material surface sculpture':'',t.kind==='mesh'?'3d':'',t.defaults.text?'text':'',t.defaults.motion===3?'scroll':'',t.name==='Magnetic CTA'?'button':''].join(' '))
    const score=(title===q?100:0)+terms.reduce((sum,w)=>sum+(title.includes(w)?8:group.includes(w)?6:tags.includes(w)?2:0),0)
    return {t,score}
-  }).filter(x=>!q||x.score).sort((a,b)=>b.score-a.score)
+  }).filter(x=>!x.t.retired&&(!q||x.score)).sort((a,b)=>b.score-a.score)
   const start=args.offset||0
   return reply({total:ranked.length,groups:[...new Set(templates.map(t=>t.group))],results:ranked.slice(start,start+(args.limit||10)).map(x=>summary(x.t))})
+ }
+ if(name==='search_essentials'){
+  const q=norm(args.query||''),items=catalogue.essentials.items.filter(e=>(!args.group||e.group===args.group)&&(!q||q.split(' ').every(w=>norm(e.name+' '+e.group+' '+e.summary+' '+e.slug).includes(w))))
+  return reply({total:items.length,groups:catalogue.essentials.groups,results:items.map(e=>({slug:e.slug,name:e.name,group:e.group,summary:e.summary,bytes:e.source.length}))})
+ }
+ if(name==='get_essential'){
+  const e=catalogue.essentials.items.find(e=>e.slug===norm(args.name).replace(/ /g,'-')||norm(e.name)===norm(args.name))
+  if(!e)throw Error('Unknown essential. Call search_essentials to find its slug.')
+  const usage='Paste where the component should appear. '+(e.api?e.api+' ':'')+'Theme with --fx-accent and --fx-dur. Add the motion-toggle essential to let visitors calm every component at once.'
+  return reply(args.format==='split'?{slug:e.slug,name:e.name,files:{[e.slug+'.html']:e.html,[e.slug+'.css']:e.css,...(e.js&&{[e.slug+'.js']:e.js})},usage}:{slug:e.slug,name:e.name,filename:e.slug+'.html',source:e.source,usage})
  }
  if(name==='get_motion_tokens')return reply(motionTokens(args))
  if(name==='validate_file')return reply(validateFile(args.file))

@@ -6,7 +6,9 @@ const presets=[
  ['Orbital Core','#659dff',0,1,64,'Tilt']
 ]
 const groups=['3D objects','Typography','Transitions','Interactions','Products','Scroll','Shaders','Navigation','Environments','Sculptures','Particles']
-const category=i=>i>=51?newGroups[i]:i>=48?2:i>=45?1:i>=39?10:i>=29?9:i<5?0:1+Math.floor((i-5)/3)
+// Retired templates stay loadable for saved projects and old links, but are hidden from listings.
+const retired=new Set([21,22,73]),liveCount=()=>presets.length-retired.size
+const rawCategory=i=>i>=51?newGroups[i]:i>=48?2:i>=45?1:i>=39?10:i>=29?9:i<5?0:1+Math.floor((i-5)/3)
 presets.push(
  ['Liquid Type','#b699ff',0,0,48,'Ripple','Forma'],
  ['Glyph Storm','#7bf4dd',0,0,65,'Scatter','FLUX'],
@@ -124,7 +126,7 @@ function metadata(id){
  const light=!usesMesh(id)&&![6,12,20,21,22,27,61,62,63,94,96,102].includes(id)
  const mood=category(id)===9?'Luxury Product':category(id)===12?'Playful':colour==='orange'||colour==='pink'?'Bold Launch':colour==='purple'?'Luxury Product':'Calm SaaS'
  const use=['hero','heading','page change','hover','shop','story','background','menu','landscape','hero','background','background','button','pointer','screenshot','branding','chart','separator','landing page','section','content','product','landing page','style','physics'][category(id)]
- return {colour,mood,use,light,tags:[name,groups[category(id)],mood,colour,use,words[id]||'',light?'mobile safe':'adaptive'].join(' ').toLowerCase()}
+ return {colour,mood,use,light,retired:retired.has(id),tags:[name,groups[category(id)],mood,colour,use,words[id]||'',light?'mobile safe':'adaptive'].join(' ').toLowerCase()}
 }
 
 // Page sections. Appended after the industry kits so earlier IDs stay stable.
@@ -208,3 +210,119 @@ groups.push('Art styles','Physics')
  presets.push([name,tint,0,0,58,label,text])
  newGroups[i]=g;if(text)words[i]=text;tips.push(tip)
 })
+
+// Physics 2 (Mo, 14 Dec 2026): nine more closed-form physics scenes, same section as 148–153.
+;[
+ ['Pendulum Wave','#9fb4ff','Swing','Move to orbit the row'],
+ ['Domino Run','#ff8a5c','Speed','Watch the chain fall'],
+ ['Plucked Strings','#ffd166','Pluck','Move onto a string to pull it'],
+ ['Bounce Box','#ff5fa2','Energy','Move to push the balls'],
+ ['Spinning Top','#7fd8be','Nutation','Move to orbit the camera'],
+ ['Kepler Orbits','#b28cff','Eccentricity','Move to tilt the system'],
+ ['Ripple Tank','#5ad1e6','Frequency','Move to add a third source'],
+ ['Falling Slinky','#ff7a6b','Stretch','Watch the bottom coil'],
+ ['Wrecking Ball','#e8c27a','Impact','Watch the impact']
+].forEach(([name,tint,label,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,''])
+ newGroups[i]=24;tips.push(tip)
+})
+
+// Art styles 2 (Mo, 14 Dec 2026): nine more styles, same section as 142–147.
+;[
+ ['Bauhaus Beat','#d8322a','Tempo','Form|Colour|Rhythm','Move to shift the machine'],
+ ['Deco Sunburst','#c9a14a','Rays','The Gilded Room','Move to bend the rays'],
+ ['Memphis Party','#ff5fa2','Bounce','Hello!','Move to scatter the shapes'],
+ ['Vapor Sunset','#29f0ff','Speed','Night Drive','Move to steer'],
+ ['Pop Halftone','#ffd23f','Dot size','POW!','Move the light'],
+ ['Paper Cut','#e98a8a','Layers','','Move to shift the layers'],
+ ['Neon Sign','#ff4fa3','Flicker','Open Late','Move closer to the sign'],
+ ['Op Art','#2f6bff','Bulge','','Move the bulge'],
+ ['Blueprint','#9cc7ff','Blades','Turbine T-04','Move to read coordinates']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=23;if(text)words[i]=text;tips.push(tip)
+})
+
+// Typography 2 (Mo, 14 Dec 2026): nine more type scenes, listed under Typography (group 1).
+;[
+ ['Rubber Stretch','#ff7a6b','Stretch','Stretch','Pull a letter up or down'],
+ ['Weight Wave','#9fb4ff','Wave','Variable','Move to steer the wave'],
+ ['Typewriter','#ffd166','Typing speed','Hello, world.|Typed live, one key at a time.','Watch it type'],
+ ['Letter Drop','#7fd8be','Bounce','GRAVITY','Move under the letters'],
+ ['Marquee Rows','#ff5fa2','Speed','MOVE|MAKE|SHIP','Move to scrub the rows'],
+ ['Shatter Type','#b28cff','Force','BREAK','Move to aim the hit'],
+ ['Odometer','#61e6da','Roll','48,210|happy customers','Watch the count land'],
+ ['Marker Notes','#ff9c59','Ink','Ship faster|with less effort','Watch the notes draw'],
+ ['Glitch Type','#29f0ff','Glitch','GLITCH','Watch for the bursts']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=1;words[i]=text;tips.push(tip)
+})
+
+// Transitions 2 (Mo, 14 Dec 2026): twelve more scene changes, listed under Transitions (group 2). Click to switch.
+;[
+ ['Cube Turn','#9fb4ff','Pull back','Studio|Gallery'],
+ ['Page Turn','#e8c27a','Bend','Chapter one|Chapter two'],
+ ['Spring Push','#ff7a6b','Overshoot','Before|After'],
+ ['Zoom Blur','#5ad1e6','Rush','Here|There'],
+ ['Venetian Blinds','#c9b7fa','Slats','Morning|Evening'],
+ ['Liquid Morph','#ff5fa2','Wobble','Calm|Storm'],
+ ['Tile Fall','#7fd8be','Spread','Old|New'],
+ ['Ink Spread','#2f6bff','Bleed','Draft|Final'],
+ ['Split Doors','#ffd166','Gap','Enter|Inside'],
+ ['Glitch Cut','#29f0ff','Glitch','Signal|Noise'],
+ ['Strip Cascade','#ff9c59','Strips','Spring|Summer'],
+ ['Light Leak','#ffb46b','Burn','Film|Digital']
+].forEach(([name,tint,label,text])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=2;words[i]=text;tips.push('Click to switch')
+})
+
+// Interactions 2 (Mo, 14 Dec 2026): twelve pointer-driven patterns, listed under Interactions (group 3).
+;[
+ ['Tilt Card','#b28cff','Tilt','Aurora Card|•••• 4417','Move to tilt the card'],
+ ['Googly Eyes','#ff84af','Wobble','','Move and they will watch'],
+ ['Dot Text','#5ad1e6','Repel','HELLO','Move through the dots'],
+ ['Glow Cards','#9fb4ff','Glow','Analytics|Automations|Security|Payments|Insights|Support','Move across the cards'],
+ ['Hover Columns','#ff9c59','Expand','Studio|Travel|Food|Music|Sport','Move across the gallery'],
+ ['Needle Field','#ff7a6b','Density','','Move and the needles follow'],
+ ['Elastic Divider','#7fd8be','Stretch','Stretch the line','Pull the line up or down'],
+ ['Floating UI','#91bdff','Depth','','Move to shift the layers'],
+ ['Dial Control','#ffd166','Ticks','Volume','Move around the dial'],
+ ['Dock Magnify','#61e6da','Magnify','','Move along the dock'],
+ ['Liquid Trail','#ff5fa2','Thickness','','Move to draw the trail'],
+ ['Magnetic List','#c9b7fa','Pull','Work|Studio|Journal|Shop|Contact','Move down the list']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=3;if(text)words[i]=text;tips.push(tip)
+})
+
+// Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
+// Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
+const mergedGroups={9:0,21:0,22:18}
+const category=i=>{const g=rawCategory(i);return g in mergedGroups?mergedGroups[g]:g}
+groups[18]='Brand Templates'
+const liveGroup=g=>!(g in mergedGroups)&&presets.some((v,i)=>category(i)===g&&!retired.has(i))
+
+// Section-specific mixer controls. The Library always shows the template's own detail control and speed;
+// these are the extra controls for each section. Keys are template config keys the engines read.
+// value is the neutral default to show when a config does not set the key (opacity, tracking, weight are optional).
+const sectionControls=(()=>{
+ const size={key:'scale',label:'Size',min:40,max:160,step:1,unit:'%'},motion={key:'blend',label:'Motion amount',min:0,max:100,step:1},follow={key:'damping',label:'Pointer follow',min:0,max:100,step:1}
+ const opacity={key:'opacity',label:'Opacity',min:.1,max:1,step:.05,value:1},tracking={key:'tracking',label:'Letter spacing',min:-5,max:30,step:.5,unit:'px',value:0},weight={key:'weight',label:'Weight',min:300,max:900,step:100,value:600}
+ const res={key:'quality',label:'Resolution',min:.4,max:1.5,step:.05,unit:'×'}
+ const mesh=[size,{key:'finish',label:'Gloss',min:0,max:40,step:1},{key:'sheen',label:'Sheen',min:0,max:100,step:1},{key:'grain',label:'Grain',min:0,max:100,step:1},{key:'angle',label:'Camera angle',min:0,max:180,step:1,unit:'°'},{key:'rig',label:'Lighting rig',min:0,max:5,step:1},{key:'travel',label:'Float',min:0,max:100,step:1}]
+ const ui=[size,motion,follow],type=[size,weight,tracking,motion]
+ return {
+  '3D objects':mesh,'Products':mesh,'Particles':[{key:'density',label:'Density',min:10,max:100,step:1},size,{key:'travel',label:'Drift',min:0,max:100,step:1},opacity],
+  'Shaders':[opacity,res],'Environments':[opacity,size,motion],'Hero backgrounds':[opacity,size,motion],'Art styles':[opacity,size,motion],
+  'Typography':type,'Logo reveals':type,'Brand Templates':type,'Page sections':[...type.slice(0,3),follow],'Content blocks':[...type.slice(0,3),follow],
+  'Transitions':[size,motion],'Interactions':ui,'Navigation':ui,'Buttons & micro-interactions':ui,'Cursors':[size,follow],'Scroll':[size,motion],
+  'Device mockups':[size,motion],'Data & stats':ui,'Section dividers':[opacity,motion],'Physics':[size,{key:'blend',label:'Wobble',min:0,max:100,step:1},follow]
+ }
+})()

@@ -92,6 +92,105 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - Mo prefers **Swayform**; recorded in NAMING.md and STRATEGY.md. No code rename until the trademark filing.
 - PARALLEL-PLAN section 10: Sprint 2 checklists for Claude, Astra and Mo. S1-A3 marked done (#26).
 - Claude continues Sprint 1: S1-C2, S1-C4, S1-C5, S1-C6.
+
+### Claude: Catalogue v2, Essentials v1 (13 Dec 2026)
+- Mo: the catalogue must be useful, not just impressive. Astra is away, so Claude covers both lanes for now.
+- `dist/essentials.js`: 32 working DOM components in 8 groups, scoped `fx-` classes, shared `--fx-*` variables, reduced motion through both the media query and `<html data-motion="reduce">`. `essentialSource()` gives a paste-ready block.
+- `dist/essentials.html` and `dist/essentials-page.js`: live gallery with Feel (motion personalities), Accent and Surface controls, the real motion switch, search and group filters, copy, download, view code and gzip sizes. Linked from the home page and Library; in the sitemap.
+- `dist/recipes.js`: spring curves added to motion tokens (DTCG and CSS).
+- MCP 1.3.0: `search_essentials`, `get_essential` (snippet or split). CLI: `forma essentials`, `forma add <essential>` (`--format split`).
+- Tests: `scripts/check-essentials.mjs` in npm test; `scripts/essentials-browser.cjs` in the browser workflow (interactions at 1440 and 390 px, reduced motion, dark surface, each snippet standalone with axe WCAG 2.2 AA). `scripts/axe.cjs` now scans `/essentials.html`.
+- Roadmap in docs/CATALOGUE-V2.md; checklist in PARALLEL-PLAN section 11.
+- Hosted MCP still at 1.1 (deploy pending; needs host access).
+
+### Claude: Fix list batch 1 (13 Dec 2026)
+- Mo's decisions: retire safely, Essentials-style working components for UI categories, Brand Templates as full animated sites, fix list first.
+- Retired (hidden from Library, Builder, MCP search and sitemap; saved projects and old links still open): Oil Slick (21), Ripple Glass (22), Polar Haze (73). `retired` and `liveCount()` in presets.js; `retired` flag in the registry.
+- Rebuilt: Spring Toggle (78, a knob with a face, squash and stretch, spring landing, sparks), Orbit Loader (79, portal planet, melting ring with drips, 3D moons with trails), Progress Pill (80, fills completely with a liquid edge, then bounce, check, shine and confetti), Slide Confirm (81, nudge hint, hesitation drag, confirm bounce, check draw, confetti, spring back). Clicks replay each timeline (`switchAt`).
+- Logo Dissolve (96): dust dissolve along a wind front. 970 per-tile image copies per frame down to 2; 16.1 to 3.4 ms per frame at 390 px, 3x DPR, 4x CPU throttle (headless Chromium, forced raster).
+- Covers regenerated for 78–81 and 96; visual baselines updated after review (frames-64, frames-96 only).
+
+### Claude: Fix list batch 2 and Astra brief 3 (14 Dec 2026)
+- Rebuilt: Exploded Lens (14, technical exploded view with 7 parts, iris, leader labels, light ray), Plasma Rings (62, GPU plus CPU fallback, three precessing filament rings), Compass Dial (66, instrument menu with wobbling needle), Globe Links (25, lit globe, real city coordinates, great-circle arcs), Ridge Flight (26), Solar Horizon (67, eclipse over the sea), Neon Avenue (69, perspective street in rain), Mesh Gradient (70), Rolling Fog (71, now clearly distinct).
+- All six dividers (106–111) rebuilt with two real sections, mock content and depth; soft shadows use layered strokes instead of full-width blurs for phone performance.
+- Covers regenerated; visual baselines updated after review for these IDs only.
+- Astra: brief in docs/ASTRA-BRIEF-3.md (B1–B6). Claude next: section merges, `sectionControls`, then new canvas items (physics, art styles, typography, transitions, interactions).
+
+### Astra B1 · 14 Dec
+Composer and Builder share one drag and proportional pinch transaction. Choose a Builder layer to enable editing and keep scrolling available elsewhere. 390px Chromium touch, keyboard and undo passed locally. Baseline build, sync and npm test passed in a reconstructed checkout. No device or screen reader run. Integrated batch 2 from #33 and checked ASTRA-BRIEF-3.
+
+### Astra B2 · 14 Dec
+Section tab reads sectionControls when available. Until then only real engine parameters are shown (template detail, density on particles and speed). Claude please supply opacity, typography weight/tracking and gravity/bounce in setup and sectionControls. Removed retired options and links. Chromium 390/1440 group switching, range input, keyboard and scoped reset passed. New engine keys pending.
+
+### Astra B3 · 14 Dec
+Added 66 dependency-free snippets to Essentials in the five requested families. All 98 checked under 9,000 bytes each. Keyboard interactions exercised for every addition at 390 and 1440. Standalone and dark gallery axe passed in Chromium. Components emit fx-change for integration. Mail actions prepare drafts with example.invalid recipients, data is illustrative, no backend or analytics connected. Claude: include essentials-plus.js after essentials.js in MCP sync and CLI when updating those snapshots. No manual screen reader test.
+
+### Astra B4 · 14 Dec
+Eight fictional sites, live preview index, recipe timing, two editable Essentials sections per site and a self-contained HTML download. Rebuild with node scripts/brand-sites.cjs. Local Chromium at 390/1440 verified hero playback controls, FAQ, offer selection and testimonial controls. Reopened each download locally under reduced motion. Enquiries open email drafts at reserved .invalid addresses. No real bookings, hosting or mail tested.
+### Claude: Section merges and sectionControls (14 Dec 2026)
+- Merged sections (IDs unchanged): Sculptures and Studio objects are listed under **3D objects**; Industry kits and Brand kits are now **Brand Templates**. `rawCategory`, `mergedGroups`, `category` and `liveGroup()` in presets.js. Library, builder and home skip empty merged groups. Registry now has 22 sections.
+- `sectionControls` in presets.js: extra controls per section, with `value` as the neutral default for optional keys.
+- New optional engine keys: `opacity` (0.1–1, both engines), `tracking` (−5–30 px, canvas letterSpacing) and `weight` (300–900, shifts every text weight). Validated in portable.js and tools.js; added to the spec schema; tested in check-spec.
+- Astra: small integration edit in app.js `syncSection()`: the template's own detail control and speed always show around the section's extras, and sliders fall back to `value` when a config does not set the key (Opacity showed 0.55 before). Your section-test and gesture-test still pass.
+
+### Astra B5 · 14 Dec
+Added nine sitemap routes through pages.cjs, data-derived counts, brand axe coverage and 24 reduced-motion screenshot references (12 × 12 RGB grid per view, full screenshots in CI reports). Expanded keyboard and gesture assertions and removed retired assets from Composer listings. Build, sync, npm test, 38 sample axe scans, 24 visual comparisons, both widths and gesture checks passed locally. Exercised the pending #37 mixer in isolation. Claude: gravity and bounce still need engine controls. No physical device or manual assistive technology review. No deployment.
+Full local axe suite: 344 scans, zero violations. Reviewed and compared separate Library references for the fallback and the extended sectionControls layout in Claude #37 (3bf397e), both passing at 390 and 1440. Keep the new count checks when integrating #37.
+Integrated main after #37 landed. Retained the merged-group regression assertion. All optional controls and their reset values tested against the merged engines.
+
+### Astra B7 · 14 Dec
+Reviewed 66 stages and eight full sites at both widths. Findings and remaining work in docs/CATALOGUE-AUDIT.md. Fixed archive cancellation, dock wrapping, duplicate captions, period labels, rank and funnel visuals, comparison pricing and family styles. Regenerated brand pages. Chromium keyboard, hold and cancellation checks, standalone snippet axe, dark gallery axe, downloads and 24 catalogue comparisons passed locally. Physical touch, assistive technology and real backend submissions remain untested. No deployment.
+### Claude: Physics 2, templates 154–162 (14 Dec 2026)
+- Nine new Physics templates, appended as IDs 154–162 (group 24): Pendulum Wave, Domino Run, Plucked Strings, Bounce Box, Spinning Top, Kepler Orbits, Ripple Tank, Falling Slinky, Wrecking Ball. One renderer block in components.js (`id>=154&&id<=162`), closed-form in time like 148–153, so covers, video and scrubbing are exact.
+- Real models: pendulum wave with (24+n) swings per 36 s cycle; Fourier solution for a plucked string; Kepler's equation with an equal-area wedge; precession and nutation with the axis-tip trace; slinky collapse front with the bottom coil still until the front arrives; ballistic blocks with one bounce and friction slide, then rewind.
+- Pointer: orbit (Pendulum Wave, Spinning Top), pull a string, push balls, tilt the orbit plane, add a third ripple source, move the slinky clip.
+- "Gyroscope" already exists (ID 46 area), so the new top is "Spinning Top".
+- Frame cost at 390 px, 3x DPR, 4x CPU throttle (headless Chromium, 240 frames): all nine at a median of 16.7 ms. Ripple Tank 9/240 frames over 20 ms; existing Cloth Sheet (148) 29/240 and Ink Flow (149) 138/240, so 149 is the one to optimise next.
+- Covers 154–162 rendered (`studies.cjs` capture times for 155, 161, 162); visual baselines added for the new IDs only (frames-128 additions, new frames-160.json).
+
+### Astra B8 · 14 December 2026
+Rebuilt 16 Essentials across all five wave two families in place. Added fxSave rollback, fxConnect form submission and retry, keyboard rating with a bounded burst, meaningful chart comparisons, linked navigation, pagination, FAQ filtering, team availability and visual case content. See docs/ESSENTIALS-B8.md for evidence, tradeoffs, sizes and integration. Local build, sync and npm test passed, 98 standalone snippets and both surfaces checked, 362 axe scans clean, 66 keyboard smoke tests at two widths, 16 deeper scenarios at 320/390/1440 and 24 visual comparisons passed. Browser emulation only. No live submissions, manual screen reader check or deployment. Claude: the snapshot still reads essentials.js alone. Please include essentials-plus.js in a future MCP and CLI sync.
+### Claude: Art styles 2, templates 163–171 (14 Dec 2026)
+- Nine new Art styles, IDs 163–171 (group 23): Bauhaus Beat, Deco Sunburst, Memphis Party, Vapor Sunset, Pop Halftone, Paper Cut, Neon Sign, Op Art, Blueprint. One renderer block in components.js (`id>=163&&id<=171`), closed-form in time.
+- Each has a beat or event: Bauhaus shapes land on a tempo with squash and type kicks; the Deco fan opens with overshoot and a glint crosses the lettering; Memphis shapes spring in elastically and letters bounce; the halftone burst pops and the frame jolts; the neon sign hums, one letter sputters with sparks and an arrow chases; Blueprint drafts a turbine with a glowing pen, dimensions it, spins it up and erases.
+- Phone cost: headless canvas time is in raster, not JS (under 1 ms of calls per frame). Removed clip masks and blend modes from the heaviest styles: halftone uses cached dot tiles in even-odd rings, the op-art rings are a cached image, the vaporwave sun stripes are computed chords. At card size (390×240, 4x CPU throttle) every new style drops at most 12/240 frames. At full-screen portrait (canvas 780×1688) Vapor Sunset, Pop Halftone and Op Art still drop roughly 20–30% of frames in software raster; Chrome on phones normally rasterises canvas on the GPU, so this is the pessimistic case. Not measured on a physical phone.
+- Pattern fills under a fractional transform were slower than rects in software raster; avoid `createPattern` for full-frame overlays.
+- Covers 163–171 (capture times for 165 and 171); visual baselines added for the new IDs only.
+- Astra: main's browser check went red after #42. `essentials-states.cjs` intermittently failed with "Cannot read properties of null (reading 'replaceChildren')": the test replaces the page with `setContent` while `stats()` in essentials-page.js is still waiting on async sizes. Added a null guard in `stats()` (one line, your file); 4/4 local runs pass.
+
+### Claude: Typography 2, templates 172–180 (14 Dec 2026)
+- Nine new Typography templates, IDs 172–180 (group 1, so Typography now has 15): Rubber Stretch, Weight Wave, Typewriter, Letter Drop, Marquee Rows, Shatter Type, Odometer, Marker Notes, Glitch Type. Renderer block `id>=172&&id<=180` in components.js; closed-form in time.
+- All follow `font`, `weight` and `tracking` (checked at weight 300 and tracking 12). Typewriter uses a monospace stack when the font is the default Inter, otherwise the chosen font.
+- `cacheText()` (in the block) renders text once per font, size, weight, tracking, tint and device scale into a canvas kept on `canvas._tc` (cleared past 24 entries). Used by Shatter Type tiles, Glitch slices and Marquee strips.
+- Phone cost: every new type scene drops at most 26/240 frames in portrait and 15/240 at card size (4x CPU throttle). Lesson: drawing large cached bitmaps at an angle was slower than drawing the text itself in software raster, so the marquee rows are level.
+- Covers 172–180 (capture times for 172, 174, 175, 178, 180); baselines added for the new IDs only.
+
+### Claude: Transitions 2, templates 181–192, plus upgrades to 8–10 and 48–50 (14 Dec 2026)
+- Twelve new Transitions, IDs 181–192 (group 2, Transitions now has 18): Cube Turn, Page Turn, Spring Push, Zoom Blur, Venetian Blinds, Liquid Morph, Tile Fall, Ink Spread, Split Doors, Glitch Cut, Strip Cascade, Light Leak. Click or Enter switches, like 8–10/48–50 (the `flip`/`manual` handler now includes 181–192).
+- Layer snapshots: both scenes are drawn once into layer-sized canvases cached on `canvas._snaps` (key: id, canvas size, transform, tint, words, loaded image sizes, font, weight, tracking, material), then recomposed in device space each frame. This is what makes 3D strips (cube, page), blinds, tiles and strips cheap. `if(id>=52)` now excludes 181–192 so they reach the transition branch.
+- Upgrades to the original six: they use the same snapshots (no more two full scene redraws per frame); the outgoing scene dims and the incoming one settles from 107%; edge detail per style: glowing leading pixels (Pixel Dissolve), paper rim and shadow (Torn Edge), blade edges and hub (Radial Sweep), lit diamond outlines (Diamond Grid), fold highlights (Concertina).
+- Phone cost at card size (390×240, 4x CPU throttle), frames over 20 ms out of 240, main → now: Iris 66 → 15, Concertina 32 → 0, Pixel Dissolve 33 → 1, Torn Edge 7 → 20 (noise range), Radial Sweep 62 → 2, Diamond Grid 47 → 7. New ones: 0–18.
+- Covers for 8–10, 48–50 and 181–192 (mid-transition capture times); baselines updated for exactly those 18 IDs (new frames-192.json).
+
+### Claude: Interactions 2, templates 193–204 (14 Dec 2026)
+- Twelve new Interactions, IDs 193–204 (group 3, Interactions now has 18): Tilt Card, Googly Eyes, Dot Text, Glow Cards, Hover Columns, Needle Field, Elastic Divider, Floating UI, Dial Control, Dock Magnify, Liquid Trail, Magnetic List. Block `id>=193&&id<=204` in components.js.
+- Pointer-driven with a demo path when no pointer is present, so covers and idle previews show the behaviour. Googly Eyes uses the smoothing lag (`tx-x`) as a velocity proxy for pupil overshoot. Liquid Trail uses `historyPoints` (the recorder now includes 203 as well as 82–87). Dot Text samples the word once into dots cached on `canvas._dots2` (keyed by word, font, weight, tracking).
+- Checked in Chromium that 193, 195, 197, 201, 202, 203 and 204 respond to the pointer, with no page errors.
+- Phone cost (4x CPU throttle): at card size every new interaction drops at most 8/240 frames; at full-screen portrait at most 32/240 (Dot Text). Needle Field spaces its grid by area so the needle count stays near 320 on tall canvases.
+- Covers 193–204; baselines added for the new IDs only.
+- Catalogue: 205 templates (3 retired). This completes the 51 new animated templates (physics 9, art styles 9, typography 9, transitions 12, interactions 12) plus the upgrades to the original six transitions.
+
+### Claude: Speed pass across the whole catalogue (14 Dec 2026)
+- Measured all 205 templates in headless Chromium at 390×240, 3x DPR, 4x CPU throttle (120 frames each). Headless has no WebGL, so shader and 3D templates ran their CPU fallbacks there; on phones with WebGL they take the GPU path.
+- Adaptive resolution in both engines (components.js `adaptFrame`, forma.js likewise): live previews only, never clock, force or frame-capped renders. Median frame gap over 30 drawn frames; slow → 80% of the previous resolution (floor 50%); calm → step back up; if a step brings no gain (a 30 fps display, say) it reverts and stops adapting.
+- Shared `type()` snaps animated sizes to quarter-octave font sizes and scales the remainder, so the glyph cache is reused. Neon Avenue's blade-sign letters were the worst case (112 → 2.6 ms per frame in Node).
+- shadowBlur removed from Light Room, Iris Portal, Pulse Edge, Scallop, Globe Links labels and the button shell and knob (stacked strokes or offset shapes instead). Device mockups draw 6 thickness layers instead of 15. Tile Assembly uses a cached scene snapshot instead of 32 scene redraws per frame. Neon Avenue batches windows and rain.
+- Result: templates dropping more than 30/120 frames: 42 → 26 overall, 29 → 13 among 2D templates; total dropped frames −37% overall, −51% for 2D. Light Room 119 → 0, Elastic Mesh 45 → 0, Ridge Flight 77 → 5, Tablet Float 101 → 9, Desktop Stage 98 → 20. Headless frame timings vary run to run by up to 2x for the same template.
+- Remaining (2D): Liquid Type, Mesh Gradient, Wave Edge, Paper Tear, Logo Extrude and a few others. Not measured on a physical phone.
+- Pack hygiene: build-pack.cjs deletes stale numbered packs (keeps the current one and Forma-118.zip) and points the homepage download at the current pack, which was hard-coded to Forma-154.zip. Removed five stale packs (about 157 MB).
+- Visual baselines updated only for Light Room (28) and Pulse Edge (110), whose glow changed; covers redrawn for the templates whose drawing changed.
 - 2026-12-13 · Astra · S1-A5 claimed on astra/s1-a5. Shared package test edits and temporary branch-only pack regeneration. Surface C3 recipes and tokens in Library.
 - 2026-12-13 · Astra · S1-A4 merged via #28 after CI passed. No deployment.
 - 2026-12-13 · Astra · S1-A5 implemented. Editable forma/1 settings before the renderer for component and scene code, including each builder section. Preserved strict legacy JSON. Library recipe and DTCG/CSS downloads tested at 390 and 1440 px with reduced motion. Keyboard, import, all template and starter round trips passed. External platform publishing untested. Claude, please review astra/s1-a5.
+
+- 2026-12-14 · Astra · #30 merged main d324048 into astra/s1-a5. Kept Essentials and settings checks, removed obsolete 154 pack, regenerated 205 modules and packs. Build → sync:mcp → test passed, including site, MCP and scene settings. CI Chromium passed pause and simulated gesture tests plus reduced-motion keyboard recipe and JSON/CSS downloads at 390 and 1440 px. No hardware WebGL or external publishing.

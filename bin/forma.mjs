@@ -14,7 +14,9 @@ Usage: forma <command> [options]
 
   list [query]                 Search templates (--limit n, --offset n)
   show <template>              Defaults and supported settings
-  add <template>               Write a ready-to-use component
+  essentials [query]           Working UI components (--group name)
+  add <template|essential>     Write a ready-to-use component
+                               (essentials: --format snippet or split)
       --format <f>             html (default), embed, module, react, preset,
                                vue, svelte, webflow, framer, wordpress, shopify
       --set key=value          Override a setting (repeatable)
@@ -30,6 +32,7 @@ Usage: forma <command> [options]
 Common: --out <dir or file>, --force to overwrite, --json for raw output.
 Examples:
   forma list particles
+  forma add submit-states --out components
   forma add liquid-knot --format react --recipe quiet-studio --out src/motion
   forma compose liquid-knot magnetic-cta --name "Launch" --out launch.forma.json
 `
@@ -88,6 +91,17 @@ async function main(argv){
  if(cmd==='show'){
   const r=call('get_template',{template:need()})
   return show(a,r,r.name+' ('+r.slug+')\n'+r.group+' · '+r.use+' · '+r.mood+'\n'+r.interaction+'\n\nSettings: '+Object.keys(r.controls).join(', ')+'\nPreview: '+r.preview)
+ }
+ if(cmd==='essentials'){
+  const r=call('search_essentials',{...(rest.length&&{query:rest.join(' ')}),...(a.group&&{group:a.group})})
+  return show(a,r,r.results.map(e=>e.slug.padEnd(20)+e.group.padEnd(22)+e.name).join('\n')+'\n'+r.total+' essentials. Add one with: forma add <slug>')
+ }
+ if(cmd==='add'&&rest[0]&&catalogue.essentials.items.some(e=>e.slug===rest[0])){
+  const format=a.format==='split'?'split':'snippet',r=call('get_essential',{name:rest[0],format}),dir=resolve(a.out||'.')
+  mkdirSync(dir,{recursive:true})
+  if(format==='split')for(const [f,text] of Object.entries(r.files))save(join(dir,f),text+'\n',a.force)
+  else save(join(dir,r.filename),r.source,a.force)
+  return console.log(r.usage)
  }
  if(cmd==='add'){
   const template=need(),format=a.format||'html',base={template,format,settings:settings(a.set),...style(a)}

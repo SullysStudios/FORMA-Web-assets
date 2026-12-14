@@ -64,7 +64,7 @@ function panel(name){
 function shelf(){
  for(let k of ['scenes','assets'])$(k).classList.toggle('on',gallery===k)
  $('gallery').innerHTML=gallery==='scenes'?demos.map((s,i)=>'<button class="card '+(s.name===P.name?'active':'')+'" data-c="scene:'+i+'"><img src="scene'+i+'.webp" alt="">'+s.name+(s.name===P.name?icon('check'):'')+'</button>').join('')+'<button class="edge" data-c="blank">+ Blank scene</button><button class="edge" data-c="load">Import JSON</button>':
- '<div class="tools">'+[['text','Text','type'],['button','Button','cursor'],['light','Light','flower'],['dust','Stars','sparkle'],['image','Image','mountains'],['load','Import','import']].map(([id,n,s])=>btn(id,n,s,n)).join('')+'</div><a class="edge" href="library.html">'+icon('mix')+' Motion mixer</a>'+groups.map((g,k)=>'<h3>'+g+'</h3><div class="tiles">'+presets.map(([n],i)=>category(i)===k?'<button data-c="asset:'+i+'"><img loading="lazy" src="'+i+'.webp" alt="">'+esc(n)+'</button>':'').join('')+'</div>').join('')
+ '<div class="tools">'+[['text','Text','type'],['button','Button','cursor'],['light','Light','flower'],['dust','Stars','sparkle'],['image','Image','mountains'],['load','Import','import']].map(([id,n,s])=>btn(id,n,s,n)).join('')+'</div><a class="edge" href="library.html">'+icon('mix')+' Motion mixer</a>'+groups.map((g,k)=>!presets.some((_,i)=>category(i)===k&&!retired.has(i))?'':'<h3>'+g+'</h3><div class="tiles">'+presets.map(([n],i)=>category(i)===k&&!retired.has(i)?'<button data-c="asset:'+i+'"><img loading="lazy" src="'+i+'.webp" alt="">'+esc(n)+'</button>':'').join('')+'</div>').join('')
 }
 function timeline(){
  let pct=v=>v*100/P.duration+'%'
@@ -81,18 +81,20 @@ function follow(move,end=()=>{}){
  window.addEventListener('pointermove',move,opts)
  for(let e of ['pointerup','pointercancel','blur'])window.addEventListener(e,()=>{ac.abort();end()},opts)
 }
+function layerEdit(){
+ return {layer:L(),phone,begin:before,end:save,paint(next){
+  runtime.refresh()
+  for(const k in next){
+   const field=$('fields').querySelector('[data-k="box.'+k+'"]')
+   if(field)field.value=round(next[k])
+  }
+ }}
+}
 function drag(e,i,stage){
- if(e.button!==0)return
- e.preventDefault();select(i,'design');panel('edit')
- const r=stage.getBoundingClientRect(),l=L(),{x,y}=box(l),snap=n=>!e.altKey&&Math.abs(n-50)<1?50:round(clamp(n,-100,200))
- let moved=false
- follow(m=>{
-  const dx=m.clientX-e.clientX,dy=m.clientY-e.clientY
-  if(!moved&&Math.hypot(dx,dy)<3)return
-  if(!moved){before();moved=true;if(phone&&!l.mobile)l.mobile={x,y,w:l.w,h:l.h}}
-  const b=box(l);b.x=snap(x+dx*100/r.width);b.y=snap(y+dy*100/r.height)
-  runtime.refresh();for(let k of ['x','y']){let a=$('fields').querySelector('[data-k="box.'+k+'"]');if(a)a.value=b[k]}
- },()=>{if(moved)save()})
+ layerGesture.start(e,stage,()=>{
+  select(i,'design');panel('edit')
+  return layerEdit()
+ })
 }
 $('timeline').onpointerdown=e=>{
  let lane=e.target.closest('.lane')
@@ -363,6 +365,7 @@ $('photo').onchange=async e=>{
 }
 document.onkeydown=e=>{
  if(dialog.open||e.target.matches('input,textarea,select'))return
+ if(!e.target.isContentEditable)layerGesture.key(e,runtime.stage,layerEdit())
  let mod=e.metaKey||e.ctrlKey,k=e.key.toLowerCase()
  if(mod&&k==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}
  if(k===' '&&!e.target.matches('button,a')){e.preventDefault();$('toggle').click()}
