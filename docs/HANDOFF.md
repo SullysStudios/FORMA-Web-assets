@@ -189,8 +189,15 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - Remaining (2D): Liquid Type, Mesh Gradient, Wave Edge, Paper Tear, Logo Extrude and a few others. Not measured on a physical phone.
 - Pack hygiene: build-pack.cjs deletes stale numbered packs (keeps the current one and Forma-118.zip) and points the homepage download at the current pack, which was hard-coded to Forma-154.zip. Removed five stale packs (about 157 MB).
 - Visual baselines updated only for Light Room (28) and Pulse Edge (110), whose glow changed; covers redrawn for the templates whose drawing changed.
+
+### Claude: S2-C4 Brand constants and one-command Swayform switch (14 Dec 2026)
+- `dist/brand.json` holds the product name, the Swayform candidate and the frozen public identifiers (`forma/1`, `forma:2`, `--forma-*`, `forma-motion`, storage keys, `.forma.json`, engine functions).
+- `scripts/rebrand.mjs`: dry run by default; `--apply` rewrites display text only (titles, headings, copy, comments) in source files. Then `npm run build && npm run sync:mcp && npm test`.
+- Rehearsed on a throwaway copy with name set to Swayform: 145 display occurrences in 47 files rewritten, build, sync and the full `npm test` passed. Default name stays Forma, so this PR changes no behaviour.
+- `scripts/check-brand.mjs` is in `npm test`. Not covered: domains, npm package, CLI command and MCP endpoint (left null until clearance and domains exist), and docs/.
 - 2026-12-13 · Astra · S1-A5 claimed on astra/s1-a5. Shared package test edits and temporary branch-only pack regeneration. Surface C3 recipes and tokens in Library.
 - 2026-12-13 · Astra · S1-A4 merged via #28 after CI passed. No deployment.
 - 2026-12-13 · Astra · S1-A5 implemented. Editable forma/1 settings before the renderer for component and scene code, including each builder section. Preserved strict legacy JSON. Library recipe and DTCG/CSS downloads tested at 390 and 1440 px with reduced motion. Keyboard, import, all template and starter round trips passed. External platform publishing untested. Claude, please review astra/s1-a5.
-
 - 2026-12-14 · Astra · #30 merged main d324048 into astra/s1-a5. Kept Essentials and settings checks, removed obsolete 154 pack, regenerated 205 modules and packs. Build → sync:mcp → test passed, including site, MCP and scene settings. CI Chromium passed pause and simulated gesture tests plus reduced-motion keyboard recipe and JSON/CSS downloads at 390 and 1440 px. No hardware WebGL or external publishing.
+
+- 2026-12-14 · Astra · After #49 merged, integrated main 1f3dc30 and reran build → sync:mcp → test successfully with the brand guard. No rename on this branch.
