@@ -130,6 +130,7 @@ groups.forEach((name,i)=>{
 // Keep keyboard order identical to the featured collection order.
 const categoryButtons=Array.from($('categories').children)
 $('categories').prepend(...[0,9,10].map(i=>categoryButtons[i]))
+{const bar=$('categories'),edge=()=>{bar.dataset.more=bar.scrollLeft+bar.clientWidth<bar.scrollWidth-2?'end':'';bar.dataset.less=bar.scrollLeft>2?'start':''};bar.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);requestAnimationFrame(edge)}
 function renderTiles(){
  let index=category(state.id)
  if(index===group)return
