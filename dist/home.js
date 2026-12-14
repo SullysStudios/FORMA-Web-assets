@@ -50,7 +50,7 @@ function stop(r){
 }
 const watch=new IntersectionObserver(entries=>entries.forEach(e=>{
  const r=live.get(e.target)
- if(e.isIntersecting&&!r.engine)start(e.target,r)
+ if(e.isIntersecting&&!r.engine){if(e.target===by('knot')&&!r.deferred){r.deferred=1;requestAnimationFrame(()=>setTimeout(()=>{if(!r.engine)start(e.target,r)},60))}else if(r.deferred||e.target!==by('knot'))start(e.target,r)}
  if(!e.isIntersecting&&r.engine&&e.target!==by('knot'))stop(r)
 }))
 media(by('knot'),0)
