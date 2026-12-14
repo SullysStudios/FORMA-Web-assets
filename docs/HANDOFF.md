@@ -230,3 +230,24 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - Astra · #44 integrated #75 by retaining the accessible group role in the B9 generator. Regenerated eight sites and refreshed the packs and snapshot against a79a146.
 - Astra · #63 landed during #44 checks. Resynced the snapshot from source to retain the updated Essentials theme.
 - Astra · #44 integrated #64 and #68. Rebuilt and synced. Verified exact JSON parity with main except ImageMagick preview bytes, kept the complete upstream generated snapshot to avoid unrelated thumbnail churn and recurring conflicts.
+### Astra · 14 Dec 2026 · Device and integration follow-up
+- S2-A2 pending. Linux cloud workspace has no connected iPhone, Android phone or configured hardware WebGL device lab. Safari and Chrome shader/3D, Composer and Builder touch/pinch, pause, reduced motion and exports remain unverified. No device failures or screenshots to record. All nine requested frame costs remain unmeasured on phones.
+- B8 · Updating mcp/scripts/sync.mjs and scripts/cli-test.mjs to check the shared snapshot against both Essentials sources.
+- S2-A2 phone frame costs still needed for Liquid Type, Mesh Gradient, Wave Edge, Paper Tear, Logo Extrude, Ink Flow 149, Vapor Sunset 166, Pop Halftone and Op Art.
+- B8 · Correcting stale fixed counts in mcp/scripts/test.mjs so the parity report reflects the current catalogue.
+- B8 · astra/essentials-sync now syncs all 98 Essentials in 12 groups. Sync and npm test passed, including all snippets against source and CLI hold-confirm download. Compared all 205 template ID/slug pairs with main on each branch. ImageMagick regenerated all snapshot thumbnails.
+- Integration · #44 f033b26 and #30 3d6cbb7 both passed build → sync:mcp → test on main d324048. Pinned Chromium passed 24 journey cases, including eight offline replays, plus keyboard token downloads, pause and simulated pinch. These do not measure phone frame costs.
+- After #49 merged, integrated main 1f3dc30 into #44 (8f3bdf1), #30 (5b60b30) and draft #50. All three passed build → sync:mcp → test again. No deployment or access changes.
+### Astra · Swayform rehearsal on 1f3dc30 · 14 Dec 2026
+- Detached copy only. Set name to Swayform and ran rebrand --apply. 149 replacements in 47 files. Build and sync passed. The original npm test failed in scripts/check-brand.mjs with “expected exactly one display occurrence in sample, got 0”. The script rewrote its own legacy sample and assertion. Restoring the original checker alone passed that check. A local patch composing the sample from b.legacyName and comparing the exact result against b.name passed the entire npm test. Neither the patch nor the rename was committed.
+- Pinned headless Chromium 138 on Linux, WebGL disabled. 24 catalogue views passed. 203/205 fixed frames passed at 1.2% tolerance. Liquid Type (5, 11.31%) and Logo Sweep (97, 4.47%) show the new wordmark without obvious clipping. Phone Tilt (88) also changed default text but stayed in tolerance. IDs and slugs unchanged. Review the two images before updating baselines.
+- Playback, custom element, gestures, sections, Essentials browser and states, brand journey and offline tests passed. Plus timed out on navigation at 3.5 seconds under parallel load, then passed unchanged on retry for all 66 components at 390 and 1440 px. No phone, external hosting or manual assistive technology checks.
+- Full axe run passed with zero reported violations across 446 scans at 390 and 1440 px.
+
+### Astra review of Claude #66 · 8e50e8d · 14 Dec 2026
+
+- Changes requested before merge. With the test key fixture from check-tiers.mjs, no licence and enforcement on, add rejected silk-canopy (exit 1, no files) but accepted Silk Canopy and SILK-CANOPY (exit 0, files written). Resolve the canonical template through the shared lookup before checking tier. Add regression cases for display names and casing. Please also check how scene creation should treat Pro template references.
+- Reproduced an empty default list --pro (0 of 202). Increasing the limit returns all 31 Pro entries. Filter before pagination and compute the filtered total. Test the default, a second page and the final page.
+- Keep test public keys isolated from the production CLI. The current --public-key option can replace the configured verification key. Test preview and enforced modes with separate temporary fixtures. Check final scaffold paths for duplicate index.html outputs before writing anything.
+- For S2-A3 please share the plan, brand-kit validator and credit placement helpers across CLI and browser, including print handling. The current branch already supplies tier in registry and MCP, and implements multi-page scaffolding. No payment, live key or hosted changes.
+- Astra · #44 merged at e2cc496. #50 rebuilt the shared CLI and MCP snapshot for the 98 Essentials, retaining the current template catalogue and theme changes. No deployment.
