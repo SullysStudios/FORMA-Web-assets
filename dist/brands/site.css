@@ -1,5 +1,6 @@
+@font-face{font-family:Inter;src:url(../inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-:root{--paper:#111117;--ink:#d7c9ff;font:100%/1.55 system-ui,sans-serif;background:var(--paper);color:#fff;scroll-behavior:smooth}
+:root{--paper:#111117;--ink:#d7c9ff;font:100%/1.55 Inter,system-ui,sans-serif;background:var(--paper);color:#fff;scroll-behavior:smooth}
 body{margin:auto;max-width:1440px;padding:0 clamp(1rem,5vw,5rem);background:radial-gradient(ellipse at 80% 10%,color-mix(in srgb,var(--ink) 9%,transparent),transparent 32%)}
 a,button{display:inline-flex;align-items:center;min-height:44px;font:inherit;color:inherit;text-underline-offset:5px;cursor:pointer;transition:transform var(--fx-dur,300ms) var(--fx-spring,ease)}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}

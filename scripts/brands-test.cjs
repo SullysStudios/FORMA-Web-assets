@@ -33,7 +33,9 @@ async function exercise(page,file,width){
     assert(await $('dialog').isVisible())
     assert.equal(await $('dialog h3').textContent(),await button.evaluate(el=>el.lastChild.textContent))
     await page.keyboard.press('Escape')
-    await page.waitForFunction(el=>document.activeElement===el,await button.elementHandle())
+    await page.waitForFunction(el=>document.activeElement===el&&!document.querySelector('dialog').open,await button.elementHandle())
+    // The dialog close event is queued after focus returns; let it settle so its focus restore cannot race the next press.
+    await page.evaluate(()=>new Promise(done=>setTimeout(done)))
    }
    break
   case 'littleorbitry.html':
