@@ -7,7 +7,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion})
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await page.goto(url+'/essentials.html');await page.evaluate(()=>document.fonts.ready)
-  assert.equal(await page.locator('.card').count(),31)
+  assert.equal(await page.locator('.card').count(),await page.evaluate(()=>essentials.filter(e=>e.slug!=='motion-toggle').length))
   const tag=width+'-'+reducedMotion
   // Feel and surface change every component through shared variables.
   await page.getByRole('button',{name:'Playful'}).click()
@@ -76,7 +76,7 @@ require('./browser.cjs').run(async({browser,url})=>{
  // Dark surface passes the same accessibility rules.
  {const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});await page.goto(url+'/essentials.html');await page.getByRole('button',{name:'Dark'}).click();await axeRun(page,'dark surface');await page.close()}
  // Each exported snippet works, and passes accessibility rules, on its own blank page.
- const {essentials,essentialSource}=new Function(fs.readFileSync(path.resolve(__dirname,'../dist/essentials.js'),'utf8')+'\nreturn {essentials,essentialSource}')()
+ const {essentials,essentialSource}=new Function(['essentials','essentials-plus'].map(n=>fs.readFileSync(path.resolve(__dirname,'../dist/'+n+'.js'),'utf8')).join('\n')+'\nreturn {essentials,essentialSource}')()
  const page=await browser.newPage()
  for(const e of essentials){
   const errors=[];const h=x=>errors.push(x.message);page.on('pageerror',h)
@@ -87,5 +87,5 @@ require('./browser.cjs').run(async({browser,url})=>{
   await axeRun(page,e.slug)
  }
  await page.close()
- console.log('Essentials: 31 gallery cards checked at 1440 and 390 px and with reduced motion; 32 standalone snippets run without errors; dark surface and every snippet pass WCAG 2.2 AA axe rules.')
+ console.log('Essentials: All gallery cards checked at 1440 and 390 px and with reduced motion; all standalone snippets run without errors; dark surface and every snippet pass WCAG 2.2 AA axe rules.')
 })

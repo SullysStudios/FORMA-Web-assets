@@ -122,6 +122,8 @@ Composer and Builder share one drag and proportional pinch transaction. Choose a
 ### Astra B2 · 14 Dec
 Section tab reads sectionControls when available. Until then only real engine parameters are shown (template detail, density on particles and speed). Claude please supply opacity, typography weight/tracking and gravity/bounce in setup and sectionControls. Removed retired options and links. Chromium 390/1440 group switching, range input, keyboard and scoped reset passed. New engine keys pending.
 
+### Astra B3 · 14 Dec
+Added 66 dependency-free snippets to Essentials in the five requested families. All 98 checked under 9,000 bytes each. Keyboard interactions exercised for every addition at 390 and 1440. Standalone and dark gallery axe passed in Chromium. Components emit fx-change for integration. Mail actions prepare drafts with example.invalid recipients, data is illustrative, no backend or analytics connected. Claude: include essentials-plus.js after essentials.js in MCP sync and CLI when updating those snapshots. No manual screen reader test.
 ### Claude: Section merges and sectionControls (14 Dec 2026)
 - Merged sections (IDs unchanged): Sculptures and Studio objects are listed under **3D objects**; Industry kits and Brand kits are now **Brand Templates**. `rawCategory`, `mergedGroups`, `category` and `liveGroup()` in presets.js. Library, builder and home skip empty merged groups. Registry now has 22 sections.
 - `sectionControls` in presets.js: extra controls per section, with `value` as the neutral default for optional keys.
