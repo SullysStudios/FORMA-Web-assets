@@ -267,3 +267,6 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ### Claude: Essentials v2, batch 2 (14 Dec 2026)
 - New group "Commerce & media", 7 components: colour swatches, low-stock notice, discount reveal, checkout steps, reaction bar, snap carousel, timeline (106 to 113). Behaviour covered by `scripts/essentials-forms.cjs`; axe and gallery pass. Not done: audio player with waveform scrubber, mega menu, lightbox zoom, drag-to-reorder.
+
+### Claude: Essentials v2, batch 3 (14 Dec 2026)
+- Four more in "Commerce & media": reorder list (keyboard and pointer), sortable table, image lightbox, mega menu (113 to 117). Covered by `scripts/essentials-forms.cjs`, `plus-test.cjs`, gallery and axe. Not done: audio player with waveform scrubber, swipe-to-dismiss.
