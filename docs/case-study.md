@@ -9,14 +9,14 @@
 | | |
 | --- | --- |
 | Command-line time, empty folder to finished `site/` | **2.3 seconds** (`init` 0.2 s, hero scene 0.1 s, 12 components 2.0 s, assemble 0.0 s; measured by `build.sh`) |
-| Page weight, gzipped | **about 25 KB** (HTML 8.7, hero module 13.5, CSS 1.8, JS 0.8) |
+| Page weight | **about 26 KB gzipped** (HTML 8.8, hero module 14.8, CSS 1.9, JS 0.8) plus one hero still the CLI copied beside the module: 9 KB on phones, 37 KB on desktop, loaded first and crossfaded to the live canvas |
 | Network requests | The page itself, its CSS, one script and one module. No fonts, no libraries, no analytics, no external URLs |
 | Frameworks, build tools, dependencies | None. `site/` is static files |
 | Accessibility | axe-core (WCAG 2.2 AA tags) found **0 violations** at 1440 and 390 px, with and without reduced motion |
 
 What the CLI produced: one 3D hero (`silk-canopy`, luxury personality) and twelve working components: scroll progress, shrinking header, split-word headings, marquee with pause, count-up numbers, staggered reveal, tilt cards, accordion, validating fields, submit states, magnetic button and a reduce-motion switch.
 
-What a person wrote: [page.html](../examples/atelier-nine/page.html) (105 lines: the copy and structure), [site.css](../examples/atelier-nine/site.css) (62 lines: palette, type, layout) and [site.js](../examples/atelier-nine/site.js) (28 lines: mount the hero, wire the form). The 2.3 seconds is the CLI only. **Writing the copy, layout and glue is the real effort and is not in that number**; the claim is that no motion, validation, keyboard or reduced-motion code had to be written.
+What a person wrote: [page.html](../examples/atelier-nine/page.html) (105 lines: the copy and structure), [site.css](../examples/atelier-nine/site.css) (66 lines: palette, type, layout) and [site.js](../examples/atelier-nine/site.js) (29 lines: mount the hero, wire the form). The 2.3 seconds is the CLI only. **Writing the copy, layout and glue is the real effort and is not in that number**; the claim is that no motion, validation, keyboard or reduced-motion code had to be written.
 
 ## What was verified (Chromium, scripted)
 
@@ -28,14 +28,18 @@ What a person wrote: [page.html](../examples/atelier-nine/page.html) (105 lines:
 ![Mobile](case-study/atelier-nine-mobile.webp)
 ![Full page, desktop](case-study/atelier-nine-full.webp)
 
-## What this exposed (the useful part)
+## What this exposed, and what we fixed
 
-The site works, but I had to fight the components in four places. These are product gaps, not site problems:
+The first build of this site (see the git history of this file) needed four workarounds. Each was a product gap, not a site problem, so each was fixed in the product and the site was rebuilt without the workaround:
 
-1. **Components bring their own sizes and surfaces.** The split heading sets its own font size and the tilt card and reveal list set light backgrounds, so a dark editorial design needs `!important` and a specificity bump. Fix: read `--fx-heading-size` and `--fx-surface` variables, like the colour ones already do.
-2. **No poster for the hero module.** Reduced motion works (one still frame), but there is no static image export to use before the script loads. The roadmap lists this under Wave 3.
-3. **The hero's pause button is placed by the module** (bottom right of the parent, fixed dark pill). It is accessible, but it cannot be restyled or moved without CSS that targets `[data-forma-playback]`.
-4. **`forma add --format module` prints no usage for a full-bleed hero.** Mounting, sizing the canvas and layering text over it were figured out by hand. The CLI should offer `--format html-hero` or a usage snippet.
+1. **Components brought their own sizes and surfaces.** The split heading, tilt card and reveal list forced `!important` overrides. Essentials now read optional variables with the old values as defaults: `--fx-heading-size`, `--fx-heading-max`, `--fx-heading-font`, `--fx-card-bg`, `--fx-card-ink`, `--fx-card-pad`, `--fx-card-width`, `--fx-card-ratio`, `--fx-radius`, `--fx-reveal-width`, `--fx-reveal-gap`, `--fx-reveal-min` and `--fx-weight`. `site.css` now sets them; two `!important` remain (the translucent header and the form button, where a component sets its own colours).
+2. **No poster for the hero.** Exports now paint a tint gradient straight away, and for the 22 hero templates `forma add` copies a real rendered still next to the module (600 and 1440 px, picked by `srcset`) and wires it in. It crossfades to the live canvas and is then removed. Reduced-motion visitors get the first drawn frame.
+3. **The pause button could not be placed or styled.** `mount(canvas,{controls:"#slot"})` places it, `controls:false` removes it, and `--forma-pause-*` variables style it. Here it sits beside the two hero links as a quiet pill.
+4. **No usage for a full-bleed hero.** `forma add` now prints a short "Hero layout" guide for hero templates: container, headline layering, poster, reduced motion and the pause button.
+
+Building the refreshed site also found two bugs in the first poster implementation (the still sat above a `z-index:-1` canvas, and it showed through a transparent canvas in the wrong colours). Both are fixed. Verified again after the rebuild: axe 0 violations at 1440 and 390 px, with and without reduced motion, no console errors, no external requests.
+
+What is still open: the still shows the template's default colours for the half second before the live canvas takes over, so a site that retints the hero (this one does) sees a brief colour change. Pass `posterImage` or `poster:false` to avoid it.
 
 ## Limits of this study
 

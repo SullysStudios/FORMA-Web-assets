@@ -3,7 +3,8 @@ import {mount} from './silk-canopy.mjs'
 
 const canvas=document.getElementById('hero-canvas')
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='reduce'
-const options={tint:'#c8a46b',speed:.55,scale:115,interactive:false}
+// controls places the pause button beside the hero actions; the --forma-pause-* variables in site.css style it.
+const options={tint:'#c8a46b',speed:.55,scale:115,interactive:false,controls:'#hero-pause'}
 const engine=mount(canvas,{...options,paused:calm()})
 // The module already follows the system setting; this adds the site-wide switch.
 const sync=()=>engine.set({paused:calm()})

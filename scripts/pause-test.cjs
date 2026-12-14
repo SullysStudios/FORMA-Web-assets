@@ -46,6 +46,7 @@ require('./browser.cjs').run(async({browser,url,api})=>{
   assert.equal(await page.locator('#h').evaluate(n=>n.style.background),'','destroy restores the host background')
   await fresh('posterImage:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"')
   assert.equal(await page.locator('#h img[aria-hidden]').count(),1,'poster image placed behind the canvas')
+  await page.waitForFunction(()=>!document.querySelector('#h img'),null,{timeout:4000})
   await page.evaluate(()=>document.querySelector('canvas').forma.destroy())
   assert.equal(await page.locator('#h img').count(),0,'destroy removes the poster image')
   const gif='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
