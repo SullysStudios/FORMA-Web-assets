@@ -143,7 +143,7 @@ $('export').onclick=()=>{
  modal('Export '+presets[c.id][0],'<div class="tabs" id="formats"><button>Embed</button><button>HTML</button><button>Module</button><button>Preset</button><button>React</button></div><div class="row" id="bgrow"><label for="bg">Include background</label><button id="bg" role="switch" aria-label="Include background"></button></div><p id="note"></p><textarea id="code" aria-label="Exported code" spellcheck="false" readonly></textarea><div class="actions"><button class="action" id="copy">Copy code</button><button class="primary" id="download">Download HTML</button></div>')
  const still=document.createElement('button')
  still.className='action';still.textContent='Download PNG poster'
- still.onclick=async()=>{const a=document.createElement('a'),blob=await engine.poster();if(!blob){still.textContent='Try again';return}a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ still.onclick=async()=>{const a=document.createElement('a'),blob=await engine.poster();if(!blob){still.textContent='Try again';return}window.FormaAnalytics&&FormaAnalytics.track('export',{format:'png',action:'download',surface:'library'});a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  $('inside').append(still)
  // Practical exports: 1200x630 social card from the live frame, and a favicon in the template colour (see social.js).
  const saveBlob=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
@@ -190,8 +190,8 @@ $('export').onclick=()=>{
  }
  Array.from($('formats').children).forEach((b,j)=>b.onclick=()=>{format=formats[j];update()})
  $('bg').onclick=()=>{bg=!bg;update()};update()
- $('copy').onclick=async()=>{let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
- $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Forma'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):format==='json'?slug(presets[c.id][0]):'forma-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.forma.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ $('copy').onclick=async()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format,action:'copy',surface:'library'});let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
+ $('download').onclick=()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format,action:'download',surface:'library'});let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Forma'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):format==='json'?slug(presets[c.id][0]):'forma-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.forma.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 }
 function validate(c){
  if(!c||!Number.isInteger(c.id)||!presets[c.id])throw Error()
@@ -209,7 +209,8 @@ function validate(c){
  for(let k in p)p[k]=c[k]
  for(const [k,a,b] of [['opacity',.1,1],['tracking',-5,30],['weight',300,900]])if(c[k]!==undefined){if(!Number.isFinite(c[k])||c[k]<a||c[k]>b)throw Error();p[k]=c[k]}
  for(let k of ['time','rx','ry','scroll'])if(Number.isFinite(c[k]))p[k]=c[k]
- if(c.model){if(c.id!==0)throw Error();p.model=checkedModel(c.model)}
+ if(c.model){if(!usesMesh(c.id))throw Error();p.model=checkedModel(c.model)}
+ if(c.shape!==undefined){if(!usesMesh(c.id)||!['sphere','cube','torus','cylinder','cone'].includes(c.shape))throw Error();if(!c.model)p.shape=c.shape}
  if(Number.isFinite(c.morph)&&!c.model)p.morph=Math.max(0,Math.min(1,c.morph))
  return p
 }
@@ -383,6 +384,7 @@ const mixKeys=['tint','material','speed','motion','physics','blend','scale','det
 function mixURL(c){
  const url=new URL('library.html',location.href),params=new URLSearchParams()
  for(const key of mixKeys)params.set(key,String(c[key]))
+ if(c.shape)params.set('shape',c.shape)
  url.hash=slug(presets[c.id][0])+'?'+params.toString()
  return url.href
 }
@@ -397,6 +399,7 @@ function readMix(){
    const v=params.get(key)
    config[key]=typeof config[key]==='number'?Number(v):typeof config[key]==='boolean'?v==='true':v
   }
+  if(params.has('shape'))config.shape=params.get('shape')
   loadPreset(validate(config))
   history.replaceState(null,'',mixURL(config))
  }catch{notify('Invalid mix. Using the original template.')}
@@ -422,6 +425,7 @@ function videoMenu(config){
  const ext=mime?.includes('mp4')?'mp4':'webm'
  modal('Export motion','<label>Format<select id="outputV">'+(mime?'<option value="video">'+ext.toUpperCase()+' · 30 fps target</option>':'')+'<option value="gif">Animated GIF · 480 px · 12 fps</option></select></label><label>Playback<select id="loopV"><option value="normal">Original</option><option value="eight">Figure eight · seamless return</option></select></label><p>Keep this tab visible. GIFs use a reduced colour palette.</p><label>Canvas<select id="ratioV"><option value="1080,1920">Vertical · 9:16</option><option value="1080,1080">Square · 1:1</option><option value="1920,1080">Landscape · 16:9</option><option value="600,200">Email banner · 600×200 GIF</option></select></label><label>Length (seconds)<select id="timeV"><option>3</option><option selected>6</option><option>10</option><option>15</option><option>30</option></select></label><canvas id="videoCanvas"></canvas><div class="actions"><button class="primary" id="startV">Record '+ext.toUpperCase()+'</button><a class="action" id="saveV" hidden>Download '+ext.toUpperCase()+'</a></div><p role="status" id="statusV"></p><textarea id="emailV" aria-label="Email HTML for the banner" readonly hidden rows="4" spellcheck="false"></textarea>')
  const view=$('videoCanvas'),ctx=view.getContext('2d'),ratio=$('ratioV'),duration=$('timeV'),button=$('startV'),save=$('saveV'),status=$('statusV'),source=document.createElement('canvas')
+ save.addEventListener('click',()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format:/\.gif$/.test(save.download)?'gif':'video',action:'download',surface:'library'})})
  const mesh=usesMesh(config.id),format=$('outputV'),loop=$('loopV'),email=()=>ratio.value==='600,200',gif=()=>format.value==='gif'||email()
  let renderer,stream,recorder,url,raf,start=0,closed=false,failed=false
  source.style.cssText='position:fixed;left:-10000px;top:0;pointer-events:none'

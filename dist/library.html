@@ -6,7 +6,7 @@
 <title>Forma — 3D Motion Library</title>
 <link rel="icon" href="mark.svg"><link rel="preload" href="inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="presets.js"></script><script defer src="tokens.js"></script><script defer src="recipes.js"></script><script defer src="forma.js"></script><script defer src="components.js"></script><script defer src="gltf.js"></script><script defer src="spec.js"></script><script defer src="brandkit.js"></script><script defer src="licence.js"></script><script defer src="app.js"></script><script defer src="platforms.js"></script><script defer src="social.js"></script><script defer src="gif.js"></script><script defer src="tools.js"></script>
+<script defer src="analytics.js"></script><script defer src="presets.js"></script><script defer src="tokens.js"></script><script defer src="recipes.js"></script><script defer src="forma.js"></script><script defer src="components.js"></script><script defer src="gltf.js"></script><script defer src="spec.js"></script><script defer src="brandkit.js"></script><script defer src="licence.js"></script><script defer src="app.js"></script><script defer src="platforms.js"></script><script defer src="social.js"></script><script defer src="gif.js"></script><script defer src="tools.js"></script>
 <link rel="stylesheet" href="studio.css">
 <link rel="canonical" href="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/library.html">
 <meta name="description" content="Browse customisable 3D and 2D motion templates. Filter by mood, use and colour, then share your mix or export it for your website.">
@@ -54,6 +54,7 @@
 <div class="row head"><div id="editTabs"><button data-i="tune" id="customise" aria-pressed="true">Customise</button><button data-i="mix" id="mix" aria-pressed="false">Motion mixer</button><button id="sectionTab" aria-controls="sectionPanel" aria-pressed="false"></button><button id="styleTab" aria-controls="stylePanel" aria-pressed="false">Style</button></div><button id="reset" aria-label="Reset" data-i="reset"></button></div>
 <div class="options" id="basic">
 <div id="modelTools"><div class="row"><button class="action" id="modelPick">Import 3D model</button><button id="removeModel" hidden>Remove</button></div>
+<label class="row" for="shapeSource">Shape <select id="shapeSource"><option value="">Template surface</option><option value="sphere">Sphere</option><option value="cube">Cube</option><option value="torus">Torus</option><option value="cylinder">Cylinder</option><option value="cone">Cone</option></select></label>
 <input type="file" accept=".gltf,.glb" id="modelFile" hidden>
 <small role="status" id="modelStatus">Local GLB or embedded glTF · 16 MB</small></div>
 <button id="edit" data-i="edit" hidden>Edit content</button>

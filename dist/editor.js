@@ -285,9 +285,9 @@ async function command(c){
   return
  }
  if(op==='deleteBook'&&arg){let b=dialog.querySelector('[data-c="deleteBook:'+i+'"]');if(b.textContent!=='Delete?'){b.textContent='Delete?';return}localStorage.removeItem('forma.book.'+i);projects();return}
- if(op==='copy'){try{await navigator.clipboard.writeText($('source').value);$('size').textContent='Copied'}catch{$('source').select();$('size').textContent='Select Copy from your browser menu'}return}
+ if(op==='copy'){window.FormaAnalytics&&FormaAnalytics.track('export',{format:$('format').value,action:'copy',surface:'composer'});try{await navigator.clipboard.writeText($('source').value);$('size').textContent='Copied'}catch{$('source').select();$('size').textContent='Select Copy from your browser menu'}return}
  if(op==='download'){
-  let a=document.createElement('a'),f=$('format').value
+  let a=document.createElement('a'),f=$('format').value;window.FormaAnalytics&&FormaAnalytics.track('export',{format:f,action:'download',surface:'composer'});
   a.href=URL.createObjectURL(new Blob([$('source').value],{type:'application/octet-stream'}));a.download=(P.name.replace(/[^a-z0-9]+/gi,'-')||'Forma')+'.'+({html:'html',json:'forma.json',module:'mjs',embed:'txt'})[f];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);return
  }
  if(op==='scene')return switchScene(structuredClone(demos[i]))
@@ -381,3 +381,4 @@ $('pageAdd').onclick=()=>{try{sessionStorage.setItem('forma-page-add',JSON.strin
 try{let transfer=sessionStorage.getItem('forma-transfer');if(transfer){sessionStorage.removeItem('forma-transfer');let cfg=validate(JSON.parse(transfer));add(elementLayer(cfg.id,cfg));toast('Added '+L().name)}}catch{toast('Could not transfer the effect')}
 
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)play(false)})
+window.FormaAnalytics&&FormaAnalytics.track('composer_open',{source:new URLSearchParams(location.search).has('demo')?'home-demo':'direct'})
