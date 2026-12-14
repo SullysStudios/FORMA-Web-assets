@@ -4,6 +4,7 @@
 - Keep numerical template IDs stable. Append new presets and provide metadata, defaults, thumbnail and a matching renderer. Update expected counts and UI copy when expanding the catalogue.
 - Preserve the HTML script order. Exporters serialise functions into self-contained scripts. Avoid closing over module globals or adding dependencies that offline exports cannot load.
 - For renderer or preset changes run npm run build, npm run sync:mcp and npm test in order. Run sync only against trusted project source. The sync script evaluates local preset code.
+- When a renderer change alters which controls a template responds to, re-measure with `NODE_PATH=<node_modules with @napi-rs/canvas> node scripts/controls.cjs` (`--check` verifies), then build. dist/controls.json feeds the `controls` list in registry.json.
 - For presentation changes run npm test and check the affected pages in a browser. Test keyboard navigation, reduced motion, responsive layouts and download actions. Do not treat mobile complexity tags as measured device benchmarks.
 - Keep user uploads local. Validate URLs and imported scene data. Escape user text in generated HTML and script contexts. Never commit credentials, browser drafts or personal screenshots.
 - Keep the website public and the hosted MCP private unless the owner explicitly requests a change. GitHub and deployment are separate operations.
