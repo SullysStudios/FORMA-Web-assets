@@ -15,9 +15,17 @@ require('./browser.cjs').run(async({browser,url})=>{
   await page.locator('#styleTab').click()
   assert(await page.locator('#logoPick').isVisible());assert(await page.locator('#logoResult').isHidden())
   // Keyboard: Enter on the button opens the file chooser
-  await page.locator('#logoPick').focus()
-  const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.keyboard.press('Enter')]);n++
-  await chooser.setFiles({name:'acme.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)})
+  // Keyboard: Enter and Space on the button must trigger the hidden file input (proved with a click listener, so no browser file dialog is needed)
+  await page.waitForTimeout(1000)
+  await page.evaluate(()=>{window.__picks=0;document.getElementById('logoFile').addEventListener('click',e=>{window.__picks++;e.preventDefault()})})
+  for(const key of ['Enter','Space']){
+   await page.locator('#logoPick').focus()
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'logoPick','focus did not reach the button')
+   await page.keyboard.press(key)
+  }
+  assert.equal(await page.evaluate(()=>window.__picks),2,'Enter and Space open the file picker');n+=2
+  const upload=file=>page.setInputFiles('#logoFile',file)
+  await upload({name:'acme.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)})
   await page.locator('#logoResult').waitFor()
   assert.equal(await page.locator('#logoSwatches li').count(),6);assert.equal((await page.inputValue('#brandHex')).toLowerCase(),'#0a7a5a');assert.equal(await page.inputValue('#brandFace'),'Poppins')
   assert(await page.evaluate(()=>document.activeElement.id)==='logoHeading','focus moves to the result');n+=4
@@ -33,19 +41,17 @@ require('./browser.cjs').run(async({browser,url})=>{
   const [dl]=await Promise.all([page.waitForEvent('download'),page.keyboard.press('Enter')])
   const kit=JSON.parse(fs.readFileSync(await dl.path(),'utf8'));assert.equal(dl.suggestedFilename(),'brand.json');assert.equal(kit.accent,'#0a7a5a');B.brandKitCss(kit,keys);n+=3
   // PNG
-  const [c2]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()])
-  await c2.setFiles({name:'red.png',mimeType:'image/png',buffer:png(48,48,(x,y)=>Math.hypot(x-24,y-24)<14?[220,30,50,255]:[255,255,255,255])})
+  await upload({name:'red.png',mimeType:'image/png',buffer:png(48,48,(x,y)=>Math.hypot(x-24,y-24)<14?[220,30,50,255]:[255,255,255,255])})
   await page.waitForFunction(()=>document.getElementById('brandHex').value.toLowerCase()==='#dc1e32');n++
   // Hostile and wrong files leave a message and hide stale results
   for(const f of [{name:'x.txt',mimeType:'text/plain',buffer:Buffer.from('hello')},{name:'bad.svg',mimeType:'image/svg+xml',buffer:Buffer.from('<html></html>')},{name:'big.png',mimeType:'image/png',buffer:Buffer.alloc(9e6)},{name:'broken.png',mimeType:'image/png',buffer:Buffer.from('not a png')}]){
-   const [c]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()]);await c.setFiles(f)
+   await upload(f)
    await page.waitForFunction(()=>document.getElementById('logoResult').hidden)
    assert((await page.textContent('#brandNote')).length>5);n++
   }
   // Pro note once licensing is live; the download itself is never blocked in the Library
-  const [c3]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()])
   await page.evaluate(()=>{window.licenceEnforced=()=>true})
-  await c3.setFiles({name:'acme.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)});await page.locator('#logoResult').waitFor()
+  await upload({name:'acme.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)});await page.locator('#logoResult').waitFor()
   assert.match(await page.textContent('#logoNotes'),/Pro/)
   const [dl2]=await Promise.all([page.waitForEvent('download'),page.locator('#logoDownload').click()]);assert.equal(dl2.suggestedFilename(),'brand.json');n+=2
   // With the Pro hook defined and no licence, the download is held back with a clear message; with a licence it works
@@ -55,11 +61,11 @@ require('./browser.cjs').run(async({browser,url})=>{
   const [dl3]=await Promise.all([page.waitForEvent('download'),page.locator('#logoDownload').click()]);assert.equal(dl3.suggestedFilename(),'brand.json');n++
   await page.evaluate(()=>{delete window.formaProUnlocked})
   // Two quick imports: the last one wins, and a failed import leaves no stale result and returns focus
-  const [c4]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()]);await c4.setFiles({name:'a.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)})
-  const [c5]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()]);await c5.setFiles({name:'b.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg.replace(/#0a7a5a/g,'#8a2be2'))})
+  await upload({name:'a.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)})
+  await upload({name:'b.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg.replace(/#0a7a5a/g,'#8a2be2'))})
   await page.waitForFunction(()=>document.getElementById('brandHex').value.toLowerCase()==='#8a2be2');await page.waitForTimeout(300)
   assert.equal((await page.inputValue('#brandHex')).toLowerCase(),'#8a2be2');n++
-  const [c6]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()]);await c6.setFiles({name:'x.txt',mimeType:'text/plain',buffer:Buffer.from('x')})
+  await upload({name:'x.txt',mimeType:'text/plain',buffer:Buffer.from('x')})
   await page.waitForFunction(()=>document.getElementById('logoResult').hidden);assert.equal(await page.evaluate(()=>document.activeElement.id),'logoPick');assert.equal(await page.textContent('#logoNotes'),'');n+=2
   assert.deepEqual(errors,[]);await ctx.close()
  }
