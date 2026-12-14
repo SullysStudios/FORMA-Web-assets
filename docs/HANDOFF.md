@@ -179,3 +179,13 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - Phone cost (4x CPU throttle): at card size every new interaction drops at most 8/240 frames; at full-screen portrait at most 32/240 (Dot Text). Needle Field spaces its grid by area so the needle count stays near 320 on tall canvases.
 - Covers 193–204; baselines added for the new IDs only.
 - Catalogue: 205 templates (3 retired). This completes the 51 new animated templates (physics 9, art styles 9, typography 9, transitions 12, interactions 12) plus the upgrades to the original six transitions.
+
+### Claude: Speed pass across the whole catalogue (14 Dec 2026)
+- Measured all 205 templates in headless Chromium at 390×240, 3x DPR, 4x CPU throttle (120 frames each). Headless has no WebGL, so shader and 3D templates ran their CPU fallbacks there; on phones with WebGL they take the GPU path.
+- Adaptive resolution in both engines (components.js `adaptFrame`, forma.js likewise): live previews only, never clock, force or frame-capped renders. Median frame gap over 30 drawn frames; slow → 80% of the previous resolution (floor 50%); calm → step back up; if a step brings no gain (a 30 fps display, say) it reverts and stops adapting.
+- Shared `type()` snaps animated sizes to quarter-octave font sizes and scales the remainder, so the glyph cache is reused. Neon Avenue's blade-sign letters were the worst case (112 → 2.6 ms per frame in Node).
+- shadowBlur removed from Light Room, Iris Portal, Pulse Edge, Scallop, Globe Links labels and the button shell and knob (stacked strokes or offset shapes instead). Device mockups draw 6 thickness layers instead of 15. Tile Assembly uses a cached scene snapshot instead of 32 scene redraws per frame. Neon Avenue batches windows and rain.
+- Result: templates dropping more than 30/120 frames: 42 → 26 overall, 29 → 13 among 2D templates; total dropped frames −37% overall, −51% for 2D. Light Room 119 → 0, Elastic Mesh 45 → 0, Ridge Flight 77 → 5, Tablet Float 101 → 9, Desktop Stage 98 → 20. Headless frame timings vary run to run by up to 2x for the same template.
+- Remaining (2D): Liquid Type, Mesh Gradient, Wave Edge, Paper Tear, Logo Extrude and a few others. Not measured on a physical phone.
+- Pack hygiene: build-pack.cjs deletes stale numbered packs (keeps the current one and Forma-118.zip) and points the homepage download at the current pack, which was hard-coded to Forma-154.zip. Removed five stale packs (about 157 MB).
+- Visual baselines updated only for Light Room (28) and Pulse Edge (110), whose glow changed; covers redrawn for the templates whose drawing changed.

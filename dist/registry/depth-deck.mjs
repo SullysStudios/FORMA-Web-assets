@@ -46,7 +46,16 @@ function Studio(canvas,config,signal={}){
  let time=o.time||0,x=0,y=0,tx=0,ty=0,active=false,down=false,last=0,af,vis=true,dirty=true,memo='',particles=[],img=[],hits=[],focusIndex=0,hasFocus=false,flip=0,manual=false,scroll=o.scroll??.23,offset=0,dragX,dragOffset,clickX,light=0,chosen=-1,switchAt=0
  const frames=()=>o.text.split('|').map(x=>x.trim()).filter(Boolean).slice(0,7)
  function load(){texture=null;img=(o.images||[]).map(src=>{if(!src)return null;let im=new Image;im.onload=()=>{dirty=true;signal.invalidate?.()};im.src=src;return im})}
- function size(){let box=signal.clock?{width:canvas.clientWidth,height:canvas.clientHeight}:canvas.getBoundingClientRect(),ratio=min(devicePixelRatio,2,1800/max(1,box.width))*o.quality;canvas.width=max(1,Math.round(box.width*ratio));canvas.height=max(1,Math.round(box.height*ratio));dirty=true}
+ // Adaptive resolution (Dec 2026): live previews only (never clock, force or frame-capped renders). When the median frame
+ // gap over 30 drawn frames is slow, render at 80% of the previous resolution (floor 50%); step back up after a calm spell.
+ // If a step down brings no gain (a display capped at 30 fps, for example), restore it and stop adapting.
+ let adapt=1,gaps=[],prevDraw=0,calm=0,cool=0,locked=false,before=0
+ function adaptFrame(now,target){if(signal.clock||signal.force||o.frameCap||locked)return;const gap=now-prevDraw;prevDraw=now;if(gap>250||gap<=0)return;gaps.push(gap);if(gaps.length<30)return
+  gaps.sort((a,b)=>a-b);const med=gaps[15];gaps.length=0;if(cool>0)cool--
+  if(before){const was=before;before=0;if(med>was*.93){adapt=min(1,adapt/.8);locked=true;size();return}}
+  if(med>target*1.15&&adapt>.5){before=med;adapt=max(.5,adapt*.8);calm=0;cool=20;size()}
+  else if(med<target*1.04&&adapt<1&&!cool){if(++calm>=5){adapt=min(1,adapt*1.15);calm=0;size()}}else calm=0}
+ function size(){let box=signal.clock?{width:canvas.clientWidth,height:canvas.clientHeight}:canvas.getBoundingClientRect(),ratio=min(devicePixelRatio,2,1800/max(1,box.width))*o.quality*(signal.clock?1:adapt);canvas.width=max(1,Math.round(box.width*ratio));canvas.height=max(1,Math.round(box.height*ratio));dirty=true}
  function set(p){
   if(Number.isFinite(p.scroll))scroll=p.scroll
   Object.assign(o,p);if(p.restart||p.id!=null){historyPoints.length=0;light=0;time=p.time||0;x=y=tx=ty=flip=offset=0;manual=false;scroll=.23;focusIndex=0;active=false;chosen=-1;switchAt=0}
@@ -73,8 +82,12 @@ function Studio(canvas,config,signal={}){
   if(ink){c.fillStyle=ink;c.fill()}if(edge){c.lineWidth=1.35;c.strokeStyle=edge;c.stroke()}
  }
  function font(sz,wt=700){if(o.weight)wt=Math.max(100,Math.min(900,Math.round((wt+o.weight-600)/100)*100));return wt+' '+sz+'px "'+o.font+'",sans-serif'}
+ // Animated sizes snap to quarter-octave font sizes and the remainder is a scale, so the glyph cache is reused
+ // instead of rasterising a new fractional size every frame. The drawn size is unchanged.
  function type(text,X,Y,sz,ink='#fff',limit=900,wt=700){
-  c.font=font(sz,wt);c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';c.fillText(text,X,Y,limit)
+  const q=2**(Math.round(Math.log2(max(1,sz))*4)/4),r=sz/q
+  c.font=font(q,wt);c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle'
+  if(abs(r-1)<.002)c.fillText(text,X,Y,limit);else{c.save();c.translate(X,Y);c.scale(r,r);c.fillText(text,0,0,limit/r);c.restore()}
  }
  function photo(i,X,Y,w,h){
   let p=img[i];if(!p?.naturalWidth)return false
@@ -457,16 +470,20 @@ function Studio(canvas,config,signal={}){
       const lit=tones[floor(rnd(seed+2)*5)]
       const near=clamp((za-2.5)/5)
       if(rnd(seed+3)>.35&&near>0){c.save();const sq=[P(s*SX,0,za),P(s*SX,0,zB),P(s*SX,3,zB),P(s*SX,3,za)];c.globalAlpha=.55*(1-fog)*near;path(sq,mixc(lit,'#000000',.45),1,true);c.globalAlpha=(1-fog)*.9*near;path([P(s*SX,3,za),P(s*SX,3,zB)],lit,2);c.restore()}
-      if(za<52&&near>0){for(let r=0;r<floor(Hb/3)-1;r++)for(let cl=0;cl<4;cl++){if(rnd(seed+r*7.1+cl*3.3)<.55)continue
-        const u0=za+(zB-za)*(.08+cl*.23),u1=u0+(zB-za)*.13,v0=4+r*3,v1=v0+1.6
-        c.globalAlpha=(1-fog)*near*(.35+.5*rnd(seed+r+cl));path([P(s*SX,v0,u0),P(s*SX,v0,u1),P(s*SX,v1,u1),P(s*SX,v1,u0)],rnd(seed+r*3+cl)>.75?lit+'cc':'#ffd99a99',1,true)}c.globalAlpha=1}
+      if(za<52&&near>0){// windows batched into a few fills per facade (by colour and brightness) instead of one fill each
+       const bins={};for(let r=0;r<floor(Hb/3)-1;r++)for(let cl=0;cl<4;cl++){if(rnd(seed+r*7.1+cl*3.3)<.55)continue
+        const u0=za+(zB-za)*(.08+cl*.23),u1=u0+(zB-za)*.13,v0=4+r*3,v1=v0+1.6,lv=Math.round(rnd(seed+r+cl)*2),key=(rnd(seed+r*3+cl)>.75?'a':'b')+lv;(bins[key]||(bins[key]=[])).push([P(s*SX,v0,u0),P(s*SX,v0,u1),P(s*SX,v1,u1),P(s*SX,v1,u0)])}
+       for(const key in bins){c.globalAlpha=(1-fog)*near*(.35+.25*+key[1]);c.beginPath();for(const q of bins[key]){c.moveTo(...q[0]);c.lineTo(...q[1]);c.lineTo(...q[2]);c.lineTo(...q[3]);c.closePath()}c.fillStyle=key[0]==='a'?lit+'cc':'#ffd99a99';c.fill()}c.globalAlpha=1}
       const zs=za+1.4;if(zs<zB&&rnd(seed+5)>.2){
        const word=signs[floor(rnd(seed+6)*signs.length)].toUpperCase().slice(0,7),col=tones[floor(rnd(seed+7)*5)],xs=s*(SX-1.3),top=Hb-1.5>10?10:Hb-1.5,bot=top-(word.length*1.05+.6)
        const [cx,ty]=P(xs,top,zs),[,by]=P(xs,bot,zs),sw=.95*F/zs,on=rnd(seed+8)>.15||S(t*9+id2)>0
        c.globalAlpha=1-fog*.85
        if(on&&zs<28){glow(cx,(ty+by)/2,(by-ty)*.9,col+'40')}
        box(cx-sw/2,ty,sw,by-ty,sw*.18,'#0b0a12');c.lineWidth=max(1,sw*.08);c.strokeStyle=on?col:col+'40';c.beginPath();c.roundRect(cx-sw/2,ty,sw,by-ty,sw*.18);c.stroke()
-       const step=(by-ty)/(word.length+.6);c.font=font(step*.78,800);c.textAlign='center';c.textBaseline='middle';c.fillStyle=on?mixc(col,'#ffffff',.55):col+'55';[...word].forEach((ch,j)=>c.fillText(ch,cx,ty+step*(j+.8)))
+       const step=(by-ty)/(word.length+.6),ink2=on?mixc(col,'#ffffff',.55):col+'55'
+       // Letters at one fixed font size, scaled into place: a new fractional size per sign per frame defeated the glyph cache.
+       if(step>3.5){c.font=font(40,800);c.textAlign='center';c.textBaseline='middle';c.fillStyle=ink2;const sc2=step*.78/40;[...word].forEach((ch,j)=>{c.save();c.translate(cx,ty+step*(j+.8));c.scale(sc2,sc2);c.fillText(ch,0,0);c.restore()})}
+       else{c.fillStyle=ink2;c.fillRect(cx-sw*.12,ty+step*.4,sw*.24,by-ty-step*.8)}
        if(on){const [,gy]=P(xs,0,zs),len=(by-ty)*.9;c.save();c.globalCompositeOperation='lighter';c.globalAlpha=(1-fog)*.5;const rg=c.createLinearGradient(0,gy,0,gy+len);rg.addColorStop(0,col+'66');rg.addColorStop(1,col+'00');c.fillStyle=rg;c.fillRect(cx-sw*.7+2*S(t*4+id2),gy,sw*1.4,len);c.restore()}
        c.globalAlpha=1
       }
@@ -476,7 +493,7 @@ function Studio(canvas,config,signal={}){
       for(const dx of [-.45,.45]){const [x0,y0]=P(lane+dx,.6,z),[x1,y1]=P(lane+dx,.6,z+4.5);c.strokeStyle=col;c.lineWidth=max(1,3.2*F/z/40);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()}}
      c.restore()
      c.strokeStyle='#c9d4ff';c.lineCap='round'
-     for(let i=0;i<120;i++){const sx=(rnd(i*1.7)-.5)*w*1.1,sp2=.7+rnd(i*2.3),yy=((rnd(i*3.1)*h+t*h*1.6*sp2)%(h+80))-h/2-40,len=10+22*sp2;c.globalAlpha=.12+.22*sp2;c.lineWidth=.6+sp2*.8;c.beginPath();c.moveTo(sx,yy);c.lineTo(sx-len*.12,yy+len);c.stroke()}
+     for(let b2=0;b2<3;b2++){c.beginPath();for(let i=b2;i<120;i+=3){const sx=(rnd(i*1.7)-.5)*w*1.1,sp2=.7+rnd(i*2.3),yy=((rnd(i*3.1)*h+t*h*1.6*sp2)%(h+80))-h/2-40,len=10+22*sp2;c.moveTo(sx,yy);c.lineTo(sx-len*.12,yy+len)}c.globalAlpha=.2+.08*b2;c.lineWidth=1+.3*b2;c.stroke()}
      c.globalAlpha=1
      c.fillStyle=gradient(0,-h/2,0,-h/2+90,['#05040aee','#05040a00']);c.fillRect(-w/2,-h/2,w,90)
     }
@@ -504,9 +521,9 @@ function Studio(canvas,config,signal={}){
       c.restore()
      }
     }
-    const shell=(W,H,R,ink='#1b1a25')=>{c.save();c.shadowColor='#000000b0';c.shadowBlur=30;c.shadowOffsetY=14;box(-W/2,-H/2,W,H,R,ink);c.restore()}
+    const shell=(W,H,R,ink='#1b1a25')=>{c.save();for(const [g,al] of [[22,.12],[12,.18],[4,.28]]){c.globalAlpha=al;box(-W/2-g/2,-H/2+14-g/2,W+g,H+g,R+g/2,'#000')}c.restore();box(-W/2,-H/2,W,H,R,ink)}
     const rim=(W,H,R,ink='#ffffff1f')=>{c.lineWidth=2;c.strokeStyle=ink;c.beginPath();c.roundRect(-W/2+1,-H/2+1,W-2,H-2,R-1);c.stroke()}
-    const knob=(r)=>{c.save();c.shadowColor='#000000b8';c.shadowBlur=22;c.shadowOffsetY=10;const g2=c.createRadialGradient(-r*.35,-r*.42,r*.08,0,0,r);g2.addColorStop(0,'#ffffff');g2.addColorStop(1,'#d6d1e6');disc(0,0,r,g2);c.restore()}
+    const knob=(r)=>{c.save();disc(0,12,r+8,'#00000022');disc(0,10,r+3,'#00000040');const g2=c.createRadialGradient(-r*.35,-r*.42,r*.08,0,0,r);g2.addColorStop(0,'#ffffff');g2.addColorStop(1,'#d6d1e6');disc(0,0,r,g2);c.restore()}
     if(id===78){
      let isOn,el
      if(manual){isOn=!!light;el=time-switchAt}else{const ph=fract(t/3.4)*3.4;isOn=ph>=1.7;el=isOn?ph-1.7:ph}
@@ -650,7 +667,7 @@ function Studio(canvas,config,signal={}){
      c.save();c.translate(dx,dy);c.rotate(angle);c.scale(zoom,zoom)
      const yaw=.66*S(t*.7)+X*.001,tilt=.2*C(t*.8)+Y*.0007
      c.transform(C(yaw),S(yaw)*S(tilt),0,C(tilt),0,0)
-     for(let i=14;i>=0;i--)box(-a/2+i*Math.tan(yaw),-b/2-i*Math.tan(tilt)/C(yaw),a,b,min(a,b)*.095,i?chrome:'#101014')
+     for(const i of [14,11,8,5,2,0])box(-a/2+i*Math.tan(yaw),-b/2-i*Math.tan(tilt)/C(yaw),a,b,min(a,b)*.095,i?chrome:'#101014')
      c.save();box(10-a/2,10-b/2,a-20,b-20,min(a,b)*.065);c.clip()
      if(!photo(0,10-a/2,10-b/2,a-20,b-20)){scene(1,0,0,a-20,b-20);type(text,0,b*.24,min(55,a*.17),pale,a*.84)}
      c.restore();if(a<b)box(-31,-b/2+15,62,13,8,dark)
@@ -833,15 +850,16 @@ function Studio(canvas,config,signal={}){
      c.save();c.beginPath();c.moveTo(-w/2-6,h/2+6);pts.forEach(([a,b])=>c.lineTo(a,b));c.lineTo(w/2+6,h/2+6);c.closePath();c.clip()
      for(let i=0;i<64;i++){const bx=-w/2+(i+.5)*w/64,lvl=(.3+.7*abs(S(i*.7+t*3)*S(i*.23-t*1.3)))*(h/2-A),y0=wave(bx)+14;c.fillStyle=gradient(0,y0,0,y0+lvl,[k+'aa',k+'00']);c.fillRect(bx-w/64*.32,y0,w/64*.64,lvl)}
      c.restore()
-     c.save();c.globalCompositeOperation='lighter';c.shadowColor=k;c.shadowBlur=24;path(pts,hi,4);c.shadowBlur=0;path(pts,'#ffffff',1.6)
+     c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.16;path(pts,k,22);c.globalAlpha=.3;path(pts,k,11);c.globalAlpha=1;path(pts,hi,4);path(pts,'#ffffff',1.6)
      for(let d=0;d<3;d++){const cx=(fract(t*.11+d/3)-.5)*w*1.3,i=Math.round((cx+w/2+6)/3);if(pts[i]){glow(pts[i][0],pts[i][1],60,'#ffffffaa')}}
      path(pts.map(([a,b])=>[a,b-14]),k+'40',2);path(pts.map(([a,b])=>[a,b-28]),k+'1c',2);c.restore()
     }
     if(id===111){
      const R=38+f*30,roll=(t*18)%(R*2)
      const row=(y0,rr,ink,shadeTop,shadeBot,dx)=>{
-      c.save();c.shadowColor='#000000a0';c.shadowBlur=18;c.shadowOffsetY=-6
-      c.beginPath();c.moveTo(-w/2-6,h/2+6);for(let xx=-w/2-rr*2+dx;xx<=w/2+rr*2;xx+=rr*2){c.lineTo(xx,y0);c.arc(xx+rr,y0,rr,PI,0)}c.lineTo(w/2+6,h/2+6);c.closePath();c.fillStyle=ink;c.fill();c.restore()
+      // Soft shadow as two offset copies of the row (a blurred shadow on full-width rows was the main cost on phones).
+      const shape=(oy,grow)=>{c.beginPath();c.moveTo(-w/2-6,h/2+6);for(let xx=-w/2-rr*2+dx;xx<=w/2+rr*2;xx+=rr*2){c.lineTo(xx,y0+oy);c.arc(xx+rr,y0+oy,rr+grow,PI,0)}c.lineTo(w/2+6,h/2+6);c.closePath()}
+      c.save();shape(-10,6);c.fillStyle='#00000026';c.fill();shape(-5,2);c.fillStyle='#00000040';c.fill();shape(0,0);c.fillStyle=ink;c.fill();c.restore()
       for(let xx=-w/2-rr*2+dx;xx<=w/2+rr*2;xx+=rr*2){const g2=c.createRadialGradient(xx+rr*.7,y0-rr*.55,rr*.1,xx+rr,y0,rr*1.15);g2.addColorStop(0,shadeTop);g2.addColorStop(.55,ink);g2.addColorStop(1,shadeBot);c.beginPath();c.arc(xx+rr,y0,rr,PI,0);c.closePath();c.fillStyle=g2;c.fill()
        c.beginPath();c.ellipse(xx+rr*.68,y0-rr*.58,rr*.22,rr*.1,-.5,0,T);c.fillStyle='#ffffff80';c.fill()}
      }
@@ -1906,7 +1924,7 @@ function Studio(canvas,config,signal={}){
     if(id===50){c.beginPath();for(let i=-6;i<=6;i++)for(let j=-3;j<=3;j++){const x=i*76,y=j*76,r=78*ease(clamp(a*(1+f)-f*hypot(i,j)/7));if(r>1&&r<77){c.moveTo(x,y-r);c.lineTo(x+r,y);c.lineTo(x,y+r);c.lineTo(x-r,y);c.closePath()}}c.strokeStyle=k;c.lineWidth=2.5;c.stroke()}
     if(id===9){for(let j=0;j<9;j++){let q=clamp(a*(1+f)-f*j/8);if(q>0&&q<1){const ex=-A/2+(j+q)*A/9;c.fillStyle=gradient(ex-14,0,ex,0,['#fff0','#ffffff55']);c.fillRect(ex-14,-B/2,14,B)}}}
    }
-   if(id===8&&a>.01){c.beginPath();c.arc(mx*.42,my*.32,(570+f*177)*a,0,T);c.strokeStyle=k;c.lineWidth=2+5*f;c.shadowBlur=28*f;c.shadowColor=pale;c.stroke()}
+   if(id===8&&a>.01){c.beginPath();c.arc(mx*.42,my*.32,(570+f*177)*a,0,T);c.strokeStyle=pale;c.globalAlpha=.18;c.lineWidth=(2+5*f)+22*f;c.stroke();c.globalAlpha=1;c.strokeStyle=k;c.lineWidth=2+5*f;c.stroke()}
    if(id===9){for(let j=0;j<9;j++){let q=clamp(a*(1+f)-f*j/8);c.fillStyle=gradient(-A/2+j*A/9,0,-A/2+(j+q)*A/9,0,['#0000','#0009']);c.fillRect(-A/2+j*A/9,-B/2,A/9*q*(1-q),B)}}
   }else if(id>=181&&id<=192){
    // Transitions 2 (181–192). Both scenes are drawn once into layer-sized snapshots, then recomposed each frame,
@@ -2153,9 +2171,16 @@ function Studio(canvas,config,signal={}){
    c.globalAlpha=1;let b=a*(words.length-1);type(words[Math.round(b)]||text,0,0,89+47*(b-Math.round(b)),pale,738)
   }else if(id===18){
    let a=o.motion===3?(o.reverse?1-p:p):.5-.5*C(t*.83)
+   // The scene is drawn once into a cached snapshot and copied into each of the 32 tiles (it was redrawn 32 times per frame).
+   const M=c.getTransform(),sd=hypot(M.a,M.b),key=[W,H,M.a,M.b,M.c,M.d,M.e,M.f,k,text,img.map(q=>q?.naturalWidth||0).join(','),o.font,o.weight||0,o.tracking||0].join(':')
+   let snap=canvas._tile
+   if(!snap||snap.key!==key){c.save();c.beginPath();c.rect(-374,-187.5,748,375);c.clip();scene(1,0,0,748,375);type(text,0,0,102,pale,660);c.restore()
+    const X0=M.a*-374+M.c*-187.5+M.e,Y0=M.b*-374+M.d*-187.5+M.f,Wd=748*sd,Hd=375*hypot(M.c,M.d)
+    snap=create();snap.width=max(1,Math.ceil(Wd));snap.height=max(1,Math.ceil(Hd));snap.getContext('2d').drawImage(canvas,X0,Y0,Wd,Hd,0,0,Wd,Hd)
+    c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);c.restore();snap.key=key;canvas._tile=snap}
    for(let j=0;j<8;j++)for(let i=0;i<4;i++){
     let q=rnd(i+j*24+1),v=1-ease(clamp((a-q*.29)*1.5)),X=(j-3.5)*93,Y=(i-1.5)*93
-    c.save();c.translate(X*(1+v*.24)+v*f*360*S(q*52),Y+v*f*350*C(q*52));c.rotate(v*(q-.5)*4);c.scale(1-.58*v,1-.58*v);box(-45,-45,90,90,6,k);c.clip();c.translate(-X,-Y);scene(1,0,0,748,375);type(text,0,0,102,pale,660);c.restore()
+    c.save();c.translate(X*(1+v*.24)+v*f*360*S(q*52),Y+v*f*350*C(q*52));c.rotate(v*(q-.5)*4);c.scale(1-.58*v,1-.58*v);box(-45,-45,90,90,6,k);c.clip();c.translate(-X,-Y);c.drawImage(snap,-374,-187.5,748,375);c.restore()
    }
   }else if(id===19){
    let a=(o.motion===3?(o.reverse?1-p:p):.5-.5*C(t*.77))*(words.length-1)
@@ -2238,7 +2263,7 @@ function Studio(canvas,config,signal={}){
      path([[p.sx,p.sy],[lx,ly]],'#ffffff70',1.3)
      const on=hypot(lx-mx,ly-my)<80&&active||hasFocus&&focusIndex===p.i
      c.font=font(17,700);const tw=c.measureText(p.word).width+30
-     c.save();c.shadowColor='#000a';c.shadowBlur=12;box(lx-tw/2,ly-19,tw,38,19,on?k:'#13121bdd',on?pale:k+'aa');c.restore()
+     c.save();c.globalAlpha=.35;box(lx-tw/2-4,ly-19+3,tw+8,42,21,'#000');c.restore();box(lx-tw/2,ly-19,tw,38,19,on?k:'#13121bdd',on?pale:k+'aa')
      type(p.word,lx,ly+1,17,on?dark:pale,170,700);hotspot(p.i,lx,ly,tw,38)
      c.globalAlpha=1
     }
@@ -2294,10 +2319,10 @@ function Studio(canvas,config,signal={}){
    }
   }else if(id===28){
    let X=mx*.64,Y=my*.59
-   c.shadowBlur=10;c.shadowColor=k
+   // Glow as a wide faint stroke under a thin one (no shadowBlur: it ran a blur filter on 28 full-size frames each frame).
    for(let i=0;i<28;i++){
-    let a=fract((i+t*1.5)/28),d=86+pow4(a)*(1060+f*700)
-    c.globalAlpha=.1+.88*a;box((1-a)*X-d/2,(1-a)*Y-d*.31,d,d*.62,3,null,i%5?k:pale)
+    let a=fract((i+t*1.5)/28),d=86+pow4(a)*(1060+f*700),col=i%5?k:pale
+    c.beginPath();c.roundRect((1-a)*X-d/2,(1-a)*Y-d*.31,d,d*.62,3);c.strokeStyle=col;c.globalAlpha=(.1+.88*a)*.22;c.lineWidth=7;c.stroke();c.globalAlpha=.1+.88*a;c.lineWidth=1.35;c.stroke()
    }
    for(let i=-9;i<=9;i++){path([[X,Y],[i*129,h*.6]],soft);path([[X,Y],[i*129,-h*.6]],soft)}
   }
@@ -2322,7 +2347,7 @@ function Studio(canvas,config,signal={}){
   }
   if(o.track?.length>1&&!down){[x,y]=signal.sample(o.track,o.reverse?-time:time);active=true}
   else if(abs(tx-x)+abs(ty-y)>.0001){let k=1-exp(-dt*(3+o.damping*.28));x+=k*(tx-x);y+=k*(ty-y);dirty=true}
-  if(dirty){draw();dirty=false}
+  if(dirty){draw();adaptFrame(now,16.7);dirty=false}
  }
  function locate(e){
   let r=canvas.getBoundingClientRect(),X=(e.clientX-r.left)/r.width,Y=(e.clientY-r.top)/r.height
