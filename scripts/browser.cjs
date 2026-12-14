@@ -9,7 +9,7 @@ function exportsForTest(){
  t.slice(t.indexOf('function reactCode'),t.indexOf('const mixKeys'))+'\nreturn {output,setup,reactCode,platformExport,presets}')()
 }
 async function run(test){
- const {chromium}=require('playwright')
+ const engine=process.env.FORMA_BROWSER||'chromium',launcher=require('playwright')[engine]
  const api=exportsForTest()
  const server=http.createServer((req,res)=>{
   try{
@@ -28,7 +28,7 @@ async function run(test){
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
  let browser
  try{
-  browser=await chromium.launch({executablePath:process.env.FORMA_CHROME||undefined,args:['--disable-gpu','--disable-webgl','--font-render-hinting=none']})
+  browser=await launcher.launch(engine==='chromium'?{executablePath:process.env.FORMA_CHROME||undefined,args:['--disable-gpu','--disable-webgl','--font-render-hinting=none']}:{})
   const url='http://127.0.0.1:'+server.address().port
   await test({browser,url,api,root})
  }finally{await browser?.close();server.close()}

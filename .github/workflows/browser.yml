@@ -32,3 +32,24 @@ jobs:
           name: browser-reports
           path: reports/
           retention-days: 14
+  engines:
+    name: ${{ matrix.engine }} round trips
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    env:
+      FORMA_BROWSER: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and ${{ matrix.engine }}
+        run: |
+          npm install --no-save --ignore-scripts --no-audit playwright@1.55.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node scripts/spec-roundtrip.cjs
+      - run: node scripts/pause-test.cjs && node scripts/element-test.cjs
