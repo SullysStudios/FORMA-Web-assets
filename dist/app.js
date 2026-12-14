@@ -93,6 +93,7 @@ function apply(change){
  Object.assign(state,change);engine.set(change);delete state.restart;sync()
 }
 function loadPreset(c,personality=null){
+ window.FormaAnalytics&&FormaAnalytics.track('template_view',{template:c.id,surface:'library'})
  motionChoice=personality
  if(recording)stopRecording()
  clearTimeout(paintTimer)
@@ -413,6 +414,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  for(const ext of ['JSON','CSS'])$('token'+ext).onclick=()=>{
   const name=motionChoice?.name
+  window.FormaAnalytics&&FormaAnalytics.track('export',{format:ext==='CSS'?'tokens-css':'tokens-json',action:'download',surface:'library'});
   const data=ext==='CSS'?motionCSS(name):JSON.stringify(motionTokens(name),null,2)
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([data],{type:ext==='CSS'?'text/css':'application/json'}))
