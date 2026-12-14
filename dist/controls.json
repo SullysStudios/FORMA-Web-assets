@@ -9,7 +9,7 @@
   "brand",
   "shape"
  ],
- "threshold": 0.001,
+ "threshold": 0.0002,
  "templates": {
   "liquid-knot": [
    "speed",
@@ -24,32 +24,28 @@
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "tidal-field": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "ribbon-bloom": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "orbital-core": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "liquid-type": [
    "speed",
@@ -136,18 +132,21 @@
    "brand"
   ],
   "depth-journey": [
+   "speed",
    "intensity",
    "colour",
    "personality",
    "brand"
   ],
   "tile-assembly": [
+   "speed",
    "intensity",
    "colour",
    "personality",
    "brand"
   ],
   "story-stack": [
+   "speed",
    "intensity",
    "colour",
    "personality",
@@ -221,128 +220,112 @@
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "nautilus": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "solar-flare": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "twin-strand": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "bellows": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "lattice-bloom": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "ripple-disc": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "gyroscope": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "spindle": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "silk-canopy": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "spiral-galaxy": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "ion-shell": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "gravity-well": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "firefly-drift": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "lorenz-wings": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "wave-loom": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "orbit-type": [
    "speed",
@@ -391,8 +374,7 @@
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "lens-array": [
    "speed",
@@ -437,18 +419,21 @@
    "brand"
   ],
   "chapter-rail": [
+   "speed",
    "intensity",
    "colour",
    "personality",
    "brand"
   ],
   "aperture-zoom": [
+   "speed",
    "intensity",
    "colour",
    "personality",
    "brand"
   ],
   "layer-ascent": [
+   "speed",
    "intensity",
    "colour",
    "personality",
@@ -942,48 +927,42 @@
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "studio-bottle": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "airflow-sneaker": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "glass-phone": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "folded-continuum": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "prism-crystal": [
    "speed",
    "intensity",
    "colour",
    "personality",
-   "brand",
-   "shape"
+   "brand"
   ],
   "clinic-kit": [
    "speed",
@@ -1183,7 +1162,8 @@
   "deco-sunburst": [
    "speed",
    "intensity",
-   "personality"
+   "personality",
+   "brand"
   ],
   "memphis-party": [
    "speed",
@@ -1250,6 +1230,7 @@
   "typewriter": [
    "speed",
    "intensity",
+   "colour",
    "personality",
    "brand"
   ],
@@ -1291,6 +1272,7 @@
   "glitch-type": [
    "speed",
    "intensity",
+   "colour",
    "personality",
    "brand"
   ],

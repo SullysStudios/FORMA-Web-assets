@@ -6,7 +6,11 @@
 //   colour       the tint changes the picture
 //   personality  applyPersonality() (tokens.js) changes the picture
 //   brand        applyBrand() changes the picture: its tint, or its font where the template sets text
-//   shape        the template draws a supplied triangle mesh (3D engine only; see S1-C4)
+//   shape        the template draws a supplied triangle mesh AND validate() accepts one today. Only Liquid Knot
+//                does; S1-C4 opens it to the other 3D templates, then re-measure.
+// Limits: pictures are compared with no pointer, click or scroll input, except that scroll-driven templates are
+// driven along their scroll path. Effects that need a pointer to show are not seen; effects that appear only in
+// bursts are caught by sampling ten moments across a loop.
 //
 // Needs @napi-rs/canvas, which is not a project dependency (same as grade-audit.cjs):
 //   NODE_PATH=/path/to/node_modules node scripts/controls.cjs [--check] [--raw]
@@ -14,38 +18,47 @@
 // without a canvas, so a normal checkout needs nothing extra.
 process.chdir(require('path').join(__dirname,'..','dist'))
 const fs=require('fs'),{createCanvas}=require('@napi-rs/canvas')
-const source=['presets','tokens','components','forma'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')
+const tools=fs.readFileSync('tools.js','utf8')
+const source=['presets','tokens','components','forma','gltf'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')+'\n'+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))
 const observer=class {observe(){}disconnect(){}}
-const E=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver','cancelAnimationFrame',source+'\nreturn {Forma,Studio,setup,usesMesh,presets,applyPersonality,applyBrand,personalities,metadata}')({createElement:()=>createCanvas(1,1)},1,observer,observer,()=>{})
-const W=300,H=183,THRESHOLD=.001,ORDER=['speed','intensity','colour','personality','brand','shape']
+const E=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver','cancelAnimationFrame',source+'\nreturn {Forma,Studio,setup,usesMesh,presets,applyPersonality,applyBrand,personalities,metadata,validate}')({createElement:()=>createCanvas(1,1)},1,observer,observer,()=>{})
+const W=300,H=183,THRESHOLD=.0002,ORDER=['speed','intensity','colour','personality','brand','shape']
+// Brand font is measured by drawing text in two named families. If this machine lacks them both fall back to one
+// face and every text template would lose `brand`, so stop instead of writing a wrong file.
+{const draw=f=>{const c=createCanvas(200,40),x=c.getContext('2d');x.font='28px "'+f+'"';x.fillText('Hamburgefonstiv',4,30);return Buffer.from(x.getImageData(0,0,200,40).data)}
+ if(draw('Georgia').equals(draw('Courier New'))){console.error('This machine has no distinct Georgia and Courier New fonts, so the brand font check would be meaningless. Install them (or fonts-liberation and a serif) and retry.');process.exit(2)}}
 // A small tetrahedron: enough for the 3D engine to draw a supplied shape.
 const tetra={positions:[0,.7,0,-.6,-.4,.5,.6,-.4,.5,0,-.4,-.7],normals:[0,1,0,-.6,-.4,.5,.6,-.4,.5,0,-.4,-.7],indices:[0,1,2,0,2,3,0,3,1,1,3,2]}
 
-function frame(id,over,t){
+// Scroll-driven templates (motion 3) are drawn along their scroll path: the engine maps scroll to time and
+// warps the scroll by speed (components.js, scroll**(1/speed)), so progress is the input, not the clock.
+function frame(id,over,t,progress){
  const c=createCanvas(W,H),cfg={...E.setup(id),...over}
  if(E.usesMesh(id)){E.Forma({width:W,height:H,getContext:k=>k==='2d'?c.getContext(k):null},{...cfg,time:t*cfg.speed})}
  else{
   Object.assign(c,{clientWidth:W,clientHeight:H,style:{},setAttribute(){},addEventListener(){}})
-  const e=E.Studio(c,cfg,{clock:true,force:true});e.seek(t,(t/6)%1,1000+t*1000)
+  const e=E.Studio(c,cfg,{clock:true,force:true});if(progress!==undefined)e.seek(progress*6/cfg.speed,progress,1000);else e.seek(t,(t/6)%1,1000+t*1000)
   if(e.destroy)e.destroy()
  }
  const px=c.getContext('2d').getImageData(0,0,W,H).data
  return px
 }
 const distance=(a,b)=>{let d=0;for(let i=0;i<a.length;i++)d+=Math.abs(a[i]-b[i]);return d/(a.length*255)}
-const TIMES=[.6,1.7,3.1,4.9]
+const TIMES=[.3,1.1,2,2.9,3.8,4.7,5.5,6.4,7.9,9.3]
 // Largest picture change over a few moments, so a template that is quiet at one instant still counts.
 const change=(id,a,b)=>Math.max(...TIMES.map(t=>distance(frame(id,a,t),frame(id,b,t))))
 
 function measure(id){
  const base=E.setup(id),m={}
- m.speed=change(id,{speed:.4},{speed:2.2})
+ if(base.motion===3){m.speed=Math.max(...[.25,.5,.75].map(p=>{const a=frame(id,{speed:.4},0,Math.pow(p,1/.4)),b=frame(id,{speed:2.2},0,Math.pow(p,1/2.2));return distance(a,b)}))}
+ else m.speed=change(id,{speed:.4},{speed:2.2})
  m.intensity=Math.max(change(id,{blend:5},{blend:95}),change(id,{detail:5},{detail:95}))
  m.colour=change(id,{tint:'#ff3355'},{tint:'#33ccff'})
  m.personality=Math.max(...Object.keys(E.personalities).map(n=>change(id,{},E.applyPersonality(base,n))))
  const tint=E.applyBrand(base,{tint:'#12c2a0'}),font=E.applyBrand(base,{font:'Georgia'})
  m.brand=Math.max(change(id,{},tint),base.text?change(id,{font:'Georgia'},{font:'Courier New'}):0,0)
- m.shape=E.usesMesh(id)?Math.max(...TIMES.map(t=>distance(frame(id,{},t),frame(id,{model:tetra},t)))):0
+ let accepts=false;try{E.validate({...E.setup(id),model:tetra});accepts=true}catch{}
+ m.shape=E.usesMesh(id)&&accepts?Math.max(...TIMES.map(t=>distance(frame(id,{},t),frame(id,{model:tetra},t)))):0
  return m
 }
 // Measuring leaks native canvas memory, so the work runs in short-lived child processes of 12 templates each.
