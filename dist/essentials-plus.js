@@ -1,6 +1,6 @@
 // Each installer is serialised with its own markup. Keep callbacks free of outer bindings.
 ;(()=>{
- const groups=['Buttons & micro-interactions','Data & stats','Navigation','Content blocks','Page sections']
+ const groups=['Buttons & micro-interactions','Data & stats','Navigation','Content blocks','Page sections','Forms & app states']
  for(const g of groups)if(!essentialGroups.includes(g))essentialGroups.push(g)
  const button=(label,attrs='')=>'<button type="button" '+attrs+'>'+label+'</button>'
  const buttons=(...names)=>names.map(n=>button(n)).join('')
@@ -25,7 +25,8 @@
    '&{font-variant-numeric:tabular-nums;background:var(--fx-paper,#fff);border-top:3px solid var(--fx-accent,#7452ef)}& input[type=range]{width:100%}& strong{font-weight:630}',
    '&{border-radius:14px;gap:.5rem}& button{font-size:.93em;padding-inline:.62em}',
    '&{padding:.65rem;background:transparent;box-shadow:none;border:none}& summary{border-radius:5px;border-width:0 0 1px}',
-   '&{padding:1.25rem;border-radius:0;background:var(--fx-paper,#fff);border:0;border-left:4px solid var(--fx-accent,#7452ef)}& h3{font-size:1.7em}& form button{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}'
+   '&{padding:1.25rem;border-radius:0;background:var(--fx-paper,#fff);border:0;border-left:4px solid var(--fx-accent,#7452ef)}& h3{font-size:1.7em}& form button{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}',
+   '&{border-radius:16px;gap:.6rem}& input,& textarea{width:100%}& ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}& li{display:flex;gap:.5rem;align-items:center;justify-content:space-between}'
   ][group]
   const quiet=['partner-wall','story-shift','bottom-dock','period-switch','order-steps','locale-change','session-prices','impact-band','leader-sort','bar-race','sales-funnel','quote-wheel','review-stack','project-history','feature-tiles','read-rest','release-notes','feature-tour','voices-band','questions-band'].includes(slug)
   const css=`${S}{box-sizing:border-box;width:100%;min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:1rem;border:1px solid ${LINE};border-radius:18px;color:${INK};background:linear-gradient(130deg,color-mix(in srgb,${A} 8%,${PAPER}),${PAPER});font:inherit;line-height:1.45;box-shadow:0 12px 24px #1411200d}
@@ -547,6 +548,120 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   b.forEach(el=>el.onclick=()=>{show(el.textContent);try{localStorage.setItem('fx-analytics',el.textContent)}catch{say('Choice applies to this visit only')}})
  })
  disclosures(4,'release-notes','Changelog',[['2.1 · Easier booking','Move a reservation to another date without calling.'],['2.0 · Group passes','Invite five friends with one link.']])
+
+ add(5,'otp-code','One-time code','Six boxes that move on as you type, accept a pasted code and step back on Backspace.','<div role="group" aria-label="Verification code" class="fx-otp">'+[1,2,3,4,5,6].map(n=>'<input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit '+n+'">').join('')+'</div>',({all,say})=>{
+  const f=all('input')
+  const code=()=>f.map(i=>i.value).join('')
+  const check=()=>{const c=code();say(c.length===6?'Code '+c+' entered':'')}
+  f.forEach((el,i)=>{
+   el.oninput=()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&f[i+1])f[i+1].focus();check()}
+   el.onkeydown=e=>{
+    if(e.key==='Backspace'&&!el.value&&f[i-1]){f[i-1].value='';f[i-1].focus();check();e.preventDefault()}
+    if(e.key==='ArrowLeft'&&f[i-1])f[i-1].focus()
+    if(e.key==='ArrowRight'&&f[i+1])f[i+1].focus()
+   }
+   el.onpaste=e=>{
+    const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6)
+    if(!d)return
+    e.preventDefault();f.forEach((x,k)=>x.value=d[k]||'');f[Math.min(d.length,5)].focus();check()
+   }
+   el.onfocus=()=>el.select()
+  })
+ },'& .fx-otp{display:flex;gap:.4rem;width:100%}& .fx-otp input{width:100%;text-align:center;font-size:1.3em;font-variant-numeric:tabular-nums;padding-inline:0}')
+ add(5,'file-drop','File drop zone','Drop files or browse. Each file shows progress and can be removed. Nothing is uploaded.','<label class="fx-zone">Drop files here or <span>browse</span><input type="file" multiple aria-label="Choose files"></label><ul aria-label="Files"></ul>',({one,say})=>{
+  const zone=one('.fx-zone'),input=one('input'),list=one('ul')
+  function add(file){
+   const li=document.createElement('li'),name=document.createElement('span'),bar=document.createElement('progress'),rm=document.createElement('button')
+   name.textContent=file.name;bar.max=100;bar.value=0;bar.setAttribute('aria-label','Progress for '+file.name)
+   rm.type='button';rm.textContent='Remove';rm.setAttribute('aria-label','Remove '+file.name)
+   li.append(name,bar,rm);list.append(li)
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='reduce'
+   const t=setInterval(()=>{bar.value=reduce?100:Math.min(100,bar.value+10);if(bar.value>=100){clearInterval(t);say(file.name+' ready')}},90)
+   rm.onclick=()=>{clearInterval(t);li.remove();say(file.name+' removed');(list.querySelector('button')||input).focus()}
+  }
+  const take=files=>[...files].forEach(add)
+  input.onchange=()=>{take(input.files);input.value=''}
+  zone.ondragover=e=>{e.preventDefault();zone.dataset.over='true'}
+  zone.ondragleave=zone.ondrop=e=>{e.preventDefault();delete zone.dataset.over;if(e.type==='drop')take(e.dataTransfer.files)}
+ },'& .fx-zone{display:grid;place-items:center;width:100%;min-height:6rem;border:2px dashed currentColor;border-radius:14px;text-align:center;cursor:pointer;padding:1rem}& .fx-zone[data-over]{background:color-mix(in srgb,var(--fx-accent,#7452ef) 16%,transparent)}& .fx-zone span{text-decoration:underline}& .fx-zone input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}& .fx-zone:focus-within{outline:3px solid var(--fx-ink,#17171c);outline-offset:3px}& li{flex-wrap:wrap}& li progress{flex:1 1 6rem;width:auto}')
+ add(5,'step-form','Multi-step form','Three steps with a progress bar. Back keeps what you typed; the step heading takes focus.','<progress max="3" value="1" aria-label="Form progress"></progress><h3 tabindex="-1">Step 1 of 3: Your name</h3><label>Value<input aria-label="Answer" autocomplete="off"></label><div class="fx-nav"><button type="button">Back</button><button type="button">Next</button></div>',({one,b,say})=>{
+  const titles=['Your name','Your email','Review'],bar=one('progress'),h=one('h3'),input=one('input'),vals=['','','']
+  let i=0
+  function show(move){
+   bar.value=i+1;h.textContent='Step '+(i+1)+' of 3: '+titles[i]
+   input.hidden=i===2;input.value=vals[i];b[0].disabled=i===0;b[1].textContent=i===2?'Finish':'Next'
+   if(i===2)h.textContent+=' ('+vals[0]+', '+vals[1]+')'
+   if(move){h.focus()}
+   say(i===2?'Review your answers':'Step '+(i+1)+' of 3')
+  }
+  b[0].onclick=()=>{vals[i]=input.value;i--;show(true)}
+  b[1].onclick=()=>{
+   if(i===2){say('Submitted');return}
+   vals[i]=input.value
+   if(!vals[i].trim()){say('Fill this in to continue');input.focus();return}
+   i++;show(true)
+  }
+  show(false);say('')
+ },'& .fx-nav{display:flex;gap:.5rem;justify-content:space-between;width:100%}& label{width:100%;display:grid;gap:.25rem}& button:disabled{opacity:.5}')
+ add(5,'inline-edit','Edit in place','Press Edit to change text where it sits. Enter saves, Escape cancels, focus returns to the button.','<p class="fx-val">Project Atlas</p><input hidden aria-label="Project name"><button type="button">Edit</button>',({one,b,say})=>{
+  const val=one('.fx-val'),input=one('input')
+  let editing=false
+  function end(save){
+   if(save&&input.value.trim())val.textContent=input.value.trim()
+   editing=false;input.hidden=true;val.hidden=false;b[0].textContent='Edit';b[0].focus();say(save?'Saved':'Cancelled')
+  }
+  b[0].onclick=()=>{
+   if(editing)return end(true)
+   editing=true;input.value=val.textContent;val.hidden=true;input.hidden=false;b[0].textContent='Save';input.focus();input.select()
+  }
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();end(true)}if(e.key==='Escape')end(false)}
+ },'& .fx-val{font-weight:650;font-size:1.15em;flex:1}& input{flex:1;width:auto}')
+ add(5,'offline-banner','Offline banner','Announces when the connection drops and when it returns. Buttons simulate it for the demo.','<p class="fx-bar" hidden role="status">You are offline. Changes will sync when you reconnect.</p>'+buttons('Simulate offline','Simulate online'),({one,b,say})=>{
+  const bar=one('.fx-bar')
+  const set=on=>{bar.hidden=on;say(on?'Back online':'You are offline')}
+  b[0].onclick=()=>set(false)
+  b[1].onclick=()=>{if(!bar.hidden)set(true)}
+  addEventListener('offline',()=>set(false));addEventListener('online',()=>{if(!bar.hidden)set(true)})
+  if(navigator.onLine===false)set(false);else say('')
+ },'& .fx-bar{padding:.6rem .8rem;border-radius:12px;background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}')
+ add(5,'save-state','Saving indicator','Shows Saving, then Saved, after you stop typing. A failed save keeps your text and offers Retry.','<label>Notes<textarea rows="2" aria-label="Notes"></textarea></label><p class="fx-st" aria-hidden="true">All changes saved</p><button type="button" hidden>Retry</button>',({one,b,say})=>{
+  const box=one('textarea'),st=one('.fx-st')
+  let timer,fail=false
+  function save(){
+   st.textContent='Saving…';say('Saving')
+   timer=setTimeout(()=>{
+    if(box.value.includes('!fail')){st.textContent='Not saved';b[0].hidden=false;say('Save failed. Your text is kept.')}
+    else{st.textContent='Saved '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});b[0].hidden=true;say('Saved')}
+   },reduceLag())
+  }
+  function reduceLag(){return 600}
+  box.oninput=()=>{clearTimeout(timer);b[0].hidden=true;st.textContent='Unsaved changes';timer=setTimeout(save,500)}
+  b[0].onclick=()=>{box.value=box.value.replace('!fail','');save()}
+  say('')
+ },'& label{width:100%;display:grid;gap:.25rem}& .fx-st{margin:0;font-size:.9em;opacity:.8}')
+ add(5,'session-warning','Session expiry warning','Warns before a session ends and lets people extend it. Start the short demo to see it.',button('Start 8 second demo')+'<dialog aria-labelledby="fx-sw-t"><h3 id="fx-sw-t">Still there?</h3><p>Your session ends in <span class="fx-left">5</span> seconds.</p><button type="button">Stay signed in</button></dialog>',({one,b,say})=>{
+  const dlg=one('dialog'),left=one('.fx-left')
+  let end,tick,warn
+  function stop(){clearTimeout(warn);clearInterval(tick);if(dlg.open)dlg.close()}
+  b[0].onclick=()=>{
+   stop();say('Session started')
+   warn=setTimeout(()=>{
+    let n=5;left.textContent=n;dlg.showModal()
+    tick=setInterval(()=>{n--;left.textContent=n;if(n<=0){stop();b[0].focus();say('Session ended')}},1000)
+   },3000)
+  }
+  b[1].onclick=()=>{stop();b[0].focus();say('Session extended')}
+  dlg.onclose=()=>clearInterval(tick)
+  say('')
+ })
+ add(5,'empty-state','Empty state','An empty list explains itself and offers the next step. Adding an item replaces it; clearing brings it back.','<ul aria-label="Projects" hidden></ul><div class="fx-empty"><h3>No projects yet</h3><p>Create one to see it here.</p></div>'+buttons('Create project','Clear all'),({one,b,say})=>{
+  const ul=one('ul'),empty=one('.fx-empty')
+  let n=0
+  const sync=()=>{ul.hidden=!n;empty.hidden=!!n;b[1].hidden=!n}
+  b[0].onclick=()=>{n++;const li=document.createElement('li');li.textContent='Project '+n;ul.append(li);sync();say(n+' project'+(n>1?'s':''))}
+  b[1].onclick=()=>{ul.textContent='';n=0;sync();b[0].focus();say('List cleared')}
+  sync();say('')
+ })
  // Wide layouts adapt to the embedding container, including narrow gallery cards.
  for(const e of essentials.filter(x=>x.slug==="feature-tiles"||x.slug==="feature-tour"))e.css+="."+e.scope+" details{flex:1 1 10rem}"
 })()
