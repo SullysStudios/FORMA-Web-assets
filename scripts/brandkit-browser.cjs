@@ -48,6 +48,12 @@ require('./browser.cjs').run(async({browser,url})=>{
   await c3.setFiles({name:'acme.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)});await page.locator('#logoResult').waitFor()
   assert.match(await page.textContent('#logoNotes'),/Pro/)
   const [dl2]=await Promise.all([page.waitForEvent('download'),page.locator('#logoDownload').click()]);assert.equal(dl2.suggestedFilename(),'brand.json');n+=2
+  // With the Pro hook defined and no licence, the download is held back with a clear message; with a licence it works
+  await page.evaluate(()=>{window.formaProUnlocked=()=>false});await page.locator('#logoDownload').focus();await page.keyboard.press('Enter')
+  assert.match(await page.textContent('#logoNotes'),/part of Pro. Add your licence/);n++
+  await page.evaluate(()=>{window.formaProUnlocked=()=>true})
+  const [dl3]=await Promise.all([page.waitForEvent('download'),page.locator('#logoDownload').click()]);assert.equal(dl3.suggestedFilename(),'brand.json');n++
+  await page.evaluate(()=>{delete window.formaProUnlocked})
   // Two quick imports: the last one wins, and a failed import leaves no stale result and returns focus
   const [c4]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()]);await c4.setFiles({name:'a.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)})
   const [c5]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()]);await c5.setFiles({name:'b.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg.replace(/#0a7a5a/g,'#8a2be2'))})

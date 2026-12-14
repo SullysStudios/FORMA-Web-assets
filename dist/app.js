@@ -469,6 +469,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  // Import from logo: palette and typeface hints from an SVG or image, all in this browser tab. Nothing is uploaded.
  let logoKit=null,tierKeys=null,logoSeq=0
+ // Pro hook (S2-A3). Brand kit files are Pro once licensing is live. The site's Pro unlock should define window.formaProUnlocked()
+ // (true when a verified licence is held). Until it exists nothing is blocked here; once it exists and licensing is enforced, the download needs it.
+ const proLocked=()=>typeof licenceEnforced==='function'&&licenceEnforced()&&typeof window.formaProUnlocked==='function'&&!window.formaProUnlocked()
  const logoNote=text=>{$('logoNotes').textContent=text}
  $('logoPick').onclick=()=>$('logoFile').click()
  $('logoFile').onchange=async e=>{
@@ -501,10 +504,9 @@ document.addEventListener('DOMContentLoaded',()=>{
    $('logoContrast').textContent='Contrast on the '+report.mode+' page: text '+c.inkOnPaper+':1, muted text '+c.mutedOnPaper+':1, accent '+c.accentOnPaper+':1. Text on the accent: '+(c.textOnAccent==='#ffffff'?'white':'black')+' ('+c.textOnAccentRatio+':1).'
    logoNote(report.notes.join(' '))
    $('logoResult').hidden=false
-   // Courtesy note only: the site has no licence entry yet (S2-A3), so the file is never blocked here. The CLI is where Pro is checked.
-   const gated=typeof licenceEnforced==='function'&&licenceEnforced()
-   $('logoDownload').setAttribute('aria-disabled',!tierKeys)
-   if(gated)logoNote((report.notes.join(' ')+' Brand kit files are part of Pro: using one needs a licence.').trim())
+   const gated=proLocked()
+   $('logoDownload').setAttribute('aria-disabled',!tierKeys||gated)
+   if(typeof licenceEnforced==='function'&&licenceEnforced())logoNote((report.notes.join(' ')+' Brand kit files are part of Pro: using one needs a licence.').trim())
    note('Colour'+(first?' and typeface':'')+' taken from your logo. Contrast checked.')
    $('logoHeading').tabIndex=-1;$('logoHeading').focus()
   }catch(err){
@@ -515,7 +517,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
  }
  $('logoDownload').onclick=()=>{
-  if(!logoKit||$('logoDownload').getAttribute('aria-disabled')==='true')return logoNote('Could not check the kit. Reload and try again.')
+  if(!logoKit)return logoNote('Could not check the kit. Reload and try again.')
+  if(proLocked())return logoNote('Brand kit files are part of Pro. Add your licence to download.')
+  if(!tierKeys)return logoNote('Could not check the kit. Reload and try again.')
   try{brandKitCss(logoKit,tierKeys)}catch{return logoNote('That kit did not pass validation.')}
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([JSON.stringify(logoKit,null,2)+'\n'],{type:'application/json'}))

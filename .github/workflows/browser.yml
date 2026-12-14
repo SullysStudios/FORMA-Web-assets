@@ -15,13 +15,14 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 @sparticuz/chromium@138.0.2 pngjs@7.0.0 axe-core@4.10.3
           node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('FORMA_CHROME='+p))" >> "$GITHUB_ENV"
-      - run: node scripts/pause-test.cjs && node scripts/adaptive-test.cjs && node scripts/element-test.cjs
+      - run: node scripts/pause-test.cjs && node scripts/export-buttons-test.cjs && node scripts/adaptive-test.cjs && node scripts/element-test.cjs
       - run: node scripts/gesture-test.cjs
       - run: node scripts/section-test.cjs
       - run: node scripts/spec-roundtrip.cjs
       - run: node scripts/essentials-browser.cjs
       - run: node scripts/plus-test.cjs
       - run: node scripts/essentials-states.cjs
+      - run: node scripts/essentials-forms.cjs
       - run: node scripts/brands-test.cjs
       - run: node scripts/brandkit-browser.cjs
       - run: node scripts/catalogue-visual.cjs
