@@ -282,6 +282,26 @@ groups.push('Art styles','Physics')
  newGroups[i]=2;words[i]=text;tips.push('Click to switch')
 })
 
+// Interactions 2 (Mo, 14 Dec 2026): twelve pointer-driven patterns, listed under Interactions (group 3).
+;[
+ ['Tilt Card','#b28cff','Tilt','Aurora Card|•••• 4417','Move to tilt the card'],
+ ['Googly Eyes','#ff84af','Wobble','','Move and they will watch'],
+ ['Dot Text','#5ad1e6','Repel','HELLO','Move through the dots'],
+ ['Glow Cards','#9fb4ff','Glow','Analytics|Automations|Security|Payments|Insights|Support','Move across the cards'],
+ ['Hover Columns','#ff9c59','Expand','Studio|Travel|Food|Music|Sport','Move across the gallery'],
+ ['Needle Field','#ff7a6b','Density','','Move and the needles follow'],
+ ['Elastic Divider','#7fd8be','Stretch','Stretch the line','Pull the line up or down'],
+ ['Floating UI','#91bdff','Depth','','Move to shift the layers'],
+ ['Dial Control','#ffd166','Ticks','Volume','Move around the dial'],
+ ['Dock Magnify','#61e6da','Magnify','','Move along the dock'],
+ ['Liquid Trail','#ff5fa2','Thickness','','Move to draw the trail'],
+ ['Magnetic List','#c9b7fa','Pull','Work|Studio|Journal|Shop|Contact','Move down the list']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=3;if(text)words[i]=text;tips.push(tip)
+})
+
 // Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
 // Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
 const mergedGroups={9:0,21:0,22:18}

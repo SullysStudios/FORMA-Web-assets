@@ -171,3 +171,11 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - Upgrades to the original six: they use the same snapshots (no more two full scene redraws per frame); the outgoing scene dims and the incoming one settles from 107%; edge detail per style: glowing leading pixels (Pixel Dissolve), paper rim and shadow (Torn Edge), blade edges and hub (Radial Sweep), lit diamond outlines (Diamond Grid), fold highlights (Concertina).
 - Phone cost at card size (390×240, 4x CPU throttle), frames over 20 ms out of 240, main → now: Iris 66 → 15, Concertina 32 → 0, Pixel Dissolve 33 → 1, Torn Edge 7 → 20 (noise range), Radial Sweep 62 → 2, Diamond Grid 47 → 7. New ones: 0–18.
 - Covers for 8–10, 48–50 and 181–192 (mid-transition capture times); baselines updated for exactly those 18 IDs (new frames-192.json).
+
+### Claude: Interactions 2, templates 193–204 (14 Dec 2026)
+- Twelve new Interactions, IDs 193–204 (group 3, Interactions now has 18): Tilt Card, Googly Eyes, Dot Text, Glow Cards, Hover Columns, Needle Field, Elastic Divider, Floating UI, Dial Control, Dock Magnify, Liquid Trail, Magnetic List. Block `id>=193&&id<=204` in components.js.
+- Pointer-driven with a demo path when no pointer is present, so covers and idle previews show the behaviour. Googly Eyes uses the smoothing lag (`tx-x`) as a velocity proxy for pupil overshoot. Liquid Trail uses `historyPoints` (the recorder now includes 203 as well as 82–87). Dot Text samples the word once into dots cached on `canvas._dots2` (keyed by word, font, weight, tracking).
+- Checked in Chromium that 193, 195, 197, 201, 202, 203 and 204 respond to the pointer, with no page errors.
+- Phone cost (4x CPU throttle): at card size every new interaction drops at most 8/240 frames; at full-screen portrait at most 32/240 (Dot Text). Needle Field spaces its grid by area so the needle count stays near 320 on tall canvases.
+- Covers 193–204; baselines added for the new IDs only.
+- Catalogue: 205 templates (3 retired). This completes the 51 new animated templates (physics 9, art styles 9, typography 9, transitions 12, interactions 12) plus the upgrades to the original six transitions.
