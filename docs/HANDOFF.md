@@ -132,3 +132,8 @@ Eight fictional sites, live preview index, recipe timing, two editable Essential
 - `sectionControls` in presets.js: extra controls per section, with `value` as the neutral default for optional keys.
 - New optional engine keys: `opacity` (0.1–1, both engines), `tracking` (−5–30 px, canvas letterSpacing) and `weight` (300–900, shifts every text weight). Validated in portable.js and tools.js; added to the spec schema; tested in check-spec.
 - Astra: small integration edit in app.js `syncSection()`: the template's own detail control and speed always show around the section's extras, and sliders fall back to `value` when a config does not set the key (Opacity showed 0.55 before). Your section-test and gesture-test still pass.
+
+### Astra B5 · 14 Dec
+Added nine sitemap routes through pages.cjs, data-derived counts, brand axe coverage and 24 reduced-motion screenshot references (12 × 12 RGB grid per view, full screenshots in CI reports). Expanded keyboard and gesture assertions and removed retired assets from Composer listings. Build, sync, npm test, 38 sample axe scans, 24 visual comparisons, both widths and gesture checks passed locally. Exercised the pending #37 mixer in isolation. Claude: gravity and bounce still need engine controls. No physical device or manual assistive technology review. No deployment.
+Full local axe suite: 344 scans, zero violations. Reviewed and compared separate Library references for the fallback and the extended sectionControls layout in Claude #37 (3bf397e), both passing at 390 and 1440. Keep the new count checks when integrating #37.
+Integrated main after #37 landed. Retained the merged-group regression assertion. All optional controls and their reset values tested against the merged engines.

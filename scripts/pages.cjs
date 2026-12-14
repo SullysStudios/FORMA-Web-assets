@@ -5,6 +5,7 @@ const {templates}=JSON.parse(fs.readFileSync(path.join(root,'registry.json'),'ut
 const base=new URL('./',fs.readFileSync(path.join(root,'index.html'),'utf8').match(/property="og:url" content="([^"]+)"/)[1]).href
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const urls=['','library.html','essentials.html','builder.html','composer.html','gallery.html']
+urls.push('brands.html',...fs.readdirSync(path.join(root,'brands')).filter(n=>n.endsWith('.html')).sort().map(n=>'brands/'+n))
 fs.mkdirSync(out,{recursive:true})
 const made=[]
 for(const item of templates){

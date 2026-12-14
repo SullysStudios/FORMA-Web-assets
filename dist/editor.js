@@ -64,7 +64,7 @@ function panel(name){
 function shelf(){
  for(let k of ['scenes','assets'])$(k).classList.toggle('on',gallery===k)
  $('gallery').innerHTML=gallery==='scenes'?demos.map((s,i)=>'<button class="card '+(s.name===P.name?'active':'')+'" data-c="scene:'+i+'"><img src="scene'+i+'.webp" alt="">'+s.name+(s.name===P.name?icon('check'):'')+'</button>').join('')+'<button class="edge" data-c="blank">+ Blank scene</button><button class="edge" data-c="load">Import JSON</button>':
- '<div class="tools">'+[['text','Text','type'],['button','Button','cursor'],['light','Light','flower'],['dust','Stars','sparkle'],['image','Image','mountains'],['load','Import','import']].map(([id,n,s])=>btn(id,n,s,n)).join('')+'</div><a class="edge" href="library.html">'+icon('mix')+' Motion mixer</a>'+groups.map((g,k)=>'<h3>'+g+'</h3><div class="tiles">'+presets.map(([n],i)=>category(i)===k?'<button data-c="asset:'+i+'"><img loading="lazy" src="'+i+'.webp" alt="">'+esc(n)+'</button>':'').join('')+'</div>').join('')
+ '<div class="tools">'+[['text','Text','type'],['button','Button','cursor'],['light','Light','flower'],['dust','Stars','sparkle'],['image','Image','mountains'],['load','Import','import']].map(([id,n,s])=>btn(id,n,s,n)).join('')+'</div><a class="edge" href="library.html">'+icon('mix')+' Motion mixer</a>'+groups.map((g,k)=>!presets.some((_,i)=>category(i)===k&&!retired.has(i))?'':'<h3>'+g+'</h3><div class="tiles">'+presets.map(([n],i)=>category(i)===k&&!retired.has(i)?'<button data-c="asset:'+i+'"><img loading="lazy" src="'+i+'.webp" alt="">'+esc(n)+'</button>':'').join('')+'</div>').join('')
 }
 function timeline(){
  let pct=v=>v*100/P.duration+'%'

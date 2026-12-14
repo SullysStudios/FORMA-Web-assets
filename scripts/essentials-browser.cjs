@@ -28,7 +28,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   // Tabs with arrow keys.
   await page.getByRole('tab',{name:'Overview'}).focus();await page.keyboard.press('ArrowRight')
   assert.equal(await page.getByRole('tab',{name:'Features'}).getAttribute('aria-selected'),'true')
-  assert(await page.getByRole('tabpanel').filter({hasText:'154 templates'}).isVisible())
+  assert(await page.getByRole('tabpanel').filter({hasText:/[0-9]+ templates/}).isVisible())
   // Accordion opens (native or animated).
   await page.locator('.fx-acc summary').first().click();await page.waitForTimeout(450)
   assert.equal(await page.locator('.fx-acc details').first().evaluate(d=>d.open),true)
