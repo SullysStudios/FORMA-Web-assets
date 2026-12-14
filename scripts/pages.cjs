@@ -24,7 +24,7 @@ for(const item of templates){
 <p class="tags">${esc(mood)} · ${esc(use)} · ${esc(colour)}</p><a class="cta" href="../library.html#${slug}">Customise in Library ↗</a></div>
 <div class="art" style="--tone:${defaults.tint}"><img src="../${thumbnail}" alt="${esc(name)}"><button data-preview="${id}" aria-label="Play ${esc(name)} preview">Play preview</button></div></section>
 <h2>More from ${esc(group)}</h2><div class="cards">${related.map(t=>`<a href="${t.slug}.html"><img loading="lazy" src="../${t.thumbnail}" alt="">${esc(t.name)} ↗</a>`).join('')}</div></main>
-<script src="../discovery.js"></script></body></html>\n`
+<script src="../discovery.js"></script><script src="../sitenav.js"></script></body></html>\n`
  fs.writeFileSync(path.join(root,route),page)
 }
 for(const name of fs.readdirSync(out))if(/^[a-z0-9-]+\.html$/.test(name)&&!made.includes('t/'+name))fs.unlinkSync(path.join(out,name))
