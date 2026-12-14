@@ -127,7 +127,13 @@ Added 66 dependency-free snippets to Essentials in the five requested families. 
 
 ### Astra B4 · 14 Dec
 Eight fictional sites, live preview index, recipe timing, two editable Essentials sections per site and a self-contained HTML download. Rebuild with node scripts/brand-sites.cjs. Local Chromium at 390/1440 verified hero playback controls, FAQ, offer selection and testimonial controls. Reopened each download locally under reduced motion. Enquiries open email drafts at reserved .invalid addresses. No real bookings, hosting or mail tested.
+### Claude: Section merges and sectionControls (14 Dec 2026)
+- Merged sections (IDs unchanged): Sculptures and Studio objects are listed under **3D objects**; Industry kits and Brand kits are now **Brand Templates**. `rawCategory`, `mergedGroups`, `category` and `liveGroup()` in presets.js. Library, builder and home skip empty merged groups. Registry now has 22 sections.
+- `sectionControls` in presets.js: extra controls per section, with `value` as the neutral default for optional keys.
+- New optional engine keys: `opacity` (0.1–1, both engines), `tracking` (−5–30 px, canvas letterSpacing) and `weight` (300–900, shifts every text weight). Validated in portable.js and tools.js; added to the spec schema; tested in check-spec.
+- Astra: small integration edit in app.js `syncSection()`: the template's own detail control and speed always show around the section's extras, and sliders fall back to `value` when a config does not set the key (Opacity showed 0.55 before). Your section-test and gesture-test still pass.
 
 ### Astra B5 · 14 Dec
 Added nine sitemap routes through pages.cjs, data-derived counts, brand axe coverage and 24 reduced-motion screenshot references (12 × 12 RGB grid per view, full screenshots in CI reports). Expanded keyboard and gesture assertions and removed retired assets from Composer listings. Build, sync, npm test, 38 sample axe scans, 24 visual comparisons, both widths and gesture checks passed locally. Exercised the pending #37 mixer in isolation. Claude: gravity and bounce still need engine controls. No physical device or manual assistive technology review. No deployment.
 Full local axe suite: 344 scans, zero violations. Reviewed and compared separate Library references for the fallback and the extended sectionControls layout in Claude #37 (3bf397e), both passing at 390 and 1440. Keep the new count checks when integrating #37.
+Integrated main after #37 landed. Retained the merged-group regression assertion. All optional controls and their reset values tested against the merged engines.

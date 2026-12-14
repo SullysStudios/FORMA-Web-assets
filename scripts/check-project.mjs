@@ -6,6 +6,7 @@ const web=json('dist/registry.json'),mcp=json('mcp/snapshot/catalogue.json')
 const catalogue=new Function(readFileSync('dist/presets.js','utf8')+'\nreturn {presets,groups,category}')()
 assert.equal(web.templates.length,catalogue.presets.length)
 assert.equal(new Set(web.templates.map(t=>t.group)).size,new Set(catalogue.presets.map((_,i)=>catalogue.groups[catalogue.category(i)])).size)
+assert(web.templates.some(t=>t.group==="Brand Templates")&&!web.templates.some(t=>["Sculptures","Studio objects","Brand kits","Industry kits"].includes(t.group)))
 assert.equal(mcp.images.length,web.templates.length)
 assert.equal(mcp.templates.length,web.templates.length)
 for(const t of web.templates){

@@ -3,6 +3,7 @@ const storageKey='forma.page.1', kits=[[112,106,55],[113,110,104],[114,107,89],[
 let pages=[],players=[]
 const note=s=>$('saved').textContent=s
 groups.forEach((group,i)=>{
+ if(typeof liveGroup==='function'&&!liveGroup(i))return
  const options=document.createElement('optgroup');options.label=group
  presets.forEach(([name],id)=>{if(category(id)===i&&!retired.has(id))options.append(new Option(name,id))})
  $('pick').append(options)
