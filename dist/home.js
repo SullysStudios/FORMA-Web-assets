@@ -36,12 +36,15 @@ function media(el,id,fixed=null){
  live.set(el,rec);el.style.setProperty('--tone',styleFor(id,fixed??mood).tint)
  watch.observe(el)
 }
+let studioLoad
+const loadStudio=()=>studioLoad||(studioLoad=new Promise((ok,fail)=>{const s=create('script');s.src='components.js';s.onload=ok;s.onerror=()=>{studioLoad=null;fail()};document.head.append(s)}))
 function start(el,r){
  const a=styleFor(r.id,r.fixed??mood)
  const hero=el===by('knot')
  const opts={...a,quality:hero?1:.78,paused,frameCap:hero?60:24,interactive:r.fixed===null&&a.interactive,morph:hero?progress:0}
  if(r.fixed!==null)r.canvas.tabIndex=-1
- r.engine=(usesMesh(r.id)?Forma:Studio)(r.canvas,opts,{preview:true,morph:hero,sample:samplePath})
+ if(!usesMesh(r.id)&&typeof Studio==='undefined'){loadStudio().then(()=>{if(live.get(el)===r&&!r.engine&&r.canvas.isConnected)start(el,r)});return}
+ r.engine=(usesMesh(r.id)?Forma:Studio)(r.canvas,opts,{preview:true,morph:hero,sample:(...a)=>samplePath(...a)})
  if(!hero&&a.motion===3){let phase=0;r.clock=setInterval(()=>{if(!paused){phase+=.026;r.engine.set({scroll:.5-.49*Math.cos(phase)})}},55)}
 }
 function stop(r){
