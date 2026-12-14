@@ -47,7 +47,7 @@ n+=kits
 {const p={colours:[{hex:'#0b0b10',share:.6,background:true},{hex:'#7aa2ff',share:.4,background:false}],background:'#0b0b10',fonts:[]};assert.equal(B.buildBrandKit(p).report.mode,'dark');assert.equal(B.buildBrandKit(p,{mode:'light'}).report.mode,'light');n+=2}
 // Grey logo: neutral accent and a note
 {const {kit,report}=B.buildBrandKit({colours:[{hex:'#222222',share:1,background:false}],fonts:[]});assert(report.notes.some(x=>/neutral/.test(x)));assert.equal(kit.accent,'#222222');n+=2}
-throws(()=>B.buildBrandKit({colours:[{hex:'#fff',share:1,background:true}],fonts:[]}),/usable colour/);n++
+throws(()=>B.buildBrandKit({colours:[],fonts:[]}),/usable colour/);n++
 // name and font are sanitised
 {const {kit}=B.buildBrandKit({colours:[{hex:'#3366cc',share:1,background:false}],fonts:['Poppins','Bad;Font','x'.repeat(60),'Open Sans']},{name:'Acme <b>"Co"</b>;}'});B.brandKitCss(kit,keys);assert.equal(kit.headingFont,'Poppins, Open Sans');assert(!/[<>";}]/.test(kit.name));n+=3}
 
@@ -113,6 +113,46 @@ throws(()=>B.decodePng(new Uint8Array(png({w:8,h:8,type:5,px:()=>[0]})),inflate)
 throws(()=>B.decodePng(new Uint8Array(png({w:8,h:8,type:3,px:()=>[0]})),inflate),/palette/);n++
 {const t=Date.now();for(let i=0;i<20;i++){const b=Buffer.from(good);b[40+i%20]^=0xff;try{B.decodePng(new Uint8Array(b),inflate)}catch{}}assert(Date.now()-t<2000);n++}
 
+
+// 7. Findings from the hostile review
+{ // scanner stays linear on hostile SVG
+ const slow=(label,text,limit=1500)=>{const t=Date.now();try{B.paletteFromSvg(text)}catch{};const ms=Date.now()-t;assert(ms<limit,label+' took '+ms+' ms')}
+ slow('unclosed tags',svg('<a '.repeat(200000)))
+ slow('style flood','<svg viewBox="0 0 1 1">'+'<style>'.repeat(60000)+'</svg>')
+ slow('rule flood','<svg viewBox="0 0 1 1"><style>'+'.a{'.repeat(150000)+'</style></svg>')
+ slow('gradient flood','<svg viewBox="0 0 1 1">'+'<linearGradient id=a>'.repeat(30000)+'</svg>')
+ slow('attribute flood','<svg viewBox="0 0 1 1"><rect '+'a="1" '.repeat(100000)+'/></svg>')
+ slow('big polygon',svg('<polygon points="'+'1,2 '.repeat(450000)+'" fill="#123"/>'),3000)
+ throws(()=>B.paletteFromSvg(svg('<g>'.repeat(30000))),/too many elements/);n+=7
+}
+{ // palette edge cases a designer would expect to work
+ const one=(body,mode)=>{const p=B.paletteFromSvg(svg(body));return B.buildBrandKit(p,{mode})}
+ assert.equal(one('<rect width="100" height="100" fill="#e4002b"/>').kit.accent,'#e4002b','full-bleed single colour')
+ const tile=one('<rect width="94" height="94" x="3" y="3" fill="#0a4fd6"/><circle cx="50" cy="50" r="20" fill="#fff"/>');n+=2
+ assert.notEqual(tile.kit.accent,'#ffffff');assert(B.contrast(tile.report.source,'#0a4fd6')<1.3,'tile colour is the brand: '+tile.report.source)
+ assert.equal(one('<defs><linearGradient id="a"><stop offset="0" stop-color="#e91e63"/><stop offset="1" stop-color="#9c27b0"/></linearGradient><linearGradient id="b" xlink:href="#a"/></defs><rect width="60" height="60" fill="url(#b)"/>').report.palette.length>=1,true)
+ assert(B.paletteFromSvg(svg('<style>path{fill:#e91e63}</style><path d="M0 0h50v50z"/>')).colours.some(c=>c.hex==='#e91e63'),'tag selector')
+ assert(B.paletteFromSvg(svg('<g color="#2255cc"><rect width="50" height="50" fill="currentColor"/></g>')).colours.some(c=>c.hex==='#2255cc'),'currentColor')
+ const dot=B.paletteFromSvg(svg('<rect width="100" height="40" fill="#111"/><circle cx="90" cy="20" r="3.2" fill="#0a84ff"/>'));assert.equal(B.pickAccent(dot.colours).hex,'#0a84ff','tiny vivid accent');n+=4
+ // bright brands stay on a light page when the accent can be darkened a little
+ for(const hex of ['#ff7800','#1db954','#ff6a00','#ff4081'])assert.equal(B.buildBrandKit({colours:[{hex,share:1,background:false}],fonts:[]}).report.mode,'light',hex+' should stay light');n+=6
+ assert.equal(B.buildBrandKit({colours:[{hex:'#ffd400',share:1,background:false}],fonts:[]}).report.mode,'dark');n++
+ // --accent override beats the logo, even for neutrals
+ for(const hex of ['#222222','#ffffff','#ff00aa'])assert.equal(B.buildBrandKit({colours:[{hex:'#e4002b',share:1,background:false}],fonts:[]},{accent:hex}).report.source,hex);n+=3
+}
+{ // PNG details
+ const tr=(o)=>B.decodePng(new Uint8Array(png(o)),inflate)
+ assert.equal(tr({w:4,h:4,type:3,palette:[1,2,3],px:()=>[5]}).data[3],0,'palette index past PLTE is transparent')
+ assert.equal(tr({w:2,h:2,type:2,trns:[0,255,0,255,0,255],px:()=>[255,255,255]}).data[3],0,'RGB colour key')
+ assert.equal(tr({w:2,h:2,type:0,trns:[0,200],px:()=>[200]}).data[3],0,'grey colour key')
+ throws(()=>B.decodePng(new Uint8Array(png({w:8,h:8,interlace:2,px:()=>[1,2,3,255]})),inflate),/Unsupported/)
+ throws(()=>B.decodePng(new Uint8Array(png({w:100,h:100,rawOverride:zlib.deflateSync(Buffer.alloc(5e7)),px:()=>[0]})),inflate),/corrupt or larger/);n+=5
+}
+{ // validator: quotes must balance, no url()
+ for(const bad of [{headingFont:'a"b\'c'},{headingFont:"'Playfair Display, serif"},{cardBg:'linear-gradient(url(a.png))'}])throws(()=>B.brandKitCss(bad,keys));n+=3
+ B.brandKitCss({headingFont:"'Playfair Display', serif"},keys);B.brandKitCss({headingFont:'"Playfair Display", serif'},keys);n+=2
+}
+
 // 6. CLI: logo to kit, kit to add, refusals, Pro gate
 const dir=mkdtempSync(join(tmpdir(),'forma-brandkit-')),cli=(...a)=>spawnSync('node',['bin/forma.mjs',...a],{encoding:'utf8'})
 try{
@@ -126,6 +166,8 @@ try{
  r=cli('brand',pngFile,'--out',join(dir,'p.json'),'--mode','dark','--json');assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).report.mode,'dark');n++
  r=cli('brand',logo,'--out',join(dir,'a.json'),'--accent','#ff00aa');assert.equal(r.status,0);assert.equal(JSON.parse(readFileSync(join(dir,'a.json'),'utf8')).accent,'#ff00aa');n++
  for(const bad of [['brand'],['brand',join(dir,'missing.svg')],['brand',logo,'--mode','blue'],['brand',logo,'--accent','red']]){r=cli(...bad,'--out',join(dir,'x.json'));assert.notEqual(r.status,0,bad.join(' '));assert(!existsSync(join(dir,'x.json')));n++}
+ r=cli('brand',logo,'--out',dir,'--force');assert.notEqual(r.status,0);assert.match(r.stderr,/Could not write/);assert(!/EISDIR|at /.test(r.stderr));n++
+ r=cli('brand',logo,'--out',join(dir,'n.json'),'--accent','#222222');assert.equal(JSON.parse(readFileSync(join(dir,'n.json'),'utf8')).accent,'#222222');n++
  const jpg=join(dir,'x.jpg');writeFileSync(jpg,'x');r=cli('brand',jpg);assert.notEqual(r.status,0);assert.match(r.stderr,/SVG or PNG/);n++
  const evil=join(dir,'evil.svg');writeFileSync(evil,'not svg');r=cli('brand',evil);assert.notEqual(r.status,0);n++
  // Pro gate once a public key exists

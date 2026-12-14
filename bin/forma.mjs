@@ -169,12 +169,12 @@ async function brandFromLogo(a,file){
  const mode=a.mode||'auto'
  if(!['auto','light','dark'].includes(mode))throw Error('--mode is auto, light or dark')
  const palette=ext==='svg'?lib.paletteFromSvg(bytes.toString('utf8')):(()=>{const {width,height,data}=lib.decodePng(new Uint8Array(bytes),(b,o)=>createRequire(import.meta.url)('node:zlib').inflateSync(b,o));return lib.paletteFromPixels(width,height,data)})()
- if(a.accent){const h=String(a.accent);if(!/^#[0-9a-f]{6}$/i.test(h))throw Error('--accent must be #rrggbb');palette.colours.unshift({hex:h.toLowerCase(),share:1,background:false})}
- const {kit,report}=lib.buildBrandKit(palette,{mode,name:a.name||basename(path).replace(/\.[^.]+$/,'')})
+ if(a.accent&&!/^#[0-9a-f]{6}$/i.test(String(a.accent)))throw Error('--accent must be #rrggbb')
+ const {kit,report}=lib.buildBrandKit(palette,{mode,accent:a.accent,name:a.name||basename(path).replace(/\.[^.]+$/,'')})
  lib.brandKitCss(kit,tiers.brandKeys) // the kit we write must pass the same check as one the user writes
  const out=resolve(a.out||'brand.json')
  if(existsSync(out)&&!a.force)throw Error(out+' exists. Use --force to overwrite.')
- writeFileSync(out,JSON.stringify(kit,null,2)+'\n')
+ try{writeFileSync(out,JSON.stringify(kit,null,2)+'\n')}catch(e){throw Error('Could not write '+out+'. Use --out with a file name.')}
  if(a.json)return console.log(JSON.stringify({file:out,kit,report},null,2))
  console.log('Wrote '+out)
  const c=report.contrast

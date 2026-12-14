@@ -42,12 +42,19 @@ require('./browser.cjs').run(async({browser,url})=>{
    await page.waitForFunction(()=>document.getElementById('logoResult').hidden)
    assert((await page.textContent('#brandNote')).length>5);n++
   }
-  // Pro note once licensing is live
+  // Pro note once licensing is live; the download itself is never blocked in the Library
   const [c3]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()])
   await page.evaluate(()=>{window.licenceEnforced=()=>true})
   await c3.setFiles({name:'acme.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)});await page.locator('#logoResult').waitFor()
-  assert.equal(await page.getAttribute('#logoDownload','aria-disabled'),'true');assert.match(await page.textContent('#logoNotes'),/Pro/)
-  await page.locator('#logoDownload').focus();await page.keyboard.press('Enter');assert.match(await page.textContent('#logoNotes'),/Pro/);n+=3
+  assert.match(await page.textContent('#logoNotes'),/Pro/)
+  const [dl2]=await Promise.all([page.waitForEvent('download'),page.locator('#logoDownload').click()]);assert.equal(dl2.suggestedFilename(),'brand.json');n+=2
+  // Two quick imports: the last one wins, and a failed import leaves no stale result and returns focus
+  const [c4]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()]);await c4.setFiles({name:'a.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)})
+  const [c5]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()]);await c5.setFiles({name:'b.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg.replace(/#0a7a5a/g,'#8a2be2'))})
+  await page.waitForFunction(()=>document.getElementById('brandHex').value.toLowerCase()==='#8a2be2');await page.waitForTimeout(300)
+  assert.equal((await page.inputValue('#brandHex')).toLowerCase(),'#8a2be2');n++
+  const [c6]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#logoPick').click()]);await c6.setFiles({name:'x.txt',mimeType:'text/plain',buffer:Buffer.from('x')})
+  await page.waitForFunction(()=>document.getElementById('logoResult').hidden);assert.equal(await page.evaluate(()=>document.activeElement.id),'logoPick');assert.equal(await page.textContent('#logoNotes'),'');n+=2
   assert.deepEqual(errors,[]);await ctx.close()
  }
  console.log('Library logo import: '+n+' checks passed at 1440 and 390 px, reduced motion, keyboard, axe')

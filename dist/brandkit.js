@@ -9,6 +9,7 @@ const BRAND_SAFE={
  font:/^[A-Za-z0-9 ,'"-]{1,80}$/,
  gradient:/^(linear|radial)-gradient\([#0-9a-zA-Z .,%()\-]+\)$/
 }
+const quotesBalanced=v=>(v.match(/'/g)||[]).length%2===0&&(v.match(/"/g)||[]).length%2===0
 const brandKind=k=>/Font$/.test(k)?'font':/Size$|Max$|Pad$|^radius$/.test(k)?'length':k==='cardBg'?'any':'colour'
 const hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)
 
@@ -21,7 +22,8 @@ function brandKitCss(kit,keys){
   if(k==='name')continue
   if(!hasOwn(keys,k))throw Error('Brand kit key "'+k+'" is not supported. Use: '+Object.keys(keys).join(', '))
   const v=kit[k],kind=brandKind(k)
-  const ok=(typeof v==='string'||(typeof v==='number'&&Number.isFinite(v)))&&(kind==='any'?BRAND_SAFE.colour.test(String(v))||BRAND_SAFE.gradient.test(String(v)):BRAND_SAFE[kind].test(String(v)))
+  const str=String(v)
+  const ok=(typeof v==='string'||(typeof v==='number'&&Number.isFinite(v)))&&(kind==='any'?BRAND_SAFE.colour.test(str)||BRAND_SAFE.gradient.test(str):BRAND_SAFE[kind].test(str))&&!/url\s*\(|expression|@import/i.test(str)&&(kind!=='font'||quotesBalanced(str))
   if(!ok)throw Error('Brand kit value for "'+k+'" is not a safe '+(kind==='any'?'colour or gradient':kind)+': '+String(v).slice(0,40))
   out.push(keys[k]+':'+v)
  }
@@ -130,7 +132,7 @@ function paletteFromPixels(width,height,data){
   }
   return false
  }
- const kept=clusters.filter(c=>c.share>=0.012&&(c.share>=0.1||!between(c)))
+ const kept=clusters.filter(c=>(c.share>=0.012||(c.share>=0.004&&Math.hypot(c.lab.a,c.lab.b)>=0.12))&&(c.share>=0.1||!between(c)))
  // Background: an opaque image whose four corners agree on one colour that covers at least a fifth of it.
  let background=null
  if(opaque/seen>0.97&&kept.length){
@@ -163,6 +165,7 @@ function decodePng(bytes,inflate,maxPixels=16e6){
  }
  if(!hdr||!idat.length)throw Error('PNG is missing image data')
  const {w,h,depth,type,interlace}=hdr
+ if(interlace>1)throw Error('Unsupported PNG format')
  if(!w||!h||w*h>maxPixels)throw Error('PNG is too large (limit '+Math.round(maxPixels/1e6)+' megapixels)')
  const channels={0:1,2:3,3:1,4:2,6:4}[type]
  if(!channels||![1,2,4,8,16].includes(depth))throw Error('Unsupported PNG format')
@@ -170,7 +173,8 @@ function decodePng(bytes,inflate,maxPixels=16e6){
  const bpp=Math.max(1,channels*depth>>3),rowBytes=wd=>Math.ceil(wd*channels*depth/8)
  const passes=interlace?[[0,0,8,8],[4,0,8,8],[0,4,4,8],[2,0,4,4],[0,2,2,4],[1,0,2,2],[0,1,1,2]]:[[0,0,1,1]]
  let need=0;for(const [x0,y0,dx,dy] of passes){const pw=Math.ceil((w-x0)/dx),ph=Math.ceil((h-y0)/dy);if(pw>0&&ph>0)need+=(rowBytes(pw)+1)*ph}
- let raw=inflate(Buffer.concat(idat.map(c=>Buffer.from(c))),{maxOutputLength:need+16})
+ let raw
+ try{raw=inflate(Buffer.concat(idat.map(c=>Buffer.from(c))),{maxOutputLength:need+16})}catch{throw Error('PNG image data is corrupt or larger than its header says')}
  if(raw.length<need)throw Error('PNG data is truncated')
  const out=new Uint8Array(w*h*4);let off=0
  const sample=(row,x,c)=>{
@@ -195,9 +199,9 @@ function decodePng(bytes,inflate,maxPixels=16e6){
    }
    for(let x=0;x<pw;x++){
     let r,g,b,al=255
-    if(type===0){r=g=b=sample(row,x,0);if(trns&&trns.length>=2&&depth===8&&r===trns[1])al=0}
-    else if(type===2){r=sample(row,x,0);g=sample(row,x,1);b=sample(row,x,2)}
-    else if(type===3){const i=sample(row,x,0);r=plte[i*3]||0;g=plte[i*3+1]||0;b=plte[i*3+2]||0;if(trns&&i<trns.length)al=trns[i]}
+    if(type===0){r=g=b=sample(row,x,0);if(trns&&trns.length>=2&&(depth===16?r===trns[0]:r===trns[1]))al=0}
+    else if(type===2){r=sample(row,x,0);g=sample(row,x,1);b=sample(row,x,2);if(trns&&trns.length>=6&&r===(depth===16?trns[0]:trns[1])&&g===(depth===16?trns[2]:trns[3])&&b===(depth===16?trns[4]:trns[5]))al=0}
+    else if(type===3){const i=sample(row,x,0);if(i*3+2>=plte.length)al=0;r=plte[i*3]||0;g=plte[i*3+1]||0;b=plte[i*3+2]||0;if(trns&&i<trns.length)al=trns[i]}
     else if(type===4){r=g=b=sample(row,x,0);al=sample(row,x,1)}
     else{r=sample(row,x,0);g=sample(row,x,1);b=sample(row,x,2);al=sample(row,x,3)}
     const o=((y0+y*dy)*w+x0+x*dx)*4;out[o]=r;out[o+1]=g;out[o+2]=b;out[o+3]=al
@@ -235,82 +239,147 @@ function pathBox(d){
  return isFinite(x0)?{w:x1-x0,h:y1-y0}:null
 }
 function parseStyleDecls(text){
- const o={};for(const part of String(text||'').split(';')){const k=part.indexOf(':');if(k>0)o[part.slice(0,k).trim().toLowerCase()]=part.slice(k+1).trim()}
+ const o={};for(const part of String(text||'').slice(0,20000).split(';')){const k=part.indexOf(':');if(k>0)o[part.slice(0,k).trim().toLowerCase()]=part.slice(k+1).trim()}
  return o
 }
-const SKIP_CONTENT=new Set(['clippath','mask','filter','metadata','title','desc','script','style','symbol','pattern','marker','foreignobject'])
-// Read colours (weighted by drawn area, roughly) and font names from an SVG source string. Nothing is fetched or executed.
-function paletteFromSvg(text,maxBytes=2e6){
- text=String(text)
- if(text.length>maxBytes)throw Error('SVG is too large (limit '+Math.round(maxBytes/1e6)+' MB)')
- if(!/<svg[\s>]/i.test(text))throw Error('Not an SVG file')
- const src=text.replace(/<!--[\s\S]*?-->/g,'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')
- const attr=(s,name)=>{const m=new RegExp('(?:^|\\s)'+name+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')','i').exec(s);return m?(m[1]??m[2]):undefined}
- // Class rules from <style> blocks: .a{fill:#f00}
- const classes={}
- for(const m of src.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi))for(const r of m[1].matchAll(/\.([\w-]+)\s*\{([^}]*)\}/g))classes[r[1]]={...classes[r[1]],...parseStyleDecls(r[2])}
- // Gradients: id to stop colours
- const gradients={}
- for(const m of src.matchAll(/<(linearGradient|radialGradient)\b([^>]*)>([\s\S]*?)<\/\1>/gi)){
-  const id=attr(m[2],'id');if(!id)continue
-  gradients[id]=[...m[3].matchAll(/<stop\b([^>]*)>/gi)].map(s=>{const st=parseStyleDecls(attr(s[1],'style'));return parseColour(st['stop-color']??attr(s[1],'stop-color')??'#000')}).filter(Boolean)
+const SKIP_CONTENT=new Set(['clippath','mask','filter','metadata','title','desc','script','style','symbol','pattern','marker','foreignobject','defs'])
+const MAX_TAGS=20000
+// One pass over the source, no backtracking: tags are found with indexOf, attributes with a small scanner. Cost is linear in file size.
+function tokeniseSvg(src){
+ const tokens=[],low=src.toLowerCase();let i=0
+ while(i<src.length){
+  const lt=src.indexOf('<',i);if(lt<0)break
+  if(src[lt+1]==='?'||src[lt+1]==='!'){const gt=src.indexOf('>',lt);i=gt<0?src.length:gt+1;continue}
+  // find the closing > outside quotes
+  let j=lt+1,q='';for(;j<src.length;j++){const c=src[j];if(q){if(c===q)q=''}else if(c==='"'||c==="'")q=c;else if(c==='>')break}
+  if(j>=src.length)break
+  const raw=src.slice(lt+1,j),m=/^(\/?)([a-zA-Z][\w:.-]*)/.exec(raw)
+  if(!m){i=j+1;continue}
+  const tag=m[2].toLowerCase().replace(/^[a-z0-9]+:/,''),close=m[1]==='/',self=raw.endsWith('/')
+  const body=raw.slice(m[0].length)
+  if(tokens.length>=MAX_TAGS)throw Error('SVG has too many elements (limit '+MAX_TAGS+')')
+  tokens.push({close,tag,body,self,style:null})
+  i=j+1
+  if(!close&&!self&&tag==='style'){const end=low.indexOf('</style',i);const text=src.slice(i,end<0?src.length:end);tokens[tokens.length-1].style=text.slice(0,200000).replace(/<!\[CDATA\[|\]\]>/g,'');i=end<0?src.length:end}
  }
- const vb=(attr(/<svg\b([^>]*)>/i.exec(src)[1],'viewBox')||'').trim().split(/[\s,]+/).map(parseFloat)
- const svgTag=/<svg\b([^>]*)>/i.exec(src)[1]
- let vw=vb.length===4&&vb[2]>0?vb[2]:num(attr(svgTag,'width')),vh=vb.length===4&&vb[3]>0?vb[3]:num(attr(svgTag,'height'))
+ return tokens
+}
+// Attribute lookup over one tag body (a scanner, not a regex per name, so no backtracking on hostile input).
+function attrsOf(body){
+ const out={};let i=0
+ while(i<body.length){
+  while(i<body.length&&/[\s/]/.test(body[i]))i++
+  let k=i;while(k<body.length&&!/[\s=/>]/.test(body[k]))k++
+  const name=body.slice(i,k).toLowerCase();i=k
+  while(i<body.length&&/\s/.test(body[i]))i++
+  if(body[i]!=='='){if(name&&!(name in out))out[name]='';continue}
+  i++;while(i<body.length&&/\s/.test(body[i]))i++
+  let val
+  if(body[i]==='"'||body[i]==="'"){const e=body.indexOf(body[i],i+1);val=body.slice(i+1,e<0?body.length:e);i=e<0?body.length:e+1}
+  else{let e=i;while(e<body.length&&!/\s/.test(body[e]))e++;val=body.slice(i,e);i=e}
+  if(name&&!(name in out))out[name]=val
+ }
+ return out
+}
+// Rules like ".a,.b{fill:#f00}" and "path{fill:#f00}". Only class, tag and * selectors; anything fancier is ignored.
+function parseStyleSheet(text,classes,tags){
+ let i=0,rules=0
+ while(i<text.length&&rules++<5000){
+  const open=text.indexOf('{',i);if(open<0)break
+  const close=text.indexOf('}',open);if(close<0)break
+  const decl=parseStyleDecls(text.slice(open+1,close))
+  for(const sel of text.slice(i,open).split(',')){
+   const t=sel.trim()
+   if(/^\.[\w-]+$/.test(t))classes[t.slice(1)]={...classes[t.slice(1)],...decl}
+   else if(/^[a-zA-Z][\w-]*$/.test(t)||t==='*')tags[t.toLowerCase()]={...tags[t.toLowerCase()],...decl}
+  }
+  i=close+1
+ }
+}
+// Read colours (weighted by drawn area, roughly) and font names from an SVG source string. Nothing is fetched or executed.
+function paletteFromSvg(text,maxBytes=1e6){
+ text=String(text)
+ if(text.length>maxBytes)throw Error('SVG is too large (limit '+Math.round(maxBytes/1e5)/10+' MB)')
+ if(!/<svg[\s>]/i.test(text))throw Error('Not an SVG file')
+ const src=text.replace(/<!--[\s\S]*?-->/g,'')
+ const tokens=tokeniseSvg(src),classes={},tags={},gradients={},hrefs={}
+ let gid=null
+ for(const t of tokens){
+  if(t.style!==null)parseStyleSheet(t.style,classes,tags)
+  if(t.close){if(t.tag==='lineargradient'||t.tag==='radialgradient')gid=null;continue}
+  const at=attrsOf(t.body)
+  if(t.tag==='lineargradient'||t.tag==='radialgradient'){
+   gid=at.id||null
+   if(gid){gradients[gid]=gradients[gid]||[];const h=at.href||at['xlink:href'];if(h&&h[0]==='#')hrefs[gid]=h.slice(1)}
+   if(t.self)gid=null
+  }else if(t.tag==='stop'&&gid){const st=parseStyleDecls(at.style),c=parseColour(st['stop-color']??at['stop-color']??'#000');if(c&&gradients[gid].length<64)gradients[gid].push(c)}
+ }
+ const stopsOf=(id,depth=0)=>{const own=gradients[id]||[];return own.length||depth>6||!hrefs[id]?own:stopsOf(hrefs[id],depth+1)}
+ const root=tokens.find(t=>t.tag==='svg'&&!t.close),rootAt=root?attrsOf(root.body):{}
+ const vb=(rootAt.viewbox||'').trim().split(/[\s,]+/).map(parseFloat)
+ let vw=vb.length===4&&vb[2]>0?vb[2]:num(rootAt.width),vh=vb.length===4&&vb[3]>0?vb[3]:num(rootAt.height)
  if(!(vw>0&&vh>0)){vw=100;vh=100}
- const viewArea=vw*vh,weights=new Map(),fonts=[];let background=null
+ const viewArea=vw*vh,weights=new Map(),fonts=[];let background=null,defaulted=true
  const add=(c,w,isBg)=>{
   if(!c||c.a<0.1)return
   const hex=rgbHex(c.r,c.g,c.b);weights.set(hex,(weights.get(hex)||0)+w*c.a)
   if(isBg)background=hex
  }
- const paint=(value,w,isBg)=>{
-  if(value===undefined)return false
-  const u=/^url\(\s*['"]?#([^'")]+)['"]?\s*\)/i.exec(value)
-  if(u){const stops=gradients[u[1]]||[];stops.forEach(s=>add(s,w/Math.max(1,stops.length),false));return true}
-  const c=parseColour(value);if(c)add(c,w,isBg);return true
+ const stack=[{fill:'#000000',stroke:'none',color:'#000000'}];let skip=0
+ const paint=(value,w,isBg,color)=>{
+  if(value===undefined)return
+  const v=String(value).trim()
+  const u=/^url\(\s*['"]?#([^'")]+)['"]?\s*\)/i.exec(v)
+  if(u){const stops=stopsOf(u[1]);stops.forEach(c=>add(c,w/Math.max(1,stops.length),false));if(stops.length)defaulted=false;return}
+  const c=parseColour(v.toLowerCase()==='currentcolor'?color:v);if(c){add(c,w,isBg);defaulted=false}
  }
- const stack=[{fill:'#000000',stroke:'none'}];let skip=0
- for(const m of src.matchAll(/<(\/?)([a-zA-Z][\w:-]*)\b([^>]*?)(\/?)>/g)){
-  const close=m[1]==='/',tag=m[2].toLowerCase(),body=m[3],self=m[4]==='/'||/\/\s*$/.test(body)
-  if(close){if(skip>0&&SKIP_CONTENT.has(tag))skip--;else if(!skip&&tag==='g'||tag==='svg'||tag==='a'){if(stack.length>1)stack.pop()};continue}
+ for(const t of tokens){
+  const {close,tag,self}=t
+  if(close){
+   if(skip>0&&SKIP_CONTENT.has(tag))skip--
+   else if(!skip&&(tag==='g'||tag==='svg'||tag==='a')&&stack.length>1)stack.pop()
+   continue
+  }
   if(skip){if(SKIP_CONTENT.has(tag)&&!self)skip++;continue}
   if(SKIP_CONTENT.has(tag)){if(!self)skip=1;continue}
-  const cls=(attr(body,'class')||'').split(/\s+/).reduce((o,c)=>({...o,...classes[c]}),{})
-  const style={...cls,...parseStyleDecls(attr(body,'style'))}
+  const at=attrsOf(t.body)
+  const cls=(at.class||'').split(/\s+/).slice(0,20).reduce((o,c)=>({...o,...classes[c]}),{})
+  const style={...tags['*'],...tags[tag],...cls,...parseStyleDecls(at.style)}
   const parent=stack[stack.length-1]
-  const fill=style.fill??attr(body,'fill')??parent.fill,stroke=style.stroke??attr(body,'stroke')??parent.stroke
-  const ff=style['font-family']??attr(body,'font-family');if(ff)fonts.push(ff)
-  const opacity=parseFloat(style.opacity??attr(body,'opacity')??'1')
-  const fo=Number.isFinite(opacity)?clamp(opacity,0,1):1
-  const container=tag==='g'||tag==='svg'||tag==='a'
-  if(container){if(!self)stack.push({fill,stroke});continue}
-  let area=0,strokeW=num(style['stroke-width']??attr(body,'stroke-width'))||1
-  if(tag==='rect'){area=Math.abs(num(attr(body,'width'))*num(attr(body,'height')))}
-  else if(tag==='circle'){const r=num(attr(body,'r'));area=Math.PI*r*r}
-  else if(tag==='ellipse'){area=Math.PI*num(attr(body,'rx'))*num(attr(body,'ry'))}
-  else if(tag==='path'){const b=pathBox(attr(body,'d')||'');if(b)area=b.w*b.h*0.6;if(!(area>0)&&b)area=Math.max(b.w,b.h)*strokeW}
-  else if(tag==='polygon'||tag==='polyline'){const p=(attr(body,'points')||'').trim().split(/[\s,]+/).map(parseFloat).filter(Number.isFinite),xs=p.filter((_,i)=>i%2===0),ys=p.filter((_,i)=>i%2===1);if(xs.length&&ys.length)area=(Math.max(...xs)-Math.min(...xs))*(Math.max(...ys)-Math.min(...ys))*0.6}
-  else if(tag==='line'){area=Math.hypot(num(attr(body,'x2'))-num(attr(body,'x1')),num(attr(body,'y2'))-num(attr(body,'y1')))*strokeW}
-  else if(tag==='text'||tag==='tspan'){area=viewArea*0.02}
-  else if(tag==='stop'||tag==='use'||tag==='image'){continue}
+  const color=style.color??at.color??parent.color
+  const fill=style.fill??at.fill??parent.fill,stroke=style.stroke??at.stroke??parent.stroke
+  const ff=style['font-family']??at['font-family'];if(ff)fonts.push(ff)
+  const opacity=parseFloat(style.opacity??at.opacity??'1'),fo=Number.isFinite(opacity)?clamp(opacity,0,1):1
+  if(tag==='g'||tag==='svg'||tag==='a'){if(!self)stack.push({fill,stroke,color});continue}
+  const strokeW=num(style['stroke-width']??at['stroke-width'])||1
+  let area=0
+  if(tag==='rect')area=Math.abs(num(at.width)*num(at.height))
+  else if(tag==='circle'){const r=num(at.r);area=Math.PI*r*r}
+  else if(tag==='ellipse')area=Math.PI*num(at.rx)*num(at.ry)
+  else if(tag==='path'){const b=pathBox(at.d||'');if(b)area=b.w*b.h*0.6;if(!(area>0)&&b)area=Math.max(b.w,b.h)*strokeW}
+  else if(tag==='polygon'||tag==='polyline'){
+   const p=(at.points||'').trim().split(/[\s,]+/).slice(0,200000).map(parseFloat).filter(Number.isFinite)
+   let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity
+   for(let i=0;i+1<p.length;i+=2){if(p[i]<x0)x0=p[i];if(p[i]>x1)x1=p[i];if(p[i+1]<y0)y0=p[i+1];if(p[i+1]>y1)y1=p[i+1]}
+   if(x1>=x0)area=(x1-x0)*(y1-y0)*0.6
+  }
+  else if(tag==='line')area=Math.hypot(num(at.x2)-num(at.x1),num(at.y2)-num(at.y1))*strokeW
+  else if(tag==='text'||tag==='tspan')area=viewArea*0.02
   else continue
   if(!(area>0))area=viewArea*0.003
   const w=clamp(area/viewArea,0.0005,1)*fo
-  const wideBg=tag==='rect'&&area/viewArea>=0.9&&(!attr(body,'x')||num(attr(body,'x'))<=0.01*vw)
-  paint(fill==='none'?undefined:fill,w,wideBg)
-  if(stroke&&stroke!=='none')paint(stroke,Math.min(w,strokeW*Math.sqrt(area)/viewArea+0.0005),false)
+  const wideBg=tag==='rect'&&area/viewArea>=0.9&&(!at.x||num(at.x)<=0.01*vw)
+  paint(fill==='none'?undefined:fill,w,wideBg,color)
+  if(stroke&&stroke!=='none')paint(stroke,Math.min(w,strokeW*Math.sqrt(area)/viewArea+0.0005),false,color)
  }
  const total=[...weights.values()].reduce((s,v)=>s+v,0)
  if(!total)throw Error('No colours found in this SVG')
  const colours=[...weights].sort((p,q)=>q[1]-p[1]).map(([hex,w])=>({hex,share:Math.round(w/total*1000)/1000,background:hex===background}))
- // Merge colours that are the same to the eye
  const merged=[]
- for(const c of colours){const lab=(r=>rgbToOklab(r.r,r.g,r.b))(hexToRgb(c.hex));const hit=merged.find(m=>deltaE(m.lab,lab)<0.03);if(hit){hit.share=Math.round((hit.share+c.share)*1000)/1000;hit.background=hit.background||c.background}else merged.push({...c,lab})}
+ for(const c of colours){const r=hexToRgb(c.hex),lab=rgbToOklab(r.r,r.g,r.b);const hit=merged.find(m=>deltaE(m.lab,lab)<0.03);if(hit){hit.share=Math.round((hit.share+c.share)*1000)/1000;hit.background=hit.background||c.background}else merged.push({...c,lab})}
  const fontNames=[]
- for(const f of fonts)for(const part of f.split(',')){const n=part.trim().replace(/^['"]|['"]$/g,'').trim();if(n&&!GENERIC_FONTS.test(n)&&/^[A-Za-z0-9 -]{1,40}$/.test(n)&&!fontNames.includes(n))fontNames.push(n)}
- return {colours:merged.filter(c=>c.share>=0.005).map(({lab,...c})=>c),background,fonts:fontNames.slice(0,3),transparent:!background}
+ for(const f of fonts.slice(0,200))for(const part of f.split(',')){const n=part.trim().replace(/^['"]|['"]$/g,'').trim();if(n&&!GENERIC_FONTS.test(n)&&/^[A-Za-z0-9 -]{1,40}$/.test(n)&&!fontNames.includes(n))fontNames.push(n)}
+ return {colours:merged.filter(c=>c.share>=0.004).map(({lab,...c})=>c),background,fonts:fontNames.slice(0,3),transparent:!background,defaulted}
 }
 
 // ---------- building a kit ----------
@@ -325,10 +394,14 @@ function fitContrast(L,C,h,against,ratio){
 const bestOn=(bg,...opts)=>opts.reduce((best,c)=>contrast(bg,c)>contrast(bg,best)?c:best)
 // Choose an accent from the palette: prefer saturated colours; a small vivid mark beats a large pale one.
 function pickAccent(colours){
- const candidates=colours.filter(c=>!c.background).map(c=>({...c,o:hexToOklch(c.hex)}))
+ const lab=c=>({...c,o:hexToOklch(c.hex)})
+ const candidates=colours.filter(c=>!c.background).map(lab)
  const vivid=candidates.filter(c=>c.o.C>=0.05&&c.o.L>0.12&&c.o.L<0.97)
  if(vivid.length)return vivid.sort((p,q)=>Math.sqrt(q.share)*q.o.C-Math.sqrt(p.share)*p.o.C)[0]
- const any=candidates.sort((p,q)=>q.share-p.share)[0]
+ // Only neutral marks left: a coloured tile or full-bleed logo carries the brand colour in its background.
+ const bg=colours.filter(c=>c.background).map(lab).find(c=>c.o.C>=0.05&&c.o.L>0.12&&c.o.L<0.97)
+ if(bg)return bg
+ const any=candidates.sort((p,q)=>q.share-p.share)[0]||colours.map(lab).sort((p,q)=>q.share-p.share)[0]
  return any||null
 }
 function sanitiseFont(list){
@@ -339,7 +412,8 @@ function sanitiseFont(list){
 // Returns {kit, report}. The kit uses only supported brandKeys and always passes brandKitCss. The report explains the choices.
 function buildBrandKit(palette,options={}){
  const notes=[]
- let picked=pickAccent(palette.colours)
+ const forced=options.accent&&hexToRgb(options.accent)?String(options.accent).toLowerCase():null
+ const picked=forced?{hex:forced}:pickAccent(palette.colours)
  if(!picked)throw Error('Could not find a usable colour in this logo')
  const original=picked.hex,o=hexToOklch(original),neutral=o.C<0.05
  if(neutral)notes.push('This logo is black, white or grey, so the accent is neutral. Pass your own accent to add colour.')
@@ -357,7 +431,8 @@ function buildBrandKit(palette,options={}){
  }
  let choice
  if(options.mode==='dark'||options.mode==='light')choice=trial(options.mode==='dark')
- else{const first=trial(wantDark),second=trial(!wantDark);choice=first.drift<=0.04||first.drift<=second.drift?first:second.drift<first.drift-0.05?second:first}
+ else if(wantDark)choice=trial(true)
+ else{const light=trial(false);choice=light.drift<=0.09?light:(d=>d.drift<light.drift-0.05?d:light)(trial(true))}
  const {dark,paper,card,accent}=choice
  if(choice.drift>0)notes.push('The logo colour '+original+' is too close to the page colour for readable UI, so the accent was moved to '+accent+' (same hue).')
  const ink=fitContrast(dark?0.96:0.2,0.02,hue,paper,12)
