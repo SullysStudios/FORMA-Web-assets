@@ -88,15 +88,15 @@ function customise(t,overrides,style={}){
  if(overrides.material!==undefined&&overrides.finish===undefined)o.finish=0
  if(o.finish&&o.material===2)throw Error('Choose a solid material for a lab finish.')
  if(o.text&&o.text.split('|').length>7)throw Error('Use at most seven text labels.')
- return {forma:2,template:t.name,options:o}
+ return {spec:'forma/1',kind:'template',template:o}
 }
 const serial=value=>JSON.stringify(value).replaceAll('<','\\u003c').replaceAll('>','\\u003e')
 function output(t,preset,format,part){
- const o=preset.options,opts=serial(o),runtime=bundles[t.kind],scroll=o.motion===3
+ const o=preset.template,opts=serial(o),runtime=bundles[t.kind],scroll=o.motion===3
  let src,filename=t.slug,extra={}
  const style=scroll?'position:sticky;top:0;height:100dvh':'position:relative;height:clamp(320px,65vh,900px)'
  const markup='<div style="height:'+(scroll?'300vh':'auto')+'"><div style="'+style+'"><canvas aria-label="'+t.name+'"></canvas><script>(()=>{\n'+runtime+'\nmountTemplate(document.currentScript.previousElementSibling,'+opts+')})();</script></div></div>'
- if(format==='preset'){src=JSON.stringify({spec:'forma/1',kind:'template',template:o},null,2);filename+='.forma.json'}
+ if(format==='preset'){src=JSON.stringify(preset,null,2);filename+='.forma.json'}
  if(format==='html'||format==='embed'){
   src=format==='html'?'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t.name+'</title><body style="margin:0;background:#101014">'+markup+'</body></html>':markup
   filename+=format==='html'?'.html':'.embed.html'
@@ -130,7 +130,7 @@ function motionTokens({personality,format='dtcg'}){
 function compose({name='Forma scene',driver='Loop',background='#080716',items}){
  const n=items.length,cols=n<2?1:n<5?2:3,rows=Math.ceil(n/cols),round=v=>Math.round(v*100)/100
  const layers=items.map((item,i)=>{
-  const t=find(item.template),cfg=customise(t,item.settings||{},item).options
+  const t=find(item.template),cfg=customise(t,item.settings||{},item).template
   const c=i%cols,r=Math.floor(i/cols),cw=100/cols,ch=100/rows
   const box=n<2?{x:50,y:50,w:86,h:88}:{x:round((c+.5)*cw),y:round((r+.5)*ch),w:round(cw*.92),h:round(ch*.92)}
   return {...structuredClone(catalogue.layer),name:t.name,...box,mobile:{x:50,y:round((i+.5)*100/n),w:100,h:round(100/n*.92)},cfg}

@@ -16,7 +16,7 @@ Save /forma-mcp.mjs in a stable path. Start it through an MCP client with comman
 
 ## Outputs
 
-Use search_templates and get_template for discovery. preview_template returns the stock JPEG. mix_template returns Forma v2 JSON. generate_variations respects locked settings. For export_component, concatenate source from parts 1 through parts without separators. React output needs the companion module in the same directory. Keep essential headings and links in accessible HTML.
+Use search_templates and get_template for discovery. preview_template returns the stock JPEG. mix_template returns a `forma/1` template file (older `{forma:2,options}` files still validate and import). generate_variations respects locked settings. For export_component, concatenate source from parts 1 through parts without separators. React output needs the companion module in the same directory. Keep essential headings and links in accessible HTML.
 
 ## Tools (1.2.0)
 

@@ -16,11 +16,11 @@ const refused=(name,args)=>{try{return run(name,args).isError}catch{return true}
 // Personalities and recipes match tokens.js and recipes.js for every template.
 for(const [id,template] of slugs.entries()){
  for(const personality of Object.keys(E.personalities)){
-  const mine=call('mix_template',{template,personality}).options,app=E.applyPersonality(E.setup(id),personality)
+  const mine=call('mix_template',{template,personality}).template,app=E.applyPersonality(E.setup(id),personality)
   for(const k of keys)assert.deepEqual(mine[k],app[k],template+' '+personality+' '+k);n++
  }
  for(const recipe of Object.keys(E.recipes)){
-  const mine=call('mix_template',{template,recipe}).options,app=E.applyRecipe(E.setup(id),recipe)
+  const mine=call('mix_template',{template,recipe}).template,app=E.applyRecipe(E.setup(id),recipe)
   for(const k of keys)assert.deepEqual(mine[k],app[k],template+' '+recipe+' '+k);n++
  }
 }
