@@ -5,13 +5,15 @@ let body=read('tools')
 let code=['presets','components','forma','spec'].map(read).join('\n')+'\n'+body.slice(0,body.indexOf('function encodeFile'))+body.slice(body.indexOf('function mountTemplate'),body.indexOf('function current'))+body.slice(body.indexOf('function validate'),body.indexOf('function importPreset'))
 const {output,validate,fromSpec,presets,setup,groups,category,metadata}=new Function(code+'\nreturn {output,validate,fromSpec,presets,setup,groups,category,metadata}')()
 const registry={version:1,usage:'Download a module next to your page. Import { mount } and call mount(canvas, overrides) inside a sized container. Call .destroy() when unmounting. Keep navigation and headings in HTML. Scroll scenes require a sticky container inside a taller section.',templates:[]}
+// Free or Pro comes from tiers.json (docs/LICENCE-TIERS.md); registry.json carries it for the site, CLI and MCP.
+const proSlugs=new Set(JSON.parse(fs.readFileSync('tiers.json','utf8')).pro)
 fs.mkdirSync('registry',{recursive:true})
 let items='',slug=s=>s.toLowerCase().replaceAll(' ','-')
 for(let id=0;id<presets.length;id++){
  let c=setup(id),name=presets[id][0],dir=slug(name),group=groups[category(id)]
  const modulePath='registry/'+dir+'.mjs'
  fs.writeFileSync(modulePath,output(c,'module',false))
- registry.templates.push({...metadata(id),id,name,group,slug:dir,preview:'library.html#'+dir,thumbnail:id+'.webp',...(fs.existsSync('posters/'+dir+'.webp')&&{poster:{src:'posters/'+dir+'.webp',srcset:'posters/'+dir+'-600.webp 600w, posters/'+dir+'.webp 1440w'}}),module:modulePath,defaults:c})
+ registry.templates.push({...metadata(id),id,name,group,slug:dir,tier:proSlugs.has(dir)?'pro':'free',preview:'library.html#'+dir,thumbnail:id+'.webp',...(fs.existsSync('posters/'+dir+'.webp')&&{poster:{src:'posters/'+dir+'.webp',srcset:'posters/'+dir+'-600.webp 600w, posters/'+dir+'.webp 1440w'}}),module:modulePath,defaults:c})
  fs.mkdirSync(path.join(root,dir))
  for(let format of ['embed','html','module','json']){
   let value=output(c,format,format!=='embed')

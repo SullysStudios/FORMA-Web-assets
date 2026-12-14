@@ -33,4 +33,6 @@ async function verifyLicence(key,options={}){
   return {valid:true,tier:p.tier,id:p.id,holder:typeof p.holder==='string'?p.holder:'',issued:p.iat||null,expires:p.exp||null}
  }catch{return bad('malformed')}
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={verifyLicence,LICENCE_PREFIX,LICENCE_TIERS}
+// True once a public key exists, so gating can apply. Before that, nothing can be sold or verified and every feature stays open.
+function licenceEnforced(options={}){return !!(options.publicKey||LICENCE_PUBLIC_KEY)}
+if(typeof module!=='undefined'&&module.exports)module.exports={verifyLicence,licenceEnforced,LICENCE_PREFIX,LICENCE_TIERS}

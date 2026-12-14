@@ -135,6 +135,7 @@ A Studio subscription (teams, shared brand kits) is tested only after G3 evidenc
 - 13 Dec 2026: **MCP and CLI** moved up into Sprint 1 (Mo).
 - 13 Dec 2026: **Preferred name: Swayform** (Mo), pending trademark clearance.
 - 13 Dec 2026: **Hosted MCP 1.2 deploy approved** (Mo). Astra deploys, as she has host access.
+- 14 Dec 2026: **Free and Pro split** (Sully delegated the choice; Claude decided). A free plan now exists, which supersedes "free tier deferred" above: free for personal use with a small credit, Pro for commercial use, no credit, brand kits and 31 showcase templates. Gating switches on only when the licence public key is set. See docs/LICENCE-TIERS.md.
 
 ## 10. Open decisions for Mo
 
