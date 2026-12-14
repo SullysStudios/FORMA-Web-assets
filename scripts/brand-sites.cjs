@@ -64,7 +64,7 @@ for(const [slug,name,industry,template,recipe,paper,ink,title,intro,action,cta,p
 <body class="${slug}"><header><a href="#start" class="word">${name}</a><nav aria-label="Page"><a href="#offer">${menu}</a><a href="#questions">FAQ</a></nav></header>
 <main id="start"><div class="hero"><div class="intro">
 <small>${industry} &nbsp; / &nbsp; ${name}</small><h1>${title}</h1><p>${intro}</p><a class="cta" href="#offer">${action} ↓</a></div>
-<div class="art"><forma-motion template="${template}" config='{"tint":"${ink}","motion":0,"interactive":false,"speed":0.72}' aria-label="Abstract motion for ${name}"></forma-motion><span aria-hidden="true">${({cinderfig:"☼",repflint:"↗",relayfern:"⇄",oddpleat:"◩",littleorbitry:"✧",reedmews:"⌂",velvetchalk:"❀",phasequay:"≋"})[slug]}</span></div></div>
+<div class="art"><forma-motion template="${template}" config='{"tint":"${ink}","motion":0,"interactive":false,"speed":0.72}' role="group" aria-label="Abstract motion for ${name}"></forma-motion><span aria-hidden="true">${({cinderfig:"☼",repflint:"↗",relayfern:"⇄",oddpleat:"◩",littleorbitry:"✧",reedmews:"⌂",velvetchalk:"❀",phasequay:"≋"})[slug]}</span></div></div>
 <p class="proof">${proof}</p>
 <section><h2>${feature}</h2><ol>${list.map((t,i)=>`<li><b>0${i+1}</b>${t}</li>`).join('')}</ol></section>
 <ul class="stats">${stats.map(t=>`<li><strong>${t.split(' ')[0]}</strong>${t.slice(t.indexOf(' '))}</li>`).join('')}</ul>
@@ -95,12 +95,12 @@ if(!reduced.matches&&'IntersectionObserver' in window){
 </script></body></html>`
  fs.writeFileSync('brands/'+slug+'.html',document)
 }
-fs.writeFileSync('brands.html',header+`<title>Brand templates · Forma</title>
+fs.writeFileSync('brands.html',header+`<title>Brand templates · Forma</title><meta name="description" content="Brand-style motion templates built with Forma: study a site collection, then open it in the composer or download it.">
 <link rel="stylesheet" href="brands/site.css"></head><body class="catalogue">
 <header><a class="word" href="library.html">Forma</a><a href="essentials.html">Essentials ↗</a></header>
 <main><small>Site collection / 01</small><h1>Brand templates</h1><p>Explore a live site or save an editable HTML file with its motion built in. Replace the fictional details before publishing.</p>
 <div class="previews">${sites.map(([slug,name,industry,template,,,ink])=>`<article style="--ink:${ink}"><small>${industry}</small><h2>${name}</h2>
 <div class="preview"><iframe loading="lazy" title="${name} live site" src="brands/${slug}.html"></iframe></div>
 <a href="brands/${slug}.html">Open site ↗</a> <button type="button" data-site="${slug}" data-motion="${template}" aria-label="Use this · ${name}">Use this ↓</button><output></output></article>`).join('')}</div></main>
-<script src="brands/download.js"></script></body></html>`)
+<script src="brands/download.js"></script><script src="sitenav.js"></script></body></html>`)
 

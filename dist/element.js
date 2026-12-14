@@ -11,7 +11,11 @@
    super()
    this.attachShadow({mode:'open'})
   }
-  connectedCallback(){this.#load()}
+  connectedCallback(){
+   // An aria-label needs a role that allows it. Set it synchronously so the label is valid while the template is still loading.
+   if(this.hasAttribute('aria-label')&&!this.hasAttribute('role'))this.setAttribute('role','group')
+   this.#load()
+  }
   disconnectedCallback(){this.#version++;this.#view?.destroy();this.#view=null}
   attributeChangedCallback(key,old,value){
    if(this.#reflecting||!this.isConnected||old===value)return
