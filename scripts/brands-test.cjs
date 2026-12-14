@@ -114,6 +114,7 @@ require('./browser.cjs').run(async({browser,url,root})=>{
     const target=path.join(out,file)
     await (await download).saveAs(target)
     await page.goto(pathToFileURL(target).href)
+    assert(await page.evaluate(async()=>{await document.fonts.ready;return [...document.fonts].some(f=>f.family==='Inter'&&f.status==='loaded')}),'Offline Inter missing')
     await playback.waitFor()
     assert.equal(await playback.innerText(),'Play animation')
     await exercise(page,file,width)
