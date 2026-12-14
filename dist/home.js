@@ -43,6 +43,7 @@ function start(el,r){
  const hero=el===by('knot')
  const opts={...a,quality:hero?1:.78,paused,frameCap:hero?60:24,interactive:r.fixed===null&&a.interactive,morph:hero?progress:0}
  if(r.fixed!==null)r.canvas.tabIndex=-1
+ if(opts.interactive){r.canvas.setAttribute('role','img');r.canvas.setAttribute('aria-label',presets[r.id][0]+', interactive 3D preview. Drag or use the arrow keys to rotate.')}else r.canvas.setAttribute('aria-hidden','true')
  if(!usesMesh(r.id)&&typeof Studio==='undefined'){loadStudio().then(()=>{if(live.get(el)===r&&!r.engine&&r.canvas.isConnected)start(el,r)});return}
  r.engine=(usesMesh(r.id)?Forma:Studio)(r.canvas,opts,{preview:true,morph:hero,sample:(...a)=>samplePath(...a)})
  if(!hero&&a.motion===3){let phase=0;r.clock=setInterval(()=>{if(!paused){phase+=.026;r.engine.set({scroll:.5-.49*Math.cos(phase)})}},55)}
@@ -53,7 +54,7 @@ function stop(r){
 }
 const watch=new IntersectionObserver(entries=>entries.forEach(e=>{
  const r=live.get(e.target)
- if(e.isIntersecting&&!r.engine)start(e.target,r)
+ if(e.isIntersecting&&!r.engine){if(e.target===by('knot')&&!r.deferred){r.deferred=1;requestAnimationFrame(()=>setTimeout(()=>{if(!r.engine)start(e.target,r)},60))}else if(r.deferred||e.target!==by('knot'))start(e.target,r)}
  if(!e.isIntersecting&&r.engine&&e.target!==by('knot'))stop(r)
 }))
 media(by('knot'),0)
