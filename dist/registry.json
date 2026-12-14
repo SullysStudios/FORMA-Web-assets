@@ -15,6 +15,10 @@
       "slug": "liquid-knot",
       "preview": "library.html#liquid-knot",
       "thumbnail": "0.webp",
+      "poster": {
+        "src": "posters/liquid-knot.webp",
+        "srcset": "posters/liquid-knot-600.webp 600w, posters/liquid-knot.webp 1440w"
+      },
       "module": "registry/liquid-knot.mjs",
       "defaults": {
         "density": 65,
@@ -60,6 +64,10 @@
       "slug": "helix-stack",
       "preview": "library.html#helix-stack",
       "thumbnail": "1.webp",
+      "poster": {
+        "src": "posters/helix-stack.webp",
+        "srcset": "posters/helix-stack-600.webp 600w, posters/helix-stack.webp 1440w"
+      },
       "module": "registry/helix-stack.mjs",
       "defaults": {
         "density": 65,
@@ -105,6 +113,10 @@
       "slug": "tidal-field",
       "preview": "library.html#tidal-field",
       "thumbnail": "2.webp",
+      "poster": {
+        "src": "posters/tidal-field.webp",
+        "srcset": "posters/tidal-field-600.webp 600w, posters/tidal-field.webp 1440w"
+      },
       "module": "registry/tidal-field.mjs",
       "defaults": {
         "density": 65,
@@ -150,6 +162,10 @@
       "slug": "ribbon-bloom",
       "preview": "library.html#ribbon-bloom",
       "thumbnail": "3.webp",
+      "poster": {
+        "src": "posters/ribbon-bloom.webp",
+        "srcset": "posters/ribbon-bloom-600.webp 600w, posters/ribbon-bloom.webp 1440w"
+      },
       "module": "registry/ribbon-bloom.mjs",
       "defaults": {
         "density": 65,
@@ -195,6 +211,10 @@
       "slug": "orbital-core",
       "preview": "library.html#orbital-core",
       "thumbnail": "4.webp",
+      "poster": {
+        "src": "posters/orbital-core.webp",
+        "srcset": "posters/orbital-core-600.webp 600w, posters/orbital-core.webp 1440w"
+      },
       "module": "registry/orbital-core.mjs",
       "defaults": {
         "density": 65,
@@ -1320,6 +1340,10 @@
       "slug": "mobius-fold",
       "preview": "library.html#mobius-fold",
       "thumbnail": "29.webp",
+      "poster": {
+        "src": "posters/mobius-fold.webp",
+        "srcset": "posters/mobius-fold-600.webp 600w, posters/mobius-fold.webp 1440w"
+      },
       "module": "registry/mobius-fold.mjs",
       "defaults": {
         "density": 65,
@@ -1365,6 +1389,10 @@
       "slug": "nautilus",
       "preview": "library.html#nautilus",
       "thumbnail": "30.webp",
+      "poster": {
+        "src": "posters/nautilus.webp",
+        "srcset": "posters/nautilus-600.webp 600w, posters/nautilus.webp 1440w"
+      },
       "module": "registry/nautilus.mjs",
       "defaults": {
         "density": 65,
@@ -1410,6 +1438,10 @@
       "slug": "solar-flare",
       "preview": "library.html#solar-flare",
       "thumbnail": "31.webp",
+      "poster": {
+        "src": "posters/solar-flare.webp",
+        "srcset": "posters/solar-flare-600.webp 600w, posters/solar-flare.webp 1440w"
+      },
       "module": "registry/solar-flare.mjs",
       "defaults": {
         "density": 65,
@@ -1455,6 +1487,10 @@
       "slug": "twin-strand",
       "preview": "library.html#twin-strand",
       "thumbnail": "32.webp",
+      "poster": {
+        "src": "posters/twin-strand.webp",
+        "srcset": "posters/twin-strand-600.webp 600w, posters/twin-strand.webp 1440w"
+      },
       "module": "registry/twin-strand.mjs",
       "defaults": {
         "density": 65,
@@ -1500,6 +1536,10 @@
       "slug": "bellows",
       "preview": "library.html#bellows",
       "thumbnail": "33.webp",
+      "poster": {
+        "src": "posters/bellows.webp",
+        "srcset": "posters/bellows-600.webp 600w, posters/bellows.webp 1440w"
+      },
       "module": "registry/bellows.mjs",
       "defaults": {
         "density": 65,
@@ -1545,6 +1585,10 @@
       "slug": "lattice-bloom",
       "preview": "library.html#lattice-bloom",
       "thumbnail": "34.webp",
+      "poster": {
+        "src": "posters/lattice-bloom.webp",
+        "srcset": "posters/lattice-bloom-600.webp 600w, posters/lattice-bloom.webp 1440w"
+      },
       "module": "registry/lattice-bloom.mjs",
       "defaults": {
         "density": 65,
@@ -1590,6 +1634,10 @@
       "slug": "ripple-disc",
       "preview": "library.html#ripple-disc",
       "thumbnail": "35.webp",
+      "poster": {
+        "src": "posters/ripple-disc.webp",
+        "srcset": "posters/ripple-disc-600.webp 600w, posters/ripple-disc.webp 1440w"
+      },
       "module": "registry/ripple-disc.mjs",
       "defaults": {
         "density": 65,
@@ -1635,6 +1683,10 @@
       "slug": "gyroscope",
       "preview": "library.html#gyroscope",
       "thumbnail": "36.webp",
+      "poster": {
+        "src": "posters/gyroscope.webp",
+        "srcset": "posters/gyroscope-600.webp 600w, posters/gyroscope.webp 1440w"
+      },
       "module": "registry/gyroscope.mjs",
       "defaults": {
         "density": 65,
@@ -1680,6 +1732,10 @@
       "slug": "spindle",
       "preview": "library.html#spindle",
       "thumbnail": "37.webp",
+      "poster": {
+        "src": "posters/spindle.webp",
+        "srcset": "posters/spindle-600.webp 600w, posters/spindle.webp 1440w"
+      },
       "module": "registry/spindle.mjs",
       "defaults": {
         "density": 65,
@@ -1725,6 +1781,10 @@
       "slug": "silk-canopy",
       "preview": "library.html#silk-canopy",
       "thumbnail": "38.webp",
+      "poster": {
+        "src": "posters/silk-canopy.webp",
+        "srcset": "posters/silk-canopy-600.webp 600w, posters/silk-canopy.webp 1440w"
+      },
       "module": "registry/silk-canopy.mjs",
       "defaults": {
         "density": 65,
@@ -2310,6 +2370,10 @@
       "slug": "torus-tide",
       "preview": "library.html#torus-tide",
       "thumbnail": "51.webp",
+      "poster": {
+        "src": "posters/torus-tide.webp",
+        "srcset": "posters/torus-tide-600.webp 600w, posters/torus-tide.webp 1440w"
+      },
       "module": "registry/torus-tide.mjs",
       "defaults": {
         "density": 65,
@@ -5865,6 +5929,10 @@
       "slug": "product-pedestal",
       "preview": "library.html#product-pedestal",
       "thumbnail": "130.webp",
+      "poster": {
+        "src": "posters/product-pedestal.webp",
+        "srcset": "posters/product-pedestal-600.webp 600w, posters/product-pedestal.webp 1440w"
+      },
       "module": "registry/product-pedestal.mjs",
       "defaults": {
         "density": 65,
@@ -5910,6 +5978,10 @@
       "slug": "studio-bottle",
       "preview": "library.html#studio-bottle",
       "thumbnail": "131.webp",
+      "poster": {
+        "src": "posters/studio-bottle.webp",
+        "srcset": "posters/studio-bottle-600.webp 600w, posters/studio-bottle.webp 1440w"
+      },
       "module": "registry/studio-bottle.mjs",
       "defaults": {
         "density": 65,
@@ -5955,6 +6027,10 @@
       "slug": "airflow-sneaker",
       "preview": "library.html#airflow-sneaker",
       "thumbnail": "132.webp",
+      "poster": {
+        "src": "posters/airflow-sneaker.webp",
+        "srcset": "posters/airflow-sneaker-600.webp 600w, posters/airflow-sneaker.webp 1440w"
+      },
       "module": "registry/airflow-sneaker.mjs",
       "defaults": {
         "density": 65,
@@ -6000,6 +6076,10 @@
       "slug": "glass-phone",
       "preview": "library.html#glass-phone",
       "thumbnail": "133.webp",
+      "poster": {
+        "src": "posters/glass-phone.webp",
+        "srcset": "posters/glass-phone-600.webp 600w, posters/glass-phone.webp 1440w"
+      },
       "module": "registry/glass-phone.mjs",
       "defaults": {
         "density": 65,
@@ -6045,6 +6125,10 @@
       "slug": "folded-continuum",
       "preview": "library.html#folded-continuum",
       "thumbnail": "134.webp",
+      "poster": {
+        "src": "posters/folded-continuum.webp",
+        "srcset": "posters/folded-continuum-600.webp 600w, posters/folded-continuum.webp 1440w"
+      },
       "module": "registry/folded-continuum.mjs",
       "defaults": {
         "density": 65,
@@ -6090,6 +6174,10 @@
       "slug": "prism-crystal",
       "preview": "library.html#prism-crystal",
       "thumbnail": "135.webp",
+      "poster": {
+        "src": "posters/prism-crystal.webp",
+        "srcset": "posters/prism-crystal-600.webp 600w, posters/prism-crystal.webp 1440w"
+      },
       "module": "registry/prism-crystal.mjs",
       "defaults": {
         "density": 65,
