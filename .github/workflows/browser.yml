@@ -22,6 +22,7 @@ jobs:
       - run: node scripts/essentials-browser.cjs
       - run: node scripts/plus-test.cjs
       - run: node scripts/essentials-states.cjs
+      - run: node scripts/essentials-forms.cjs
       - run: node scripts/brands-test.cjs
       - run: node scripts/catalogue-visual.cjs
       - run: node scripts/visual.cjs
