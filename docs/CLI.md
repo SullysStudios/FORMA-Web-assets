@@ -39,3 +39,7 @@ Files are never overwritten without `--force`. Nothing is sent over the network.
 ## Packaging
 
 `node scripts/pack-cli.mjs` stages `build/cli` and packs a tarball; `--check` installs it into a scratch project and runs list, init, add and mcp. It never publishes. The package name comes from `npmPackage` in dist/brand.json (default `forma-motion`).
+
+## Email banner GIF
+
+The 600×200 email banner is made in the library, not the CLI, because it needs WebGL frames: Export, then Video or GIF, Canvas: Email banner. It writes an 8 fps GIF (3 seconds is about 0.25 MB) that starts 0.75 s in so the first frame, the only one Outlook desktop shows, is a real picture, and gives the `img` HTML with width, height and alt. Put the message in the text around it.
