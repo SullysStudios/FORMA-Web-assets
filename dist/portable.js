@@ -44,13 +44,14 @@ function imageLayer(src){return base('image','Image',50,50,48,56,{src,alt:'',fit
 function portable(p,format){
  if(format==='json')return serial(toSpec(p))
  let data=serial(p)
+ const settings='// Forma settings — edit the JSON below or copy it into Forma.\nconst formaSettings = '+serial({spec:'forma/1',kind:'scene',scene:p})+';\n// End Forma settings\n'
  const has=f=>p.layers.some(f)
  let source=[usesMesh,samplePath,has(l=>l.kind==='light')&&spectra,has(l=>usesMesh(l.cfg?.id))&&Forma,has(l=>l.cfg&&!usesMesh(l.cfg.id))&&Studio,pose,playScene].filter(Boolean).map(x=>x.toString()).join('\n')
  const scroll=p.driver==='Scroll'
- if(format==='module')return source+'\nexport const project='+data+';\nexport function mount(host,options={}){return playScene(host,project,options)}\n'
- let embed='<div style="position:relative;'+(scroll?'height:300vh':'')+'"><div style="'+(scroll?'position:sticky;top:0;':'')+'"></div></div><script>(()=>{\n'+source+'\nplayScene(document.currentScript.previousElementSibling.firstElementChild,'+data+');})();</script>'
+ if(format==='module')return settings+source+'\nexport const project=formaSettings.scene;\nexport function mount(host,options={}){return playScene(host,project,options)}\n'
+ let embed='<div style="position:relative;'+(scroll?'height:300vh':'')+'"><div style="'+(scroll?'position:sticky;top:0;':'')+'"></div></div><script>(()=>{\n'+settings+source+'\nplayScene(document.currentScript.previousElementSibling.firstElementChild,formaSettings.scene);})();</script>'
  if(format==='embed')return embed
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(p.name)+'</title><style>body{margin:0;background:'+p.bg+'}'+(typeof fontCSS==='string'?fontCSS:'')+'</style></head><body>'+embed+'</body></html>'
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(p.name)+'</title><style>body{margin:0;background:'+p.bg+'}</style></head><body>'+embed+(typeof fontCSS==='string'?'<style>'+fontCSS+'</style>':'')+'</body></html>'
 }
 
 let fontReady
