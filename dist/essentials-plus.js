@@ -612,7 +612,7 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   }
   b[0].onclick=()=>{
    if(editing)return end(true)
-   editing=true;input.value=val.textContent;val.hidden=true;input.hidden=false;b[0].textContent='Save';input.focus();input.select()
+   editing=true;input.value=val.textContent;val.hidden=true;input.hidden=false;b[0].textContent='Save';input.focus();input.select();say('Editing. Enter saves, Escape cancels')
   }
   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();end(true)}if(e.key==='Escape')end(false)}
  },'& .fx-val{font-weight:650;font-size:1.15em;flex:1}& input{flex:1;width:auto}')
