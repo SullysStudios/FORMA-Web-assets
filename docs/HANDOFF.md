@@ -264,3 +264,6 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - New group "Forms & app states", 8 components in `dist/essentials-plus.js`: one-time code, file drop zone, multi-step form, edit in place, offline banner, saving indicator, session-expiry warning, empty state (98 to 106 Essentials). Each passes the static checks, the 1440/390/reduced-motion gallery pass, standalone snippets and axe (light and dark).
 - New `scripts/essentials-forms.cjs` (keyboard, paste, focus return, failed-save retry) is wired into `.github/workflows/browser.yml`. Not done: real upload, real address autocomplete, drag-to-reorder and swipe-to-dismiss (need pointer-gesture work), remaining Wave 2 groups.
 - Verified locally because GitHub Actions is paused on billing.
+
+### Claude: Essentials v2, batch 2 (14 Dec 2026)
+- New group "Commerce & media", 7 components: colour swatches, low-stock notice, discount reveal, checkout steps, reaction bar, snap carousel, timeline (106 to 113). Behaviour covered by `scripts/essentials-forms.cjs`; axe and gallery pass. Not done: audio player with waveform scrubber, mega menu, lightbox zoom, drag-to-reorder.

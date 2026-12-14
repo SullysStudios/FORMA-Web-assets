@@ -1,6 +1,6 @@
 // Each installer is serialised with its own markup. Keep callbacks free of outer bindings.
 ;(()=>{
- const groups=['Buttons & micro-interactions','Data & stats','Navigation','Content blocks','Page sections','Forms & app states']
+ const groups=['Buttons & micro-interactions','Data & stats','Navigation','Content blocks','Page sections','Forms & app states','Commerce & media']
  for(const g of groups)if(!essentialGroups.includes(g))essentialGroups.push(g)
  const button=(label,attrs='')=>'<button type="button" '+attrs+'>'+label+'</button>'
  const buttons=(...names)=>names.map(n=>button(n)).join('')
@@ -26,7 +26,8 @@
    '&{border-radius:14px;gap:.5rem}& button{font-size:.93em;padding-inline:.62em}',
    '&{padding:.65rem;background:transparent;box-shadow:none;border:none}& summary{border-radius:5px;border-width:0 0 1px}',
    '&{padding:1.25rem;border-radius:0;background:var(--fx-paper,#fff);border:0;border-left:4px solid var(--fx-accent,#7452ef)}& h3{font-size:1.7em}& form button{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}',
-   '&{border-radius:16px;gap:.6rem}& input,& textarea{width:100%}& ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}& li{display:flex;gap:.5rem;align-items:center;justify-content:space-between}'
+   '&{border-radius:16px;gap:.6rem}& input,& textarea{width:100%}& ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}& li{display:flex;gap:.5rem;align-items:center;justify-content:space-between}',
+   '&{border-radius:16px;gap:.6rem}& [role=group]{display:flex;gap:.5rem;flex-wrap:wrap;width:100%}& [aria-pressed=true],& [aria-checked=true]{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}'
   ][group]
   const quiet=['partner-wall','story-shift','bottom-dock','period-switch','order-steps','locale-change','session-prices','impact-band','leader-sort','bar-race','sales-funnel','quote-wheel','review-stack','project-history','feature-tiles','read-rest','release-notes','feature-tour','voices-band','questions-band'].includes(slug)
   const css=`${S}{box-sizing:border-box;width:100%;min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:1rem;border:1px solid ${LINE};border-radius:18px;color:${INK};background:linear-gradient(130deg,color-mix(in srgb,${A} 8%,${PAPER}),${PAPER});font:inherit;line-height:1.45;box-shadow:0 12px 24px #1411200d}
@@ -662,6 +663,74 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   b[1].onclick=()=>{ul.textContent='';n=0;sync();b[0].focus();say('List cleared')}
   sync();say('')
  })
+
+ add(6,'variant-swatch','Colour swatches','Pick a colour and the product name, preview and price follow. Arrow keys move between swatches.','<div class="fx-prev" aria-hidden="true"></div><p class="fx-vname"><strong>Linen tote</strong>, <span>Sand</span></p><div role="radiogroup" aria-label="Colour">'+[['Sand','#d9c7a3'],['Moss','#6f8a5b'],['Ink','#25263a']].map((c,i)=>'<button type="button" role="radio" aria-checked="'+(i===0)+'" aria-label="'+c[0]+'" tabindex="'+(i?-1:0)+'" data-c="'+c[1]+'" style="background:'+c[1]+'"></button>').join('')+'</div>',({one,all,say})=>{
+  const sw=all('[role=radio]'),prev=one('.fx-prev'),name=one('.fx-vname span')
+  function pick(i,focus){
+   sw.forEach((b,k)=>{b.setAttribute('aria-checked',k===i);b.tabIndex=k===i?0:-1})
+   prev.style.background=sw[i].dataset.c;name.textContent=sw[i].getAttribute('aria-label');if(focus)sw[i].focus();say(sw[i].getAttribute('aria-label')+' selected')
+  }
+  sw.forEach((b,i)=>{
+   b.onclick=()=>pick(i)
+   b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();pick((i+d+sw.length)%sw.length,true)}
+  })
+  prev.style.background=sw[0].dataset.c;say('')
+ },'& .fx-prev{width:100%;height:5rem;border-radius:12px;transition:background .25s}& [role=radio]{width:44px;height:44px;border-radius:50%;padding:0;border-width:2px}& [role=radio][aria-checked=true]{outline:3px solid var(--fx-ink,#17171c);outline-offset:3px;background-clip:padding-box}& .fx-vname{width:100%}')
+ add(6,'low-stock','Low stock notice','A calm stock message that updates as quantity drops. Pulses once, never loops.',button('Buy one')+'<p class="fx-stock" role="status">12 in stock</p>',({one,b,say})=>{
+  let n=12;const st=one('.fx-stock')
+  b[0].onclick=()=>{
+   if(n<=0)return
+   n--;st.textContent=n>5?n+' in stock':n>0?'Only '+n+' left':'Sold out'
+   st.dataset.low=n<=5?'true':'';if(!n){b[0].disabled=true;b[0].textContent='Sold out'}
+   st.classList.remove('fx-land');void st.offsetWidth;if(n<=5)st.classList.add('fx-land');say(st.textContent)
+  }
+  say('')
+ },'& .fx-stock{margin:0;font-weight:600}& .fx-stock[data-low=true]{color:var(--fx-danger,#b3261e)}& button:disabled{opacity:.55}')
+ add(6,'discount-reveal','Discount reveal','Enter a code to reveal the saving. Wrong codes explain themselves; the total updates once.','<label>Code<input aria-label="Discount code" autocomplete="off" placeholder="Try SWAY10"></label>'+button('Apply')+'<p class="fx-total">Total: <strong>$80.00</strong></p>',({one,b,say})=>{
+  const input=one('input'),tot=one('.fx-total strong')
+  b[0].onclick=()=>{
+   const c=input.value.trim().toUpperCase()
+   if(c==='SWAY10'){tot.textContent='$72.00';tot.closest('p').dataset.saved='true';say('Code applied. You save $8.00')}
+   else{tot.textContent='$80.00';delete tot.closest('p').dataset.saved;say(c?'That code is not valid':'Enter a code first');input.focus()}
+  }
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();b[0].click()}}
+  say('')
+ },'& label{width:100%;display:grid;gap:.25rem}& .fx-total{width:100%}& .fx-total[data-saved] strong{color:var(--fx-ok,#17663a)}')
+ add(6,'checkout-steps','Checkout steps','Cart, details, pay: the current step is announced, finished steps stay reachable.','<ol class="fx-steps" aria-label="Checkout">'+['Cart','Details','Pay'].map((t,i)=>'<li'+(i?'':' aria-current="step"')+'>'+t+'</li>').join('')+'</ol><div class="fx-nav">'+buttons('Back','Continue')+'</div>',({one,all,b,say})=>{
+  const li=all('li');let i=0
+  function show(){li.forEach((x,k)=>{k===i?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current');x.dataset.done=k<i?'true':''});b[0].disabled=i===0;b[1].textContent=i===2?'Place order':'Continue';say(i===3?'Order placed':'Step '+(i+1)+' of 3: '+li[i].textContent)}
+  b[0].onclick=()=>{i--;show()}
+  b[1].onclick=()=>{if(i===2){say('Order placed');return}i++;show()}
+  b[0].disabled=true;say('')
+ },'& .fx-steps{display:flex;gap:.4rem;list-style:none;margin:0;padding:0;width:100%}& .fx-steps li{flex:1;padding:.4rem;border-bottom:3px solid currentColor;opacity:.55;text-align:center}& .fx-steps li[aria-current]{opacity:1;font-weight:700}& .fx-steps li[data-done=true]{opacity:.85}& .fx-nav{display:flex;justify-content:space-between;width:100%}& button:disabled{opacity:.5}')
+ add(6,'reaction-bar','Reaction bar','Toggle one reaction each, with live counts. Each button states its own state.','<div role="group" aria-label="Reactions">'+[['👍','Like',12],['🎉','Celebrate',4],['💡','Insightful',2]].map(r=>'<button type="button" aria-pressed="false" data-n="'+r[2]+'" aria-label="'+r[1]+', '+r[2]+'">'+r[0]+' <span>'+r[2]+'</span></button>').join('')+'</div>',({all,say})=>{
+  all('button').forEach(b=>b.onclick=()=>{
+   const on=b.getAttribute('aria-pressed')!=='true',base=+b.dataset.n,n=base+(on?1:0),label=b.getAttribute('aria-label').split(',')[0]
+   b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=n;b.setAttribute('aria-label',label+', '+n);say(label+(on?' added':' removed')+', '+n)
+  })
+ })
+ add(6,'snap-carousel','Snap carousel','Native scroll-snap with Previous and Next, a progress bar and a Pause for the auto-advance.','<div class="fx-track" tabindex="0" role="region" aria-label="Slides, scroll horizontally">'+[1,2,3,4].map(n=>'<figure><span>Slide '+n+'</span></figure>').join('')+'</div><progress max="4" value="1" aria-label="Slide position"></progress><div class="fx-nav">'+buttons('Previous','Next','Pause')+'</div>',({one,all,b,say})=>{
+  const tr=one('.fx-track'),bar=one('progress'),slides=all('figure');let i=0,auto=true
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='reduce'
+  function go(n,announce){i=(n+slides.length)%slides.length;tr.scrollTo({left:slides[i].offsetLeft-tr.offsetLeft,behavior:reduce()?'auto':'smooth'});bar.value=i+1;if(announce)say('Slide '+(i+1)+' of '+slides.length)}
+  tr.onscroll=()=>{const k=Math.round(tr.scrollLeft/(slides[0].offsetWidth||1));if(k!==i&&k>=0&&k<slides.length){i=k;bar.value=i+1}}
+  b[0].onclick=()=>go(i-1,true);b[1].onclick=()=>go(i+1,true)
+  b[2].onclick=()=>{auto=!auto;b[2].textContent=auto?'Pause':'Play';say(auto?'Auto-advance on':'Auto-advance paused')}
+  b[2].textContent='Play';auto=false
+  tr.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(i+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1,true)}}
+  setInterval(()=>{if(auto&&!reduce()&&!tr.matches(':focus-within'))go(i+1,false)},4000)
+  say('')
+ },'& .fx-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.5rem;width:100%;border-radius:12px}& figure{flex:0 0 100%;scroll-snap-align:start;margin:0;min-height:7rem;display:grid;place-items:center;background:color-mix(in srgb,var(--fx-accent,#7452ef) 18%,var(--fx-paper,#fff));border-radius:12px;font-weight:650}& .fx-nav{display:flex;gap:.5rem;width:100%}& progress{height:.4rem}')
+ add(6,'timeline','Timeline','A dated list that reads as an ordered list, with the latest event marked.','<ol class="fx-tl" aria-label="Order history">'+[['Order placed','Mon'],['Packed','Tue'],['Out for delivery','Thu']].map((r,i,a)=>'<li'+(i===a.length-1?' aria-current="step"':'')+'><time>'+r[1]+'</time> '+r[0]+'</li>').join('')+'</ol>'+button('Add next event'),({one,b,say})=>{
+  const ol=one('ol'),next=['Delivered']
+  b[0].onclick=()=>{
+   if(!next.length)return
+   ol.querySelector('[aria-current]').removeAttribute('aria-current')
+   const li=document.createElement('li');li.setAttribute('aria-current','step');li.innerHTML='<time>Fri</time> '+next.shift();ol.append(li);say(li.textContent+' added')
+   if(!next.length){b[0].disabled=true}
+  }
+  say('')
+ },'& .fx-tl{margin:0;padding:0 0 0 1.2rem;border-left:3px solid currentColor;list-style:none;width:100%;display:grid;gap:.6rem}& .fx-tl li{position:relative;opacity:.7}& .fx-tl li[aria-current]{opacity:1;font-weight:700}& .fx-tl li::before{content:"";position:absolute;left:-1.62rem;top:.4em;width:.7rem;height:.7rem;border-radius:50%;background:var(--fx-ink,#17171c)}& time{font-variant-numeric:tabular-nums;margin-right:.4rem}& button:disabled{opacity:.5}')
  // Wide layouts adapt to the embedding container, including narrow gallery cards.
  for(const e of essentials.filter(x=>x.slug==="feature-tiles"||x.slug==="feature-tour"))e.css+="."+e.scope+" details{flex:1 1 10rem}"
 })()
