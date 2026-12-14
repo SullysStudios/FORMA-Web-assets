@@ -554,7 +554,10 @@ function mountTemplate(canvas,options){
   still.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0'
   still.onerror=()=>still.remove()
   host.insertBefore(still,canvas)
-  if(getComputedStyle(canvas).position==='static'){canvas.style.position='relative';canvas.style.zIndex='1'}
+  // Sit one layer below the canvas whatever stacking the page gave it (a negative z-index is common in heroes).
+  const cs=getComputedStyle(canvas),z=parseInt(cs.zIndex,10)
+  if(cs.position==='static'){canvas.style.position='relative';canvas.style.zIndex='1';still.style.zIndex='0'}
+  else if(!isNaN(z))still.style.zIndex=String(z-1)
  }
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
  // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
