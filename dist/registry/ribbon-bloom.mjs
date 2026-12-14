@@ -1,34 +1,41 @@
-// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.
-export const preset={
-  "density": 65,
-  "radius": 55,
-  "finish": 0,
-  "grain": 50,
-  "angle": 0,
-  "sheen": 50,
-  "rig": 0,
-  "travel": 50,
-  "id": 3,
-  "tint": "#ff729d",
-  "material": 1,
-  "motion": 1,
-  "detail": 58,
-  "text": "",
-  "scale": 100,
-  "speed": 1,
-  "interactive": true,
-  "physics": 3,
-  "blend": 68,
-  "damping": 48,
-  "reverse": false,
-  "font": "Inter",
-  "quality": 1,
-  "frameCap": 0,
-  "urls": [],
-  "images": [],
-  "track": [],
-  "paused": false
+// Forma settings — edit the JSON below or copy it into Forma.
+const formaSettings = {
+  "spec": "forma/1",
+  "kind": "template",
+  "template": {
+    "density": 65,
+    "radius": 55,
+    "finish": 0,
+    "grain": 50,
+    "angle": 0,
+    "sheen": 50,
+    "rig": 0,
+    "travel": 50,
+    "id": 3,
+    "tint": "#ff729d",
+    "material": 1,
+    "motion": 1,
+    "detail": 58,
+    "text": "",
+    "scale": 100,
+    "speed": 1,
+    "interactive": true,
+    "physics": 3,
+    "blend": 68,
+    "damping": 48,
+    "reverse": false,
+    "font": "Inter",
+    "quality": 1,
+    "frameCap": 0,
+    "urls": [],
+    "images": [],
+    "track": [],
+    "paused": false
+  }
 };
+// End Forma settings
+// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.
+export const preset=formaSettings.template;
 export function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}
 function usesMesh(id){return id===51||id<5||(id>=29&&id<=44)||(id>=130&&id<=135)}
 function samplePath(track,t){
