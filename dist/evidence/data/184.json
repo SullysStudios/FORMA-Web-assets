@@ -1,0 +1,138 @@
+{
+  "id": 184,
+  "slug": "zoom-blur",
+  "name": "Zoom Blur",
+  "group": "Transitions",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:51:52.876Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211505,
+          "embed": 211309
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "260d425abc1c973dd6c5ee65a4adee3789c8c5d80fcd7b3b236a40ffadf3cad0",
+            "71f458f05c576a3915d889ab1ac4fa05d9b5eea067618cc19496475b9029c71e",
+            "71f458f05c576a3915d889ab1ac4fa05d9b5eea067618cc19496475b9029c71e"
+          ],
+          "repeat": [
+            "260d425abc1c973dd6c5ee65a4adee3789c8c5d80fcd7b3b236a40ffadf3cad0",
+            "71f458f05c576a3915d889ab1ac4fa05d9b5eea067618cc19496475b9029c71e",
+            "71f458f05c576a3915d889ab1ac4fa05d9b5eea067618cc19496475b9029c71e"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 16.69999999999999,
+            "p95": 16.799999999999955,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 16.80000000000001,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 16.799999999999955,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.699999999999932,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.649999999999977,
+            "p95": 16.799999999999955,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.649999999999977,
+                "p95": 16.80000000000001,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.649999999999977,
+                "p95": 16.799999999999955,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

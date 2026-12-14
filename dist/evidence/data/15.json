@@ -1,0 +1,138 @@
+{
+  "id": 15,
+  "slug": "tilt-showcase",
+  "name": "Tilt Showcase",
+  "group": "Products",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T13:40:03.465Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211496,
+          "embed": 211296
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "57df2339d6b223912fdddfdbf214ae598b6cacf0b4b5f11249fb0918f5322a47",
+            "85f75ea0020917de9b079510fdc723e4a9b8d74fe9678af2870d231c0b34ef0a",
+            "ba5838fd2b09ab3ecd6cf7404ead54a3a7a44b5aff7348e3df4c4b72d8746d05"
+          ],
+          "repeat": [
+            "57df2339d6b223912fdddfdbf214ae598b6cacf0b4b5f11249fb0918f5322a47",
+            "85f75ea0020917de9b079510fdc723e4a9b8d74fe9678af2870d231c0b34ef0a",
+            "ba5838fd2b09ab3ecd6cf7404ead54a3a7a44b5aff7348e3df4c4b72d8746d05"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 33.299999999999955,
+            "p95": 33.39999999999998,
+            "droppedRatio": 0.5833333333333334,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.299999999999955,
+                "p95": 66.70000000000005,
+                "droppedRatio": 0.5833333333333334
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.349999999999966,
+                "p95": 33.39999999999998,
+                "droppedRatio": 0.6666666666666666
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 25,
+                "p95": 33.399999999999864,
+                "droppedRatio": 0.5
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999999,
+            "p95": 16.800000000000068,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000017,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.800000000000068,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.649999999999977,
+                "p95": 16.800000000000068,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

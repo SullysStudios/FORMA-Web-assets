@@ -5,6 +5,7 @@ const {templates}=JSON.parse(fs.readFileSync(path.join(root,'registry.json'),'ut
 const base=new URL('./',fs.readFileSync(path.join(root,'index.html'),'utf8').match(/property="og:url" content="([^"]+)"/)[1]).href
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const urls=['','library.html','essentials.html','builder.html','composer.html','gallery.html']
+urls.push('evidence/index.html',...templates.filter(t=>!t.retired).map(t=>'evidence/'+t.slug+'.html'))
 urls.push('brands.html',...fs.readdirSync(path.join(root,'brands')).filter(n=>n.endsWith('.html')).sort().map(n=>'brands/'+n))
 fs.mkdirSync(out,{recursive:true})
 const made=[]
@@ -21,7 +22,7 @@ for(const item of templates){
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../discovery.css"><link rel="stylesheet" href="../access.css"></head>
 <body><a class="skipForma" href="#mainForma">Skip to content</a><header><a class="brand" href="../"><img src="../mark.svg" alt="">Forma</a><a href="../gallery.html">Mix gallery</a><a href="../library.html">Library</a></header>
 <main id="mainForma" tabindex="-1"><section class="feature"><div><p class="eyebrow">${esc(group)}</p><h1>${esc(name)}</h1><p>${desc}</p>
-<p class="tags">${esc(mood)} · ${esc(use)} · ${esc(colour)}</p><a class="cta" href="../library.html#${slug}">Customise in Library ↗</a></div>
+<p class="tags">${esc(mood)} · ${esc(use)} · ${esc(colour)}</p><a class="cta" href="../library.html#${slug}">Customise in Library ↗</a>${item.retired?'':`<p><a href="../evidence/${slug}.html">View evidence report</a></p>`}</div>
 <div class="art" style="--tone:${defaults.tint}"><img src="../${thumbnail}" alt="${esc(name)}"><button data-preview="${id}" aria-label="Play ${esc(name)} preview">Play preview</button></div></section>
 <h2>More from ${esc(group)}</h2><div class="cards">${related.map(t=>`<a href="${t.slug}.html"><img loading="lazy" src="../${t.thumbnail}" alt="">${esc(t.name)} ↗</a>`).join('')}</div></main>
 <script src="../discovery.js"></script><script src="../sitenav.js"></script></body></html>\n`

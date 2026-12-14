@@ -169,3 +169,11 @@ The fixed-clock pass flagged more slow cards than the earlier 120-frame pass. In
 | 92 | Desktop Stage | 48 | 28 | 5 | 780 → 624 |
 
 Elastic Mesh improved after scaling, but still had 44 late intervals here versus zero drops in the earlier report. Desktop Stage improved from 28 late intervals in the first 30 to five in the last 30. The five known slow templates still had 115–118 late intervals each. Hardware, scheduling, sample duration and the timing method all limit comparisons.
+
+## Generate the pages
+
+Run `node scripts/evidence-pages.cjs` for all live reports and the summary in `dist/evidence/`. This is part of `npm run build`. The JSON files in `dist/evidence/data` are dated measurement inputs. Building HTML never measures templates. Missing browser results stay empty and retired IDs appear only in the retired list. Never hand-edit an HTML report or a generated template link. Update the generator and run build, sync and tests. For a new snapshot, run the full sweep in a clean directory, validate it, review the engine hash and findings, and regenerate. The generator rejects mixed hashes.
+
+Run `node scripts/evidence-pages-test.cjs` to test missing and failed records, retirement and escaping. Use `node scripts/evidence-pages-browser.cjs` with the pinned browser to test navigation, reduced motion, axe, narrow and wide viewports, light and dark modes. `scripts/pages.cjs` adds report URLs to the sitemap and links from live template pages.
+
+The nightly artifact includes a downloadable copy of the report. Open `evidence/index.html` after unzipping it. The offline generator omits links back to the live site, includes the necessary local assets, and reads only the workflow's fresh output directory.
