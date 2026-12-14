@@ -43,12 +43,12 @@ try{
     const m=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))
     assert.equal(m.preset.id,t.defaults.id);assert.equal(typeof m.mount,'function')
    }else if(format==='html'||format==='embed')new Function(source.split('<script>')[1].split('</script>')[0])
-   else if(format==='preset')assert.equal(JSON.parse(source).options.tint,settings.tint)
+   else if(format==='preset'){const doc=JSON.parse(source);assert.deepEqual([doc.spec,doc.kind],['forma/1','template']);assert.equal(doc.template.tint,settings.tint)}
    else assert(source.includes(template+'.mjs'))
    exportsChecked++
   }
  }
- assert.equal((await get('mix_template',{template:'mobius-fold',settings:{camera:'Crane',finish:'Opal'}})).options.rig,3)
+ assert.equal((await get('mix_template',{template:'mobius-fold',settings:{camera:'Crane',finish:'Opal'}})).template.rig,3)
  for(const settings of [{finish:'Opal'},{density:1},{speed:50},{text:'x'},{unknown:true},{tint:'abc'}])assert((await invoke(tool('mix_template',{template:'ion-shell',settings}))).isError)
  const html=await get('export_component',{template:'echo-press',settings:{text:'</script><script>test'},format:'html'})
  assert(!html.source.includes('</script><script>test'))

@@ -16,11 +16,11 @@ const refused=(name,args)=>{try{return run(name,args).isError}catch{return true}
 // Personalities and recipes match tokens.js and recipes.js for every template.
 for(const [id,template] of slugs.entries()){
  for(const personality of Object.keys(E.personalities)){
-  const mine=call('mix_template',{template,personality}).options,app=E.applyPersonality(E.setup(id),personality)
+  const mine=call('mix_template',{template,personality}).template,app=E.applyPersonality(E.setup(id),personality)
   for(const k of keys)assert.deepEqual(mine[k],app[k],template+' '+personality+' '+k);n++
  }
  for(const recipe of Object.keys(E.recipes)){
-  const mine=call('mix_template',{template,recipe}).options,app=E.applyRecipe(E.setup(id),recipe)
+  const mine=call('mix_template',{template,recipe}).template,app=E.applyRecipe(E.setup(id),recipe)
   for(const k of keys)assert.deepEqual(mine[k],app[k],template+' '+recipe+' '+k);n++
  }
 }
@@ -38,6 +38,11 @@ assert(refused('compose_scene',{items:[{template:'nope'}]}))
 // validate_file agrees with the runtime.
 for(const s of E.starters())assert(call('validate_file',{file:JSON.stringify(s)}).valid,s.name)
 for(let id=0;id<slugs.length;id+=7)assert(call('validate_file',{file:JSON.stringify({forma:2,options:E.setup(id)})}).valid)
+// Builder pages validate bare and enveloped; bad colours are caught.
+const pageFile={title:'T',sync:false,accent:'#112233',bg:'#445566',pages:E.starters().slice(0,2)}
+assert(call('validate_file',{file:JSON.stringify(pageFile)}).valid)
+assert.equal(call('validate_file',{file:JSON.stringify({spec:'forma/1',kind:'project',project:pageFile})}).kind,'project')
+assert(!call('validate_file',{file:JSON.stringify({spec:'forma/1',kind:'project',project:{...pageFile,accent:'red'}})}).valid)
 const base=E.setup(5)
 for(const [k,v] of Object.entries({density:5,finish:41,tint:'red',frameCap:20,speed:3,font:'<b>',images:Array(8).fill(''),physics:8})){
  const c={...base,[k]:v}

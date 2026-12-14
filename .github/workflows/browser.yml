@@ -18,6 +18,7 @@ jobs:
       - run: node scripts/pause-test.cjs && node scripts/adaptive-test.cjs && node scripts/element-test.cjs
       - run: node scripts/gesture-test.cjs
       - run: node scripts/section-test.cjs
+      - run: node scripts/spec-roundtrip.cjs
       - run: node scripts/essentials-browser.cjs
       - run: node scripts/plus-test.cjs
       - run: node scripts/essentials-states.cjs
@@ -31,3 +32,24 @@ jobs:
           name: browser-reports
           path: reports/
           retention-days: 14
+  engines:
+    name: ${{ matrix.engine }} round trips
+    runs-on: ubuntu-24.04 # Playwright 1.55 has no Firefox or WebKit build for ubuntu-latest (26.04)
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    env:
+      FORMA_BROWSER: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and ${{ matrix.engine }}
+        run: |
+          npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 axe-core@4.10.3
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node scripts/spec-roundtrip.cjs
+      - run: node scripts/pause-test.cjs && node scripts/element-test.cjs
