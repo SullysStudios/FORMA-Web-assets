@@ -14,12 +14,37 @@ require('./browser.cjs').run(async({browser,url})=>{
   await touch('touchMove',-30,50);await touch('touchEnd')
   const after=await state()
   assert.notEqual(after,before)
+  const layers=value=>(builder?JSON.parse(value)[0]:JSON.parse(value)).layers
+  const original=layers(before),current=layers(after)
+  const changed=current.filter((l,i)=>JSON.stringify(l)!==JSON.stringify(original[i]))
+  assert.equal(changed.length,1)
+  const index=current.indexOf(changed[0])
+  const bounds=l=>builder&&l.mobile||l
+  const a=bounds(original[index]),z=bounds(current[index])
+  assert(z.w>a.w&&z.h>a.h&&z.x>a.x,'pinch should enlarge and pan')
+  assert(Math.abs(z.w/z.h-a.w/a.h)<1e-6)
+  assert(z.w<=200&&z.h<=200)
+  if(builder)assert.equal(original[index].w,current[index].w,'preserve desktop width')
+  await page.evaluate(()=>document.querySelector('#undoB,#undo').click())
+  assert.equal(await state(),before)
+  if(builder)await page.locator('.bar select').first().selectOption({index:1})
+  await touch('touchStart',-10);await touch('touchMove',20);await touch('touchEnd')
+  const moved=await state()
+  assert.notEqual(moved,before)
+  assert.equal(bounds(layers(moved)[index]).w,a.w)
   await page.evaluate(()=>document.querySelector('#undoB,#undo').click())
   assert.equal(await state(),before)
   if(builder)await page.locator('.bar select').first().selectOption({index:1})
   await page.keyboard.press('+');assert.notEqual(await state(),before)
   const scaled=await state()
   await page.keyboard.press('ArrowRight');assert.notEqual(await state(),scaled)
+  if(!builder){
+   await page.evaluate(()=>{gallery='assets';shelf()})
+   assert(await page.evaluate(()=>{
+    const ids=[...document.querySelectorAll('#gallery [data-c^="asset:"]')].map(el=>Number(el.dataset.c.slice(6)))
+    return ids.length===liveCount()&&ids.every(id=>!retired.has(id))
+   }))
+  }
   await page.close()
  }
 })

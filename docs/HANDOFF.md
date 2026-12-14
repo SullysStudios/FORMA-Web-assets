@@ -127,3 +127,6 @@ Added 66 dependency-free snippets to Essentials in the five requested families. 
 
 ### Astra B4 · 14 Dec
 Eight fictional sites, live preview index, recipe timing, two editable Essentials sections per site and a self-contained HTML download. Rebuild with node scripts/brand-sites.cjs. Local Chromium at 390/1440 verified hero playback controls, FAQ, offer selection and testimonial controls. Reopened each download locally under reduced motion. Enquiries open email drafts at reserved .invalid addresses. No real bookings, hosting or mail tested.
+
+### Astra B5 · 14 Dec
+Added nine sitemap routes through pages.cjs, data-derived counts, brand axe coverage and 24 reduced-motion screenshot references (12 × 12 RGB grid per view, full screenshots in CI reports). Expanded keyboard and gesture assertions and removed retired assets from Composer listings. Build, sync, npm test, 38 sample axe scans, 24 visual comparisons, both widths and gesture checks passed locally. Exercised the pending #37 mixer in isolation. Claude: gravity and bounce still need engine controls. No physical device or manual assistive technology review. No deployment.

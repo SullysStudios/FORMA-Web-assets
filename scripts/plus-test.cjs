@@ -9,6 +9,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   await page.evaluate(()=>{document.addEventListener('fx-change',e=>e.target.dataset.tested='yes')})
   const ids=await page.evaluate(()=>essentials.filter(e=>e.api?.includes('fx-change')).map(e=>e.slug))
   assert(ids.length)
+  if(width===1440)await page.evaluate(()=>document.documentElement.dataset.motion='reduce')
   for(const id of ids){
    const root=page.locator('[data-fx="'+id+'"]')
    await root.evaluate(e=>{delete e.dataset.tested})
@@ -24,11 +25,29 @@ require('./browser.cjs').run(async({browser,url})=>{
     assert(await root.locator('dialog').isVisible(),id)
     await page.keyboard.press('Escape')
    }
-   
+
    await page.waitForFunction(id=>document.querySelector('[data-fx="'+id+'"]').dataset.tested==='yes',id).catch(()=>assert.fail(id+' did not respond: '+errors))
+   assert(await root.evaluate(el=>getComputedStyle(el.querySelector('button,input,summary')).transitionDuration.split(',').every(d=>parseFloat(d)<=.001)),id+' reduced motion')
    assert.deepEqual(errors,[],id)
    assert(await root.evaluate(e=>e.scrollWidth<=e.clientWidth+1),id+' overflow')
   }
+  const hold=page.locator('[data-fx="hold-confirm"] button')
+  await hold.press('Enter')
+  assert.equal(await hold.innerText(),'Restore')
+  await hold.press('Enter')
+  assert.equal(await hold.innerText(),'Hold to archive')
+  const drawer=page.locator('[data-fx="mobile-drawer"]')
+  await drawer.locator('button').first().press('Enter')
+  await page.keyboard.press('Tab')
+  assert(await drawer.locator('dialog').evaluate(d=>d.contains(document.activeElement)))
+  await page.keyboard.press('Escape')
+  await page.waitForFunction(()=>document.activeElement===document.querySelector('[data-fx="mobile-drawer"] button'))
+  const steps=page.locator('[data-fx="order-steps"]')
+  await steps.locator('button').first().press('ArrowRight')
+  assert.equal(await steps.locator('article').textContent(),'Next day · £4')
+  assert.equal(await page.locator('[data-fx="faq-filter"] p:visible').count(),1)
+  assert.equal(await page.locator('[data-fx="storage-choice"] button').first().getAttribute('aria-pressed'),'true')
+  assert(await page.locator('[data-fx="contact-panel"] a').evaluate(a=>a.href.includes('Dates%3F')))
   console.log(ids.length,'components exercised at',width)
   await page.close()
  }
