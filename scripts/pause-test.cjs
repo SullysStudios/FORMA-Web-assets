@@ -51,6 +51,10 @@ require('./browser.cjs').run(async({browser,url,api})=>{
   const gif='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
   await fresh('posterImage:"'+gif+'",posterSet:"'+gif+' 600w, '+gif+' 1440w"')
   assert.equal(await page.locator('#h img').getAttribute('sizes'),'100vw');assert.match(await page.locator('#h img').getAttribute('srcset'),/1440w/)
+  // a hero whose canvas is layered with a negative z-index: the poster must sit one layer below it, not on top
+  await page.close();page=await browser.newPage({viewport:{width:900,height:600}})
+  await page.setContent(mounted('posterImage:"'+gif+'"').replace('<canvas id=c>','<canvas id=c style="position:absolute;inset:0;z-index:-1">'))
+  assert.equal(await page.locator('#h img').evaluate(i=>i.style.zIndex),'-2','poster layered under a z-index:-1 canvas')
   await fresh('posterImage:"missing.webp"')
   await page.waitForFunction(()=>!document.querySelector('#h img'))
   await fresh('poster:false')
