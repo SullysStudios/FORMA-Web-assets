@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),{PNG}=require('pngjs')
 const update=process.argv.includes('--update')
 if(update&&process.env.CI)throw Error('Review visual updates locally')
 const file=path.resolve('test/baselines/catalogue.json')
-const refs=update?{}:JSON.parse(fs.readFileSync(file)),results={},failed=[]
+const refs=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{},results={},failed=[]
 const out=path.resolve('reports/catalogue')
 fs.mkdirSync(path.dirname(file),{recursive:true})
 fs.mkdirSync(out,{recursive:true})
@@ -36,7 +36,8 @@ require('./browser.cjs').run(async({browser,url,root})=>{
    await page.locator('forma-motion button').waitFor()
    await page.evaluate(()=>document.fonts.ready)
    await page.waitForTimeout(250)
-   await capture(name)
+   const extended=name==='library'&&await page.evaluate(()=>typeof sectionControls!=='undefined')
+   await capture(extended?'library-sections':name)
   }
   for(const name of ['composer','builder','library','essentials']){
    await page.goto(url+'/'+name+'.html')
@@ -47,11 +48,12 @@ require('./browser.cjs').run(async({browser,url,root})=>{
    }
    if(name==='essentials')await page.locator('#hold-confirm').evaluate(el=>el.scrollIntoView({block:'center'}))
    await page.waitForTimeout(250)
-   await capture(name)
+   const extended=name==='library'&&await page.evaluate(()=>typeof sectionControls!=='undefined')
+   await capture(extended?'library-sections':name)
   }
   await page.close()
  }
- if(update)fs.writeFileSync(file,JSON.stringify(results,null,2)+'\n')
+ if(update)fs.writeFileSync(file,JSON.stringify({...refs,...results},null,2)+'\n')
  if(failed.length)throw Error(JSON.stringify(failed))
  console.log(Object.keys(results).length+' catalogue views checked')
 })
