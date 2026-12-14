@@ -1,0 +1,28 @@
+name: Controls matrix
+# Re-measures which controls each template responds to and fails if dist/controls.json has drifted (S1-C2).
+# Runs when the renderer, tokens or the matrix change, and nightly so a quiet drift cannot hide.
+on:
+  push:
+    branches: [main]
+    paths: ['dist/components.js','dist/forma.js','dist/presets.js','dist/tokens.js','dist/gltf.js','dist/tools.js','dist/controls.json','scripts/controls.cjs']
+  pull_request:
+    paths: ['dist/components.js','dist/forma.js','dist/presets.js','dist/tokens.js','dist/gltf.js','dist/tools.js','dist/controls.json','scripts/controls.cjs']
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fonts and canvas
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation fonts-dejavu-core
+          npm install --no-save --ignore-scripts=false --no-audit @napi-rs/canvas@1.2.1
+      - run: node scripts/controls.cjs --check
