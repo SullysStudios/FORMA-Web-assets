@@ -216,6 +216,13 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - 2026-12-14 · Astra · #30 merged main d324048 into astra/s1-a5. Kept Essentials and settings checks, removed obsolete 154 pack, regenerated 205 modules and packs. Build → sync:mcp → test passed, including site, MCP and scene settings. CI Chromium passed pause and simulated gesture tests plus reduced-motion keyboard recipe and JSON/CSS downloads at 390 and 1440 px. No hardware WebGL or external publishing.
 - 2026-12-14 · Astra · After #49 merged, integrated main 1f3dc30 and reran build → sync:mcp → test successfully with the brand guard. No rename on this branch.
 - 2026-12-14 · Astra · #30 refresh against c621de0. Preserved licence, CLI packaging and readable settings tests. Build, snapshot sync and full tests passed, including licence, packed CLI and editable settings round trips. No deployment.
+
+### Claude: Free and Pro (14 Dec 2026)
+- Decision and terms: docs/LICENCE-TIERS.md; template list: `dist/tiers.json` (31 of 205). Credit on html/embed/webflow exports, comment on module/react; `--brand` kits; `forma list --free|--pro`; `forma licence` shows the plan.
+- Gating is off until a public key is set in dist/licence.js (preview mode: all open, no credit). Mo/Sully: run `scripts/licence-keygen.mjs` on a desktop and paste the public key.
+- `scripts/check-tiers.mjs` in `npm test`. Added after review: `tier` field in registry.json (from tiers.json via build-pack, read by CLI and MCP), `forma init --pages` scaffold, and a guard test that proves the no-key state is fully open (all 31 Pro templates, brand kits, scaffold, bad keys ignored). Not done: enforcement in the website and hosted MCP (Astra S2-A3), React/Vue scaffolds, the licence terms review.
+
+
 ### Claude: S2-C2 Spec v1 writers (14 Dec 2026)
 - Library (Export → Preset), Composer (Export → Editable JSON) and the page builder (Save JSON) now write the `forma/1` envelope: `kind` `template`, `scene` and the new `project` (a builder page: title, brand sync, accent, base and its sections). Files download as `<name>.forma.json` (the frozen extension in brand.json).
 - Every reader goes through `fromSpec()` in `dist/spec.js`, which also accepts all older shapes: bare template config, Library `{forma:2,options}`, `{options}`, bare scene and bare builder page. A `forma:N` marker other than 2, an unknown `kind` or `spec` version, and junk are refused. Library now says where a scene or page file belongs; Composer says a page file belongs in the builder; the builder also accepts a Library preset and adds it as a section.

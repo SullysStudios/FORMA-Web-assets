@@ -53,7 +53,7 @@ function check(s,v,path='arguments'){
  if(s.enum&&!s.enum.includes(v))fail('must be one of '+s.enum.join(', '))
 }
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
-const summary=t=>({name:t.name,slug:t.slug,group:t.group,mood:t.mood,colour:t.colour,use:t.use,mobileLightEstimate:t.light,preview:home+t.preview})
+const summary=t=>({name:t.name,slug:t.slug,group:t.group,mood:t.mood,colour:t.colour,use:t.use,tier:t.tier||'free',mobileLightEstimate:t.light,preview:home+t.preview})
 function supported(t){
  let fields={...settings}
  if(!t.solid)for(const k of ['finish','angle','grain','sheen'])delete fields[k]
