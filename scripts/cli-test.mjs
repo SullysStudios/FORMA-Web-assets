@@ -95,6 +95,11 @@ try{
   assert.equal(sh('add','silk-canopy','--format','module','--out','heromod').status,0);assert.match(readFileSync(dir+'/heromod/silk-canopy.mjs','utf8'),/posterImage:new URL\("silk-canopy.webp",import.meta.url\).href,posterTint:"#[0-9a-f]{6}"/)
   assert.equal(sh('add','silk-canopy','--format','preset','--out','herojson').status,0);assert(!existsSync(dir+'/herojson/silk-canopy.webp'),'no stray stills for formats that cannot use them')
   const plain=sh('add','echo-press','--out','plain');assert(!/Hero layout/.test(plain.stdout)&&!existsSync(dir+'/plain/echo-press.webp'))}
+ // forma poster: renders with Playwright when it is installed, otherwise explains how to get it
+ {const r=sh('poster','silk-canopy','--set','tint=#c8a46b','--out','posters');const has=!/needs Playwright/.test(r.stderr)
+  if(has&&r.status===0){assert(existsSync(dir+'/posters/silk-canopy.jpg')&&existsSync(dir+'/posters/silk-canopy-600.jpg'));assert.match(r.stdout,/data-poster-tint="#c8a46b"/)}
+  else if(!has){assert.notEqual(r.status,0);assert.match(r.stderr,/npx playwright install chromium/)}
+  else assert.match(r.stderr,/Chromium|WebGL/,'a failed render explains itself')}
  const out=execFileSync(process.execPath,[cli,'mcp'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'})
  assert.equal(JSON.parse(out).result.tools.length,11)
  console.log('MCP and CLI: '+n+' personality and recipe mixes match the app, 18 composed scenes open, validation agrees with runtime, 11 CLI export formats written.')

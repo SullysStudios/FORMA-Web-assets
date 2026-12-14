@@ -27,6 +27,8 @@ Usage: forma <command> [options]
       --set key=value          Override a setting (repeatable)
       --personality <p>        calm, luxury, playful or bold
       --recipe <r>             quiet-studio, clear-clinic, launch-night, weekend-club
+  poster <template>            Pro: render a still in your brand colours (--brand kit.json, --set tint=#hex)
+                               Needs Playwright with Chromium; the CLI does not install it
   variations <template>        Reproducible setting mixes (--count n, --seed n)
   compose <template...>        Scene file for Composer and builder
       --name <text>  --driver Loop|Once|Scroll  --background #rrggbb
@@ -276,6 +278,34 @@ async function main(argv){
   if(isPro&&pl.preview)console.log('Note: '+template+' is a Pro template. It is free while licensing is in preview.')
   if(free&&(tiers.creditFormats.includes(format)||tiers.commentFormats.includes(format)))console.log('Free plan: the file carries a small "Made with '+brandInfo.name+'" credit. A Pro licence removes it and covers commercial use.')
   if(r.instructions||r.usage)console.log(r.instructions||r.usage)
+  return
+ }
+ if(cmd==='poster'){
+  // Pro, opt-in: render a still in your colours. Needs Playwright and a Chromium with WebGL, which the CLI does not install.
+  const template=need(),pl=await plan(a)
+  if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand-coloured posters'))
+  const set=settings(a.set)
+  if(a.brand){brandCss(a.brand);const kit=JSON.parse(readFileSync(resolve(a.brand),'utf8'));if(kit.accent&&set.tint===undefined)set.tint=kit.accent}
+  let chromium
+  try{({chromium}=createRequire(import.meta.url)('playwright'))}catch{throw Error('forma poster needs Playwright, which is not installed here. Run: npm i -D playwright && npx playwright install chromium\nThe CLI itself stays browser-free; add and init never need this. Without it, the module shows a gradient in your tint until the first frame.')}
+  const r=full({template,format:'html',settings:set,...style(a)}),dir=resolve(a.out||'.')
+  mkdirSync(dir,{recursive:true})
+  const browser=await chromium.launch(process.env.FORMA_CHROME?{executablePath:process.env.FORMA_CHROME}:{}).catch(e=>{throw Error('Could not start Chromium ('+String(e.message).split('\n')[0]+'). Run: npx playwright install chromium, or set FORMA_CHROME to a Chrome binary.')})
+  try{
+   const page=await browser.newPage({viewport:{width:1440,height:878}})
+   await page.setContent(r.source)
+   await page.addStyleTag({content:'html,body{background:transparent!important}[data-forma-playback],a[href*="Made with"]{display:none!important}'})
+   await page.waitForFunction(()=>document.querySelector('canvas')?.forma,null,{timeout:10000}).catch(()=>{throw Error('The template did not start. WebGL may be unavailable in this Chromium.')})
+   await page.waitForTimeout(1500);await page.locator('canvas').evaluate(c=>c.forma.set({paused:true}))
+   const big=join(dir,template+'.jpg'),small=join(dir,template+'-600.jpg')
+   if(!a.force&&(existsSync(big)||existsSync(small)))throw Error(big+' exists. Use --force to overwrite.')
+   await page.locator('canvas').screenshot({path:big,type:'jpeg',quality:82})
+   await page.setViewportSize({width:600,height:366});await page.waitForTimeout(400)
+   await page.locator('canvas').screenshot({path:small,type:'jpeg',quality:82})
+   console.log('Wrote '+big+'\nWrote '+small)
+  }finally{await browser.close()}
+  const tint=set.tint||catalogue.templates.find(t=>t.slug===template)?.defaults?.tint||''
+  console.log('\nUse it: <canvas data-poster="'+template+'.jpg" data-poster-set="'+template+'-600.jpg 600w, '+template+'.jpg 1440w"'+(tint?' data-poster-tint="'+tint+'"':'')+'> in an html or embed export,\nor mount(canvas,{posterImage:"'+template+'.jpg",posterTint:"'+tint+'"}) in a module.')
   return
  }
  if(cmd==='variations'){
