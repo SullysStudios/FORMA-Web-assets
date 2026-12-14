@@ -35,6 +35,7 @@ const formaSettings = {
 };
 // End Forma settings
 // Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.
+// Poster: a tint gradient shows until the first frame (poster:"css background" to change, poster:false to skip).
 // Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).
 // Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.
 export const preset=formaSettings.template;
@@ -530,6 +531,18 @@ function mountTemplate(canvas,options){
  const position=host.style.position
  const adjust=getComputedStyle(host).position==='static'
  if(adjust)host.style.position='relative'
+ const hostBg=host.style.background,canvasFade=canvas.style.transition,canvasOpacity=canvas.style.opacity
+ // poster: undefined paints a gradient from the template tint behind the canvas until the first frame, then fades the canvas in.
+ // Pass a CSS background string to use your own, or false to skip it.
+ if(options.poster!==false){
+  if(typeof options.poster==='string')host.style.background=options.poster
+  else if(!host.style.background&&getComputedStyle(host).backgroundImage==='none'&&/^#[0-9a-f]{6}$/i.test(o.tint||''))host.style.background='radial-gradient(ellipse at center,'+o.tint+'32,transparent 74%),#131317'
+  if(!preference.matches){
+   canvas.style.opacity='0';canvas.style.transition='opacity .5s ease'
+   const show=()=>{canvas.style.opacity='1'}
+   requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
+  }
+ }
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
  // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
  // or false to supply your own and call canvas.forma.set({paused}). Style it with --forma-pause-* custom properties.
@@ -555,6 +568,7 @@ function mountTemplate(canvas,options){
   preference.removeEventListener('change',reduce)
   control.remove()
   if(adjust)host.style.position=position
+  host.style.background=hostBg;canvas.style.transition=canvasFade;canvas.style.opacity=canvasOpacity
   delete canvas.forma
   destroy()
  }
