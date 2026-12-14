@@ -4,7 +4,8 @@ const read=n=>fs.readFileSync(n+'.js','utf8'),root=fs.mkdtempSync(path.join(os.t
 let body=read('tools')
 let code=['presets','components','forma'].map(read).join('\n')+'\n'+body.slice(0,body.indexOf('function encodeFile'))+body.slice(body.indexOf('function mountTemplate'),body.indexOf('function current'))+body.slice(body.indexOf('function validate'),body.indexOf('function importPreset'))
 const {output,validate,presets,setup,groups,category,metadata}=new Function(code+'\nreturn {output,validate,presets,setup,groups,category,metadata}')()
-const controlMatrix=JSON.parse(fs.readFileSync('controls.json','utf8')).templates // measured by scripts/controls.cjs
+let controlMatrix // measured by scripts/controls.cjs
+try{controlMatrix=JSON.parse(fs.readFileSync('controls.json','utf8')).templates}catch{throw Error('dist/controls.json is missing or unreadable. Run node scripts/controls.cjs (needs @napi-rs/canvas) or restore it from git.')}
 const registry={version:1,usage:'Download a module next to your page. Import { mount } and call mount(canvas, overrides) inside a sized container. Call .destroy() when unmounting. Keep navigation and headings in HTML. Scroll scenes require a sticky container inside a taller section.',templates:[]}
 fs.mkdirSync('registry',{recursive:true})
 let items='',slug=s=>s.toLowerCase().replaceAll(' ','-')

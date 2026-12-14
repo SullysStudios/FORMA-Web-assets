@@ -17,14 +17,19 @@ for(const t of web.templates){
  assert.deepEqual(c,order.filter(k=>c.includes(k)),t.slug+' controls are in published order')
  assert.deepEqual(c,matrix.templates[t.slug],t.slug+' registry matches controls.json (run npm run build)')
  assert.deepEqual(mcp.templates[t.id].controls,c,t.slug+' MCP snapshot matches (run npm run sync:mcp)')
- // Engine rules the measurement must agree with.
- const scroll=P.setup(t.id).motion===3
- assert.equal(c.includes('speed'),!scroll,t.slug+': speed applies exactly when the template is not scroll-driven')
- assert.equal(c.includes('shape'),P.usesMesh(t.id),t.slug+': only the 3D engine draws a supplied shape, and every 3D template does')
- assert(c.includes('personality')&&c.includes('intensity'),t.slug+': every template follows personalities and motion strength')
- assert(c.includes('colour')||!c.includes('brand')||P.setup(t.id).text,t.slug+': brand without colour needs text for its font')
+ // The only engine rule that is not a measurement: shape needs the 3D engine.
+ assert(!c.includes('shape')||P.usesMesh(t.id),t.slug+': shape is for 3D templates only')
  for(const k of c)counts[k]++
 }
-// Real-world floor: a matrix that quietly lost most of its entries would pass the loops above.
-assert(counts.colour>=190&&counts.brand>=195&&counts.shape===28&&counts.speed>=195,JSON.stringify(counts))
-console.log('Controls matrix: '+web.templates.length+' templates, '+order.length+' controls ('+order.map(k=>k+' '+counts[k]).join(', ')+'). Registry, MCP and engine rules agree.')
+// Pinned results. Every other control applies to every template, so a matrix that quietly lost entries (or gained
+// them everywhere) fails here. Changing one is a deliberate act: re-measure with scripts/controls.cjs, review, update.
+const lacking=k=>web.templates.filter(t=>!t.controls.includes(k)).map(t=>t.slug).sort()
+assert.deepEqual(lacking('colour'),['bauhaus-beat','blueprint','deco-sunburst'],'fixed palettes: the tint changes nothing')
+for(const k of ['speed','intensity','personality','brand'])assert.deepEqual(lacking(k),[],k+' applies to every template')
+assert.deepEqual(web.templates.filter(t=>t.controls.includes('shape')).map(t=>t.slug),['liquid-knot'],'shape: only template 0 accepts an imported model until S1-C4')
+// Spot checks of the shape of the data a consumer sees.
+const by=Object.fromEntries(web.templates.map(t=>[t.slug,t.controls]))
+assert.deepEqual(by['liquid-knot'],order,'Liquid Knot responds to all six')
+assert.deepEqual(by['deco-sunburst'],['speed','intensity','personality','brand'])
+assert(by['layer-ascent'].includes('speed'),'scroll templates still warp their scroll by speed')
+console.log('Controls matrix: '+web.templates.length+' templates, '+order.length+' controls ('+order.map(k=>k+' '+counts[k]).join(', ')+'). Registry, controls.json and MCP agree; pinned results hold.')
