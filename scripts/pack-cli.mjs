@@ -13,6 +13,7 @@ const files=['bin/forma.mjs','dist/platforms.js','dist/licence.js','dist/brand.j
 const pkgDir=join(stage,'pkg')
 rmSync(pkgDir,{recursive:true,force:true})
 for(const f of files){mkdirSync(dirname(join(pkgDir,f)),{recursive:true});copyFileSync(join(root,f),join(pkgDir,f))}
+for(const f of readdirSync(join(root,'dist/posters'))){mkdirSync(join(pkgDir,'dist/posters'),{recursive:true});copyFileSync(join(root,'dist/posters',f),join(pkgDir,'dist/posters',f))}
 const name=brand.npmPackage||'forma-motion'
 writeFileSync(join(pkgDir,'package.json'),JSON.stringify({name,version:'1.1.0-rc.0',description:'Website motion from the terminal: add 3D templates and working components to any project.',license:'UNLICENSED',bin:{[brand.cliCommand||'forma']:'bin/forma.mjs'},files,engines:{node:'>=20'}},null,2)+'\n')
 writeFileSync(join(pkgDir,'README.md'),'# '+name+'\n\nRun `npx '+name+' init`, then `npx '+name+' add liquid-knot`. Offline; nothing is sent over the network. Commands: `forma help`.\n')

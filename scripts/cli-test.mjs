@@ -88,6 +88,13 @@ try{
  assert.equal(inApp('add','echo-press').status,0);assert(readdirSync(app+'/src/motion').some(f=>f.endsWith('.vue')))
  assert.equal(inApp('add','echo-press','--out','x','--licence','FORMA1.a.b').status,0,'before licensing launches a bad key is tolerated; scripts/check-tiers.mjs covers the enforced case');assert(existsSync(app+'/x'))
  assert.equal(inApp('init','--format','nope','--force').status,1)
+ // hero templates: stills are copied beside the component and wired in; non-hero templates are untouched
+ {const h=sh('add','silk-canopy','--out','hero');assert.equal(h.status,0,h.stderr);assert.match(h.stdout,/Hero layout/)
+  assert(existsSync(dir+'/hero/silk-canopy.webp')&&existsSync(dir+'/hero/silk-canopy-600.webp'))
+  assert.match(readFileSync(dir+'/hero/silk-canopy.html','utf8'),/<canvas data-poster="silk-canopy.webp" data-poster-set="silk-canopy-600.webp 600w, silk-canopy.webp 1440w"/)
+  assert.equal(sh('add','silk-canopy','--format','module','--out','heromod').status,0);assert.match(readFileSync(dir+'/heromod/silk-canopy.mjs','utf8'),/posterImage:new URL\("silk-canopy.webp",import.meta.url\)/)
+  assert.equal(sh('add','silk-canopy','--format','preset','--out','herojson').status,0);assert(!existsSync(dir+'/herojson/silk-canopy.webp'),'no stray stills for formats that cannot use them')
+  const plain=sh('add','echo-press','--out','plain');assert(!/Hero layout/.test(plain.stdout)&&!existsSync(dir+'/plain/echo-press.webp'))}
  const out=execFileSync(process.execPath,[cli,'mcp'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'})
  assert.equal(JSON.parse(out).result.tools.length,11)
  console.log('MCP and CLI: '+n+' personality and recipe mixes match the app, 18 composed scenes open, validation agrees with runtime, 11 CLI export formats written.')

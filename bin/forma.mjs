@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Forma CLI. Uses the same engine as the MCP server, so results match the hosted and local MCP exactly.
-import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync} from 'node:fs'
 import {resolve,join} from 'node:path'
 import {createRequire} from 'node:module'
 
@@ -83,6 +83,26 @@ function full(args){
  do{r=call('export_component',{...args,part:part++});out+=r.source}while(part<=r.parts)
  return {...r,source:out}
 }
+// Hero templates ship real stills (dist/posters). Copy them beside the component and point the component at them.
+function posterWire(template,format,source,dir,force){
+ const files=[template+'.webp',template+'-600.webp'],from=f=>new URL('dist/posters/'+f,root)
+ if(!files.every(f=>existsSync(from(f))))return {source,wired:false}
+ const set=template+'-600.webp 600w, '+template+'.webp 1440w'
+ let out=source
+ if(format==='html'||format==='embed')out=source.replace('<canvas ','<canvas data-poster="'+template+'.webp" data-poster-set="'+set+'" ')
+ else if(format==='module'||format==='react')out=source.replace('{...preset,...overrides}','{posterImage:new URL("'+template+'.webp",import.meta.url).href,posterSet:new URL("'+template+'-600.webp",import.meta.url).href+" 600w, "+new URL("'+template+'.webp",import.meta.url).href+" 1440w",...preset,...overrides}')
+ else return {source,wired:false}
+ if(out===source)return {source,wired:false}
+ for(const f of files){const to=join(dir,f);if(!existsSync(to)||force)copyFileSync(from(f),to)}
+ return {source:out,wired:true,files}
+}
+const HERO_HELP=`Hero layout
+  Put the canvas in a full-width container with a set height (for example 80vh) and position:relative.
+  Put your headline above it with position:relative and z-index:2, so text sits over the motion.
+  A still of the template loads first and crossfades to the live canvas. mount(canvas,{poster:false}) skips it.
+  Reduced motion starts paused on the still. Place the pause button with mount(canvas,{controls:"#slot"}),
+  style it with --forma-pause-bg, -ink, -radius and -right, or pass controls:false and call canvas.forma.set({paused}).
+  Keep the headline and links in your HTML so the page works without motion.`
 const style=a=>({...(a.personality&&{personality:a.personality}),...(a.recipe&&{recipe:a.recipe})})
 const show=(a,v,text)=>console.log(a.json?JSON.stringify(v,null,2):text)
 
@@ -245,8 +265,13 @@ async function main(argv){
   const base={template,format,settings:set,...style(a)}
   const r=full(base),dir=resolve(a.out||'.'),free=pl.enforced&&!pl.pro
   mkdirSync(dir,{recursive:true})
-  save(join(dir,r.filename),free?credit(r.source,format):r.source,a.force)
-  if(format==='react')save(join(dir,r.companion.file),(c=>free?credit(c,'module'):c)(full({...base,format:'module'}).source),a.force)
+  const isHero=catalogue.templates.find(t=>t.slug===template)?.use==='hero'
+  const wire=(src,f)=>isHero?posterWire(template,f,src,dir,a.force):{source:src,wired:false}
+  const main=wire(r.source,format)
+  save(join(dir,r.filename),free?credit(main.source,format):main.source,a.force)
+  if(format==='react'){const c=wire(full({...base,format:'module'}).source,'module');save(join(dir,r.companion.file),free?credit(c.source,'module'):c.source,a.force)}
+  if(main.wired)for(const f of main.files)console.log('Wrote '+join(dir,f)+' (poster)')
+  if(isHero&&(format==='html'||format==='embed'||format==='module'||format==='react'))console.log('\n'+HERO_HELP+'\n')
   if(isPro&&pl.preview)console.log('Note: '+template+' is a Pro template. It is free while licensing is in preview.')
   if(free&&(tiers.creditFormats.includes(format)||tiers.commentFormats.includes(format)))console.log('Free plan: the file carries a small "Made with '+brandInfo.name+'" credit. A Pro licence removes it and covers commercial use.')
   if(r.instructions||r.usage)console.log(r.instructions||r.usage)
