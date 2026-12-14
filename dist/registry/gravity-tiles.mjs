@@ -57,6 +57,7 @@ function Studio(canvas,config,signal={}){
   canvas.tabIndex=o.interactive?0:-1
   canvas.style.cursor=o.interactive?((o.id>=8&&o.id<=11)||o.id>=48?'pointer':'grab'):'default'
   canvas.setAttribute('aria-label',o.text.replaceAll('|',', ')||'Animated scene')
+  canvas.style.opacity=o.opacity==null?'':String(o.opacity)
   dirty=true
  }
  function gradient(x,y,X,Y,stops){
@@ -71,7 +72,7 @@ function Studio(canvas,config,signal={}){
   c.beginPath();c.roundRect(X,Y,w,h,r)
   if(ink){c.fillStyle=ink;c.fill()}if(edge){c.lineWidth=1.35;c.strokeStyle=edge;c.stroke()}
  }
- function font(sz,wt=700){return wt+' '+sz+'px "'+o.font+'",sans-serif'}
+ function font(sz,wt=700){if(o.weight)wt=Math.max(100,Math.min(900,Math.round((wt+o.weight-600)/100)*100));return wt+' '+sz+'px "'+o.font+'",sans-serif'}
  function type(text,X,Y,sz,ink='#fff',limit=900,wt=700){
   c.font=font(sz,wt);c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';c.fillText(text,X,Y,limit)
  }
@@ -169,6 +170,7 @@ function Studio(canvas,config,signal={}){
   ;[fluidA,fluidB]=[fluidB,fluidA]
  }
  function draw(){
+  if('letterSpacing' in c)c.letterSpacing=(o.tracking||0)+'px'
   const {id,tint:k,material:m}=o,words=frames(),text=words[0]||'Forma',W=canvas.width,H=canvas.height,unit=min(W/1000,H/610),w=W/unit,h=H/unit,f=o.detail/100
   const z=o.scale/100,p=clamp(scroll),t=(o.reverse?-1:1)*(o.motion===3?p*6:time),mx=x*500,my=y*300,amt=o.blend/100
   const dark='#101019',pale='#fcfaff',soft=k+'44',mid=k+'99',chrome=gradient(-70,-150,70,165,[pale,k,'#6a6078',k,pale,k]),ink=m===0?chrome:m===1?k:pale

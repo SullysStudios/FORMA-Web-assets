@@ -252,6 +252,21 @@
       "normals",
       "indices"
      ]
+    },
+    "opacity": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 1
+    },
+    "tracking": {
+     "type": "number",
+     "minimum": -5,
+     "maximum": 30
+    },
+    "weight": {
+     "type": "number",
+     "minimum": 300,
+     "maximum": 900
     }
    }
   },
