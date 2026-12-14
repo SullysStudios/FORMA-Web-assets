@@ -85,12 +85,13 @@ function full(args){
 }
 // Hero templates ship real stills (dist/posters). Copy them beside the component and point the component at them.
 function posterWire(template,format,source,dir,force){
+ const tint=catalogue.templates.find(t=>t.slug===template)?.defaults?.tint||''
  const files=[template+'.webp',template+'-600.webp'],from=f=>new URL('dist/posters/'+f,root)
  if(!files.every(f=>existsSync(from(f))))return {source,wired:false}
  const set=template+'-600.webp 600w, '+template+'.webp 1440w'
  let out=source
- if(format==='html'||format==='embed')out=source.replace('<canvas ','<canvas data-poster="'+template+'.webp" data-poster-set="'+set+'" ')
- else if(format==='module'||format==='react')out=source.replace('{...preset,...overrides}','{posterImage:new URL("'+template+'.webp",import.meta.url).href,posterSet:new URL("'+template+'-600.webp",import.meta.url).href+" 600w, "+new URL("'+template+'.webp",import.meta.url).href+" 1440w",...preset,...overrides}')
+ if(format==='html'||format==='embed')out=source.replace('<canvas ','<canvas data-poster="'+template+'.webp" data-poster-set="'+set+'"'+(tint?' data-poster-tint="'+tint+'"':'')+' ')
+ else if(format==='module'||format==='react')out=source.replace('{...preset,...overrides}','{posterImage:new URL("'+template+'.webp",import.meta.url).href,'+(tint?'posterTint:"'+tint+'",':'')+'posterSet:new URL("'+template+'-600.webp",import.meta.url).href+" 600w, "+new URL("'+template+'.webp",import.meta.url).href+" 1440w",...preset,...overrides}')
  else return {source,wired:false}
  if(out===source)return {source,wired:false}
  for(const f of files){const to=join(dir,f);if(!existsSync(to)||force)copyFileSync(from(f),to)}

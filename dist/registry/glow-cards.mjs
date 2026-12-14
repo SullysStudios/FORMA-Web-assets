@@ -2427,11 +2427,13 @@ function mountTemplate(canvas,options){
    requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
   }else requestAnimationFrame(()=>requestAnimationFrame(()=>{if(still)still.remove()}))
  }
- // posterImage and optional posterSet "a.webp 600w, b.webp 1440w" (or data-poster and data-poster-set on the canvas): a real still of the template shown under the canvas until it fades in.
+ // posterTint (or data-poster-tint) names the still's colour; a different tint skips the still. posterImage and optional posterSet "a.webp 600w, b.webp 1440w" (or data-poster and data-poster-set on the canvas): a real still of the template shown under the canvas until it fades in.
  // If the file is missing it removes itself and the gradient stays.
  const posterSrc=options.posterImage||canvas.dataset.poster,posterSet=options.posterSet||canvas.dataset.posterSet
+ // posterTint is the colour the still was rendered in. If the page asks for a different tint, skip the still and keep the tinted gradient.
+ const posterTint=options.posterTint||canvas.dataset.posterTint,retinted=!!(posterTint&&o.tint&&String(o.tint).toLowerCase()!==String(posterTint).toLowerCase())
  let still=null
- if(posterSrc&&options.poster!==false){
+ if(posterSrc&&options.poster!==false&&!retinted){
   still=document.createElement('img')
   still.alt='';still.setAttribute('aria-hidden','true');still.decoding='async';still.src=posterSrc
   if(posterSet){still.srcset=posterSet;still.sizes='100vw'}
