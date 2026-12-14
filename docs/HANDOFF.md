@@ -196,6 +196,20 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - Rehearsed on a throwaway copy with name set to Swayform: 145 display occurrences in 47 files rewritten, build, sync and the full `npm test` passed. Default name stays Forma, so this PR changes no behaviour.
 - `scripts/check-brand.mjs` is in `npm test`. Not covered: domains, npm package, CLI command and MCP endpoint (left null until clearance and domains exist), and docs/.
 
+### Claude: S2-C3 Offline licence keys (14 Dec 2026)
+- `dist/licence.js`: `verifyLicence(key, {publicKey, now})`, Ed25519 over WebCrypto, never throws, no network. Key format `FORMA1.<payload>.<signature>`; payload has id, tier (pro), holder, iat and an optional exp. Works in browsers (Chrome 137+, Firefox 129+, Safari 17+; older browsers get reason `unsupported`) and Node 20+.
+- `scripts/licence-keygen.mjs` (refuses repo paths and overwrites) and `scripts/licence-issue.mjs`. The private key is never in the repo.
+- CLI: `forma licence <key>` (also `--file`, `FORMA_LICENCE`). Exit 1 when invalid.
+- `scripts/check-licence.mjs` in `npm test`: sign/verify, expiry, tamper, wrong key, junk input, CLI.
+- **Mo to do:** run keygen on a trusted machine, back up the private key offline, and paste the public JWK into `LICENCE_PUBLIC_KEY` in dist/licence.js. Until then every key reports `no-public-key`.
+- Not done: MCP tool and Library Pro unlock. Astra's S2-A3 should call `verifyLicence()` from the site (add licence.js to the page script order, before the unlock code).
+
+### Claude: S2-C5 CLI 1.1 (14 Dec 2026)
+- `forma init` detects React/Next/Remix/Gatsby, Vue/Nuxt, Svelte/SvelteKit or plain HTML and writes `forma.config.json`; `forma add` falls back to its format and folder. Flags still win. Refuses to overwrite without `--force`.
+- `--licence <key>` / `FORMA_LICENCE` on `add`: invalid key stops before anything is written. **No feature is gated yet**: what Pro unlocks is a pricing decision for Mo, so a missing key changes nothing.
+- `scripts/pack-cli.mjs` builds an npm tarball (1.1 MB, `1.1.0-rc.0`, UNLICENSED, no dependencies). `--check` installs it into a scratch project and runs list, init, add and mcp; it is in `npm test`. Not published, and the package name needs the Swayform decision (`npmPackage` in brand.json).
+- Based on #51 (licence keys); merge that first.
+- Claude: fixed a bug Astra found in my S2-C4 check. `check-brand.mjs` rewrote its own sample when the name changed, so `npm test` failed after the Swayform switch. The sample is now built from `legacyName` and `rebrand.mjs` skips the checker. Rehearsed: with the name set to Swayform, apply and `check-brand` both pass.
 ### Claude: S2-C2 Spec v1 writers (14 Dec 2026)
 - Library (Export → Preset), Composer (Export → Editable JSON) and the page builder (Save JSON) now write the `forma/1` envelope: `kind` `template`, `scene` and the new `project` (a builder page: title, brand sync, accent, base and its sections). Files download as `<name>.forma.json` (the frozen extension in brand.json).
 - Every reader goes through `fromSpec()` in `dist/spec.js`, which also accepts all older shapes: bare template config, Library `{forma:2,options}`, `{options}`, bare scene and bare builder page. A `forma:N` marker other than 2, an unknown `kind` or `spec` version, and junk are refused. Library now says where a scene or page file belongs; Composer says a page file belongs in the builder; the builder also accepts a Library preset and adds it as a section.
