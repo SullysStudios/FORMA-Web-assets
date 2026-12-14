@@ -14,15 +14,21 @@ document.querySelectorAll('form[data-kit-form]').forEach(function(f){
    if(!ok&&!bad)bad=i
   })
   if(bad)return bad.focus()
-  var url=f.dataset.endpoint||'',live=/^https:\\/\\//.test(url)
-  var finish=function(ok){
+  if(btn.dataset.state)return
+  var url=f.dataset.endpoint||'',host=location.hostname,local=!host||host==='localhost'||host==='127.0.0.1'||/\\.local$/.test(host)
+  var live=/^https:\\/\\//.test(url),bad=url&&!live&&!(local&&/^http:\\/\\/(localhost|127\\.0\\.0\\.1)[:\\/]/.test(url)),sendIt=live||(url&&!bad)
+  var say=function(t){if(out){out.hidden=false;out.textContent=t}}
+  var finish=function(ok,why){
    btn.fxState(ok?'done':'error')
-   if(out){out.hidden=false;out.textContent=ok?(f.dataset.thanks||'Thank you.')+(live?'':' (Preview only. Set data-endpoint on this form to collect real submissions.)'):'That did not send. Please try again.'}
-   if(ok)f.dispatchEvent(new CustomEvent('kit:sent',{bubbles:true}))
+   if(ok){say((f.dataset.thanks||'Thank you.')+(sendIt?'':' (Preview only. Set data-endpoint on this form to collect real submissions.)'));f.dispatchEvent(new CustomEvent('kit:sent',{bubbles:true}))}
+   else say(why||'That did not send. Please try again.')
   }
+  if(bad){console.warn('Form endpoint must start with https://');return finish(false,'This form is not set up correctly yet. Please try again later.')}
+  if(!sendIt&&!local){console.warn('This form has no data-endpoint, so nothing was sent.');return finish(false,'This form is not connected yet. Please try again later.')}
   btn.fxState('loading')
-  if(!live)return setTimeout(function(){finish(true)},700)
-  fetch(url,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){finish(r.ok)},function(){finish(false)})
+  if(!sendIt)return setTimeout(function(){finish(true)},700)
+  var ctl=new AbortController(),timer=setTimeout(function(){ctl.abort()},10000)
+  fetch(url,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:ctl.signal,redirect:'error'}).then(function(r){clearTimeout(timer);finish(r.ok)},function(){clearTimeout(timer);finish(false)})
  })
 })
 })();`

@@ -5,13 +5,13 @@ export default {
  css:`.kit-case-study main{padding-top:0}
 .cs2-hero{padding:clamp(3rem,9vw,8rem) clamp(1.25rem,5vw,4rem) clamp(2rem,5vw,4rem);max-width:80rem;margin:0 auto}
 .cs2-hero h1{font:400 clamp(2.8rem,8.5vw,7.5rem)/.95 ui-serif,Georgia,serif;letter-spacing:-.045em;max-width:14ch}
-.cs2-hero h1 em{font-style:italic;color:var(--fx-accent)}
+.cs2-hero h1 em{font-style:italic;text-decoration:underline .07em var(--fx-accent);text-underline-offset:.12em}
 .cs2-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1.2rem 2rem;max-width:80rem;margin:0 auto;padding:1.6rem clamp(1.25rem,5vw,4rem);border-block:1.5px solid var(--fx-ink)}
 .cs2-meta div{display:grid;gap:.25rem}.cs2-meta dt{font:600 .72rem/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fx-muted)}.cs2-meta dd{margin:0;font-weight:650}
 .cs2-body{max-width:80rem;margin:0 auto;padding:clamp(2.5rem,6vw,6rem) clamp(1.25rem,5vw,4rem);display:grid;gap:clamp(3rem,7vw,7rem)}
 .cs2-chap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem clamp(1.5rem,5vw,5rem);align-items:start}
 .cs2-chap>h2{position:sticky;top:5.5rem;font:600 .8rem/1.2 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fx-muted)}
-.cs2-chap>h2 b{display:block;margin-bottom:.5rem;font:400 3rem/1 ui-serif,Georgia,serif;letter-spacing:-.04em;color:var(--fx-accent)}
+.cs2-chap>h2 b{display:block;margin-bottom:.5rem;font:400 3rem/1 ui-serif,Georgia,serif;letter-spacing:-.04em;color:var(--fx-ink);padding-bottom:.3rem;border-bottom:.25rem solid var(--fx-accent);width:max-content}
 .cs2-chap p{margin:0 0 1.2rem;font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.6;max-width:40rem}
 .cs2-chap p:first-of-type{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25;letter-spacing:-.02em}
 .cs2-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem}
@@ -34,7 +34,7 @@ export default {
 .cs2-next span{font-size:3rem}
 @media (max-width:760px){.cs2-chap{grid-template-columns:1fr}.cs2-chap>h2{position:static}}`,
  body:({site})=>`<main id="main">
-<header class="cs2-hero"><p class="k-eyebrow">Case study &middot; Retail &middot; 2026</p><h1>Making ${esc('Saltmarsh')} easy to <em>find</em> again</h1></header>
+<header class="cs2-hero"><p class="k-eyebrow">Case study &middot; Retail &middot; 2026</p><h1>Making Saltmarsh easy to <em>find</em> again</h1></header>
 <dl class="cs2-meta"><div><dt>Client</dt><dd>Saltmarsh Goods</dd></div><div><dt>Role</dt><dd>Strategy, design, build</dd></div><div><dt>Team</dt><dd>${site}, 4 people</dd></div><div><dt>Timeline</dt><dd>Eight weeks</dd></div></dl>
 <div class="cs2-body">
 <section class="cs2-chap" aria-labelledby="c1"><h2 id="c1"><b aria-hidden="true">01</b>The problem</h2><div><p>Customers loved the shop but couldn&rsquo;t find their way around the site.</p><p>Six overlapping menus, three product taxonomies and a checkout that asked for the same details twice. Returning visitors spent more time searching than buying.</p></div></section>

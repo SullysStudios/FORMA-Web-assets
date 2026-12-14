@@ -12,7 +12,8 @@ for(const k of kitList){
  assert(k.title&&k.blurb&&['nav','bare'].includes(k.chrome),k.slug+' metadata')
  for(const e of k.essentials)assert(essentials.has(e),k.slug+' uses unknown essential '+e)
  assert(/^\s*\./.test(k.css)||/^\s*[@:]/.test(k.css),k.slug+' css')
- assert(k.css.includes('kit-'+k.slug)||k.css.includes('.'),k.slug+' css is scoped')
+ assert(k.slug==='404'?k.css.includes('.kit-404'):k.css.includes('kit-'+k.slug)||/\.(cs|mt|lb|ev|mn|cs2|wl)[-a-z0-9]*[{ ,.]/.test(k.css),k.slug+' css is scoped')
+ assert(!/(^|[},])\s*(body|main|header|nav|footer|h1|h2|a|button)(?=[\s{,.:\[>+~])/.test(k.css.replace(/@media[^{]*\{/g,'')),k.slug+' css must not restyle bare elements')
 }
 const dir=mkdtempSync(join(tmpdir(),'forma-kits-')),cli=join(process.cwd(),'bin/forma.mjs')
 const run=(...a)=>spawnSync('node',[cli,...a],{cwd:dir,encoding:'utf8',env:{...process.env,FORMA_LICENCE:''}})
@@ -43,6 +44,9 @@ try{
  // Existing generic pages are unchanged by kits: no kit CSS unless a kit is used.
  r=run('init','--pages','about,work','--dir','plain');assert.equal(r.status,0);assert(!readFileSync(join(dir,'plain','site.css'),'utf8').includes('kit:'),'plain scaffold has no kit CSS')
  assert(!readFileSync(join(dir,'plain','about.html'),'utf8').includes('class="kit'))
+ // --base for hosting under a sub-path, and validation.
+ r=run('init','--pages','404','--dir','sub','--base','/my-site/');assert.equal(r.status,0,r.stderr);{const h=readFileSync(join(dir,'sub','404.html'),'utf8');assert(h.includes('href="/my-site/site.css"')&&h.includes('href="/my-site/index.html"'))}
+ for(const bad of ['x','../x','/a b/','//evil.com/','http://x/'])assert.equal(run('init','--pages','404','--dir','badbase','--base',bad).status,1,'--base '+bad)
  // Overwrite protection and listing.
  r=run('init','--pages','404','--dir','all');assert.notEqual(r.status,0,'existing files need --force')
  r=run('kits');assert.equal(r.status,0);for(const s of slugs)assert(r.stdout.includes(s),'kits lists '+s)

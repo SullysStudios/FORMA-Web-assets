@@ -26,7 +26,7 @@ export default {
 .wl-card{padding:.9rem;border-radius:16px;background:var(--fx-paper);box-shadow:0 8px 20px #0000001a;font-size:.85rem;display:grid;gap:.25rem}
 .wl-card small{color:var(--fx-muted)}
 .wl-bar{height:.5rem;border-radius:9px;background:var(--fx-line);overflow:hidden}.wl-bar::after{content:"";display:block;height:100%;width:var(--w);background:var(--fx-accent)}
-.wl-c2{animation:wl-bob 5s ease-in-out infinite;margin-left:1.4rem;margin-right:-1.4rem}
+.wl-c2{animation:wl-bob 5s ease-in-out infinite;margin-left:1.4rem}
 @keyframes wl-float{50%{translate:0 -14px;rotate:-1deg}}
 @keyframes wl-bob{50%{translate:-6px 6px}}
 @media (max-width:860px){.kit-waitlist main{grid-template-columns:1fr}.wl-phone{width:min(15rem,70%)}}`,

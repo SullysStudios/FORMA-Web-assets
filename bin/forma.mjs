@@ -22,7 +22,8 @@ Usage: forma <command> [options]
   kits                         List the page kits (404, coming-soon, maintenance, link-in-bio,
                                event, menu, case-study, waitlist) for init --pages
   init --pages home,about,work Pro: multi-page plain-HTML starter sharing one nav and
-                               theme (--site "Name", --brand kit.json, --dir path)
+                               theme (--site "Name", --brand kit.json, --dir path,
+                               --base /sub/path/ for the 404 page's links and assets)
   add <template|essential>     Write a ready-to-use component
                                (essentials: --format snippet or split)
       --format <f>             html (default), embed, module, react, preset,
@@ -189,11 +190,13 @@ a{color:inherit}nav a[aria-current=page]{text-decoration:underline;text-underlin
 `+pick('.css')+(used.length?'\n'+KIT_BASE+used.map(k=>'\n/* kit: '+k.slug+' */\n'+k.css).join('\n'):'')
  const js=pick('.js')+'\n'+used.map(k=>k.js?k.js+';':'').join('\n')+(used.some(k=>k.forms)?'\n'+FORM_JS:'')+'\n'
  const links=names.filter(n=>!kit(n)||kit(n).inNav)
+ const base=a.base===undefined?'/':String(a.base)
+ if(!/^(\.\/|\/|\/[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~-]+)*\/)$/.test(base))throw Error('--base takes /, ./ or a path like /my-site/')
  const nav=(cur,pre)=>'<header class="fx-head" data-fx="shrink-header"><a href="'+pre+'index.html" class="fx-head-logo">'+site+'</a><nav aria-label="Main">'+links.map(n=>'<a href="'+pre+file(n)+'"'+(n===cur?' aria-current="page"':'')+'>'+title(n)+'</a>').join('')+'</nav></header>'
  const shell=(n,k)=>{
-  const pre=k&&k.root?'/':'',bare=k&&k.chrome==='bare'
+  const pre=k&&k.root?base:'',bare=k&&k.chrome==='bare'
   return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title(n)+' · '+site+'</title><link rel="stylesheet" href="'+pre+'site.css"></head>\n<body'+(k?' class="kit kit-'+k.slug+(k.dark?' kit-dark':'')+'"':'')+'>\n<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>\n'+(bare?'':nav(n,pre)+'\n')+
-  (k?k.body({site,until,pages:links.filter(x=>x!==n).map(x=>({href:file(x),title:title(x)}))}):'<main id="main">\n<h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1>\n<p>Replace this paragraph with the real copy for the '+title(n)+' page.</p>\n<ul class="fx-reveal" data-fx="reveal"><li>One</li><li>Two</li><li>Three</li></ul>\n</main>')+
+  (k?k.body({site,until,base,pages:links.filter(x=>x!==n).map(x=>({href:file(x),title:title(x)}))}):'<main id="main">\n<h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1>\n<p>Replace this paragraph with the real copy for the '+title(n)+' page.</p>\n<ul class="fx-reveal" data-fx="reveal"><li>One</li><li>Two</li><li>Three</li></ul>\n</main>')+
   '\n<footer><span>'+site+'</span><button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button></footer>\n<script src="'+pre+'site.js"></script>\n</body></html>\n'
  }
  mkdirSync(dir,{recursive:true})

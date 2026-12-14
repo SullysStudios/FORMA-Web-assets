@@ -14,7 +14,7 @@ export {esc}
 export {FORM_JS,field,submit} from './forms.mjs'
 
 // Shared by every kit. Brand kits set --fx-* on :root; --k-* captures them once so dark kits can swap ink and paper.
-export const BASE=`:where(:root){--fx-ink:#17171c;--fx-paper:#fff;--fx-muted:#6b6b78;--fx-line:#e4e4ea;--fx-accent:#6d4aff}
+export const BASE=`:where(:root){--fx-ink:#17171c;--fx-paper:#fff;--fx-muted:color-mix(in srgb,var(--fx-ink) 66%,var(--fx-paper));--fx-line:color-mix(in srgb,var(--fx-ink) 14%,var(--fx-paper));--fx-accent:#6d4aff}
 :root{--k-accent:var(--fx-accent,#6d4aff);--k-ink:var(--fx-ink,#17171c);--k-paper:var(--fx-paper,#fff);--k-muted:var(--fx-muted,#6b6b78);--k-line:var(--fx-line,#e4e4ea)}
 .fx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .kit{overflow-x:clip}
@@ -39,6 +39,8 @@ export const BASE=`:where(:root){--fx-ink:#17171c;--fx-paper:#fff;--fx-muted:#6b
 .kit .fx-submit-btn{height:3.4rem;background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}
 .kit .fx-submit-spin{border-color:color-mix(in srgb,var(--fx-paper,#fff) 35%,transparent);border-top-color:var(--fx-paper,#fff)}
 .kit .fx-submit-tick{stroke:#fff}
+.kit .fx-submit-spin{animation-play-state:paused}
+.kit .fx-submit-btn[data-state=loading] .fx-submit-spin{animation-play-state:running}
 .kit .fx-field input{border-radius:14px}
 .kit .fx-field label{color:var(--fx-muted,#6b6b78)}
 .kit .fx-field input:focus+label,.kit .fx-field input:not(:placeholder-shown)+label{color:var(--fx-ink,#17171c)}

@@ -9,7 +9,7 @@ export default {
 .cs-top .k-eyebrow{margin:0}
 .cs-hero{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:clamp(1.5rem,4vw,2.5rem);padding:2rem clamp(1.25rem,5vw,4rem) 9rem}
 .cs-hero h1{font-size:clamp(2.4rem,7.5vw,6rem);max-width:15ch}
-.cs-hero h1 em{font-style:normal;color:var(--fx-accent)}
+.cs-hero h1 em{font-style:normal;text-decoration:underline .08em var(--fx-accent);text-underline-offset:.1em}
 .cs-lede{max-width:34rem;font-size:1.15rem;color:var(--fx-muted)!important}
 .kit-coming-soon .fx-cd{gap:0;justify-content:center;flex-wrap:nowrap}
 .kit-coming-soon .fx-cd>span{background:none;border:0;border-radius:0;min-width:0;padding:0 clamp(.5rem,2.6vw,2rem);position:relative}

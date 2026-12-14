@@ -33,7 +33,7 @@ export default {
 .lb-link::after{content:"\\2197";font-size:1.3rem}
 .lb-feature .lb-link{background:var(--fx-ink);color:var(--fx-paper);box-shadow:5px 5px 0 var(--fx-accent)}
 .lb-feature .lb-link small{color:var(--fx-paper);opacity:.85}
-.lb-feature .lb-link b{background:var(--fx-accent);color:var(--fx-paper)}
+.lb-feature .lb-link b{background:var(--fx-paper);color:var(--fx-ink)}
 .lb-feature .lb-link:hover{box-shadow:8px 8px 0 var(--fx-accent)}
 .lb-social{display:flex;justify-content:center;gap:.6rem 1.4rem;flex-wrap:wrap;margin:2rem 0 0;padding:0;list-style:none}
 .lb-social a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:650;color:var(--fx-ink)}

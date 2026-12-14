@@ -17,13 +17,13 @@ export default {
 .k404-try a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.15rem;border-radius:99px;border:1.5px solid var(--fx-line);color:var(--fx-ink);text-decoration:none;font-weight:600;transition:border-color 200ms,transform 300ms var(--fx-spring,ease)}
 .k404-try a:hover{border-color:var(--fx-accent);transform:translateY(-2px)}
 @keyframes k404-spin{to{transform:rotate(1turn)}}`,
- body:({pages})=>`<main id="main">
+ body:({pages,base})=>`<main id="main">
 <div class="k404">
 <p class="k404-code" role="img" aria-label="Error 404"><span aria-hidden="true">4</span><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="k404-ring" cx="60" cy="60" r="46"/><g class="k404-orbit"><circle class="k404-dot" cx="60" cy="14" r="9"/></g></svg><span aria-hidden="true">4</span></p>
 <h1>This page wandered off.</h1>
 <p class="k404-lede">The link may be old or the address mistyped. Nothing is wrong on your side, so let&rsquo;s get you back on the map.</p>
-<a class="fx-mag" data-fx="magnetic" href="/index.html"><span>Back to the homepage</span></a>
-${pages.length?`<nav class="k404-try" aria-labelledby="k404-try"><h2 id="k404-try">Or try one of these</h2><ul>${pages.map(p=>`<li><a href="/${esc(p.href)}">${esc(p.title)}</a></li>`).join('')}</ul></nav>`:''}
+<a class="fx-mag" data-fx="magnetic" href="${base}index.html"><span>Back to the homepage</span></a>
+${pages.length?`<nav class="k404-try" aria-labelledby="k404-try"><h2 id="k404-try">Or try one of these</h2><ul>${pages.map(p=>`<li><a href="${base}${esc(p.href)}">${esc(p.title)}</a></li>`).join('')}</ul></nav>`:''}
 </div>
 </main>`
 }

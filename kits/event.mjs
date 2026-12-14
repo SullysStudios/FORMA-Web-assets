@@ -8,12 +8,14 @@ export default {
  css:`.kit-event main{background:var(--fx-paper)}
 .ev-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem clamp(1.25rem,5vw,4rem);border-bottom:1.5px solid var(--fx-ink)}
 .ev-bar a{color:var(--fx-ink);font-weight:700;text-decoration:none}.ev-bar nav{display:flex;gap:1.2rem;flex-wrap:wrap}.ev-bar nav a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600;text-decoration:underline}
-.ev-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);padding:clamp(2rem,6vw,5rem) clamp(1.25rem,5vw,4rem);background:var(--fx-accent);color:var(--fx-paper);position:relative;isolation:isolate;overflow:hidden}
+.ev-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);padding:clamp(2rem,6vw,5rem) clamp(1.25rem,5vw,4rem);background:var(--fx-ink);color:var(--fx-paper);position:relative;isolation:isolate;overflow:hidden;border-bottom:.9rem solid var(--fx-accent)}
 .ev-hero::after{content:"";z-index:-1;position:absolute;right:-8rem;bottom:-12rem;width:32rem;height:32rem;border-radius:50%;border:2px solid currentColor;opacity:.25;box-shadow:0 0 0 3rem #fff0,0 0 0 3.1rem currentColor}
 .ev-date{font:900 clamp(3.4rem,13vw,10rem)/.86 system-ui,sans-serif;letter-spacing:-.07em;text-transform:uppercase}
-.ev-date span{display:block;color:var(--fx-ink)}
+.ev-date span{display:block;margin-top:.12em;padding-top:.06em;border-top:.09em solid var(--fx-accent)}
+.ev-hero .k-eyebrow{margin-bottom:1.8rem;color:var(--fx-paper)}
 .ev-hero p{max-width:30rem;font-size:1.2rem;margin:1.5rem 0 0}
-.ev-hero .fx-cd{margin-top:2rem;color:inherit}.ev-hero .fx-cd>span{background:transparent;border-color:currentColor;color:inherit;min-width:4.2rem}.ev-hero .fx-cd small{color:inherit}
+.ev-hero .fx-cd{margin-top:2rem;color:var(--fx-paper)}.ev-hero .fx-cd>span{background:transparent;border-color:var(--fx-paper);color:var(--fx-paper);min-width:4.2rem}.ev-hero .fx-cd small{color:var(--fx-paper)}
+.ev-stub .fx-field-msg{min-height:1.1rem;margin-top:.1rem;font-size:.8rem}
 .ev-stub{position:relative;align-self:start;background:var(--fx-paper);color:var(--fx-ink);padding:1.8rem;border-radius:18px;--n:.9rem;-webkit-mask:radial-gradient(circle var(--n) at 0 38%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 38%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle var(--n) at 0 38%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 38%,#0000 98%,#000) right/51% 100% no-repeat;z-index:1}
 .ev-stub h2{font-size:1.7rem;margin-bottom:.4rem}.ev-stub p{margin:0 0 1rem;font-size:1rem;color:var(--fx-muted)!important}
 .ev-stub .k-form{display:grid}.ev-stub .fx-field{width:100%}.ev-stub .fx-submit-btn{width:100%}
@@ -24,7 +26,7 @@ export default {
 .ev-sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem}
 .kit-event .fx-tabs{width:100%}
 .kit-event .fx-tabs [role=tab]{font-size:1.1rem;padding:.9rem 1.2rem}
-.ev-times{margin:0;padding:0;list-style:none}
+.ev-times{margin:0;padding:0;list-style:none;max-width:44rem}
 .ev-times li{display:grid;grid-template-columns:5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px dashed var(--fx-line);font-size:1.1rem}
 .ev-times time{font:700 1rem ui-monospace,monospace;color:var(--fx-muted)}
 .ev-acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.2rem;margin:0;padding:0;list-style:none}
@@ -40,12 +42,12 @@ export default {
   const d=new Date(until+'T00:00:00Z')
   const f=x=>x.toISOString().slice(0,10).replace(/-/g,'')
   const month=d.toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),day=d.getUTCDate()
-  const ics=encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Forma//Event kit//EN','BEGIN:VEVENT','UID:'+f(d)+'@event-kit','DTSTAMP:'+f(d)+'T000000Z','DTSTART;VALUE=DATE:'+f(d),'DTEND;VALUE=DATE:'+f(new Date(d.getTime()+2*864e5)),'SUMMARY:'+site.replace(/[,;\n]/g,' ')+' Night Market','LOCATION:The Maltings\\, 12 Quay Road','END:VEVENT','END:VCALENDAR'].join('\r\n'))
+  const ics=encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Forma//Event kit//EN','BEGIN:VEVENT','UID:'+f(d)+'@event-kit','DTSTAMP:'+f(d)+'T000000Z','DTSTART:'+f(d)+'T180000Z','DTEND:'+f(new Date(d.getTime()+864e5))+'T230000Z','SUMMARY:'+site+' event weekend','LOCATION:The Maltings\\, 12 Quay Road\\, Harbourside AB1 2CD','END:VEVENT','END:VCALENDAR'].join('\r\n'))
   const tab=(i,[name,rows])=>`<div role="tabpanel" id="ev-p${i}" aria-labelledby="ev-t${i}" tabindex="0"${i?' hidden':''}><ul class="ev-times">${rows.split(';').map(r=>{const[t,w]=r.split('|');return `<li><time>${t}</time><span>${esc(w)}</span></li>`}).join('')}</ul></div>`
   return `<main id="main">
 <header class="ev-bar"><a href="index.html">${site}</a><nav aria-label="On this page"><a href="#schedule">Schedule</a><a href="#lineup">Line-up</a><a href="#venue">Venue</a></nav></header>
 <section class="ev-hero" aria-labelledby="ev-h">
-<div><p class="k-eyebrow" style="color:inherit">${esc(site)} presents</p><h1 id="ev-h" class="ev-date">${day}&ndash;${day+1}<span>${esc(month)}</span></h1>
+<div><p class="k-eyebrow">${esc(site)} presents</p><h1 id="ev-h" class="ev-date">${day}&ndash;${day+1}<span>${esc(month)}</span></h1>
 <p>Two days of food, records and makers in a converted malt house. Small crowds, long tables, no queues.</p>
 <div class="fx-cd" data-fx="countdown" data-until="${esc(until)}T18:00:00Z" role="group" aria-label="Time until doors open"><span><b data-u="d">00</b><small>days</small></span><span><b data-u="h">00</b><small>hours</small></span><span><b data-u="m">00</b><small>mins</small></span><span><b data-u="s">00</b><small>secs</small></span><p class="fx-sr" aria-live="polite"></p></div></div>
 <div class="ev-stub"><h2>Save your seat</h2><p>Free entry. RSVP so we can set enough tables.</p>
