@@ -216,3 +216,8 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - 2026-12-14 · Astra · #30 merged main d324048 into astra/s1-a5. Kept Essentials and settings checks, removed obsolete 154 pack, regenerated 205 modules and packs. Build → sync:mcp → test passed, including site, MCP and scene settings. CI Chromium passed pause and simulated gesture tests plus reduced-motion keyboard recipe and JSON/CSS downloads at 390 and 1440 px. No hardware WebGL or external publishing.
 - 2026-12-14 · Astra · After #49 merged, integrated main 1f3dc30 and reran build → sync:mcp → test successfully with the brand guard. No rename on this branch.
 - 2026-12-14 · Astra · #30 refresh against c621de0. Preserved licence, CLI packaging and readable settings tests. Build, snapshot sync and full tests passed, including licence, packed CLI and editable settings round trips. No deployment.
+
+### Claude: Free and Pro (14 Dec 2026)
+- Decision and terms: docs/LICENCE-TIERS.md; template list: `dist/tiers.json` (31 of 205). Credit on html/embed/webflow exports, comment on module/react; `--brand` kits; `forma list --free|--pro`; `forma licence` shows the plan.
+- Gating is off until a public key is set in dist/licence.js (preview mode: all open, no credit). Mo/Sully: run `scripts/licence-keygen.mjs` on a desktop and paste the public key.
+- `scripts/check-tiers.mjs` in `npm test`. Added after review: `tier` field in registry.json (from tiers.json via build-pack, read by CLI and MCP), `forma init --pages` scaffold, and a guard test that proves the no-key state is fully open (all 31 Pro templates, brand kits, scaffold, bad keys ignored). Not done: enforcement in the website and hosted MCP (Astra S2-A3), React/Vue scaffolds, the licence terms review.
