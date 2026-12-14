@@ -27,6 +27,7 @@ try{
  const {results}=await get('search_templates',{limit:all.length})
  assert.equal(results.length,all.filter(t=>!t.retired).length)
  assert(results.every(r=>!all.find(t=>t.slug===r.slug).retired))
+ let mixes=0,exportsChecked=0
  for(const {slug:template} of all){
   const t=await get('get_template',{template})
   const pic=await invoke(tool('preview_template',{template}))
@@ -34,7 +35,7 @@ try{
   const settings={tint:'#abc123',speed:1.4}
   const vars=await get('generate_variations',{template,settings,count:3})
   assert.equal(vars[0].settings.tint,settings.tint)
-  for(const v of vars)await get('mix_template',v)
+  for(const v of vars){await get('mix_template',v);mixes++}
   for(const format of ['module','html','embed','react','preset']){
    let source='',part=1,r
    do{r=await get('export_component',{template,format,settings,part:part++});source+=r.source}while(part<=r.parts)
@@ -42,13 +43,14 @@ try{
     const m=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))
     assert.equal(m.preset.id,t.defaults.id);assert.equal(typeof m.mount,'function')
    }else if(format==='html'||format==='embed')new Function(source.split('<script>')[1].split('</script>')[0])
-   else if(format==='preset')assert.equal(JSON.parse(source).options.tint,settings.tint)
+   else if(format==='preset'){const doc=JSON.parse(source);assert.deepEqual([doc.spec,doc.kind],['forma/1','template']);assert.equal(doc.template.tint,settings.tint)}
    else assert(source.includes(template+'.mjs'))
+   exportsChecked++
   }
  }
- assert.equal((await get('mix_template',{template:'mobius-fold',settings:{camera:'Crane',finish:'Opal'}})).options.rig,3)
+ assert.equal((await get('mix_template',{template:'mobius-fold',settings:{camera:'Crane',finish:'Opal'}})).template.rig,3)
  for(const settings of [{finish:'Opal'},{density:1},{speed:50},{text:'x'},{unknown:true},{tint:'abc'}])assert((await invoke(tool('mix_template',{template:'ion-shell',settings}))).isError)
  const html=await get('export_component',{template:'echo-press',settings:{text:'</script><script>test'},format:'html'})
  assert(!html.source.includes('</script><script>test'))
- console.log('HTTP and local stdio parity passed. 154 previews, 462 mixes, 770 exports, validation and protocol checks passed.')
+ console.log(`HTTP and local stdio parity passed. ${all.length} previews, ${mixes} mixes, ${exportsChecked} exports, validation and protocol checks passed.`)
 }finally{fs.rmSync(dir,{recursive:true})}
