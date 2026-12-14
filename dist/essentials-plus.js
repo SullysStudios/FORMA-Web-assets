@@ -27,7 +27,7 @@
    '&{padding:.65rem;background:transparent;box-shadow:none;border:none}& summary{border-radius:5px;border-width:0 0 1px}',
    '&{padding:1.25rem;border-radius:0;background:var(--fx-paper,#fff);border:0;border-left:4px solid var(--fx-accent,#7452ef)}& h3{font-size:1.7em}& form button{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}'
   ][group]
-  const quiet=['bottom-dock','period-switch','page-morph','order-steps','locale-change','partner-wall','story-shift','session-prices','impact-band','leader-sort','bar-race','sales-funnel','quote-wheel','review-stack','project-history','feature-tiles','read-rest','release-notes','feature-tour','voices-band','questions-band','people-band'].includes(slug)
+  const quiet=['partner-wall','story-shift','bottom-dock','period-switch','order-steps','locale-change','session-prices','impact-band','leader-sort','bar-race','sales-funnel','quote-wheel','review-stack','project-history','feature-tiles','read-rest','release-notes','feature-tour','voices-band','questions-band'].includes(slug)
   const css=`${S}{box-sizing:border-box;width:100%;min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:1rem;border:1px solid ${LINE};border-radius:18px;color:${INK};background:linear-gradient(130deg,color-mix(in srgb,${A} 8%,${PAPER}),${PAPER});font:inherit;line-height:1.45;box-shadow:0 12px 24px #1411200d}
 ${S} *{box-sizing:border-box;max-width:100%;min-width:0}
 ${S} :is(h3,p,output,figure,details,progress,article,form,table,svg){width:100%;margin:0}
@@ -124,15 +124,67 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   b[0].onclick=async()=>{const text=field.value;try{await navigator.clipboard.writeText(text);last=text;say('Copied')}catch{field.select();say('Selected. Copy with your device controls.')}}
  })
  function toggle(slug,name,a,z,tip){
-  add(0,slug,name,tip,button(a,'aria-pressed="false" data-off="'+a+'" data-on="'+z+'"'),({b:[el],say})=>{
-   el.onclick=()=>{const on=el.getAttribute('aria-pressed')==='false';el.setAttribute('aria-pressed',on);el.textContent=on?el.dataset.on:el.dataset.off;say(el.textContent,el)}
-  },'& button:before{content:"＋";display:inline-block;margin-right:.5em;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}& [aria-pressed=true]:before{transform:rotate(135deg)}')
+  const paths={
+   'follow-morph':'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21q0-6 8-6t8 6M21 6v6m-3-3h6',
+   'pin-toggle':'M8 3h9m-8 0v7l-4 5h15l-4-5V3m-4 12v7',
+   'watch-toggle':'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0'
+  }
+  const icon='<svg aria-hidden="true" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="'+paths[slug]+'"/></svg>'
+  add(0,slug,name,tip,button(icon+'<span>'+a+'</span>','aria-pressed="false" data-off="'+a+'" data-on="'+z+'"'),({root,b:[el],one,say})=>{
+   function render(on){
+    el.setAttribute('aria-pressed',on)
+   }
+   el.onclick=async()=>{
+    if(el.hasAttribute('aria-busy'))return
+    const old=el.getAttribute('aria-pressed')==='true'
+    render(!old)
+    try{
+     if(root.fxSave){
+      el.setAttribute('aria-busy','true')
+      el.setAttribute('aria-disabled','true')
+      one('output').textContent='Saving…'
+      const result=await root.fxSave(!old)
+      if(result===false||result?.ok===false)throw Error()
+     }
+     say(old?el.dataset.off+' · off':el.dataset.on,el)
+    }catch{
+     render(old);say('Could not save. Previous choice restored. Try again.')
+    }finally{
+     el.removeAttribute('aria-busy');el.removeAttribute('aria-disabled')
+    }
+   }
+  },'& button{display:inline-flex;align-items:center;gap:.65rem;padding-inline:1.25rem}& button svg{width:1.35rem;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}& button[aria-busy]{cursor:progress}& output{text-align:center}& button[aria-pressed=true] svg{transform:'+({'follow-morph':'scale(1.18)','pin-toggle':'rotate(36deg)','watch-toggle':'rotate(-22deg)'})[slug]+'}& button[aria-pressed=true]:after{content:"";width:.55em;height:.3em;border-left:2px solid;border-bottom:2px solid;transform:rotate(-45deg)}')
+  essentials.at(-1).api='Assign root.fxSave = async enabled => { … }. Reject to restore the last choice. fx-change reports the outcome.'
  }
- toggle('follow-morph','Follow morph','Follow','Following','Toggle a subscription without losing focus.')
+ toggle('follow-morph','Follow morph','Follow','Following','Keep focus while a subscription saves. A rejected change rolls back.')
+ add(0,'rating-burst','Rate this visit','Select a score with the arrow keys or tap a star.',
+  '<div role="radiogroup" aria-label="Visit rating">'+[1,2,3,4,5].map(n=>button('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.4 7 1-5 5 1.2 7-6.2-3.5-6.2 3.5 1.2-7-5-5 7-1z"/></svg>','role="radio" aria-checked="false" aria-label="'+n+' of 5" tabindex="'+(n===1?0:-1)+'"')).join('')+'</div>',({b,say,root})=>{
+   b.forEach((el,i)=>{
+    el.onclick=()=>{
+     el.focus({preventScroll:true})
+     b.forEach((x,j)=>{x.tabIndex=i===j?0:-1;x.setAttribute('aria-checked',i===j);x.toggleAttribute('data-lit',j<=i)})
+     say((i+1)+' of 5 · '+['Poor','Fair','Good','Great','Excellent'][i],el)
+     for(const dot of root.querySelectorAll('button i')){dot.getAnimations().forEach(animation=>animation.cancel());dot.remove()}
+     if(calm()||!el.animate)return
+     const duration=parseFloat(getComputedStyle(el).animationDuration)*1000||320
+     for(let j=0;j<8;j++){
+      const dot=document.createElement('i'),angle=j*Math.PI/4
+      el.append(dot)
+      const a=dot.animate([{transform:'scale(.6)'},{transform:'translate('+32*Math.cos(angle)+'px,'+32*Math.sin(angle)+'px)',opacity:0}],{duration,easing:'ease-out'})
+      a.onfinish=a.oncancel=()=>dot.remove()
+     }
+    }
+    el.onkeydown=e=>{
+     const delta={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key]
+     if(!delta)return
+     e.preventDefault();const next=b[(i+delta+b.length)%b.length];next.focus();next.click()
+    }
+   })
+  },'& [role=radiogroup]{display:flex;width:100%;justify-content:center}& button[role=radio]{position:relative;border:0;box-shadow:none;padding:.35em;width:20%;max-width:3rem;background:transparent;color:inherit}& svg{stroke:currentColor;fill:none}& [data-lit] svg{fill:currentColor}& [aria-checked=true]{border-bottom:3px solid currentColor!important}& i{position:absolute;pointer-events:none;top:50%;left:50%;width:5px;height:5px;border-radius:50%;background:var(--fx-accent,#7452ef)}')
+
  add(0,'remove-undo','Delete with undo','Remove a row and recover it without a timer.','<p>Draft proposal</p>'+button('Delete'),({b,one,say})=>{
   b[0].onclick=()=>{const p=one('p');p.hidden=!p.hidden;b[0].textContent=p.hidden?'Undo':'Delete';say(p.hidden?'Draft removed':'Draft recovered',b[0])}
  })
- choice('rating-burst','Rate this visit',['1','2','3','4','5'],['1 of 5 · Poor','2 of 5 · Fair','3 of 5 · Good','4 of 5 · Great','5 of 5 · Excellent'])
  toggle('pin-toggle','Pin to top','Pin item','Pinned','A reversible priority flag.')
  toggle('watch-toggle','Stock alerts','Notify me','Alerts on','Subscribe to restock events.')
  choice('size-fit','Size advice',['S','M','L'],['Chest 86–91 cm','Chest 92–99 cm','Chest 100–107 cm'])
@@ -178,7 +230,31 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
    };b[0].click()
   },slug==='leader-sort'?'&{counter-reset:rank}& article{counter-increment:rank;display:flex;align-items:center;gap:.6em;padding:.4em;border-bottom:1px solid}& article:before{content:counter(rank,decimal-leading-zero);font:600 1rem monospace}& article:first-of-type{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff);border-radius:8px}':slug==='sales-funnel'?'& article{text-align:center}& article div{height:1.3rem;background:var(--fx-accent,#7452ef);clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);transition:transform var(--fx-dur,320ms)}':'& article div{height:.65rem;background:var(--fx-accent,#7452ef);border-radius:9px;transform-origin:left;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}')
  }
- add(1,'week-heat','Week heatmap','Inspect the busiest days without relying on colour.',[3,8,2,5,9,7,1].map((v,i)=>button(['Mo','Tu','We','Th','Fr','Sa','Su'][i]+' '+v,'style="box-shadow:inset 0 -'+v+'px var(--fx-accent,#7452ef)"')).join(''),({b,say})=>b.forEach(el=>el.onclick=()=>say(el.textContent+' visits · peak 9',el)))
+ add(1,'week-heat','Week heatmap','Compare any two days. Each cell shows its exact count.',
+  '<h3>Weekly visits</h3><div>'+[3,8,2,5,9,7,1].map((v,i)=>button(['Mo','Tu','We','Th','Fr','Sa','Su'][i]+'<strong>'+v+'</strong>','data-day="'+['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][i]+'" aria-pressed="false" style="--heat:'+v*2+'px"')).join('')+'</div><p></p>',({one,b,say})=>{
+   const count=el=>Number(el.querySelector('strong').textContent)
+   const peak=b.reduce((x,y)=>count(x)>count(y)?x:y)
+   one('p').textContent=b.reduce((sum,x)=>sum+count(x),0)+' total · Peak '+peak.dataset.day+' ('+count(peak)+')'
+   let chosen=[]
+   for(const el of b){
+    el.setAttribute('aria-label',el.dataset.day+', '+count(el)+' visits')
+    el.onclick=()=>{
+     chosen=chosen.includes(el)?chosen.filter(x=>x!==el):[...chosen,el].slice(-2)
+     b.forEach(x=>x.setAttribute('aria-pressed',chosen.includes(x)))
+     const [a,z]=chosen
+     say(z?z.dataset.day+' vs '+a.dataset.day+': '+(count(z)-count(a)>0?'+':'')+(count(z)-count(a))+' visits':a?a.dataset.day+' selected. Choose another day.':'Selection cleared')
+    }
+   }
+  },'& div{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:100%}& div button{font-size:.8em;padding:6px 0 24px;border-radius:7px;box-shadow:inset 0 calc(-1 * var(--heat)) var(--fx-accent,#7452ef)}& strong{display:block;font-size:1.2em}')
+ add(1,'trail-pins','Route pins','Explore the riverside walk by stop, including access and elapsed time.',
+  '<figure aria-label="Riverside route diagram"><svg aria-hidden="true" viewBox="0 0 300 170"><path d="M-20 140Q90 160 140 85T320 25" stroke="#589cc6" stroke-width="34" fill="none" opacity=".42"/><path d="M32 113L92 104L150 60L201 76L263 52" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 4"/></svg>'+['Pier','Mill','Lock'].map((n,i)=>button(n,'aria-pressed="false" data-min="'+[0,12,27][i]+'" data-note="'+['Start at the ferry gate. Level boarding ramp.','Cross the footbridge. Step free via the towpath.','Finish at the lock café. Accessible toilets.'][i]+'"')).join('')+'</figure><article></article>',({one,b,say})=>{
+   b.forEach(el=>el.onclick=()=>{
+    b.forEach(x=>x.setAttribute('aria-pressed',x===el))
+    one('article').textContent=el.dataset.note
+    say(el.textContent+' · '+el.dataset.min+' minutes from start',el)
+   });b[0].click()
+  },'& figure{position:relative;background:repeating-linear-gradient(45deg,transparent 0 16px,#80808018 16px 17px);border-radius:12px}& figure button{position:absolute;font-size:.86em;padding:.4em;min-width:44px;border-radius:50% 50% 50% 6px}& button:first-of-type{left:2%;bottom:5%}& button:nth-of-type(2){left:40%;top:15%}& button:last-of-type{right:2%;top:4%}& [aria-pressed=true]{transform:translateY(-4px)}')
+
  add(1,'kpi-delta','Revenue change','Switch between gross and net against last month.',section('£1,240','Gross · up 24%')+button('Show net'),({one,b,say})=>{
   let net=false;b[0].onclick=()=>{net=!net;one('h3').textContent=net?'£840':'£1,240';one('p').textContent=net?'Net · down 16%':'Gross · up 24%';b[0].textContent=net?'Show gross':'Show net';say('Previous month £1,000',one('h3'))}
  })
@@ -188,7 +264,6 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
  add(1,'milestone-track','Milestones','Toggle each task to recalculate completion.','<progress max="3" value="0" aria-label="Project completion"></progress>'+buttons('Brief','Build','Review'),({b,one,say})=>{
   b.forEach(el=>{el.setAttribute('aria-pressed','false');el.onclick=()=>{el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true');const n=b.filter(x=>x.getAttribute('aria-pressed')==='true').length;one('progress').value=n;say(n===3?'Ready to ship':n+' of 3 complete')}})
  })
- add(1,'trail-pins','Route pins','Choose a stop along the walking route.','<figure aria-label="Riverside walk">'+buttons('Pier','Mill','Lock')+'</figure>',({b,say})=>b.forEach((el,i)=>el.onclick=()=>say(el.textContent+' · '+[0,12,27][i]+' min from start',el)),'& figure{height:11rem;background:linear-gradient(153deg,transparent 44%,#77bddd77 45% 55%,transparent 56%),repeating-linear-gradient(50deg,transparent 0 20px,#80808026 21px 22px);position:relative}& button{position:absolute;bottom:4%;left:2%}& button:nth-child(2){bottom:35%;left:35%}& button:last-child{bottom:65%;left:auto;right:1%}')
  add(1,'target-clock','Deadline clock','Enter a local deadline. Pause the display without losing time.','<input type="datetime-local" aria-label="Target time"><h3>Set a target</h3>'+button('Start'),({one,b,say,root})=>{
   let timer;const f=one('input')
   function stop(){clearInterval(timer);timer=null;b[0].textContent='Start'}
@@ -201,7 +276,6 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
  })
  const art='<svg viewBox="0 0 320 190" aria-hidden="true"><rect width="320" height="190" fill="#252343"/><circle cx="204" cy="78" r="52" fill="#ffbb77"/><path d="M0 140L100 50L250 190H0" fill="#9889ee"/><path d="M0 190L250 80L320 150V190" fill="#4c4283"/></svg>'
  for(const [slug,name,inside] of [
-  ['mobile-drawer','Menu drawer','<nav aria-label="Account">'+buttons('Orders','Returns','Settings')+'</nav>'],
   ['command-search','Command palette','<input type="search" aria-label="Filter actions">'+buttons('Print','Back to top','Select text')],
   ['zoom-print','Print lightbox',art+'<p>Evening over the pass · Screen print</p>']
  ]){
@@ -229,16 +303,55 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
      if(f&&el===b[2])window.scrollTo(0,0)
      if(f&&el===b[3])getSelection().selectAllChildren(root)
     })
-   },slug==='mobile-drawer'?'& dialog{margin:0;height:100dvh;max-height:none;width:min(85vw,21rem)}& nav button{display:block;width:100%;margin-bottom:.6rem}':'& dialog button{margin:.3rem}')
+   },'& dialog button{margin:.3rem}')
  }
- add(2,'intent-menu','Product mega menu','Dwell to open or activate the summary. Escape dismisses.',
-  '<details><summary>Products</summary>'+section('For teams','Shared workspaces and permissions')+buttons('Workspaces','Billing')+'</details>',({one,b,say})=>{
-   const d=one('details');let t
-   d.onpointerenter=e=>{if(e.pointerType==='mouse')t=setTimeout(()=>d.open=true,260)}
-   d.onpointerleave=()=>clearTimeout(t);d.ontoggle=()=>{clearTimeout(t);say(d.open?'Products expanded':'Products closed')}
-   d.onkeydown=e=>{if(e.key==='Escape'){d.open=false;one('summary').focus()}}
-   b.forEach(el=>el.onclick=()=>{one('p').textContent=el===b[0]?'Invite collaborators by email.':'Manage seats and download invoices.';say(el.textContent)})
-  })
+ const destinations=(items)=>items.map(([name,url,desc])=>'<a href="'+url+'"><strong>'+name+'</strong><small>'+desc+'</small></a>').join('')
+ const directory=destinations([['Components','./essentials.html','Accessible interface patterns'],['Motion library','./library.html','Find and customise a scene'],['Brand sites','./brands.html','Explore complete sites']])
+ add(2,'mobile-drawer','Menu drawer','Open a navigation sheet. Escape or Close returns to the trigger.',
+  button('☰ Menu','aria-haspopup="dialog" aria-expanded="false"')+'<dialog aria-label="Site navigation">'+button('Close')+'<nav aria-label="Site links">'+directory+'</nav></dialog>',({b,one,say})=>{
+   const dialog=one('dialog')
+   b[0].onclick=()=>{dialog.showModal();b[0].setAttribute('aria-expanded','true');say('Navigation opened',one('nav'))}
+   b[1].onclick=()=>dialog.close()
+   dialog.onclose=()=>{b[0].setAttribute('aria-expanded','false');b[0].focus();say('Navigation closed')}
+  },'& dialog{margin:0;height:100dvh;max-height:none;width:min(85vw,21rem);border-radius:0 20px 20px 0}& dialog[open]{animation:fx-slide-in var(--fx-dur,320ms) var(--fx-ease,ease)}@keyframes fx-slide-in{from{transform:translateX(-100%)}}& nav{margin-top:1.5rem;display:grid;gap:.6rem}& a{text-decoration:none}& small{display:block;font-weight:400}')
+ add(2,'intent-menu','Product mega menu','Preview on hover or open with Enter. Escape returns to the summary.',
+  '<details><summary>Explore Forma</summary><nav aria-label="Product links">'+directory+destinations([['Page builder','./builder.html','Arrange and export sections'],['Composer','./composer.html','Edit a layered scene']])+'</nav></details>',({one,say})=>{
+   const d=one('details'),summary=one('summary')
+   let timer,preview=false
+   function close(){clearTimeout(timer);preview=false;d.open=false}
+   d.onpointerenter=e=>{
+    if(e.pointerType==='mouse'&&!d.open&&!calm())timer=setTimeout(()=>{preview=true;d.open=true},320)
+   }
+   d.onpointerleave=()=>{clearTimeout(timer);if(preview&&!d.contains(document.activeElement))close()}
+   summary.onclick=e=>{clearTimeout(timer);if(preview){e.preventDefault();preview=false}}
+   d.onfocusout=e=>{if(!d.contains(e.relatedTarget))close()}
+   d.ontoggle=()=>say(d.open?'Explore links expanded':'Links closed',summary)
+   d.onkeydown=e=>{if(e.key==='Escape'){close();summary.focus()}}
+  },'& nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.5rem;padding-block:.8rem}& nav a{display:block;text-decoration:none}& nav a:hover{text-decoration:underline}& small{display:block;font-weight:400}')
+ add(2,'page-morph','Result pages','Filter a collection and move through matching results without losing your place.',
+  '<input type="search" aria-label="Filter trees" placeholder="Find a tree"><ul>'+['Cedar','Pine','Elm','Ash','Oak','Beech','Maple','Birch','Willow','Lime','Yew'].map(t=>'<li>'+t+'</li>').join('')+'</ul><nav aria-label="Results">'+button('‹','aria-label="Previous results"')+button('›','aria-label="Next results"')+'</nav>',({all,one,b,say})=>{
+   const rows=all('li'),input=one('input'),size=3
+   let current=0
+   const pages=Array.from({length:Math.ceil(rows.length/size)},(_,i)=>{
+    const el=document.createElement('button');el.type='button';el.textContent=i+1
+    el.setAttribute('aria-label','Page '+(i+1));el.onclick=()=>show(i);b[1].before(el);return el
+   })
+   function show(n){
+    const hits=rows.filter(x=>x.textContent.toLowerCase().includes(input.value.trim().toLowerCase()))
+    const total=Math.ceil(hits.length/size)
+    current=Math.max(0,Math.min(n,total-1))
+    const visible=hits.slice(current*size,current*size+size)
+    rows.forEach(x=>x.hidden=!visible.includes(x))
+    pages.forEach((x,i)=>{x.hidden=i>=total;if(i===current&&total)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})
+    b[0].setAttribute('aria-disabled',current===0);b[1].setAttribute('aria-disabled',current>=total-1)
+    one('nav').hidden=total<2
+    say(total?'Page '+(current+1)+' of '+total+' · '+hits.length+' results':'No matches. Clear the search to start again.',one('ul'))
+   }
+   input.oninput=()=>show(0)
+   b.forEach((x,i)=>x.onclick=()=>{if(x.getAttribute('aria-disabled')==='false')show(current+(i?1:-1))})
+   show(0)
+  },'& input,& ul,& nav{width:100%;margin:0;padding-inline:.4rem}& li{list-style:none;padding:.4em;border-bottom:1px solid var(--fx-line,#ccc)}& nav{display:flex;gap:3px;flex-wrap:wrap}& nav button{padding:.3em;min-width:30px;flex:1}& [aria-disabled=true]{border-style:dashed}')
+
  add(2,'chapter-spy','Chapter spy','Scroll inside the reader or jump by chapter.',buttons('Brief','Trial','Result')+'<div tabindex="0" role="region" aria-label="Case study">'+['Brief · Cut the wait for late trains.','Trial · Test a smaller platform display.','Result · Six more services fit the board.'].map(t=>'<article>'+t+'</article>').join('')+'</div>',({one,b,say})=>{
   const box=one('div');b.forEach((el,i)=>el.onclick=()=>box.scrollTop=i*box.clientHeight)
   box.onscroll=()=>{const i=Math.round(box.scrollTop/box.clientHeight);b.forEach((el,j)=>j===i?el.setAttribute('aria-current','location'):el.removeAttribute('aria-current'));say(b[i].textContent)};box.onscroll()
@@ -261,7 +374,6 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
  }
  switcher(2,'bottom-dock','Bottom dock',[['Inbox','Two new messages'],['Saved','Five saved articles'],['Profile','Member since May']])
  switcher(2,'period-switch','Reporting period',[['Day','18 visits'],['Week','135 visits'],['Month','612 visits']])
- switcher(2,'page-morph','Result pages',[['1','01 Cedar · 02 Pine'],['2','03 Elm · 04 Ash'],['3','05 Oak · 06 Beech']])
  switcher(2,'order-steps','Order steps',[['Bag','2 items · £48'],['Post','Next day · £4'],['Review','Total · £52']])
  add(2,'fold-rail','Folding sidebar','Collapse labels while preserving accessible names.',button('Collapse','aria-expanded="true"')+'<nav aria-label="Project tools">'+button('⌂ <span>Home</span>','aria-label="Home"')+button('☆ <span>Saved</span>','aria-label="Saved"')+'</nav>',({all,b,say})=>{
   b[0].onclick=()=>{const open=b[0].getAttribute('aria-expanded')!=='true';b[0].setAttribute('aria-expanded',open);b[0].textContent=open?'Collapse':'Expand';all('span').forEach(s=>s.hidden=!open);say(b[0].textContent)}
@@ -297,13 +409,44 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   },'& article{font:italic 1.35em/1.35 Georgia,serif;background:var(--fx-paper,#fff);padding:1rem;border-radius:14px;box-shadow:0 5px 0 #87849844,0 9px 0 #87849822}')
  }
  rotate(3,'quote-wheel','Rotating quotes',['“Draw the gaps first.” · Mara','“Start with one line.” · Teo','“Leave some air.” · Kit'])
- add(3,'faq-filter','Searchable answers','Search questions and answers together.','<input type="search" aria-label="Find answers" placeholder="Search answers">'+['Shipping · Two working days','Returns · Within 30 days','Repairs · Parts included'].map(t=>'<p>'+t+'</p>').join(''),({one,all,say})=>{
-  const f=one('input');f.oninput=()=>{let n=0;for(const p of all('p')){p.hidden=!p.textContent.toLowerCase().includes(f.value.trim().toLowerCase());if(!p.hidden)n++}say(n?n+' answers':'No results. Try shipping.')}
- })
+ add(3,'faq-filter','Searchable answers','Match words in any order. Clear the filter without losing expanded answers.',
+  '<input type="search" aria-label="Find answers" placeholder="Search help">'+button('Clear')+
+  [['Shipping','Your parcel leaves within two working days.'],['Returns','Return unused items within 30 days.'],['Repairs','Replacement parts are included during the first year.'],['Collection','Collect your order at the studio on Fridays.'],['Gift orders','Add a message at checkout.']].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join(''),
+  ({one,all,b,say})=>{
+   const f=one('input')
+   f.oninput=()=>{
+    const words=f.value.toLowerCase().trim().split(/\s+/)
+    let n=0
+    for(const row of all('details')){
+     const source=[...row.children].map(x=>x.textContent).join(' ').toLowerCase()
+     row.hidden=!words.every(w=>source.includes(w))
+     if(!row.hidden)n++
+    }
+    say(n?n+(n===1?' answer':' answers'):'Nothing matched. Clear the search or try “returns”.')
+   }
+   b[0].onclick=()=>{f.value='';f.oninput();f.focus()}
+  },'& input{flex:1}& details p{padding:.8em}')
+ add(3,'partner-wall','Partner wall','Select a mark to explore the project and its deliverables.',
+  ['ELL / O','Nøra 7','KIVV'].map((n,i)=>button('<svg aria-hidden="true" viewBox="0 0 60 40"><path fill="currentColor" fill-rule="evenodd" d="'+['M5 2h41v8H15v6h24v8H15v6h31v8H5z','M10 38V2h8l22 21V2h10v36h-8L20 17v21z','M6 3h14v12L35 3h18L30 20l23 17H35L20 25v12H6z'][i]+'"/></svg>'+n,'aria-pressed="false" data-project="'+['Identity · 2024|A stencil alphabet and shopfront lettering.','Print · 2025|A two colour catalogue and numbered editions.','Digital · 2026|A responsive type system for a cinema archive.'][i]+'"')).join('')+'<article><strong></strong><p></p></article>',({one,b,say})=>{
+   b.forEach(el=>el.onclick=()=>{
+    b.forEach(x=>x.setAttribute('aria-pressed',x===el))
+    const [title,body]=el.dataset.project.split('|')
+    one('strong').textContent=title;one('p').textContent=body;say(el.textContent+' '+title+' '+body,one('article'))
+   });b[0].click()
+  },'& button{flex:1 0 26%;font-size:.8rem;padding:.6em .2em}& svg{display:block;height:2rem;margin-bottom:.5em}& article{border-top:1px solid;padding-top:.6rem}')
+ add(3,'story-shift','Before and after','Compare waiting times with labels and a common scale.',
+  buttons('Before','After')+'<article><h3></h3><figure aria-hidden="true"><div></div></figure><p></p></article>',({b,one,say})=>{
+   b.forEach((el,i)=>el.onclick=()=>{
+    b.forEach(x=>x.setAttribute('aria-pressed',x===el))
+    one('h3').textContent=(i?6:26)+' min wait'
+    one('figure div').style.transform='scaleX('+(i?6/26:1)+')'
+    one('p').textContent=i?'One numbered ticket saves 20 minutes per visit.':'Four separate queues for one visit.'
+    say(one('h3').textContent+'. '+one('p').textContent,one('h3'))
+   });b[0].click()
+  },'& figure{margin-block:.8rem;background:#8883;border-radius:18px;overflow:hidden}& figure div{height:1.6rem;background:var(--fx-accent,#7452ef);transform-origin:left;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}')
+
  disclosures(3,'feature-tiles','Feature grid',[['Sync','Pick up on another device.'],['Share','Send a read only link.'],['Restore','Roll back any edit.'],['Archive','Keep a private copy.']])
- switcher(3,'partner-wall','Partner wall',[['ELL / O','Identity · 2024'],['Nøra 7','Print · 2025'],['KIVV','Digital · 2026']])
  rotate(3,'review-stack','Client stack',['“The proofs came in a day.” · Kim','“A perfect match for the paper.” · Lou'])
- switcher(3,'story-shift','Before and after',[['Before','Four queues and a 26 minute wait.'],['After','One numbered ticket and a 6 minute wait.']])
  add(3,'price-grid','Plan comparison','Compare the full cost of each billing period and yearly savings.',
   buttons('Monthly','Annual')+'<table><caption>Plan costs</caption><thead><tr><th scope="col">Plan</th><th scope="col">Due now</th><th scope="col">Save / yr</th></tr></thead><tbody>'+
   ['Solo','Team'].map((name,i)=>'<tr data-rate="'+[9,21][i]+'"><th scope="row">'+name+'</th><td></td><td></td></tr>').join('')+'</tbody></table>',
@@ -329,23 +472,69 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   b[0].onclick=async()=>{try{if(navigator.share)await navigator.share({url:location.href});else await navigator.clipboard.writeText(location.href);say(navigator.share?'Shared':'Link copied')}catch{say('Share cancelled. Use the page address.')}}
  })
  switcher(4,'impact-band','Impact report',[['2025','14 classes · 84 artists · 196 prints'],['2026','32 classes · 192 artists · 540 prints']])
- rotate(4,'people-band','Meet the team',['Ada · Letterpress tutor · Fridays','Rae · Paper maker · Tuesdays','Jo · Studio technician · Saturdays'])
- for(const [slug,title,copy] of [
-  ['mail-signup','Studio newsletter','Monthly print techniques and new dates.'],
-  ['contact-panel','Contact the studio','Ask about group bookings.'],
-  ['opening-list','Opening soon','Hear when the second studio opens.']
- ]){
-  add(4,slug,title,'Validate locally and prepare an email in your mail app.',section(title,copy)+'<form><input name="email" type="email" required autocomplete="email" aria-label="Your email" placeholder="Email">'+(slug==='contact-panel'?'<textarea name="message" required aria-label="Question" placeholder="Your question"></textarea>':'')+button('Prepare email')+'</form><a hidden>Open email app</a>',({one,b,say})=>{
-   const form=one('form'),link=one('a')
-   form.oninput=()=>link.hidden=true
-   b[0].onclick=()=>form.requestSubmit()
-   form.onsubmit=e=>{
-    e.preventDefault()
-    link.href='mailto:studio@example.invalid?subject='+encodeURIComponent(one('h3').textContent)+'&body='+encodeURIComponent([...new FormData(form).values()].join('\n'))
-    link.hidden=false;say('Draft ready. Send it from your email app.');link.focus()
+ add(4,'people-band','Meet the team','Filter tutors by the day you can attend.',
+  '<label>Available on <select><option>Any day</option><option>Tuesday</option><option>Friday</option><option>Saturday</option></select></label>'+
+  [['Ada','Letterpress','Friday','10:00'],['Rae','Paper making','Tuesday','14:00'],['Jo','Studio support','Saturday','11:30']].map(([name,role,day,time])=>'<article data-day="'+day+'"><b>'+name+'</b><p>'+role+' · '+day+' '+time+'</p>'+button('Enquire about '+name)+'</article>').join('')+'<a hidden>Open email draft</a>',({one,all,b,say})=>{
+   const field=one('select'),link=one('a')
+   field.onchange=()=>{
+    let n=0;link.hidden=true
+    for(const card of all('article')){card.hidden=field.selectedIndex>0&&card.dataset.day!==field.value;if(!card.hidden)n++}
+    say(n+(n===1?' tutor available':' tutors available'))
    }
-  },'& form{display:grid;gap:.6rem}')
+   for(const el of b)el.onclick=()=>{
+    const text=el.closest('article').querySelector('p').textContent
+    link.href='mailto:studio@example.invalid?subject='+encodeURIComponent(el.textContent)+'&body='+encodeURIComponent(text)
+    link.hidden=false;say(text);link.focus()
+   }
+  },'& article{padding:.8em;border-radius:12px;background:color-mix(in srgb,var(--fx-ink,#17171c) 6%,transparent)}& b{font-size:1.3em}& article button{margin-top:.55em}')
+ for(const [slug,title,copy,choice,action] of [
+  ['mail-signup','Studio newsletter','Choose what arrives in your inbox.','<label>Frequency <select name="frequency"><option>Monthly</option><option>Quarterly</option></select></label>','Subscribe'],
+  ['contact-panel','Contact the studio','Ask about group bookings.','<label>Question <textarea name="message" required maxlength="600" aria-label="Question"></textarea></label>','Send question'],
+  ['opening-list','Opening soon','Choose a preview for our second studio.','<label>Preview <select name="preview"><option>Saturday morning</option><option>Thursday evening</option></select></label>','Join waiting list']
+ ]){
+  add(4,slug,title,'Prepare a draft locally or connect a submission handler. Unsent details survive a retry.',
+   section(title,copy)+'<form><label>Email <input name="email" type="email" required maxlength="254" autocomplete="email" aria-label="Your email"></label>'+choice+button('Prepare email','data-action="'+action+'"')+'</form><a hidden>Open email app</a>',({root,one,b:[submit],say})=>{
+    const form=one('form'),link=one('a'),fields=[...form.querySelectorAll('input,select,textarea')]
+    let handler,busy=false
+    function reset(){
+     link.hidden=true;link.removeAttribute('href')
+     submit.textContent=handler?submit.dataset.action:'Prepare email'
+     one('output').textContent=''
+    }
+    root.fxConnect=fn=>{
+     if(busy||typeof fn!=='function')throw Error('Provide a submit function while idle')
+     handler=fn;reset()
+    }
+    form.oninput=reset
+    submit.onclick=()=>{if(!busy)form.requestSubmit()}
+    form.onsubmit=async e=>{
+     e.preventDefault()
+     if(busy)return
+     const data=Object.fromEntries(new FormData(form))
+     if(!handler){
+      link.href='mailto:studio@example.invalid?subject='+encodeURIComponent(one('h3').textContent)+'&body='+encodeURIComponent(Object.values(data).join('\n'))
+      link.hidden=false;say('Draft ready. Send it from your email app.');link.focus();return
+     }
+     busy=true
+     submit.setAttribute('aria-disabled','true')
+     form.setAttribute('aria-busy','true')
+     fields.forEach(x=>x.disabled=true)
+     submit.textContent='Sending…';one('output').textContent='Sending…'
+     try{
+      const result=await handler(data)
+      if(result===false||result?.ok===false)throw Error()
+      form.reset();reset();say('Request received.',submit)
+     }catch{
+      submit.textContent='Retry';say('Could not send. Your details are still here.')
+     }finally{
+      busy=false;fields.forEach(x=>x.disabled=false)
+      form.removeAttribute('aria-busy');submit.removeAttribute('aria-disabled')
+     }
+    }
+   },'& form,& label{display:grid;gap:.6rem;width:100%}& form{gap:1rem}& input,& textarea,& select{width:100%}& textarea{min-height:6em}& form[aria-busy] button{cursor:progress}')
+   essentials.at(-1).api='root.fxConnect(async fields => …) enables submission. Reject or return a failed response for retry. Listen for fx-change.'
  }
+
  add(4,'studio-footer','Studio footer','Contact and keyboard return to the start.',section('Ink room','Open Thursday to Saturday · 10–18')+'<a href="mailto:studio@example.invalid">Email studio</a>'+button('Back to top'),({b,say})=>{
   b[0].onclick=()=>{const el=document.querySelector('h1')||document.body;el.tabIndex=-1;el.focus({preventScroll:true});window.scrollTo(0,0);say('Top of page')}
  })
