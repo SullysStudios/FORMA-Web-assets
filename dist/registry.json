@@ -21,8 +21,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#liquid-knot",
       "thumbnail": "0.webp",
+      "poster": {
+        "src": "posters/liquid-knot.webp",
+        "srcset": "posters/liquid-knot-600.webp 600w, posters/liquid-knot.webp 1440w"
+      },
       "module": "registry/liquid-knot.mjs",
       "defaults": {
         "density": 65,
@@ -74,8 +79,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#helix-stack",
       "thumbnail": "1.webp",
+      "poster": {
+        "src": "posters/helix-stack.webp",
+        "srcset": "posters/helix-stack-600.webp 600w, posters/helix-stack.webp 1440w"
+      },
       "module": "registry/helix-stack.mjs",
       "defaults": {
         "density": 65,
@@ -127,8 +137,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#tidal-field",
       "thumbnail": "2.webp",
+      "poster": {
+        "src": "posters/tidal-field.webp",
+        "srcset": "posters/tidal-field-600.webp 600w, posters/tidal-field.webp 1440w"
+      },
       "module": "registry/tidal-field.mjs",
       "defaults": {
         "density": 65,
@@ -180,8 +195,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#ribbon-bloom",
       "thumbnail": "3.webp",
+      "poster": {
+        "src": "posters/ribbon-bloom.webp",
+        "srcset": "posters/ribbon-bloom-600.webp 600w, posters/ribbon-bloom.webp 1440w"
+      },
       "module": "registry/ribbon-bloom.mjs",
       "defaults": {
         "density": 65,
@@ -233,8 +253,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#orbital-core",
       "thumbnail": "4.webp",
+      "poster": {
+        "src": "posters/orbital-core.webp",
+        "srcset": "posters/orbital-core-600.webp 600w, posters/orbital-core.webp 1440w"
+      },
       "module": "registry/orbital-core.mjs",
       "defaults": {
         "density": 65,
@@ -285,6 +310,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#liquid-type",
       "thumbnail": "5.webp",
       "module": "registry/liquid-type.mjs",
@@ -337,6 +363,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#glyph-storm",
       "thumbnail": "6.webp",
       "module": "registry/glyph-storm.mjs",
@@ -389,6 +416,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#cascade",
       "thumbnail": "7.webp",
       "module": "registry/cascade.mjs",
@@ -441,6 +469,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#iris-portal",
       "thumbnail": "8.webp",
       "module": "registry/iris-portal.mjs",
@@ -493,6 +522,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#concertina",
       "thumbnail": "9.webp",
       "module": "registry/concertina.mjs",
@@ -545,6 +575,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#pixel-dissolve",
       "thumbnail": "10.webp",
       "module": "registry/pixel-dissolve.mjs",
@@ -597,6 +628,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#magnetic-cta",
       "thumbnail": "11.webp",
       "module": "registry/magnetic-cta.mjs",
@@ -649,6 +681,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#elastic-mesh",
       "thumbnail": "12.webp",
       "module": "registry/elastic-mesh.mjs",
@@ -701,6 +734,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#spotlight-lens",
       "thumbnail": "13.webp",
       "module": "registry/spotlight-lens.mjs",
@@ -753,6 +787,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#exploded-lens",
       "thumbnail": "14.webp",
       "module": "registry/exploded-lens.mjs",
@@ -805,6 +840,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#tilt-showcase",
       "thumbnail": "15.webp",
       "module": "registry/tilt-showcase.mjs",
@@ -857,6 +893,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#split-compare",
       "thumbnail": "16.webp",
       "module": "registry/split-compare.mjs",
@@ -909,6 +946,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#depth-journey",
       "thumbnail": "17.webp",
       "module": "registry/depth-journey.mjs",
@@ -961,6 +999,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#tile-assembly",
       "thumbnail": "18.webp",
       "module": "registry/tile-assembly.mjs",
@@ -1013,6 +1052,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#story-stack",
       "thumbnail": "19.webp",
       "module": "registry/story-stack.mjs",
@@ -1065,6 +1105,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#aurora-drift",
       "thumbnail": "20.webp",
       "module": "registry/aurora-drift.mjs",
@@ -1117,6 +1158,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#oil-slick",
       "thumbnail": "21.webp",
       "module": "registry/oil-slick.mjs",
@@ -1169,6 +1211,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#ripple-glass",
       "thumbnail": "22.webp",
       "module": "registry/ripple-glass.mjs",
@@ -1221,6 +1264,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#orbit-menu",
       "thumbnail": "23.webp",
       "module": "registry/orbit-menu.mjs",
@@ -1273,6 +1317,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#depth-deck",
       "thumbnail": "24.webp",
       "module": "registry/depth-deck.mjs",
@@ -1325,6 +1370,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#globe-links",
       "thumbnail": "25.webp",
       "module": "registry/globe-links.mjs",
@@ -1377,6 +1423,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#ridge-flight",
       "thumbnail": "26.webp",
       "module": "registry/ridge-flight.mjs",
@@ -1429,6 +1476,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#star-tunnel",
       "thumbnail": "27.webp",
       "module": "registry/star-tunnel.mjs",
@@ -1481,6 +1529,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#light-room",
       "thumbnail": "28.webp",
       "module": "registry/light-room.mjs",
@@ -1534,8 +1583,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#mobius-fold",
       "thumbnail": "29.webp",
+      "poster": {
+        "src": "posters/mobius-fold.webp",
+        "srcset": "posters/mobius-fold-600.webp 600w, posters/mobius-fold.webp 1440w"
+      },
       "module": "registry/mobius-fold.mjs",
       "defaults": {
         "density": 65,
@@ -1587,8 +1641,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#nautilus",
       "thumbnail": "30.webp",
+      "poster": {
+        "src": "posters/nautilus.webp",
+        "srcset": "posters/nautilus-600.webp 600w, posters/nautilus.webp 1440w"
+      },
       "module": "registry/nautilus.mjs",
       "defaults": {
         "density": 65,
@@ -1640,8 +1699,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#solar-flare",
       "thumbnail": "31.webp",
+      "poster": {
+        "src": "posters/solar-flare.webp",
+        "srcset": "posters/solar-flare-600.webp 600w, posters/solar-flare.webp 1440w"
+      },
       "module": "registry/solar-flare.mjs",
       "defaults": {
         "density": 65,
@@ -1693,8 +1757,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#twin-strand",
       "thumbnail": "32.webp",
+      "poster": {
+        "src": "posters/twin-strand.webp",
+        "srcset": "posters/twin-strand-600.webp 600w, posters/twin-strand.webp 1440w"
+      },
       "module": "registry/twin-strand.mjs",
       "defaults": {
         "density": 65,
@@ -1746,8 +1815,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#bellows",
       "thumbnail": "33.webp",
+      "poster": {
+        "src": "posters/bellows.webp",
+        "srcset": "posters/bellows-600.webp 600w, posters/bellows.webp 1440w"
+      },
       "module": "registry/bellows.mjs",
       "defaults": {
         "density": 65,
@@ -1799,8 +1873,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#lattice-bloom",
       "thumbnail": "34.webp",
+      "poster": {
+        "src": "posters/lattice-bloom.webp",
+        "srcset": "posters/lattice-bloom-600.webp 600w, posters/lattice-bloom.webp 1440w"
+      },
       "module": "registry/lattice-bloom.mjs",
       "defaults": {
         "density": 65,
@@ -1852,8 +1931,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#ripple-disc",
       "thumbnail": "35.webp",
+      "poster": {
+        "src": "posters/ripple-disc.webp",
+        "srcset": "posters/ripple-disc-600.webp 600w, posters/ripple-disc.webp 1440w"
+      },
       "module": "registry/ripple-disc.mjs",
       "defaults": {
         "density": 65,
@@ -1905,8 +1989,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#gyroscope",
       "thumbnail": "36.webp",
+      "poster": {
+        "src": "posters/gyroscope.webp",
+        "srcset": "posters/gyroscope-600.webp 600w, posters/gyroscope.webp 1440w"
+      },
       "module": "registry/gyroscope.mjs",
       "defaults": {
         "density": 65,
@@ -1958,8 +2047,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#spindle",
       "thumbnail": "37.webp",
+      "poster": {
+        "src": "posters/spindle.webp",
+        "srcset": "posters/spindle-600.webp 600w, posters/spindle.webp 1440w"
+      },
       "module": "registry/spindle.mjs",
       "defaults": {
         "density": 65,
@@ -2011,8 +2105,13 @@
         "brand",
         "shape"
       ],
+      "tier": "pro",
       "preview": "library.html#silk-canopy",
       "thumbnail": "38.webp",
+      "poster": {
+        "src": "posters/silk-canopy.webp",
+        "srcset": "posters/silk-canopy-600.webp 600w, posters/silk-canopy.webp 1440w"
+      },
       "module": "registry/silk-canopy.mjs",
       "defaults": {
         "density": 65,
@@ -2064,6 +2163,7 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#spiral-galaxy",
       "thumbnail": "39.webp",
       "module": "registry/spiral-galaxy.mjs",
@@ -2117,6 +2217,7 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#ion-shell",
       "thumbnail": "40.webp",
       "module": "registry/ion-shell.mjs",
@@ -2170,6 +2271,7 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#gravity-well",
       "thumbnail": "41.webp",
       "module": "registry/gravity-well.mjs",
@@ -2223,6 +2325,7 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#firefly-drift",
       "thumbnail": "42.webp",
       "module": "registry/firefly-drift.mjs",
@@ -2276,6 +2379,7 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#lorenz-wings",
       "thumbnail": "43.webp",
       "module": "registry/lorenz-wings.mjs",
@@ -2329,6 +2433,7 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#wave-loom",
       "thumbnail": "44.webp",
       "module": "registry/wave-loom.mjs",
@@ -2381,6 +2486,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#orbit-type",
       "thumbnail": "45.webp",
       "module": "registry/orbit-type.mjs",
@@ -2433,6 +2539,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#echo-press",
       "thumbnail": "46.webp",
       "module": "registry/echo-press.mjs",
@@ -2485,6 +2592,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#split-flap",
       "thumbnail": "47.webp",
       "module": "registry/split-flap.mjs",
@@ -2537,6 +2645,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#torn-edge",
       "thumbnail": "48.webp",
       "module": "registry/torn-edge.mjs",
@@ -2589,6 +2698,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#radial-sweep",
       "thumbnail": "49.webp",
       "module": "registry/radial-sweep.mjs",
@@ -2641,6 +2751,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#diamond-grid",
       "thumbnail": "50.webp",
       "module": "registry/diamond-grid.mjs",
@@ -2694,8 +2805,13 @@
         "brand",
         "shape"
       ],
+      "tier": "free",
       "preview": "library.html#torus-tide",
       "thumbnail": "51.webp",
+      "poster": {
+        "src": "posters/torus-tide.webp",
+        "srcset": "posters/torus-tide-600.webp 600w, posters/torus-tide.webp 1440w"
+      },
       "module": "registry/torus-tide.mjs",
       "defaults": {
         "density": 65,
@@ -2746,6 +2862,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#lens-array",
       "thumbnail": "52.webp",
       "module": "registry/lens-array.mjs",
@@ -2798,6 +2915,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#gravity-tiles",
       "thumbnail": "53.webp",
       "module": "registry/gravity-tiles.mjs",
@@ -2850,6 +2968,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#ripple-touch",
       "thumbnail": "54.webp",
       "module": "registry/ripple-touch.mjs",
@@ -2902,6 +3021,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#gallery-fan",
       "thumbnail": "55.webp",
       "module": "registry/gallery-fan.mjs",
@@ -2954,6 +3074,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#floating-label",
       "thumbnail": "56.webp",
       "module": "registry/floating-label.mjs",
@@ -3006,6 +3127,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#colour-carousel",
       "thumbnail": "57.webp",
       "module": "registry/colour-carousel.mjs",
@@ -3058,6 +3180,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#chapter-rail",
       "thumbnail": "58.webp",
       "module": "registry/chapter-rail.mjs",
@@ -3110,6 +3233,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#aperture-zoom",
       "thumbnail": "59.webp",
       "module": "registry/aperture-zoom.mjs",
@@ -3162,6 +3286,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#layer-ascent",
       "thumbnail": "60.webp",
       "module": "registry/layer-ascent.mjs",
@@ -3214,6 +3339,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#silk-noise",
       "thumbnail": "61.webp",
       "module": "registry/silk-noise.mjs",
@@ -3266,6 +3392,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#plasma-rings",
       "thumbnail": "62.webp",
       "module": "registry/plasma-rings.mjs",
@@ -3318,6 +3445,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#light-caustics",
       "thumbnail": "63.webp",
       "module": "registry/light-caustics.mjs",
@@ -3370,6 +3498,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#index-rail",
       "thumbnail": "64.webp",
       "module": "registry/index-rail.mjs",
@@ -3422,6 +3551,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#ribbon-tabs",
       "thumbnail": "65.webp",
       "module": "registry/ribbon-tabs.mjs",
@@ -3474,6 +3604,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#compass-dial",
       "thumbnail": "66.webp",
       "module": "registry/compass-dial.mjs",
@@ -3526,6 +3657,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#solar-horizon",
       "thumbnail": "67.webp",
       "module": "registry/solar-horizon.mjs",
@@ -3578,6 +3710,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#mist-forest",
       "thumbnail": "68.webp",
       "module": "registry/mist-forest.mjs",
@@ -3630,6 +3763,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#neon-avenue",
       "thumbnail": "69.webp",
       "module": "registry/neon-avenue.mjs",
@@ -3682,6 +3816,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#mesh-gradient",
       "thumbnail": "70.webp",
       "module": "registry/mesh-gradient.mjs",
@@ -3734,6 +3869,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#rolling-fog",
       "thumbnail": "71.webp",
       "module": "registry/rolling-fog.mjs",
@@ -3786,6 +3922,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#slow-terrain",
       "thumbnail": "72.webp",
       "module": "registry/slow-terrain.mjs",
@@ -3838,6 +3975,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#polar-haze",
       "thumbnail": "73.webp",
       "module": "registry/polar-haze.mjs",
@@ -3890,6 +4028,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#light-folds",
       "thumbnail": "74.webp",
       "module": "registry/light-folds.mjs",
@@ -3942,6 +4081,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#orbital-glow",
       "thumbnail": "75.webp",
       "module": "registry/orbital-glow.mjs",
@@ -3994,6 +4134,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#press-bloom",
       "thumbnail": "76.webp",
       "module": "registry/press-bloom.mjs",
@@ -4046,6 +4187,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#success-check",
       "thumbnail": "77.webp",
       "module": "registry/success-check.mjs",
@@ -4098,6 +4240,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#spring-toggle",
       "thumbnail": "78.webp",
       "module": "registry/spring-toggle.mjs",
@@ -4150,6 +4293,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#orbit-loader",
       "thumbnail": "79.webp",
       "module": "registry/orbit-loader.mjs",
@@ -4202,6 +4346,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#progress-pill",
       "thumbnail": "80.webp",
       "module": "registry/progress-pill.mjs",
@@ -4254,6 +4399,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#slide-confirm",
       "thumbnail": "81.webp",
       "module": "registry/slide-confirm.mjs",
@@ -4306,6 +4452,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#comet-trail",
       "thumbnail": "82.webp",
       "module": "registry/comet-trail.mjs",
@@ -4358,6 +4505,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#magnetic-blobs",
       "thumbnail": "83.webp",
       "module": "registry/magnetic-blobs.mjs",
@@ -4410,6 +4558,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#spotlight-reveal",
       "thumbnail": "84.webp",
       "module": "registry/spotlight-reveal.mjs",
@@ -4462,6 +4611,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#ribbon-ink",
       "thumbnail": "85.webp",
       "module": "registry/ribbon-ink.mjs",
@@ -4514,6 +4664,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#pixel-wake",
       "thumbnail": "86.webp",
       "module": "registry/pixel-wake.mjs",
@@ -4566,6 +4717,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#orbit-halo",
       "thumbnail": "87.webp",
       "module": "registry/orbit-halo.mjs",
@@ -4618,6 +4770,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#phone-tilt",
       "thumbnail": "88.webp",
       "module": "registry/phone-tilt.mjs",
@@ -4670,6 +4823,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#laptop-lift",
       "thumbnail": "89.webp",
       "module": "registry/laptop-lift.mjs",
@@ -4722,6 +4876,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#twin-screens",
       "thumbnail": "90.webp",
       "module": "registry/twin-screens.mjs",
@@ -4774,6 +4929,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#tablet-float",
       "thumbnail": "91.webp",
       "module": "registry/tablet-float.mjs",
@@ -4826,6 +4982,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#desktop-stage",
       "thumbnail": "92.webp",
       "module": "registry/desktop-stage.mjs",
@@ -4878,6 +5035,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#pocket-stack",
       "thumbnail": "93.webp",
       "module": "registry/pocket-stack.mjs",
@@ -4930,6 +5088,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#logo-assembly",
       "thumbnail": "94.webp",
       "module": "registry/logo-assembly.mjs",
@@ -4982,6 +5141,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#logo-extrude",
       "thumbnail": "95.webp",
       "module": "registry/logo-extrude.mjs",
@@ -5034,6 +5194,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#logo-dissolve",
       "thumbnail": "96.webp",
       "module": "registry/logo-dissolve.mjs",
@@ -5086,6 +5247,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#logo-sweep",
       "thumbnail": "97.webp",
       "module": "registry/logo-sweep.mjs",
@@ -5138,6 +5300,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#logo-echo",
       "thumbnail": "98.webp",
       "module": "registry/logo-echo.mjs",
@@ -5190,6 +5353,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#logo-spin",
       "thumbnail": "99.webp",
       "module": "registry/logo-spin.mjs",
@@ -5242,6 +5406,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#stat-counter",
       "thumbnail": "100.webp",
       "module": "registry/stat-counter.mjs",
@@ -5294,6 +5459,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#column-rise",
       "thumbnail": "101.webp",
       "module": "registry/column-rise.mjs",
@@ -5346,6 +5512,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#globe-routes",
       "thumbnail": "102.webp",
       "module": "registry/globe-routes.mjs",
@@ -5398,6 +5565,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#growth-line",
       "thumbnail": "103.webp",
       "module": "registry/growth-line.mjs",
@@ -5450,6 +5618,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#radial-target",
       "thumbnail": "104.webp",
       "module": "registry/radial-target.mjs",
@@ -5502,6 +5671,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#dot-ledger",
       "thumbnail": "105.webp",
       "module": "registry/dot-ledger.mjs",
@@ -5554,6 +5724,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#wave-edge",
       "thumbnail": "106.webp",
       "module": "registry/wave-edge.mjs",
@@ -5606,6 +5777,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#paper-tear",
       "thumbnail": "107.webp",
       "module": "registry/paper-tear.mjs",
@@ -5658,6 +5830,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#liquid-divide",
       "thumbnail": "108.webp",
       "module": "registry/liquid-divide.mjs",
@@ -5710,6 +5883,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#folded-peak",
       "thumbnail": "109.webp",
       "module": "registry/folded-peak.mjs",
@@ -5762,6 +5936,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#pulse-edge",
       "thumbnail": "110.webp",
       "module": "registry/pulse-edge.mjs",
@@ -5814,6 +5989,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#scallop",
       "thumbnail": "111.webp",
       "module": "registry/scallop.mjs",
@@ -5866,6 +6042,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#supper-club",
       "thumbnail": "112.webp",
       "module": "registry/supper-club.mjs",
@@ -5918,6 +6095,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#training-studio",
       "thumbnail": "113.webp",
       "module": "registry/training-studio.mjs",
@@ -5970,6 +6148,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#course-finder",
       "thumbnail": "114.webp",
       "module": "registry/course-finder.mjs",
@@ -6022,6 +6201,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#cloud-desk",
       "thumbnail": "115.webp",
       "module": "registry/cloud-desk.mjs",
@@ -6074,6 +6254,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#design-practice",
       "thumbnail": "116.webp",
       "module": "registry/design-practice.mjs",
@@ -6126,6 +6307,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#travel-journal",
       "thumbnail": "117.webp",
       "module": "registry/travel-journal.mjs",
@@ -6178,6 +6360,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#pricing-lift",
       "thumbnail": "118.webp",
       "module": "registry/pricing-lift.mjs",
@@ -6230,6 +6413,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#quote-stack",
       "thumbnail": "119.webp",
       "module": "registry/quote-stack.mjs",
@@ -6282,6 +6466,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#logo-marquee",
       "thumbnail": "120.webp",
       "module": "registry/logo-marquee.mjs",
@@ -6334,6 +6519,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#bento-glow",
       "thumbnail": "121.webp",
       "module": "registry/bento-glow.mjs",
@@ -6386,6 +6572,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#launch-countdown",
       "thumbnail": "122.webp",
       "module": "registry/launch-countdown.mjs",
@@ -6438,6 +6625,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#lost-in-space",
       "thumbnail": "123.webp",
       "module": "registry/lost-in-space.mjs",
@@ -6490,6 +6678,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#faq-accordion",
       "thumbnail": "124.webp",
       "module": "registry/faq-accordion.mjs",
@@ -6542,6 +6731,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#newsletter-signup",
       "thumbnail": "125.webp",
       "module": "registry/newsletter-signup.mjs",
@@ -6594,6 +6784,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#compare-table",
       "thumbnail": "126.webp",
       "module": "registry/compare-table.mjs",
@@ -6646,6 +6837,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#team-grid",
       "thumbnail": "127.webp",
       "module": "registry/team-grid.mjs",
@@ -6698,6 +6890,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#roadmap-line",
       "thumbnail": "128.webp",
       "module": "registry/roadmap-line.mjs",
@@ -6750,6 +6943,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#rating-summary",
       "thumbnail": "129.webp",
       "module": "registry/rating-summary.mjs",
@@ -6803,8 +6997,13 @@
         "brand",
         "shape"
       ],
+      "tier": "pro",
       "preview": "library.html#product-pedestal",
       "thumbnail": "130.webp",
+      "poster": {
+        "src": "posters/product-pedestal.webp",
+        "srcset": "posters/product-pedestal-600.webp 600w, posters/product-pedestal.webp 1440w"
+      },
       "module": "registry/product-pedestal.mjs",
       "defaults": {
         "density": 65,
@@ -6856,8 +7055,13 @@
         "brand",
         "shape"
       ],
+      "tier": "pro",
       "preview": "library.html#studio-bottle",
       "thumbnail": "131.webp",
+      "poster": {
+        "src": "posters/studio-bottle.webp",
+        "srcset": "posters/studio-bottle-600.webp 600w, posters/studio-bottle.webp 1440w"
+      },
       "module": "registry/studio-bottle.mjs",
       "defaults": {
         "density": 65,
@@ -6909,8 +7113,13 @@
         "brand",
         "shape"
       ],
+      "tier": "pro",
       "preview": "library.html#airflow-sneaker",
       "thumbnail": "132.webp",
+      "poster": {
+        "src": "posters/airflow-sneaker.webp",
+        "srcset": "posters/airflow-sneaker-600.webp 600w, posters/airflow-sneaker.webp 1440w"
+      },
       "module": "registry/airflow-sneaker.mjs",
       "defaults": {
         "density": 65,
@@ -6962,8 +7171,13 @@
         "brand",
         "shape"
       ],
+      "tier": "pro",
       "preview": "library.html#glass-phone",
       "thumbnail": "133.webp",
+      "poster": {
+        "src": "posters/glass-phone.webp",
+        "srcset": "posters/glass-phone-600.webp 600w, posters/glass-phone.webp 1440w"
+      },
       "module": "registry/glass-phone.mjs",
       "defaults": {
         "density": 65,
@@ -7015,8 +7229,13 @@
         "brand",
         "shape"
       ],
+      "tier": "pro",
       "preview": "library.html#folded-continuum",
       "thumbnail": "134.webp",
+      "poster": {
+        "src": "posters/folded-continuum.webp",
+        "srcset": "posters/folded-continuum-600.webp 600w, posters/folded-continuum.webp 1440w"
+      },
       "module": "registry/folded-continuum.mjs",
       "defaults": {
         "density": 65,
@@ -7068,8 +7287,13 @@
         "brand",
         "shape"
       ],
+      "tier": "pro",
       "preview": "library.html#prism-crystal",
       "thumbnail": "135.webp",
+      "poster": {
+        "src": "posters/prism-crystal.webp",
+        "srcset": "posters/prism-crystal-600.webp 600w, posters/prism-crystal.webp 1440w"
+      },
       "module": "registry/prism-crystal.mjs",
       "defaults": {
         "density": 65,
@@ -7120,6 +7344,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#clinic-kit",
       "thumbnail": "136.webp",
       "module": "registry/clinic-kit.mjs",
@@ -7172,6 +7397,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#property-kit",
       "thumbnail": "137.webp",
       "module": "registry/property-kit.mjs",
@@ -7224,6 +7450,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#counsel-kit",
       "thumbnail": "138.webp",
       "module": "registry/counsel-kit.mjs",
@@ -7276,6 +7503,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#gig-kit",
       "thumbnail": "139.webp",
       "module": "registry/gig-kit.mjs",
@@ -7328,6 +7556,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#charity-kit",
       "thumbnail": "140.webp",
       "module": "registry/charity-kit.mjs",
@@ -7380,6 +7609,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#fashion-kit",
       "thumbnail": "141.webp",
       "module": "registry/fashion-kit.mjs",
@@ -7432,6 +7662,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#swiss-grid",
       "thumbnail": "142.webp",
       "module": "registry/swiss-grid.mjs",
@@ -7484,6 +7715,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#brutalist-stack",
       "thumbnail": "143.webp",
       "module": "registry/brutalist-stack.mjs",
@@ -7536,6 +7768,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#y2k-chrome",
       "thumbnail": "144.webp",
       "module": "registry/y2k-chrome.mjs",
@@ -7588,6 +7821,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#risograph",
       "thumbnail": "145.webp",
       "module": "registry/risograph.mjs",
@@ -7640,6 +7874,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#glass-panels",
       "thumbnail": "146.webp",
       "module": "registry/glass-panels.mjs",
@@ -7692,6 +7927,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#girih-tiles",
       "thumbnail": "147.webp",
       "module": "registry/girih-tiles.mjs",
@@ -7744,6 +7980,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#cloth-sheet",
       "thumbnail": "148.webp",
       "module": "registry/cloth-sheet.mjs",
@@ -7796,6 +8033,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#ink-flow",
       "thumbnail": "149.webp",
       "module": "registry/ink-flow.mjs",
@@ -7848,6 +8086,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#murmuration",
       "thumbnail": "150.webp",
       "module": "registry/murmuration.mjs",
@@ -7900,6 +8139,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#ball-cradle",
       "thumbnail": "151.webp",
       "module": "registry/ball-cradle.mjs",
@@ -7952,6 +8192,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#magnetic-field",
       "thumbnail": "152.webp",
       "module": "registry/magnetic-field.mjs",
@@ -8004,6 +8245,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#jelly-bounce",
       "thumbnail": "153.webp",
       "module": "registry/jelly-bounce.mjs",
@@ -8056,6 +8298,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#pendulum-wave",
       "thumbnail": "154.webp",
       "module": "registry/pendulum-wave.mjs",
@@ -8108,6 +8351,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#domino-run",
       "thumbnail": "155.webp",
       "module": "registry/domino-run.mjs",
@@ -8160,6 +8404,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#plucked-strings",
       "thumbnail": "156.webp",
       "module": "registry/plucked-strings.mjs",
@@ -8212,6 +8457,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#bounce-box",
       "thumbnail": "157.webp",
       "module": "registry/bounce-box.mjs",
@@ -8264,6 +8510,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#spinning-top",
       "thumbnail": "158.webp",
       "module": "registry/spinning-top.mjs",
@@ -8316,6 +8563,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#kepler-orbits",
       "thumbnail": "159.webp",
       "module": "registry/kepler-orbits.mjs",
@@ -8368,6 +8616,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#ripple-tank",
       "thumbnail": "160.webp",
       "module": "registry/ripple-tank.mjs",
@@ -8420,6 +8669,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#falling-slinky",
       "thumbnail": "161.webp",
       "module": "registry/falling-slinky.mjs",
@@ -8472,6 +8722,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#wrecking-ball",
       "thumbnail": "162.webp",
       "module": "registry/wrecking-ball.mjs",
@@ -8523,6 +8774,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#bauhaus-beat",
       "thumbnail": "163.webp",
       "module": "registry/bauhaus-beat.mjs",
@@ -8574,6 +8826,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#deco-sunburst",
       "thumbnail": "164.webp",
       "module": "registry/deco-sunburst.mjs",
@@ -8626,6 +8879,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#memphis-party",
       "thumbnail": "165.webp",
       "module": "registry/memphis-party.mjs",
@@ -8678,6 +8932,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#vapor-sunset",
       "thumbnail": "166.webp",
       "module": "registry/vapor-sunset.mjs",
@@ -8730,6 +8985,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#pop-halftone",
       "thumbnail": "167.webp",
       "module": "registry/pop-halftone.mjs",
@@ -8782,6 +9038,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#paper-cut",
       "thumbnail": "168.webp",
       "module": "registry/paper-cut.mjs",
@@ -8834,6 +9091,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#neon-sign",
       "thumbnail": "169.webp",
       "module": "registry/neon-sign.mjs",
@@ -8886,6 +9144,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#op-art",
       "thumbnail": "170.webp",
       "module": "registry/op-art.mjs",
@@ -8937,6 +9196,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#blueprint",
       "thumbnail": "171.webp",
       "module": "registry/blueprint.mjs",
@@ -8989,6 +9249,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#rubber-stretch",
       "thumbnail": "172.webp",
       "module": "registry/rubber-stretch.mjs",
@@ -9041,6 +9302,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#weight-wave",
       "thumbnail": "173.webp",
       "module": "registry/weight-wave.mjs",
@@ -9093,6 +9355,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#typewriter",
       "thumbnail": "174.webp",
       "module": "registry/typewriter.mjs",
@@ -9145,6 +9408,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#letter-drop",
       "thumbnail": "175.webp",
       "module": "registry/letter-drop.mjs",
@@ -9197,6 +9461,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#marquee-rows",
       "thumbnail": "176.webp",
       "module": "registry/marquee-rows.mjs",
@@ -9249,6 +9514,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#shatter-type",
       "thumbnail": "177.webp",
       "module": "registry/shatter-type.mjs",
@@ -9301,6 +9567,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#odometer",
       "thumbnail": "178.webp",
       "module": "registry/odometer.mjs",
@@ -9353,6 +9620,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#marker-notes",
       "thumbnail": "179.webp",
       "module": "registry/marker-notes.mjs",
@@ -9405,6 +9673,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#glitch-type",
       "thumbnail": "180.webp",
       "module": "registry/glitch-type.mjs",
@@ -9457,6 +9726,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#cube-turn",
       "thumbnail": "181.webp",
       "module": "registry/cube-turn.mjs",
@@ -9509,6 +9779,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#page-turn",
       "thumbnail": "182.webp",
       "module": "registry/page-turn.mjs",
@@ -9561,6 +9832,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#spring-push",
       "thumbnail": "183.webp",
       "module": "registry/spring-push.mjs",
@@ -9613,6 +9885,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#zoom-blur",
       "thumbnail": "184.webp",
       "module": "registry/zoom-blur.mjs",
@@ -9665,6 +9938,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#venetian-blinds",
       "thumbnail": "185.webp",
       "module": "registry/venetian-blinds.mjs",
@@ -9717,6 +9991,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#liquid-morph",
       "thumbnail": "186.webp",
       "module": "registry/liquid-morph.mjs",
@@ -9769,6 +10044,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#tile-fall",
       "thumbnail": "187.webp",
       "module": "registry/tile-fall.mjs",
@@ -9821,6 +10097,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#ink-spread",
       "thumbnail": "188.webp",
       "module": "registry/ink-spread.mjs",
@@ -9873,6 +10150,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#split-doors",
       "thumbnail": "189.webp",
       "module": "registry/split-doors.mjs",
@@ -9925,6 +10203,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#glitch-cut",
       "thumbnail": "190.webp",
       "module": "registry/glitch-cut.mjs",
@@ -9977,6 +10256,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#strip-cascade",
       "thumbnail": "191.webp",
       "module": "registry/strip-cascade.mjs",
@@ -10029,6 +10309,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#light-leak",
       "thumbnail": "192.webp",
       "module": "registry/light-leak.mjs",
@@ -10081,6 +10362,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#tilt-card",
       "thumbnail": "193.webp",
       "module": "registry/tilt-card.mjs",
@@ -10133,6 +10415,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#googly-eyes",
       "thumbnail": "194.webp",
       "module": "registry/googly-eyes.mjs",
@@ -10185,6 +10468,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#dot-text",
       "thumbnail": "195.webp",
       "module": "registry/dot-text.mjs",
@@ -10237,6 +10521,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#glow-cards",
       "thumbnail": "196.webp",
       "module": "registry/glow-cards.mjs",
@@ -10289,6 +10574,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#hover-columns",
       "thumbnail": "197.webp",
       "module": "registry/hover-columns.mjs",
@@ -10341,6 +10627,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#needle-field",
       "thumbnail": "198.webp",
       "module": "registry/needle-field.mjs",
@@ -10393,6 +10680,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#elastic-divider",
       "thumbnail": "199.webp",
       "module": "registry/elastic-divider.mjs",
@@ -10445,6 +10733,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#floating-ui",
       "thumbnail": "200.webp",
       "module": "registry/floating-ui.mjs",
@@ -10497,6 +10786,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#dial-control",
       "thumbnail": "201.webp",
       "module": "registry/dial-control.mjs",
@@ -10549,6 +10839,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#dock-magnify",
       "thumbnail": "202.webp",
       "module": "registry/dock-magnify.mjs",
@@ -10601,6 +10892,7 @@
         "personality",
         "brand"
       ],
+      "tier": "pro",
       "preview": "library.html#liquid-trail",
       "thumbnail": "203.webp",
       "module": "registry/liquid-trail.mjs",
@@ -10653,6 +10945,7 @@
         "personality",
         "brand"
       ],
+      "tier": "free",
       "preview": "library.html#magnetic-list",
       "thumbnail": "204.webp",
       "module": "registry/magnetic-list.mjs",
