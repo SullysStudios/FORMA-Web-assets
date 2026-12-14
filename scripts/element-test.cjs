@@ -29,5 +29,24 @@ require('./browser.cjs').run(async({browser,url,api})=>{
   await page.locator('#stack').getByText(/Spec sample/).waitFor({state:'attached',timeout:4000})
   await page.close()
  }
+
+ // A labelled host must have a role that permits aria-label at every moment, including while its template module is still loading.
+ {
+  const page=await browser.newPage({viewport:{width:390,height:880},reducedMotion:'reduce'})
+  await page.route('**/registry/*.mjs',async route=>{await new Promise(done=>setTimeout(done,1500));route.continue()})
+  await page.goto(url+'/brands/reedmews.html',{waitUntil:'domcontentloaded'})
+  const host=page.locator('forma-motion')
+  assert.equal(await host.locator('canvas').count(),1,'template should still be loading')
+  assert.equal(await host.evaluate(h=>!h.shadowRoot.querySelector('button')),true,'no controls yet')
+  assert.equal(await host.getAttribute('role'),'group')
+  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
+  const bad=await page.evaluate(async()=>(await axe.run(document,{runOnly:{type:'rule',values:['aria-prohibited-attr']}})).violations.length)
+  assert.equal(bad,0,'aria-prohibited-attr while the template loads')
+  // Author markup without a role (older pages and exports) is repaired by the element itself.
+  await page.evaluate(()=>{const h=document.createElement('forma-motion');h.id='bare';h.setAttribute('template','mist-forest');h.setAttribute('aria-label','Bare label');document.body.append(h)})
+  assert.equal(await page.locator('#bare').getAttribute('role'),'group')
+  assert.equal(await page.evaluate(async()=>(await axe.run(document.querySelector('#bare'),{runOnly:{type:'rule',values:['aria-prohibited-attr']}})).violations.length),0)
+  await page.close()
+ }
  console.log('Web component attributes, spec, keyboard, reduced motion and invalid input passed')
 })
