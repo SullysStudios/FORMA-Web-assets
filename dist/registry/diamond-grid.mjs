@@ -972,6 +972,185 @@ function Studio(canvas,config,signal={}){
        c.beginPath();c.ellipse(-R*.3,-R*.45,R*.28,R*.14,-.5,0,T);c.fillStyle='#ffffff99';c.fill();c.restore()})
      }
     }
+    if(id>=154&&id<=162){
+     // Physics 2 (154–162). Every scene is a closed-form function of time and pointer, so covers, video and scrubbing are exact.
+     const sph=(x,y,r,col,hi='#ffffff')=>{const g2=c.createRadialGradient(x-r*.35,y-r*.42,r*.04,x,y,r);g2.addColorStop(0,hi);g2.addColorStop(.32,col);g2.addColorStop(1,'#12121a');disc(x,y,r,g2)}
+     const shade=(x,y,rx,ry,a)=>{if(a<=0)return;c.save();c.translate(x,y);c.scale(1,ry/rx);const g2=c.createRadialGradient(0,0,0,0,0,rx);g2.addColorStop(0,'rgba(0,0,0,'+min(1,a).toFixed(3)+')');g2.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g2;c.fillRect(-rx,-rx,2*rx,2*rx);c.restore()}
+     const burst=(x,y,age,seed,col,n=10,len=60)=>{if(age<0||age>1)return;const e=1-age;c.save();c.lineCap='round'
+      for(let i=0;i<n;i++){const a=i/n*T+rnd(seed+i)*.7,r0=len*(.15+age*.95)*(.6+.6*rnd(seed+i*3)),r1=r0+len*.4*e;path([[x+r0*C(a),y+r0*S(a)],[x+r1*C(a),y+r1*S(a)]],i%3?col:pale,1+3*e)}
+      c.globalAlpha=e*e*.7;disc(x,y,len*.22*(1+age),pale);c.restore()}
+     const ring=(x,y,r,col,a,wd=2,sy=1)=>{if(a<=0)return;c.save();c.globalAlpha=min(1,a);c.beginPath();c.ellipse(x,y,r,r*sy,0,0,T);c.strokeStyle=col;c.lineWidth=wd;c.stroke();c.restore()}
+     const mix='#'+[1,3,5].map(i=>Math.round(parseInt(k.slice(i,i+2),16)*.55+255*.45).toString(16).padStart(2,'0')).join(''),hue=(()=>{const r=parseInt(k.slice(1,3),16)/255,g=parseInt(k.slice(3,5),16)/255,b=parseInt(k.slice(5,7),16)/255,M=max(r,g,b),m2=min(r,g,b),d=M-m2;if(!d)return 0;const hh=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4;return (hh*60+360)%360})()
+     if(id===154){
+      // Pendulum wave: pendulum n makes N0+n swings per cycle, so the row drifts through snakes, braids and chaos and lines up again.
+      const N=15,N0=24,Tc=36,A=.28+.24*f,top=-232,tt=t+11,yaw=active?clamp(mx/500,-1,1)*.75:.38*S(t*.13),cy=C(yaw),sy=S(yaw)
+      const P=(x,y,z)=>{const X=x*cy+z*sy,D=-x*sy+z*cy;return [X,y*.94+D*.34,D]}
+      const a0=P(-390,top,0),a1=P(390,top,0),bobs=[]
+      for(let n=0;n<N;n++){const xn=-350+n*50,L=318*(N0/(N0+n))**2,ph=T*(N0+n)*tt/Tc,th=A*C(ph),[X,Y,D]=P(xn,top+L*C(th),L*S(th)),[px,py]=P(xn,top,0),[gx,gy]=P(xn,250,L*S(th))
+       bobs.push({n,X,Y,D,px,py,gx,gy,sp:abs(S(ph))})}
+      bobs.forEach(b=>shade(b.gx,b.gy,30*(1+b.D/1500),9,.4))
+      path([a0,a1].map(p=>[p[0],p[1]+7]),'#00000055',14);path([a0,a1],gradient(a0[0],0,a1[0],0,['#4d5161','#d9dce6','#6b6f7a','#d9dce6','#4d5161']),11)
+      c.save();c.globalAlpha=.55;path(bobs.map(b=>[b.X,b.Y]),k,2.2);c.restore()
+      bobs.slice().sort((a,b)=>a.D-b.D).forEach(b=>{const r=15*(1+b.D/1300)
+       path([[b.px,b.py],[b.X,b.Y]],'#ffffff70',1.3)
+       if(b.sp>.7)glow(b.X,b.Y,r*3.2,k+'66')
+       sph(b.X,b.Y,r,b.n%2?k:mix)})
+      type('Cycle '+(fract(tt/Tc)*Tc).toFixed(1)+' / '+Tc+' s',0,272,14,'#ffffffa0',300,600)
+     }
+     if(id===155){
+      // Domino run: a toppling wave along an S curve, a burst at the end, then the run stands back up in reverse.
+      const cyc=8,tc=fract(t/cyc)*cyc,th=9,wd=30,ht=60,speed=.6+.9*f
+      const curve=s=>[-390+780*s,150*S(s*T*.85+.5)],proj=(x,d,y)=>[x+d*.22,175-d*.42-y],depth=(d,y)=>d-y*.42
+      const lens=[0];for(let i=1;i<=240;i++){const a=curve((i-1)/240),b=curve(i/240);lens.push(lens[i-1]+hypot(b[0]-a[0],b[1]-a[1]))}
+      const total=lens[240],N=floor(total/36),gap=total/N,lean=Math.asin(clamp((gap-th)/ht)),di=.13/speed,fd=.3
+      const at=len=>{let i=1;while(i<240&&lens[i]<len)i++;const s=(i-1+(len-lens[i-1])/(lens[i]-lens[i-1]||1))/240,a=curve(s),b=curve(min(1,s+.004)),l=hypot(b[0]-a[0],b[1]-a[1])||1;return [a[0],a[1],(b[0]-a[0])/l,(b[1]-a[1])/l]}
+      const pts=[];for(let i=0;i<=60;i++){const [x,d]=curve(i/60);pts.push(proj(x,d,0))};path(pts,'#ffffff1c',26);path(pts,'#ffffff12',2)
+      const list=[]
+      for(let n=0;n<N;n++){
+       const [x,d,tx,td]=at(gap*(n+.5)),nx=-td,nd=tx,tau=.6+n*di,u=clamp((tc-tau)/fd),last=n===N-1,full=last?PI/2-.02:lean
+       let phi=full*u*u;phi*=1-ease(clamp((tc-6.1-(N-1-n)*.025)/.35))
+       const rot=(a,b,y)=>{const a2=th/2+(a-th/2)*C(phi)+y*S(phi),y2=-(a-th/2)*S(phi)+y*C(phi);return [x+a2*tx+b*nx,d+a2*td+b*nd,y2]}
+       const V=[];for(const a of [-th/2,th/2])for(const b of [-wd/2,wd/2])for(const y of [0,ht])V.push(rot(a,b,y))
+       const F=[[0,1,3,2,.55],[4,6,7,5,1],[0,2,6,4,.3],[1,5,7,3,.45],[0,4,5,1,.2],[2,3,7,6,.85]]
+       F.forEach(([a,b,cc,dd,lum])=>{const q=[V[a],V[b],V[cc],V[dd]];list.push({z:q.reduce((s,p)=>s+depth(p[1],p[2]),0)/4,q:q.map(p=>proj(p[0],p[1],p[2])),lum,n})})
+       shade(...proj(x+tx*phi*20,d+td*phi*20,0),26,8,.35)
+       if(u>=1&&tc<6.1){const [ex,ey]=proj(...V[7]);burst(ex,ey,(tc-tau-fd)/.35,n*9,k,6,last?90:26);if(last){burst(ex,ey,(tc-tau-fd-.12)/.7,77,pale,16,150);ring(ex,ey,30+320*clamp((tc-tau-fd)/.9),k,.8*(1-clamp((tc-tau-fd)/.9)),3,.42)}}
+      }
+      list.sort((a,b)=>b.z-a.z).forEach(({q,lum,n})=>{path(q,n%2?k:mix,1,true);c.save();c.globalAlpha=1-lum;path(q,'#0b0a14',1,true);c.restore();path([...q,q[0]],'#ffffff30',1)})
+      if(tc>6.1&&tc<6.9)type('◀◀ rewind',w/2-110,-h/2+40,15,'#ffffffb0',200,700)
+     }
+     if(id===156){
+      // Plucked strings: the exact Fourier solution for a string released from a triangle, slowed down so each mode is visible.
+      const NS=6,x0=-400,L=800,cyc=5.4,tc=fract(t/cyc)*cyc,notes=['E2','A2','D3','G3','B3','E4']
+      box(x0-22,-190,14,380,7,'#3a3c47');box(x0+L+8,-190,14,380,7,'#3a3c47')
+      for(let j=0;j<NS;j++){
+       const y0=-150+j*60,tau=.15+j*.42,raw=tc-tau,age=raw<0?raw+cyc:raw,p=.2+.06*j,A=(30+44*f)*(1-j*.07),w1=T*(1.9-j*.16),pull=raw<0&&raw>-.32?ease((raw+.32)/.32):0
+       let energy=exp(-.55*age),pts=[],co=[]
+       for(let n=1;n<=10;n++)co.push(2*A*S(n*PI*p)/(n*n*PI*PI*p*(1-p))*C(w1*n*age)*exp(-(.5+.22*n)*age))
+       const live=energy>.004
+       for(let i=0;i<=96;i++){const u=i/96;let v=0
+        if(live)for(let n=1;n<=10;n++)v+=co[n-1]*S(n*PI*u)
+        v+=-A*pull*(u<p?u/p:(1-u)/(1-p))
+        if(active){const g2=exp(-(((my-y0)/34)**2)),pu=clamp((mx-x0)/L,.02,.98);v+=(my-y0)*g2*(u<pu?u/pu:(1-u)/(1-pu))}
+        pts.push([x0+u*L,y0+v])}
+       c.save();c.globalAlpha=.12+.5*max(energy,pull);path(pts,k,7+j);c.restore()
+       path(pts,gradient(x0,0,x0+L,0,['#9aa0b0',pale,k,pale,'#9aa0b0']),1.2+(NS-j)*.45)
+       disc(x0-15,y0,6,'#c9ccd8');disc(x0+L+15,y0,6,'#c9ccd8')
+       type(notes[j],x0-52,y0,13,'#ffffffa0',40,700)
+       if(pull>0){const px=x0+p*L,py=y0-A*pull;box(px-9,py-26,18,22,7,pale);path([[px,py-4],[px-7,py-18],[px+7,py-18]],k,1,true)}
+       if(age<1.3){const px=x0+p*L;ring(px,y0,30+300*age,k,.55*(1-age/1.3),2);ring(px,y0,10+160*age,pale,.4*(1-age/1.3),1.4);burst(px,y0,age/.4,j*13,k,8,40)}
+      }
+     }
+     if(id===157){
+      // Bounce box: perfectly elastic balls in a glass room. Floor and wall hits are found in closed form, so every spark lands on time.
+      const Lx=410,F=210,top=-250,N=6,g0=.7+.6*f,cols=[k,'#ffd166','#7fd8be','#ff84af','#91bdff',pale]
+      box(-Lx,top,2*Lx,F-top,18,'#ffffff08','#ffffff26')
+      for(let i=-4;i<=4;i++)path([[i*Lx/4,F],[i*Lx/4*.82,F-46]],'#ffffff14',1);path([[-Lx,F],[Lx,F]],'#ffffff55',2);path([[-Lx*.82,F-46],[Lx*.82,F-46]],'#ffffff18',1)
+      const pos=(i,tt)=>{const r=22+16*rnd(i),P=(.95+.55*rnd(i+3))/g0,Hb=170+190*rnd(i+5),u=fract(tt/P+rnd(i+7)),vx=(150+190*rnd(i+9))*(i%2?1:-1)*g0,span=2*(Lx-r),m=(((rnd(i+11)*span+vx*tt)%(2*span))+2*span)%(2*span)
+       let x=-Lx+r+(m<span?m:2*span-m),y=F-r-4*Hb*u*(1-u);if(active){const d=hypot(x-mx,y-my)||1,push=exp(-d/120)*80;x=clamp(x+(x-mx)/d*push,-Lx+r,Lx-r);y=min(F-r,y+(y-my)/d*push)}
+       return {x,y,r,u,P,wall:min(m,abs(m-span),2*span-m)/abs(vx),side:m<span/2||m>1.5*span?-1:1}}
+      for(let i=0;i<N;i++){const b=pos(i,t),q=exp(-((min(b.u,1-b.u)*b.P/.05)**2)),col=cols[i]
+       shade(b.x,F+3,b.r*1.5*(1-.3*(F-b.y)/400),7,.5*(1-(F-b.y)/450))
+       if(q>.05)glow(b.x,F,b.r*3.2,col.slice(0,7)+'88')
+       c.save();c.lineCap='round';for(let s=1;s<=9;s++){const a=pos(i,t-(s-1)*.022),z=pos(i,t-s*.022);c.globalAlpha=.32*(1-s/9);path([[a.x,a.y],[z.x,z.y]],col,b.r*1.5*(1-s/10))}c.restore()
+       c.save();c.translate(b.x,F);c.scale(1+.36*q,1-.3*q);sph(0,b.y-F,b.r,col);c.restore()
+       burst(b.x,F,b.u*b.P/.32,i*17+floor(t/b.P),col,9,46);burst(b.side*Lx,b.y,b.wall/.28,i*29,col,7,34)
+      }
+     }
+     if(id===158){
+      // Spinning Top: a fast spinning rotor that precesses and nods (nutation); the axis tip traces looping cusps.
+      const be=active?clamp(mx/500,-1,1)*1.3:.35+.15*S(t*.2),al=active?.2+.45*(clamp(my/300,-1,1)+1)/2:.42,cb=C(be),sb=S(be),ca=C(al),sa=S(al)
+      const proj=(x,y,z)=>{const x1=x*cb-z*sb,z1=x*sb+z*cb,y2=y*ca+z1*sa,z2=z1*ca-y*sa,s=900/(900+z2);return [x1*s,175-y2*s,z2,s]}
+      const a=.09+.15*f,wn=5.4,axis=tt=>{const th=.34+a*(.5-.5*C(wn*tt)),ph=.95*tt-a*1.7*S(wn*tt);return [S(th)*C(ph),C(th),S(th)*S(ph),th,ph]}
+      const ring2=(r,y=0)=>Array.from({length:65},(_,i)=>proj(r*C(i/64*T),y,r*S(i/64*T)))
+      const plate=ring2(270);path(plate.map(p=>[p[0],p[1]+10]),'#00000066',1,true);path(plate,gradient(-270,0,270,0,['#2a2b36','#5d6070','#2a2b36']),1,true);[90,180,265].forEach(r=>path(ring2(r),'#ffffff22',1.2))
+      const [ax,ay,az,th,ph]=axis(t),u=[C(ph)*C(th),-S(th),S(ph)*C(th)],v=[-S(ph),0,C(ph)],R=108,hc=165,cen=[ax*hc,ay*hc,az*hc],psi=16*t
+      const rim=off=>Array.from({length:49},(_,i)=>{const s=i/48*T;return [cen[0]+R*(C(s)*u[0]+S(s)*v[0])+ax*off,cen[1]+R*(C(s)*u[1]+S(s)*v[1])+ay*off,cen[2]+R*(C(s)*u[2]+S(s)*v[2])+az*off]})
+      path(rim(0).map(([x,y,z])=>proj(x+y*.45,0,z+y*.25)),'#00000070',1,true)
+      const trail=[];for(let i=0;i<=80;i++){const q=axis(t-i*.03);trail.push(proj(q[0]*300,q[1]*300,q[2]*300))}
+      c.save();c.lineCap='round';for(let i=1;i<trail.length;i++){c.globalAlpha=1-i/trail.length;path([trail[i-1],trail[i]],k,3.2*(1-i/trail.length)+.6)}c.restore()
+      const o0=proj(0,0,0),pc=proj(...cen),tip=proj(ax*300,ay*300,az*300)
+      path([o0,pc],'#d9dce6',6);disc(o0[0],o0[1],5,pale)
+      const r1=rim(-9),r2=rim(9),far=proj(...r1[0])[2]>proj(...r2[0])[2]?[r1,r2]:[r2,r1]
+      path(far[0].map(p=>proj(...p)),'#2b2c38',1,true)
+      const face=far[1].map(p=>proj(...p));path(face,gradient(pc[0]-R,pc[1]-R,pc[0]+R,pc[1]+R,[pale,k,'#3a2f55',k]),1,true)
+      for(let i=0;i<48;i++){const on=floor(((i/48*T+psi)%T+T)%T/(T/12))%2;path([face[i],face[i+1]],on?pale:k,7)}
+      for(let i=0;i<6;i++){const s=psi+i*PI/3,p=[cen[0]+R*.86*(C(s)*u[0]+S(s)*v[0]),cen[1]+R*.86*(C(s)*u[1]+S(s)*v[1]),cen[2]+R*.86*(C(s)*u[2]+S(s)*v[2])];c.save();c.globalAlpha=.55;path([pc,proj(...p)],dark,4);c.restore()}
+      disc(pc[0],pc[1],16*pc[3],'#d9dce6');path([pc,tip],'#d9dce6',6);sph(tip[0],tip[1],12,k)
+      glow(tip[0],tip[1],46,k+'55')
+     }
+     if(id===159){
+      // Kepler orbits: Kepler's equation solved each frame. Equal times sweep equal areas, so the fast swing at closest approach is real.
+      const py=.46+(active?clamp(my/300,-1,1)*.22:.06*S(t*.3)),spin=active?clamp(mx/500,-1,1)*.7:.1*t
+      for(let i=0;i<70;i++)disc((rnd(i)-.5)*w,(rnd(i+90)-.5)*h,.6+1.2*rnd(i+5),'rgba(255,255,255,'+(.15+.45*abs(S(t*(.4+rnd(i+7))+i))).toFixed(3)+')')
+      const orbits=[[120,.12,.4,11,'#91bdff'],[190,.3,2.1,14,'#7fd8be'],[290,.52+.2*f,-.6,17,k],[400,.86,1.2,7,pale]]
+      const kep=([a,e,om],tt)=>{const P=3.4*(a/150)**1.5,M=T*tt/P;let E=M;for(let j=0;j<7;j++)E-=(E-e*S(E)-M)/(1-e*C(E));const b=a*sqrt(1-e*e),x=a*(C(E)-e),y=b*S(E),q=om+spin;return [x*C(q)-y*S(q),(x*S(q)+y*C(q))*py,hypot(x,y),P]}
+      orbits.forEach(o2=>{const pts=[];for(let i=0;i<=90;i++){const E=i/90*T,[a,e,om]=o2,b=a*sqrt(1-e*e),x=a*(C(E)-e),y=b*S(E),q=om+spin;pts.push([x*C(q)-y*S(q),(x*S(q)+y*C(q))*py])}c.save();c.setLineDash([4,7]);path(pts,'#ffffff30',1.2);c.restore()})
+      const big=orbits[2],P2=kep(big,0)[3],dt=P2*.07,wedge=(t0,col,a2)=>{const pts=[[0,0]];for(let i=0;i<=16;i++){const p=kep(big,t0+i*dt/16);pts.push([p[0],p[1]])}c.save();c.globalAlpha=a2;path(pts,col,1,true);c.restore()}
+      wedge(t-dt,k,.38);wedge(floor(t/P2)*P2+P2*.5-dt/2,k,.18)
+      const bodies=orbits.map((o2,i)=>({o2,i,p:kep(o2,t+i*1.7)})).sort((a,b)=>a.p[1]-b.p[1])
+      const sun=()=>{glow(0,0,150,'#ffb44766');glow(0,0,70,'#ffd27acc');sph(0,0,30,'#ffcf6b','#fffbe8')}
+      let drawn=false
+      bodies.forEach(({o2,i,p})=>{if(!drawn&&p[1]>0){sun();drawn=true}const [x,y,r]=p,sz=o2[3]*(1+y*.0012)
+       if(i===3){const d=hypot(x,y)||1,tl=60+9000/r;c.save();c.lineCap='round';for(let s=0;s<6;s++){c.globalAlpha=.35*(1-s/6);path([[x,y],[x+x/d*tl*(1-s*.12),y+y/d*tl*(1-s*.12)+s*3]],s%2?'#9fd8ff':pale,6-s)}c.restore()}
+       sph(x,y,sz,o2[4])})
+      if(!drawn)sun()
+      type('equal time · equal area',0,h/2-34,14,'#ffffff90',400,600)
+     }
+     if(id===160){
+      // Ripple tank: circular waves from two sources (plus your pointer) add up into a live interference pattern.
+      const rows=28,cols=64,kw=.05+.035*f,om=4.2+2.4*f,srcs=[[-160,40,1],[160,40,1]]
+      if(active){const v=clamp((my+170)/360,0,1),s=.62+.5*v;srcs.push([mx/s,-220+480*v,1.4])}
+      const hgt=(x,z)=>{let v=0;for(const [sx,sz,a] of srcs){const r=hypot(x-sx,z-sz);v+=a*S(kw*r-om*t)*exp(-r*.0028)*min(1,r/22)}return v}
+      for(let j=0;j<rows;j++){const v=j/(rows-1),z=-220+480*v,s=.62+.5*v,yy=-170+v*360,pts=[],crest=[]
+       for(let i=0;i<=cols;i++){const x=-450+900*i/cols,hh=hgt(x,z);pts.push([x*s,yy-hh*18*s]);if(hh>1.1&&i%2===0)crest.push([x*s,yy-hh*18*s,hh])}
+       c.save();c.globalAlpha=.22+.6*v;path(pts,j%3?k:pale,1+v*1.2);c.restore()
+       if(crest.length){c.beginPath();crest.forEach(([x,y,hh])=>{const r=1.2+1.6*v*(hh-1);c.moveTo(x+r,y);c.arc(x,y,r,0,T)});c.fillStyle='rgba(255,255,255,'+(.25+.5*v).toFixed(3)+')';c.fill()}}
+      srcs.forEach(([x,z],i)=>{const v=(z+220)/480,s=.62+.5*v,yy=-170+v*360,b=7*S(om*t);ring(x*s,yy,(18+40*fract(om*t/T))*s,i>1?pale:k,.7*(1-fract(om*t/T)),2,.45);sph(x*s,yy-14-b,8*s,i>1?pale:k)})
+     }
+     if(id===161){
+      // Falling slinky: release the top and the bottom hangs still until the collapse reaches it. Shown at quarter speed.
+      const N=36,cyc=7.2,tc=fract(t/cyc)*cyc,Ytop=-235,Ls=250+150*f,c0=4,rel=1.7,tauc=1.15,g=1500
+      const yh=m=>Ytop+Ls*(1-(1-m)**2)+m*(N-1)*c0,V=(yh(1)-Ytop)/tauc,front=y=>{let lo=0,hi=1;for(let q=0;q<22;q++){const mid=(lo+hi)/2;yh(mid)<y?lo=mid:hi=mid}return lo}
+      let ys=[],hand=0
+      if(tc<rel){const b=3.5*S(tc*4.2)*exp(-tc*.4);ys=Array.from({length:N},(_,i)=>yh(i/(N-1))+b*i/(N-1));hand=0}
+      else if(tc<rel+tauc){const s=tc-rel,yb=Ytop+V*s,mf=front(yb);ys=Array.from({length:N},(_,i)=>{const m=i/(N-1);return m<mf?yb-(mf-m)*(N-1)*c0:yh(m)});hand=1}
+      else if(tc<4.6){const s=tc-rel-tauc,yb=yh(1)+V*s+.5*g*s*s;ys=Array.from({length:N},(_,i)=>yb-(1-i/(N-1))*(N-1)*c0);hand=1}
+      else{const s=tc-4.6,drop=clamp(s/.38),yt=-460+(Ytop+460)*drop*drop,sg=s<.38?0:1-exp(-3*(s-.38))*C(9*(s-.38));ys=Array.from({length:N},(_,i)=>{const m=i/(N-1);return yt+max(m*(N-1)*c0,s<.38?0:(yh(m)-Ytop)*sg+m*(N-1)*c0*(1-sg))});hand=s<.38?1:1-ease(clamp((s-.38)/.2))}
+      const hx=active?clamp(mx,-200,200)*.4:0
+      c.save();c.translate(hx,0)
+      for(let pass=0;pass<2;pass++)ys.forEach((y,i)=>{if(y<-h/2-30||y>h/2+30)return;const col='hsl('+((hue+i*9)%360)+',85%,'+(pass?62:38)+'%)'
+       c.beginPath();c.ellipse(0,y,64,11,0,pass?0:PI,pass?PI:T);c.strokeStyle=col;c.lineWidth=4.2;c.stroke()})
+      if(tc>=rel&&tc<rel+tauc){const s=tc-rel,yb=ys[N-1];c.font=font(15,700);c.fillStyle='#ffffffd0';c.textAlign='left';c.textBaseline='middle';c.fillText('bottom coil: not moving yet',112,yb);path([[76,yb],[104,yb]],'#ffffffa0',1.5);burst(0,Ytop-14,s/.4,5,k,10,50)}
+      const op=hand*.5;c.save();c.translate(0,Ytop-16);[-1,1].forEach(sd=>{c.save();c.rotate(sd*op);box(sd>0?4:-16,-40,12,44,6,'#c9ccd8');c.restore()});box(-30,-62,60,26,10,'#3a3c47','#ffffff30');c.restore()
+      c.restore()
+      type('¼ speed · '+(tc<rel?'hanging':tc<rel+tauc?'collapsing':tc<4.6?'falling':'catch'),-w/2+130,-h/2+36,14,'#ffffffa0',240,700)
+     }
+     if(id===162){
+      // Wrecking ball: a pendulum swing, a collision impulse, then every block flies, lands, bounces once and slides to rest. Then it rewinds.
+      const cyc=8.2,tc=fract(t/cyc)*cyc,s=tc<.7?0:tc<5.5?tc-.7:tc<6.9?4.8*(1-ease((tc-5.5)/1.4)):0,piv=[-60,-330],Lc=440,rb=46,F=232,om=2.3,th0=-.85
+      const bw=62,bh=44,hitX=60-bw/2-rb,thHit=Math.asin((hitX-piv[0])/Lc),sHit=Math.acos(thHit/th0)/om,vHit=-th0*om*S(om*sHit),boost=.7+.6*f
+      const theta=s<sHit?th0*C(om*s):thHit*C(om*(s-sHit))+.32*vHit/om*S(om*(s-sHit))
+      const bx=piv[0]+Lc*S(theta),by=piv[1]+Lc*C(theta),hy=piv[1]+Lc*C(thHit)
+      path([[-w/2,F],[w/2,F]],'#ffffff40',2)
+      if(tc>5.5&&tc<6.9)type('◀◀ rewind',w/2-110,-h/2+40,15,'#ffffffb0',200,700)
+      for(let j=0;j<18;j++){const cj=j%3,rj=floor(j/3),x0=60+cj*(bw+2),y0=F-bh/2-rj*(bh+1),tau=s-sHit-cj*.03
+       let x=x0,y=y0,ang=0
+       if(tau>0){const hit=exp(-(((y0-hy)/95)**2)),vx=(60+320*hit)*(1-cj*.22)*boost*(.55+.9*rnd(j)),vy=-(220+520*rnd(j+5))*(.35+.65*hit)*boost,spin=(rnd(j+9)-.5)*10*boost,g=1500,yf=F-bh/2
+        const tl=(-vy+sqrt(vy*vy+2*g*(yf-y0)))/g
+        if(tau<tl){x=x0+vx*tau;y=y0+vy*tau+.5*g*tau*tau;ang=spin*tau}
+        else{const t2=tau-tl,xl=x0+vx*tl,vb=.3*(vy+g*tl),fl=2*vb/g,vs=vx*.45,ts=vs/900,tt2=min(t2,ts),al=spin*tl,tg=Math.round(al/(PI/2))*PI/2
+         x=xl+vs*tt2-450*tt2*tt2;y=yf-(t2<fl?vb*t2-.5*g*t2*t2:0);ang=tg+(al-tg)*exp(-9*t2)
+         const pa=t2/.6;if(pa<1){c.save();c.globalAlpha=.35*(1-pa);disc(xl,F-6,14+40*pa,'#cfd2dc');c.restore()}}}
+       shade(x,F+2,bw*.7,6,.35*(1-clamp((F-y)/300)))
+       c.save();c.translate(x,y);c.rotate(ang);box(-bw/2,-bh/2,bw,bh,5,(cj+rj)%2?k:mix);box(-bw/2,-bh/2,bw,9,4,'#ffffff40');c.strokeStyle='#00000040';c.lineWidth=1.2;c.strokeRect(-bw/2+.5,-bh/2+.5,bw-1,bh-1);c.restore()
+      }
+      c.save();c.setLineDash([12,5]);path([piv,[bx,by]],'#8a8f9c',5);c.restore()
+      shade(bx,F+2,rb*1.3,8,.45*(1-clamp((F-by)/400)))
+      sph(bx,by,rb,'#4b4f5e');ring(bx,by,rb-3,k,.5,2)
+      if(s>sHit&&tc<5.5){const age=(s-sHit)/.55;burst(hitX+rb,hy,age,3,k,16,120);burst(hitX+rb,hy,(s-sHit-.08)/.7,8,'#ffd166',12,180);ring(hitX+rb,hy,20+260*clamp(age),pale,.6*(1-clamp(age)),3)}
+     }
+    }
     if(id>=136&&id<=141){
      // Brand kits: nav, eyebrow, headline, supporting copy, two buttons and an animated visual.
      const j=id-136,brand=items[0],cta=words[1]||'Get started'

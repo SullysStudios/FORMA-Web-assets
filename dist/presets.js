@@ -211,6 +211,23 @@ groups.push('Art styles','Physics')
  newGroups[i]=g;if(text)words[i]=text;tips.push(tip)
 })
 
+// Physics 2 (Mo, 14 Dec 2026): nine more closed-form physics scenes, same section as 148–153.
+;[
+ ['Pendulum Wave','#9fb4ff','Swing','Move to orbit the row'],
+ ['Domino Run','#ff8a5c','Speed','Watch the chain fall'],
+ ['Plucked Strings','#ffd166','Pluck','Move onto a string to pull it'],
+ ['Bounce Box','#ff5fa2','Energy','Move to push the balls'],
+ ['Spinning Top','#7fd8be','Nutation','Move to orbit the camera'],
+ ['Kepler Orbits','#b28cff','Eccentricity','Move to tilt the system'],
+ ['Ripple Tank','#5ad1e6','Frequency','Move to add a third source'],
+ ['Falling Slinky','#ff7a6b','Stretch','Watch the bottom coil'],
+ ['Wrecking Ball','#e8c27a','Impact','Watch the impact']
+].forEach(([name,tint,label,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,''])
+ newGroups[i]=24;tips.push(tip)
+})
+
 // Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
 // Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
 const mergedGroups={9:0,21:0,22:18}
