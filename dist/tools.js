@@ -326,6 +326,7 @@ const mixKeys=['tint','material','speed','motion','physics','blend','scale','det
 function mixURL(c){
  const url=new URL('library.html',location.href),params=new URLSearchParams()
  for(const key of mixKeys)params.set(key,String(c[key]))
+ if(c.shape)params.set('shape',c.shape)
  url.hash=slug(presets[c.id][0])+'?'+params.toString()
  return url.href
 }
@@ -340,6 +341,7 @@ function readMix(){
    const v=params.get(key)
    config[key]=typeof config[key]==='number'?Number(v):typeof config[key]==='boolean'?v==='true':v
   }
+  if(params.has('shape'))config.shape=params.get('shape')
   loadPreset(validate(config))
   history.replaceState(null,'',mixURL(config))
  }catch{notify('Invalid mix. Using the original template.')}

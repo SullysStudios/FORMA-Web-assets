@@ -63,6 +63,22 @@ require('./browser.cjs').run(async({browser,url})=>{
   await page.locator('#removeModel').click()
   await page.waitForFunction(()=>!state.model&&state.id===35)
 
+  // The shape persists across a template switch (3D only) and in the mix link.
+  await page.locator('#shapeSource').selectOption('cube')
+  await page.evaluate(()=>choose(40,false))
+  assert.equal(await page.evaluate(()=>[state.id,state.shape,$('shapeSource').value]+''),'40,cube,cube',label('shape survives a switch to another 3D template'))
+  assert.equal(await page.evaluate(()=>$('cloudTools').hidden),true,label('Density and Point size are hidden while a shape is active'))
+  assert.equal(await page.evaluate(()=>$('materialLabel').textContent+'|'+$('material').children[2].textContent),'Material|Wireframe',label('cloud template shows solid material names on a shape'))
+  await page.locator('#shapeSource').selectOption('')
+  assert.equal(await page.evaluate(()=>$('cloudTools').hidden),false,label('cloud sliders return with the template surface'))
+  await page.locator('#shapeSource').selectOption('cone')
+  const mix=await page.evaluate(()=>mixURL(state))
+  assert(mix.includes('shape=cone'),label('mix link carries the shape'))
+  await page.goto(mix);await page.reload()
+  await page.waitForFunction(()=>typeof state!=='undefined'&&state.shape==='cone'&&state.id===40,null,{timeout:20000})
+  await page.evaluate(()=>choose(10,false))
+  assert.equal(await page.evaluate(()=>state.shape),undefined,label('a 2D template drops the shape'))
+
   // 2D templates have no shape source.
   await page.evaluate(()=>choose(10,false))
   assert.equal(await page.evaluate(()=>$('modelTools').hidden),true,label('2D template hides the shape tools'))

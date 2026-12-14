@@ -73,7 +73,9 @@ function personalise(t,o,name){
  return out
 }
 function customise(t,overrides,style={}){
- const allowed=supported(t)
+ const allowed=supported(t),shaped=overrides.shape&&overrides.shape!=='Template'
+ // A plain solid has no point cloud: Density and Point size do nothing and the material buttons are the solid ones.
+ if(shaped){delete allowed.density;delete allowed.radius;allowed.material=choice(['Chrome','Satin','Wireframe'])}
  check(obj(allowed),overrides,'settings')
  let base={...t.defaults}
  const r=catalogue.motion.recipes[style.recipe]
