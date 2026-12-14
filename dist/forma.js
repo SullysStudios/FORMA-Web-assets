@@ -40,15 +40,15 @@ function Forma(canvas,config,signal={}) {
    const r=.62,plane=fn=>surface(2,2,(u,v)=>fn(2*u-1,2*v-1)),pole=v=>.002+.996*v
    switch(o.shape){
     case 'sphere':surface(48,24,(u,v)=>[r*S(pole(v)*PI)*C(u*T),r*C(pole(v)*PI),r*S(pole(v)*PI)*S(u*T)]);break
-    case 'cube':{const h=.5;for(const [a,b,c] of [[0,1,2],[1,0,2],[2,0,1]])for(const k of [-h,h]){plane((x,y)=>{const q=[0,0,0];q[a]=k;q[b]=x*h;q[c]=y*h*(k<0?-1:1);return [q[0],q[1],q[2]]})}}break
+    case 'cube':{const h=.5;for(const [a,b,c] of [[0,1,2],[2,0,1],[1,2,0]])for(const k of [-h,h]){plane((x,y)=>{const q=[0,0,0];q[a]=k;q[b]=x*h;q[c]=y*h*(k<0?-1:1);return [q[0],q[1],q[2]]})}}break
     case 'torus':surface(64,28,(u,v)=>{const a=u*T,b=v*T,q=.5+.2*C(b);return [q*C(a),q*S(a),.2*S(b)]});break
     case 'cylinder':
-     surface(48,2,(u,v)=>[.46*C(u*T),(v-.5)*1.1,.46*S(u*T)])
-     for(const y of [-.55,.55])surface(48,2,(u,v)=>[v*.46*C(u*T),y,v*.46*S(u*T)*(y<0?1:-1)])
+     surface(48,2,(u,v)=>[.46*C((1-u)*T),(v-.5)*1.1,.46*S((1-u)*T)])
+     for(const y of [-.55,.55])surface(48,2,(u,v)=>[pole(v)*.46*C(u*T),y,pole(v)*.46*S(u*T)*(y<0?-1:1)])
      break
     case 'cone':
-     surface(48,12,(u,v)=>[.56*(1-v)*C(u*T),(v-.5)*1.1,.56*(1-v)*S(u*T)])
-     surface(48,2,(u,v)=>[v*.56*C(u*T),-.55,v*.56*S(u*T)])
+     surface(48,12,(u,v)=>[.56*(1-pole(v))*C((1-u)*T),(v-.5)*1.1,.56*(1-pole(v))*S((1-u)*T)])
+     surface(48,2,(u,v)=>[pole(v)*.56*C(u*T),-.55,-pole(v)*.56*S(u*T)])
      break
    }
   }else if(o.id>=29&&o.id<=38){
@@ -384,7 +384,7 @@ function Forma(canvas,config,signal={}) {
    if(o.physics===2&&!dots){let wave=3*x+time*2+z;y+=.19*mix*S(wave);u-=v*.57*mix*C(wave)}
    if(o.physics===3){let theta=.65*y*mix*S(phase),cs=C(theta),sn=S(theta),q=x;x=x*cs-z*sn;z=q*sn+z*cs;q=u;u=u*cs-w*sn;w=q*sn+w*cs}
    if(o.physics===6){x*=1-.2*mix*S(phase*1.8);y*=1+.2*mix*S(phase*1.8)}
-   if(o.id>=39&&o.id<=44){
+   if(o.id>=39&&o.id<=44&&!o.shape&&!o.model){
     const rate=time*(.36+mix),osc=rate+u
     if(o.id===39){const h=rate*(1.2-w),X=x;x=X*C(h)-y*S(h);y=X*S(h)+y*C(h)}
     if(o.id===40){const r=1+.17*f*S(8*y+rate*2+3*x);x*=r;y*=r;z*=r}
@@ -482,7 +482,7 @@ function Forma(canvas,config,signal={}) {
   if(!o.interactive){tx=ty=vx=vy=0;drag=false}
   if(o.paused){vx=vy=0;tx=px;ty=py}
   if(p.quality)resize();if(geo||p.quality&&!gl)make()
-  if(p.tint||['material','finish','grain','angle','sheen'].some(key=>p[key]!=null))light()
+  if(p.tint||'shape' in p||'model' in p||['material','finish','grain','angle','sheen'].some(key=>p[key]!=null))light()
   canvas.style.touchAction=o.interactive&&o.motion!==3?'none':'pan-y';canvas.style.cursor=o.interactive?'grab':'default'
   canvas.tabIndex=o.interactive?0:-1;canvas.style.opacity=o.opacity==null?'':String(o.opacity);dirty=true
  }

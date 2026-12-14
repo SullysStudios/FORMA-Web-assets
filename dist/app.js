@@ -481,7 +481,7 @@ $('modelFile').onchange=async e=>{
   if(state!==before)return
   // Any 3D template can wear the model: it keeps its own material, finish and camera. A 2D template falls back to template 0.
   const keepTemplate=usesMesh(state.id),{shape,...rest}=state
-  loadPreset(keepTemplate?{...rest,model,physics:0,blend:0}:{...defaults(0),model,tint:state.tint,finish:state.finish,material:state.material,paused:state.paused,physics:0,blend:0})
+  loadPreset(keepTemplate?{...rest,model}:{...defaults(0),model,tint:state.tint,finish:state.finish,material:state.material,paused:state.paused,physics:0,blend:0})
   notify('Model loaded locally. Export a preset to keep the geometry.')
  }catch(error){$('modelStatus').textContent='Cannot import. '+error.message.slice(0,120)}
 }
