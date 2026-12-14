@@ -115,3 +115,6 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - All six dividers (106–111) rebuilt with two real sections, mock content and depth; soft shadows use layered strokes instead of full-width blurs for phone performance.
 - Covers regenerated; visual baselines updated after review for these IDs only.
 - Astra: brief in docs/ASTRA-BRIEF-3.md (B1–B6). Claude next: section merges, `sectionControls`, then new canvas items (physics, art styles, typography, transitions, interactions).
+
+### Astra B1 · 14 Dec
+Composer and Builder share one drag and proportional pinch transaction. Choose a Builder layer to enable editing and keep scrolling available elsewhere. 390px Chromium touch, keyboard and undo passed locally. Baseline build, sync and npm test passed in a reconstructed checkout. No device or screen reader run. Integrated batch 2 from #33 and checked ASTRA-BRIEF-3.

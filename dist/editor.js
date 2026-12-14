@@ -81,18 +81,20 @@ function follow(move,end=()=>{}){
  window.addEventListener('pointermove',move,opts)
  for(let e of ['pointerup','pointercancel','blur'])window.addEventListener(e,()=>{ac.abort();end()},opts)
 }
+function layerEdit(){
+ return {layer:L(),phone,begin:before,end:save,paint(next){
+  runtime.refresh()
+  for(const k in next){
+   const field=$('fields').querySelector('[data-k="box.'+k+'"]')
+   if(field)field.value=round(next[k])
+  }
+ }}
+}
 function drag(e,i,stage){
- if(e.button!==0)return
- e.preventDefault();select(i,'design');panel('edit')
- const r=stage.getBoundingClientRect(),l=L(),{x,y}=box(l),snap=n=>!e.altKey&&Math.abs(n-50)<1?50:round(clamp(n,-100,200))
- let moved=false
- follow(m=>{
-  const dx=m.clientX-e.clientX,dy=m.clientY-e.clientY
-  if(!moved&&Math.hypot(dx,dy)<3)return
-  if(!moved){before();moved=true;if(phone&&!l.mobile)l.mobile={x,y,w:l.w,h:l.h}}
-  const b=box(l);b.x=snap(x+dx*100/r.width);b.y=snap(y+dy*100/r.height)
-  runtime.refresh();for(let k of ['x','y']){let a=$('fields').querySelector('[data-k="box.'+k+'"]');if(a)a.value=b[k]}
- },()=>{if(moved)save()})
+ layerGesture.start(e,stage,()=>{
+  select(i,'design');panel('edit')
+  return layerEdit()
+ })
 }
 $('timeline').onpointerdown=e=>{
  let lane=e.target.closest('.lane')
@@ -363,6 +365,7 @@ $('photo').onchange=async e=>{
 }
 document.onkeydown=e=>{
  if(dialog.open||e.target.matches('input,textarea,select'))return
+ if(!e.target.isContentEditable)layerGesture.key(e,runtime.stage,layerEdit())
  let mod=e.metaKey||e.ctrlKey,k=e.key.toLowerCase()
  if(mod&&k==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}
  if(k===' '&&!e.target.matches('button,a')){e.preventDefault();$('toggle').click()}
