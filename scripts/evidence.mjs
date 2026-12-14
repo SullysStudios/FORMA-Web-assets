@@ -17,6 +17,7 @@ const read=p=>fs.readFileSync(p,'utf8'), js=n=>read('dist/'+n+'.js')
 const api=exportsForTest()
 const F=new Function(['presets','forma','components','spectra','scenes','gltf','portable','spec'].map(js).join('\n')+
  '\nreturn {metadata,retired,liveCount,usesMesh,fromSpec,validate}')()
+if(typeof F.validate!=='function'||typeof F.fromSpec!=='function')throw Error('Missing runtime spec validator')
 const {templates}=JSON.parse(read('dist/registry.json'))
 if(templates.length!==api.presets.length||templates.some((t,i)=>t.id!==i||t.retired!==F.metadata(i).retired))throw Error('Registry out of date')
 const live=templates.filter(t=>!F.retired.has(t.id))
@@ -147,7 +148,15 @@ async function measure(browser,name,t){
  checks.spec=await checked(()=>({pass:isDeepStrictEqual(F.fromSpec(t.defaults).template,F.validate(structuredClone(config)))}))
  checks.roundTrip=await checked(()=>{
   const saved=JSON.parse(api.output(config,'json'))
-  return {pass:saved.forma===2&&isDeepStrictEqual(F.fromSpec(saved.options),F.fromSpec(config))}
+  const original=F.fromSpec(config)
+  const imported=saved.forma===2?saved.options:saved
+  const preset=isDeepStrictEqual(F.fromSpec(imported),original)
+  const settings={}
+  for(const format of ['html','embed']){
+   const match=/const formaSettings = ([\s\S]*?);\n\/\/ End Forma settings/.exec(api.output(config,format))
+   settings[format]=!!match&&isDeepStrictEqual(F.fromSpec(JSON.parse(match[1])),original)
+  }
+  return {pass:preset&&settings.html&&settings.embed,preset,...settings}
  })
  checks.weight=await checked(()=>{
   const html=Buffer.byteLength(api.output(config,'html')),embed=Buffer.byteLength(api.output(config,'embed'))
@@ -174,7 +183,8 @@ async function measure(browser,name,t){
     await page.keyboard.press('Space')
     const paused=await page.locator('canvas').evaluate(c=>c.forma.state().paused)
     await page.keyboard.press('Enter')
-    return {pass:!!paused&&await button.isVisible()&&rect.height>=44&&rect.x>=0&&rect.x+rect.width<=600&&rect.y>=0&&rect.y+rect.height<=367}
+    const resumed=await page.locator('canvas').evaluate(c=>!c.forma.state().paused)
+    return {pass:!!paused&&resumed&&await button.isVisible()&&rect.height>=44&&rect.x>=0&&rect.x+rect.width<=600&&rect.y>=0&&rect.y+rect.height<=367}
    })
   }),
   checked(async()=>{
