@@ -158,10 +158,11 @@ function validateFile(text){
  try{o=JSON.parse(text)}catch{return {valid:false,errors:['Not valid JSON']}}
  let doc,format
  if(o&&typeof o==='object'&&'spec' in o){format='forma/1';doc=o}
+ else if(o&&typeof o==='object'&&o.forma!==undefined&&o.forma!==2)return {valid:false,errors:['Unsupported forma marker '+String(o.forma).slice(0,20)]}
  else if(o&&o.version===3&&Array.isArray(o.layers)){format='scene (legacy)';doc={spec:'forma/1',kind:'scene',scene:o}}
+ else if(o&&Array.isArray(o.pages)){format='page (legacy)';doc={spec:'forma/1',kind:'project',project:o}}
  else if(o&&o.options&&typeof o.options==='object'){format='preset';doc={spec:'forma/1',kind:'template',template:o.options}}
  else if(o&&Number.isInteger(o.id)){format='template config (legacy)';doc={spec:'forma/1',kind:'template',template:o}}
- else if(o&&Array.isArray(o.pages)){format='page (legacy)';doc={spec:'forma/1',kind:'project',project:o}}
  else return {valid:false,errors:['Not a Forma preset, template config, scene or page']}
  const filled=['density','radius','finish','grain','angle','sheen','rig','travel','frameCap']
  const scenes=doc.kind==='project'?(Array.isArray(doc.project?.pages)?doc.project.pages:[]):[doc.scene]

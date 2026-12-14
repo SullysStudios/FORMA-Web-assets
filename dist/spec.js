@@ -22,9 +22,11 @@ function toSpec(x){
  return {spec:FORMA_SPEC,kind,[kind]:kind==='template'&&x.options&&!Number.isInteger(x.id)?x.options:x}
 }
 // A builder page: a title, brand sync settings and its sections (scenes). Colours default for files that predate them.
-function readProject(o,scene){
+// An envelope is checked strictly; a bare file from an older builder keeps the old leniency (long title cut, bad colour reset).
+function readProject(o,scene,legacy){
  const colour=c=>typeof c==='string'&&/^#[\da-f]{6}$/i.test(c),bad=()=>{throw Error('Invalid page file')}
- if(!o||typeof o!=='object'||Array.isArray(o)||!Array.isArray(o.pages)||o.pages.length>100)bad()
+ if(!o||typeof o!=='object'||Array.isArray(o)||!Array.isArray(o.pages))bad()
+ if(legacy)return {title:String(o.title||'My landing page').slice(0,90),sync:o.sync===true,accent:colour(o.accent)?o.accent:'#ba9bff',bg:colour(o.bg)?o.bg:'#0d0c13',pages:o.pages.map(p=>scene(p))}
  if(o.title!==undefined&&(typeof o.title!=='string'||o.title.length>90))bad()
  if(o.sync!==undefined&&typeof o.sync!=='boolean')bad()
  for(const k of ['accent','bg'])if(o[k]!==undefined&&!colour(o[k]))bad()
@@ -36,8 +38,13 @@ function fromSpec(x,check={}){
  if(!SPEC_KINDS.includes(doc.kind)||!doc[doc.kind])throw Error('Invalid Forma spec file')
  const v=check.validate||(typeof validate==='function'?validate:null)
  const r=check.readScene||(typeof readScene==='function'?readScene:null)
- if(doc.kind==='template'){if(!v)throw Error('No template validator');return {kind:'template',template:v(structuredClone(doc.template))}}
+ if(doc.kind==='template'){
+  if(!v)throw Error('No template validator')
+  const t=structuredClone(doc.template)
+  if(t&&Array.isArray(t.images))t.images=t.images.map(i=>i??'') // older Library files saved empty image slots as null
+  return {kind:'template',template:v(t)}
+ }
  if(!r)throw Error('No scene validator')
- if(doc.kind==='project')return {kind:'project',project:readProject(structuredClone(doc.project),r)}
+ if(doc.kind==='project')return {kind:'project',project:readProject(structuredClone(doc.project),r,x!==doc)}
  return {kind:'scene',scene:r(structuredClone(doc.scene))}
 }

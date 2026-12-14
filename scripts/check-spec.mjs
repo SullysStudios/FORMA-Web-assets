@@ -92,11 +92,23 @@ const early={pages:[structuredClone(scenes[0])]}
 assert.deepEqual([F.fromSpec(early).project.title,F.fromSpec(early).project.accent,F.fromSpec(early).project.bg,F.fromSpec(early).project.sync],['My landing page','#ba9bff','#0d0c13',false],'page defaults')
 assert.equal(F.fromSpec({...page,pages:[]}).project.pages.length,0,'empty page is valid')
 const brokenScene={...structuredClone(scenes[0]),driver:'Bounce'}
-for(const [name,bad] of Object.entries({accent:{...page,accent:'red'},bg:{...page,bg:'#12345'},title:{...page,title:'x'.repeat(91)},sync:{...page,sync:'yes'},section:{...page,pages:[brokenScene]},many:{...page,pages:Array(101).fill(scenes[0])}})){
+for(const [name,bad] of Object.entries({accent:{...page,accent:'red'},bg:{...page,bg:'#12345'},title:{...page,title:'x'.repeat(91)},sync:{...page,sync:'yes'},section:{...page,pages:[brokenScene]}})){
  assert(ok(F.toSpec(bad)).length>0,'schema accepted bad page '+name)
- assert(!runtime(()=>F.fromSpec(bad)),'runtime accepted bad page '+name)
+ assert(!runtime(()=>F.fromSpec(F.toSpec(bad))),'runtime accepted bad page '+name)
 }
 assert(!runtime(()=>F.fromSpec({spec:'forma/1',kind:'project'})),'project body required')
+const cfg0=F.setup(12)
+// Older builders were lenient; bare page files keep that, envelopes do not.
+const lax=F.fromSpec({title:'x'.repeat(120),accent:null,bg:'red',pages:[]}).project
+assert.deepEqual([lax.title.length,lax.accent,lax.bg],[90,'#ba9bff','#0d0c13'],'legacy page leniency')
+assert.equal(F.fromSpec({title:null,pages:[]}).project.title,'My landing page')
+assert.equal(F.fromSpec({pages:Array(150).fill(scenes[0])}).project.pages.length,150,'no section cap')
+assert(!runtime(()=>F.fromSpec({spec:'forma/1',kind:'project',project:{title:'x'.repeat(91),pages:[]}})),'envelope stays strict')
+// Library files from before saved empty image slots as null.
+assert.deepEqual(F.fromSpec({forma:2,options:{...cfg0,images:[null,null]}}).template.images,['',''],'null image slots')
+assert.deepEqual(F.fromSpec({spec:'forma/1',kind:'template',template:{...cfg0,images:[null]}}).template.images,[''])
+// A scene that carries stray keys is still a scene.
+assert.equal(F.toSpec({...scenes[0],pages:'x',options:{}}).kind,'scene')
 assert(ok({spec:'forma/1',kind:'project'}).length>0)
 // 7. Every older shape still imports and migrates to the same envelope.
 const cfg=F.setup(12),legacy={'bare config':cfg,'Library export':{forma:2,template:'x',options:cfg},'options only':{options:cfg}}

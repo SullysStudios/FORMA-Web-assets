@@ -61,7 +61,7 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - Docs only; no runtime changes.
 
 ### Claude: S1-C1 Forma spec v1 (13 Dec 2026)
-- `schema/forma-spec.v1.json`: envelope `{spec:"forma/1", kind:"template"|"scene", template|scene}`. Template and scene definitions mirror validate() and readScene().
+- `schema/forma-spec.v1.json`: envelope `{spec:"forma/1", kind:"template"|"scene"|"project", template|scene|project}`. Template and scene definitions mirror validate() and readScene().
 - `dist/spec.js`: `toSpec()`, `fromSpec()` (migrates legacy bare configs and version-3 scenes; refuses unknown spec versions). Validation still runs through validate()/readScene(), so there's one source of truth.
 - Composer and builder imports now accept spec v1 files. **Exports are unchanged** (still bare JSON); switching writers to the envelope is a later decision.
 - `scripts/check-spec.mjs` in npm test: all 154 templates and 8 starter scenes schema-valid with lossless round trip; 17 bad inputs rejected by both schema and runtime.

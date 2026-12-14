@@ -187,6 +187,7 @@ $('loadB').onclick=()=>$('fileB').click()
 $('fileB').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
  try{
+  if(file.size>25000000)throw Error()
   const r=fromSpec(JSON.parse(await file.text()))
   if(r.kind==='scene')pages.push(r.scene)
   else if(r.kind==='template')pages.push(scene(r.template.id,r.template))

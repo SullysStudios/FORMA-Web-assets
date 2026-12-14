@@ -158,7 +158,7 @@ function importPreset(){
  modal('Import a preset','<label for="uploadPreset">Select a Forma preset file (.forma.json)</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
  $('uploadPreset').onchange=async e=>{
   let f=e.target.files[0];if(!f)return
-  try{if(f.size>23000000)throw Error();let doc=toSpec(JSON.parse(await f.text()));if(doc.kind!=='template'){$('status').textContent='This file is a '+(doc.kind==='scene'?'scene. Import it in Composer or the page builder.':'page. Import it in the page builder.');return}if(Array.isArray(doc.template.images))doc.template.images=doc.template.images.map(v=>v??'');let o=fromSpec(doc).template;o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma preset (.forma.json) under 23 MB.'}
+  try{if(f.size>23000000)throw Error();let doc=toSpec(JSON.parse(await f.text()));if(doc.kind!=='template'){$('status').textContent='This file is a '+(doc.kind==='scene'?'scene. Import it in Composer or the page builder.':'page. Import it in the page builder.');return}let o=fromSpec(doc).template;o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma preset (.forma.json) under 23 MB.'}
  }
 }
 function webPreview(){

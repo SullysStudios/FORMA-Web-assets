@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../dist')
 const read=n=>fs.readFileSync(path.join(root,n+'.js'),'utf8')
 function exportsForTest(){
  const t=read('tools')
- return new Function(['presets','forma','components','platforms'].map(read).join('\n')+'\n'+
+ return new Function(['presets','forma','components','spec','platforms'].map(read).join('\n')+'\n'+
  t.slice(0,t.indexOf('function encodeFile'))+t.slice(t.indexOf('function mountTemplate'),t.indexOf('function current'))+
  t.slice(t.indexOf('function reactCode'),t.indexOf('const mixKeys'))+'\nreturn {output,setup,reactCode,platformExport,presets}')()
 }
