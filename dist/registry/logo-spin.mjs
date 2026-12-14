@@ -2419,6 +2419,18 @@ function mountTemplate(canvas,options){
    requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
   }
  }
+ // posterImage (or data-poster on the canvas): a real still of the template shown under the canvas until it fades in.
+ // If the file is missing it removes itself and the gradient stays.
+ const posterSrc=options.posterImage||canvas.dataset.poster
+ let still=null
+ if(posterSrc&&options.poster!==false){
+  still=document.createElement('img')
+  still.alt='';still.setAttribute('aria-hidden','true');still.decoding='async';still.src=posterSrc
+  still.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0'
+  still.onerror=()=>still.remove()
+  host.insertBefore(still,canvas)
+  if(getComputedStyle(canvas).position==='static'){canvas.style.position='relative';canvas.style.zIndex='1'}
+ }
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
  // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
  // or false to supply your own and call canvas.forma.set({paused}). Style it with --forma-pause-* custom properties.
@@ -2444,6 +2456,7 @@ function mountTemplate(canvas,options){
   preference.removeEventListener('change',reduce)
   control.remove()
   if(adjust)host.style.position=position
+  if(still)still.remove()
   host.style.background=hostBg;canvas.style.transition=canvasFade;canvas.style.opacity=canvasOpacity
   delete canvas.forma
   destroy()
