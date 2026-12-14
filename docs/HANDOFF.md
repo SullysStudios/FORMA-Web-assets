@@ -140,3 +140,10 @@ Integrated main after #37 landed. Retained the merged-group regression assertion
 
 ### Astra B7 · 14 Dec
 Reviewed 66 stages and eight full sites at both widths. Findings and remaining work in docs/CATALOGUE-AUDIT.md. Fixed archive cancellation, dock wrapping, duplicate captions, period labels, rank and funnel visuals, comparison pricing and family styles. Regenerated brand pages. Chromium keyboard, hold and cancellation checks, standalone snippet axe, dark gallery axe, downloads and 24 catalogue comparisons passed locally. Physical touch, assistive technology and real backend submissions remain untested. No deployment.
+### Claude: Physics 2, templates 154–162 (14 Dec 2026)
+- Nine new Physics templates, appended as IDs 154–162 (group 24): Pendulum Wave, Domino Run, Plucked Strings, Bounce Box, Spinning Top, Kepler Orbits, Ripple Tank, Falling Slinky, Wrecking Ball. One renderer block in components.js (`id>=154&&id<=162`), closed-form in time like 148–153, so covers, video and scrubbing are exact.
+- Real models: pendulum wave with (24+n) swings per 36 s cycle; Fourier solution for a plucked string; Kepler's equation with an equal-area wedge; precession and nutation with the axis-tip trace; slinky collapse front with the bottom coil still until the front arrives; ballistic blocks with one bounce and friction slide, then rewind.
+- Pointer: orbit (Pendulum Wave, Spinning Top), pull a string, push balls, tilt the orbit plane, add a third ripple source, move the slinky clip.
+- "Gyroscope" already exists (ID 46 area), so the new top is "Spinning Top".
+- Frame cost at 390 px, 3x DPR, 4x CPU throttle (headless Chromium, 240 frames): all nine at a median of 16.7 ms. Ripple Tank 9/240 frames over 20 ms; existing Cloth Sheet (148) 29/240 and Ink Flow (149) 138/240, so 149 is the one to optimise next.
+- Covers 154–162 rendered (`studies.cjs` capture times for 155, 161, 162); visual baselines added for the new IDs only (frames-128 additions, new frames-160.json).
