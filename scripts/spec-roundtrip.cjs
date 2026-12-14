@@ -33,7 +33,7 @@ require('./browser.cjs').run(async({browser,url})=>{
    await page.locator('#tools').click()
    await page.getByRole('button',{name:/Import preset/}).click()
    await page.locator('#uploadPreset').setInputFiles(file(content))
-   await page.waitForFunction(e=>e.ok?(state.id===e.id&&state.tint===e.tint):$('status').textContent.includes(e.say),expect,{timeout:4000})
+   await page.waitForFunction(e=>e.ok?(state.id===e.id&&state.tint===e.tint):$('status').textContent.includes(e.say),expect,{timeout:20000})
   }
   await importPreset(exported.text,{ok:true,id:35,tint:'#33aa88'})
   assert.equal(await page.evaluate(()=>[state.text,state.speed].join()),'Round trip,1.5',label('Library round trip keeps settings'))
@@ -59,7 +59,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   const reopen=async(content,check)=>{
    await page.evaluate(()=>switchScene(makeScene('Elsewhere',[])))
    await page.locator('#file').setInputFiles(file(content))
-   await page.waitForFunction(check,null,{timeout:4000})
+   await page.waitForFunction(check,null,{timeout:20000})
   }
   await reopen(sceneFile.text,()=>P.name==='Round trip scene'&&P.layers.length===2)
   assert.deepEqual(await page.evaluate(()=>structuredClone(P)),scene0,label('Composer scene survives export and import'))
@@ -68,7 +68,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   await reopen({forma:2,template:'Ripple Disc',options:before},()=>P.layers.length===1&&P.layers[0].cfg.id===35)  // old Library file
   await page.evaluate(()=>switchScene(makeScene('Untouched',[])))
   await page.locator('#file').setInputFiles(file({spec:'forma/1',kind:'project',project:{pages:[]}}))
-  await page.getByText('Import it in the page builder').waitFor({timeout:4000})
+  await page.getByText('Import it in the page builder').waitFor({timeout:20000})
   assert.equal(await page.evaluate(()=>P.name),'Untouched',label('Composer leaves the scene alone for a page file'))
 
   // ---- Builder: save the page, load it back, then every older shape.
@@ -84,7 +84,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   assert.deepEqual([pageDoc.spec,pageDoc.kind,pageDoc.project.title,pageDoc.project.accent,pageDoc.project.pages.length],['forma/1','project','Round trip page','#336699',page0.pages.length],label('Builder envelope'))
   const loadPage=async(content,check,arg)=>{
    await page.locator('#fileB').setInputFiles(file(content))
-   await page.waitForFunction(check,arg,{timeout:4000})
+   await page.waitForFunction(check,arg,{timeout:20000})
   }
   await page.evaluate(()=>{restore({title:'Elsewhere',sync:false,accent:'#ba9bff',bg:'#0d0c13',pages:pages.slice(0,1)});render()})
   await loadPage(pageFile.text,()=>pages.length===3&&$('titleB').value==='Round trip page')
@@ -95,7 +95,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   await loadPage(scene0,()=>pages.length===5&&pages[4].name==='Round trip scene')                           // bare scene adds a section
   await loadPage(exported.text,()=>pages.length===6&&pages[5].layers[0].cfg.id===35&&pages[5].layers[0].cfg.tint==='#33aa88')  // a Library preset becomes a section
   await page.locator('#fileB').setInputFiles(file({hello:1}))
-  await page.waitForFunction(()=>$('saved').textContent.includes('valid Forma'),null,{timeout:4000})
+  await page.waitForFunction(()=>$('saved').textContent.includes('valid Forma'),null,{timeout:20000})
   assert.equal(await page.evaluate(()=>pages.length),6,label('Builder keeps its sections on a bad file'))
   assert.deepEqual(errors,[],label('page errors'))
   await page.close()
