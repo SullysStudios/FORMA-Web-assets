@@ -2422,9 +2422,10 @@ function mountTemplate(canvas,options){
   else if(!host.style.background&&getComputedStyle(host).backgroundImage==='none'&&/^#[0-9a-f]{6}$/i.test(o.tint||''))host.style.background='radial-gradient(ellipse at center,'+o.tint+'32,transparent 74%),#131317'
   if(!preference.matches){
    canvas.style.opacity='0';canvas.style.transition='opacity .5s ease'
-   const show=()=>{canvas.style.opacity='1'}
+   // The still is only a placeholder: once the canvas has faded in, drop it so it never shows through a transparent canvas.
+   const show=()=>{canvas.style.opacity='1';setTimeout(()=>{if(still)still.remove()},600)}
    requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
-  }
+  }else requestAnimationFrame(()=>requestAnimationFrame(()=>{if(still)still.remove()}))
  }
  // posterImage and optional posterSet "a.webp 600w, b.webp 1440w" (or data-poster and data-poster-set on the canvas): a real still of the template shown under the canvas until it fades in.
  // If the file is missing it removes itself and the gradient stays.
