@@ -6,7 +6,7 @@
   },
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node scripts/check-registry.mjs && node scripts/test-lab.cjs && node scripts/check-project.mjs && node scripts/check-tokens.mjs && node scripts/check-spec.mjs && node scripts/check-brand.mjs && node scripts/check-licence.mjs && node scripts/check-essentials.mjs && cd mcp && node scripts/assemble.mjs && node scripts/test.mjs && cd .. && node mcp/worker/platforms.test.mjs && node scripts/discovery-test.cjs && node scripts/model-test.cjs && node scripts/cli-test.mjs",
+    "test": "node scripts/check-registry.mjs && node scripts/test-lab.cjs && node scripts/check-project.mjs && node scripts/check-tokens.mjs && node scripts/check-spec.mjs && node scripts/check-brand.mjs && node scripts/check-licence.mjs && node scripts/check-essentials.mjs && cd mcp && node scripts/assemble.mjs && node scripts/test.mjs && cd .. && node mcp/worker/platforms.test.mjs && node scripts/discovery-test.cjs && node scripts/model-test.cjs && node scripts/cli-test.mjs && node scripts/pack-cli.mjs --check",
     "build": "node scripts/build-pack.cjs && node scripts/scenes-pack.cjs && node scripts/pages.cjs && node scripts/element.cjs",
     "sync:mcp": "cd mcp && node scripts/sync.mjs ../dist && node scripts/assemble.mjs",
     "mcp": "node mcp/scripts/local.mjs",

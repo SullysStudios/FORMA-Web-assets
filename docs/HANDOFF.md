@@ -203,3 +203,9 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - `scripts/check-licence.mjs` in `npm test`: sign/verify, expiry, tamper, wrong key, junk input, CLI.
 - **Mo to do:** run keygen on a trusted machine, back up the private key offline, and paste the public JWK into `LICENCE_PUBLIC_KEY` in dist/licence.js. Until then every key reports `no-public-key`.
 - Not done: MCP tool and Library Pro unlock. Astra's S2-A3 should call `verifyLicence()` from the site (add licence.js to the page script order, before the unlock code).
+
+### Claude: S2-C5 CLI 1.1 (14 Dec 2026)
+- `forma init` detects React/Next/Remix/Gatsby, Vue/Nuxt, Svelte/SvelteKit or plain HTML and writes `forma.config.json`; `forma add` falls back to its format and folder. Flags still win. Refuses to overwrite without `--force`.
+- `--licence <key>` / `FORMA_LICENCE` on `add`: invalid key stops before anything is written. **No feature is gated yet**: what Pro unlocks is a pricing decision for Mo, so a missing key changes nothing.
+- `scripts/pack-cli.mjs` builds an npm tarball (1.1 MB, `1.1.0-rc.0`, UNLICENSED, no dependencies). `--check` installs it into a scratch project and runs list, init, add and mcp; it is in `npm test`. Not published, and the package name needs the Swayform decision (`npmPackage` in brand.json).
+- Based on #51 (licence keys); merge that first.
