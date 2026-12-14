@@ -109,3 +109,6 @@ Format: `- [ ] <date> · <from> → <to> · <request>`
 - Rebuilt: Spring Toggle (78, a knob with a face, squash and stretch, spring landing, sparks), Orbit Loader (79, portal planet, melting ring with drips, 3D moons with trails), Progress Pill (80, fills completely with a liquid edge, then bounce, check, shine and confetti), Slide Confirm (81, nudge hint, hesitation drag, confirm bounce, check draw, confetti, spring back). Clicks replay each timeline (`switchAt`).
 - Logo Dissolve (96): dust dissolve along a wind front. 970 per-tile image copies per frame down to 2; 16.1 to 3.4 ms per frame at 390 px, 3x DPR, 4x CPU throttle (headless Chromium, forced raster).
 - Covers regenerated for 78–81 and 96; visual baselines updated after review (frames-64, frames-96 only).
+
+### Astra B1 · 14 Dec
+Composer and Builder share one drag and proportional pinch transaction. Choose a Builder layer to enable editing and keep scrolling available elsewhere. 390px Chromium touch, keyboard and undo passed locally. Baseline build, sync and npm test passed in a reconstructed checkout. No device or screen reader run. Main at #32 lacks ASTRA-BRIEF-3 and batch 2, using the owner brief.
