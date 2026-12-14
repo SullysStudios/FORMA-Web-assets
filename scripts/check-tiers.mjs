@@ -52,6 +52,7 @@ try{
  for(const f of ['about.html','work.html'])assert(home.includes('href="'+f+'"'));assert(!/<b>|&"/.test(home),'site name is sanitised')
  r=run(['init','--pages','about,work','--dir','site2','--brand','brand.json',...pub,'--licence',key]);assert.equal(r.status,0,r.stderr);assert(readFileSync(join(dir,'site2','site.css'),'utf8').includes('--fx-accent:#c8a46b'))
  r=run(['init','--pages','about',...pub,'--dir','site3']);assert.equal(r.status,1);assert(/Multi-page scaffolding needs a Pro licence/.test(r.stderr)&&!existsSync(join(dir,'site3')))
+ r=run(['poster','silk-canopy',...pub,'--out','p']);assert.equal(r.status,1);assert(/Brand-coloured posters needs a Pro licence/.test(r.stderr)&&!existsSync(join(dir,'p')),'poster is a Pro feature once licensing is live')
  for(const bad of ['../x','a b','Home,home','a,,a','x'.repeat(31),Array.from({length:13},(_,i)=>'p'+i).join(',')]){r=run(['init','--pages',bad,'--dir','site4']);assert.equal(r.status,1,bad)}
  assert(!existsSync(join(dir,'site4')))
  // An invalid key never silently downgrades when licensing is live.
