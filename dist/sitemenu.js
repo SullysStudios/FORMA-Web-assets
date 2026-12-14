@@ -1,0 +1,19 @@
+// "Site" menu for the Library and Composer app toolbars. Same link list and look as sitenav.js, collapsed to save toolbar space.
+(function(){
+ var here=location.pathname.split('/').pop()||'index.html'
+ var links=[['Home','index.html'],['Library','library.html'],['Composer','composer.html'],['Essentials','essentials.html'],['Page builder','builder.html'],['Mix gallery','gallery.html'],['Brands','brands.html']]
+ var h=document.querySelector('header .brand');if(!h)return
+ var d=document.createElement('details');d.className='sitemenu'
+ var s=document.createElement('summary');s.textContent='Site';s.setAttribute('aria-label','Site menu');d.appendChild(s)
+ var n=document.createElement('nav');n.setAttribute('aria-label','Site')
+ links.forEach(function(l){var a=document.createElement('a');a.href=l[1]==='index.html'?'./':l[1];a.textContent=l[0];if(here===l[1]||(l[1]==='index.html'&&here==='index.html'))a.setAttribute('aria-current','page');n.appendChild(a)})
+ d.appendChild(n)
+ var after=h.parentElement.querySelector('.tag')||h
+ after.insertAdjacentElement('afterend',d)
+ d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;s.focus()}})
+ document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false})
+ d.addEventListener('focusout',function(e){if(d.open&&e.relatedTarget&&!d.contains(e.relatedTarget))d.open=false})
+ var st=document.createElement('style')
+ st.textContent='.sitemenu{position:relative;margin-left:6px;font:500 14px/1 Inter,Arial,sans-serif;flex:none}.sitemenu summary{list-style:none;cursor:pointer;color:#d6d5db;border:1px solid #ffffff26;border-radius:50px;padding:8px 14px;display:flex;align-items:center;gap:6px;white-space:nowrap}.sitemenu summary::-webkit-details-marker{display:none}.sitemenu summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}.sitemenu[open] summary,.sitemenu summary:hover{color:#fff;border-color:#c2a5ff}.sitemenu summary:focus-visible{outline:2px solid #c2a5ff;outline-offset:3px}.sitemenu nav{text-align:left;align-items:stretch;gap:0;position:absolute;left:0;top:calc(100% + 8px);z-index:60;min-width:200px;display:flex;flex-direction:column;background:#15151a;border:1px solid #ffffff22;border-radius:16px;padding:8px;box-shadow:0 18px 40px #0009}.sitemenu nav a{display:block;text-align:left;width:auto;height:auto;color:#d6d5db;text-decoration:none;padding:11px 14px;border-radius:10px;font-size:15px;white-space:nowrap}.sitemenu nav a:hover{background:#ffffff0f;color:#fff}.sitemenu nav a[aria-current=page]{color:#fff;box-shadow:inset 2px 0 #c2a5ff}@media(max-width:700px){.sitemenu{margin-left:2px}.sitemenu summary{padding:7px 9px;font-size:13px}}@media(max-width:480px){body[data-view] header>.brand{display:none}body[data-view] .sitemenu summary::after{display:none}body[data-view] .sitemenu summary{padding:7px 10px}body[data-view] .sitemenu{margin-left:0}}@media(max-width:380px){body[data-view] .sitemenu summary{font-size:0;width:34px;height:34px;padding:0;justify-content:center}body[data-view] .sitemenu summary::before{content:"";width:14px;height:2px;background:currentColor;box-shadow:0 5px currentColor,0 -5px currentColor}}.sitemenu>nav{height:auto!important;min-height:0!important;width:auto!important;background:#15151a!important;padding:8px!important;border-radius:16px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;margin:0!important;border:1px solid #ffffff22!important}.sitemenu>nav a{display:block!important;height:auto!important;min-height:0!important;width:auto!important;margin:0!important;text-align:left!important;font-weight:500!important;background:none;border:0}.sitemenu>nav a:hover{background:#ffffff0f}'
+ document.head.appendChild(st)
+})()
