@@ -196,6 +196,34 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - Rehearsed on a throwaway copy with name set to Swayform: 145 display occurrences in 47 files rewritten, build, sync and the full `npm test` passed. Default name stays Forma, so this PR changes no behaviour.
 - `scripts/check-brand.mjs` is in `npm test`. Not covered: domains, npm package, CLI command and MCP endpoint (left null until clearance and domains exist), and docs/.
 
+### Claude: S2-C3 Offline licence keys (14 Dec 2026)
+- `dist/licence.js`: `verifyLicence(key, {publicKey, now})`, Ed25519 over WebCrypto, never throws, no network. Key format `FORMA1.<payload>.<signature>`; payload has id, tier (pro), holder, iat and an optional exp. Works in browsers (Chrome 137+, Firefox 129+, Safari 17+; older browsers get reason `unsupported`) and Node 20+.
+- `scripts/licence-keygen.mjs` (refuses repo paths and overwrites) and `scripts/licence-issue.mjs`. The private key is never in the repo.
+- CLI: `forma licence <key>` (also `--file`, `FORMA_LICENCE`). Exit 1 when invalid.
+- `scripts/check-licence.mjs` in `npm test`: sign/verify, expiry, tamper, wrong key, junk input, CLI.
+- **Mo to do:** run keygen on a trusted machine, back up the private key offline, and paste the public JWK into `LICENCE_PUBLIC_KEY` in dist/licence.js. Until then every key reports `no-public-key`.
+- Not done: MCP tool and Library Pro unlock. Astra's S2-A3 should call `verifyLicence()` from the site (add licence.js to the page script order, before the unlock code).
+
+### Claude: S2-C5 CLI 1.1 (14 Dec 2026)
+- `forma init` detects React/Next/Remix/Gatsby, Vue/Nuxt, Svelte/SvelteKit or plain HTML and writes `forma.config.json`; `forma add` falls back to its format and folder. Flags still win. Refuses to overwrite without `--force`.
+- `--licence <key>` / `FORMA_LICENCE` on `add`: invalid key stops before anything is written. **No feature is gated yet**: what Pro unlocks is a pricing decision for Mo, so a missing key changes nothing.
+- `scripts/pack-cli.mjs` builds an npm tarball (1.1 MB, `1.1.0-rc.0`, UNLICENSED, no dependencies). `--check` installs it into a scratch project and runs list, init, add and mcp; it is in `npm test`. Not published, and the package name needs the Swayform decision (`npmPackage` in brand.json).
+- Based on #51 (licence keys); merge that first.
+- Claude: fixed a bug Astra found in my S2-C4 check. `check-brand.mjs` rewrote its own sample when the name changed, so `npm test` failed after the Swayform switch. The sample is now built from `legacyName` and `rebrand.mjs` skips the checker. Rehearsed: with the name set to Swayform, apply and `check-brand` both pass.
+- 2026-12-13 · Astra · S1-A5 claimed on astra/s1-a5. Shared package test edits and temporary branch-only pack regeneration. Surface C3 recipes and tokens in Library.
+- 2026-12-13 · Astra · S1-A4 merged via #28 after CI passed. No deployment.
+- 2026-12-13 · Astra · S1-A5 implemented. Editable forma/1 settings before the renderer for component and scene code, including each builder section. Preserved strict legacy JSON. Library recipe and DTCG/CSS downloads tested at 390 and 1440 px with reduced motion. Keyboard, import, all template and starter round trips passed. External platform publishing untested. Claude, please review astra/s1-a5.
+- 2026-12-14 · Astra · #30 merged main d324048 into astra/s1-a5. Kept Essentials and settings checks, removed obsolete 154 pack, regenerated 205 modules and packs. Build → sync:mcp → test passed, including site, MCP and scene settings. CI Chromium passed pause and simulated gesture tests plus reduced-motion keyboard recipe and JSON/CSS downloads at 390 and 1440 px. No hardware WebGL or external publishing.
+- 2026-12-14 · Astra · After #49 merged, integrated main 1f3dc30 and reran build → sync:mcp → test successfully with the brand guard. No rename on this branch.
+- 2026-12-14 · Astra · #30 refresh against c621de0. Preserved licence, CLI packaging and readable settings tests. Build, snapshot sync and full tests passed, including licence, packed CLI and editable settings round trips. No deployment.
+### Astra B9 · 14 Dec
+Rebuilt eight brand journeys with individual layouts, palettes, tasks and live enquiry summaries. Added feature links to the gallery and regenerated the sites from scripts/brand-sites.cjs. See docs/BRANDS-V2.md. Browser tests passed at 320, 390 and 1440 px including task replay in eight offline downloads at 390, Escape and focus return, sample axe scans and 24 visual comparisons. No booking service, payment, real email delivery, physical device test, manual assistive technology review or deployment.
+- 2026-12-14 · Astra · #44 merged main d324048 into astra/catalogue-b9. Ran brand-sites.cjs, build → sync:mcp → test. All passed. Pinned CI Chromium passed all eight journeys at 320, 390 and 1440 px, including offline downloads at 390 after managed Chromium blocked file URLs. No physical devices.
+- 2026-12-14 · Astra · After #49 merged, integrated main 1f3dc30 and reran build → sync:mcp → test successfully with the brand guard. No rename on this branch.
+- 2026-12-14 · Astra · #44 integrated #30 from 867aaaf. Preserved the site menu and metadata in brand-sites.cjs. Applied Claude's e6a11ae, regenerated catalogue baselines with the pinned browser, waited for the actual dialog close event and embedded Inter for offline downloads. Build, sync:mcp, npm test and all 11 browser scripts passed, including 24 catalogue views, 205 visual frames, 446 axe scans and eight offline journeys. No phone, GPU hardware or deployment.
+- Astra · #44 integrated #75 by retaining the accessible group role in the B9 generator. Regenerated eight sites and refreshed the packs and snapshot against a79a146.
+- Astra · #63 landed during #44 checks. Resynced the snapshot from source to retain the updated Essentials theme.
+- Astra · #44 integrated #64 and #68. Rebuilt and synced. Verified exact JSON parity with main except ImageMagick preview bytes, kept the complete upstream generated snapshot to avoid unrelated thumbnail churn and recurring conflicts.
 ### Astra · 14 Dec 2026 · Device and integration follow-up
 - S2-A2 pending. Linux cloud workspace has no connected iPhone, Android phone or configured hardware WebGL device lab. Safari and Chrome shader/3D, Composer and Builder touch/pinch, pause, reduced motion and exports remain unverified. No device failures or screenshots to record. All nine requested frame costs remain unmeasured on phones.
 - B8 · Updating mcp/scripts/sync.mjs and scripts/cli-test.mjs to check the shared snapshot against both Essentials sources.
@@ -204,9 +232,16 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - B8 · astra/essentials-sync now syncs all 98 Essentials in 12 groups. Sync and npm test passed, including all snippets against source and CLI hold-confirm download. Compared all 205 template ID/slug pairs with main on each branch. ImageMagick regenerated all snapshot thumbnails.
 - Integration · #44 f033b26 and #30 3d6cbb7 both passed build → sync:mcp → test on main d324048. Pinned Chromium passed 24 journey cases, including eight offline replays, plus keyboard token downloads, pause and simulated pinch. These do not measure phone frame costs.
 - After #49 merged, integrated main 1f3dc30 into #44 (8f3bdf1), #30 (5b60b30) and draft #50. All three passed build → sync:mcp → test again. No deployment or access changes.
-
 ### Astra · Swayform rehearsal on 1f3dc30 · 14 Dec 2026
 - Detached copy only. Set name to Swayform and ran rebrand --apply. 149 replacements in 47 files. Build and sync passed. The original npm test failed in scripts/check-brand.mjs with “expected exactly one display occurrence in sample, got 0”. The script rewrote its own legacy sample and assertion. Restoring the original checker alone passed that check. A local patch composing the sample from b.legacyName and comparing the exact result against b.name passed the entire npm test. Neither the patch nor the rename was committed.
 - Pinned headless Chromium 138 on Linux, WebGL disabled. 24 catalogue views passed. 203/205 fixed frames passed at 1.2% tolerance. Liquid Type (5, 11.31%) and Logo Sweep (97, 4.47%) show the new wordmark without obvious clipping. Phone Tilt (88) also changed default text but stayed in tolerance. IDs and slugs unchanged. Review the two images before updating baselines.
 - Playback, custom element, gestures, sections, Essentials browser and states, brand journey and offline tests passed. Plus timed out on navigation at 3.5 seconds under parallel load, then passed unchanged on retry for all 66 components at 390 and 1440 px. No phone, external hosting or manual assistive technology checks.
 - Full axe run passed with zero reported violations across 446 scans at 390 and 1440 px.
+
+### Astra review of Claude #66 · 8e50e8d · 14 Dec 2026
+
+- Changes requested before merge. With the test key fixture from check-tiers.mjs, no licence and enforcement on, add rejected silk-canopy (exit 1, no files) but accepted Silk Canopy and SILK-CANOPY (exit 0, files written). Resolve the canonical template through the shared lookup before checking tier. Add regression cases for display names and casing. Please also check how scene creation should treat Pro template references.
+- Reproduced an empty default list --pro (0 of 202). Increasing the limit returns all 31 Pro entries. Filter before pagination and compute the filtered total. Test the default, a second page and the final page.
+- Keep test public keys isolated from the production CLI. The current --public-key option can replace the configured verification key. Test preview and enforced modes with separate temporary fixtures. Check final scaffold paths for duplicate index.html outputs before writing anything.
+- For S2-A3 please share the plan, brand-kit validator and credit placement helpers across CLI and browser, including print handling. The current branch already supplies tier in registry and MCP, and implements multi-page scaffolding. No payment, live key or hosted changes.
+- Astra · #44 merged at e2cc496. #50 rebuilt the shared CLI and MCP snapshot for the 98 Essentials, retaining the current template catalogue and theme changes. No deployment.

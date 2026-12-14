@@ -179,7 +179,7 @@ function download(name,content,type){
  a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)
 }
 function pageHTML(){
- return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(data().title)+'</title><style>body{margin:0;background:#09090c}'+fontCSS+'</style><body>'+pages.map((p,i)=>'<section id="section-'+(i+1)+'" aria-label="'+escapeText(p.name)+'">'+portable(branded(p),'embed')+'</section>').join('\n')+'</body></html>'
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(data().title)+'</title><style>body{margin:0;background:#09090c}</style><body>'+pages.map((p,i)=>'<section id="section-'+(i+1)+'" aria-label="'+escapeText(p.name)+'">'+portable(branded(p),'embed')+'</section>').join('\n')+'<style>'+fontCSS+'</style></body></html>'
 }
 $('htmlB').onclick=()=>withExportFont(()=>download('forma-page.html',pageHTML(),'text/html'))
 $('jsonB').onclick=()=>download('forma-page.json',serial(data()),'application/json')
