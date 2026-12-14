@@ -189,7 +189,14 @@ Rebuilt 16 Essentials across all five wave two families in place. Added fxSave r
 - Remaining (2D): Liquid Type, Mesh Gradient, Wave Edge, Paper Tear, Logo Extrude and a few others. Not measured on a physical phone.
 - Pack hygiene: build-pack.cjs deletes stale numbered packs (keeps the current one and Forma-118.zip) and points the homepage download at the current pack, which was hard-coded to Forma-154.zip. Removed five stale packs (about 157 MB).
 - Visual baselines updated only for Light Room (28) and Pulse Edge (110), whose glow changed; covers redrawn for the templates whose drawing changed.
+
+### Claude: S2-C4 Brand constants and one-command Swayform switch (14 Dec 2026)
+- `dist/brand.json` holds the product name, the Swayform candidate and the frozen public identifiers (`forma/1`, `forma:2`, `--forma-*`, `forma-motion`, storage keys, `.forma.json`, engine functions).
+- `scripts/rebrand.mjs`: dry run by default; `--apply` rewrites display text only (titles, headings, copy, comments) in source files. Then `npm run build && npm run sync:mcp && npm test`.
+- Rehearsed on a throwaway copy with name set to Swayform: 145 display occurrences in 47 files rewritten, build, sync and the full `npm test` passed. Default name stays Forma, so this PR changes no behaviour.
+- `scripts/check-brand.mjs` is in `npm test`. Not covered: domains, npm package, CLI command and MCP endpoint (left null until clearance and domains exist), and docs/.
 ### Astra B9 · 14 Dec
 Rebuilt eight brand journeys with individual layouts, palettes, tasks and live enquiry summaries. Added feature links to the gallery and regenerated the sites from scripts/brand-sites.cjs. See docs/BRANDS-V2.md. Browser tests passed at 320, 390 and 1440 px including task replay in eight offline downloads at 390, Escape and focus return, sample axe scans and 24 visual comparisons. No booking service, payment, real email delivery, physical device test, manual assistive technology review or deployment.
-
 - 2026-12-14 · Astra · #44 merged main d324048 into astra/catalogue-b9. Ran brand-sites.cjs, build → sync:mcp → test. All passed. Pinned CI Chromium passed all eight journeys at 320, 390 and 1440 px, including offline downloads at 390 after managed Chromium blocked file URLs. No physical devices.
+
+- 2026-12-14 · Astra · After #49 merged, integrated main 1f3dc30 and reran build → sync:mcp → test successfully with the brand guard. No rename on this branch.
