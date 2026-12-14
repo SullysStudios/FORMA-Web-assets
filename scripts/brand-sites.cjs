@@ -223,7 +223,7 @@ for(const [slug,name,industry,template,recipe,paper,ink,title,intro,,cta,proof,f
 <body class="${slug}"><header><a href="#start" class="word">${name}</a><nav aria-label="Page"><a href="#${anchor}">${journey.action}</a><a href="#questions">FAQ</a></nav></header>
 <main id="start"><div class="hero"><div class="intro">
 <small>${industry} &nbsp; / &nbsp; ${name}</small><h1>${title}</h1><p>${intro}</p><a class="cta" href="#${anchor}">${journey.action} ↓</a></div>
-<div class="art"><forma-motion template="${template}" config='{"tint":"${ink}","motion":0,"interactive":false,"speed":0.72}' aria-label="Abstract motion for ${name}"></forma-motion><span aria-hidden="true">${({cinderfig:"☼",repflint:"↗",relayfern:"⇄",oddpleat:"◩",littleorbitry:"✧",reedmews:"⌂",velvetchalk:"❀",phasequay:"≋"})[slug]}</span></div></div>
+<div class="art"><forma-motion template="${template}" config='{"tint":"${ink}","motion":0,"interactive":false,"speed":0.72}' role="group" aria-label="Abstract motion for ${name}"></forma-motion><span aria-hidden="true">${({cinderfig:"☼",repflint:"↗",relayfern:"⇄",oddpleat:"◩",littleorbitry:"✧",reedmews:"⌂",velvetchalk:"❀",phasequay:"≋"})[slug]}</span></div></div>
 ${journey.body}
 <div class="pair"><section><h2>In their words</h2>${reviews}</section>
 <section id="questions"><h2>Questions</h2>${questions}</section></div>
