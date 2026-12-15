@@ -1,0 +1,112 @@
+name: Browser evidence
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/evidence.yml'
+      - 'scripts/evidence.mjs'
+permissions:
+  contents: read
+
+jobs:
+  # Exercise the other Playwright installations without adding a release gate.
+  probe:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 axe-core@4.10.3
+          npx --no-install playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          node scripts/evidence.mjs --browser ${{ matrix.browser }} --ids 0,5,20 --out reports/probe || test "$?" = 1
+          node scripts/check-evidence.mjs reports/probe
+          test "$(find reports/probe -name '*.json' | wc -l)" -eq 3
+      - name: Show the measured outcomes even when artifact downloads are unavailable
+        run: |
+          node scripts/evidence-summary.cjs reports/probe > reports/probe-summary.json
+          node - <<'JS'
+          const {browsers}=require('./reports/probe-summary.json')
+          for(const [name,{tested,checks}] of Object.entries(browsers)){
+            if(!tested)continue
+            const counts=Object.entries(checks).map(([key,c])=>key+' '+c.passed+'/'+tested)
+            console.log('::notice title='+name+' evidence::'+counts.join(', '))
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-${{ matrix.browser }}
+          path: reports/probe/
+          if-no-files-found: error
+
+  measure:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 @sparticuz/chromium@138.0.2 axe-core@4.10.3
+      - if: matrix.browser == 'chromium'
+        run: node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('FORMA_CHROME='+p))" >> "$GITHUB_ENV"
+      - if: matrix.browser != 'chromium'
+        run: npx --no-install playwright install --with-deps ${{ matrix.browser }}
+      - name: Preserve measurements even when checks find problems
+        run: |
+          ids=$(node scripts/evidence-shards.cjs ids ${{ matrix.shard }} 8)
+          node scripts/evidence.mjs --browser ${{ matrix.browser }} --ids "$ids" --out reports/shard || test "$?" = 1
+          node scripts/check-evidence.mjs reports/shard
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.browser }}-${{ matrix.shard }}
+          path: reports/shard/
+          if-no-files-found: error
+          retention-days: 3
+
+  report:
+    if: always() && github.event_name != 'pull_request'
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: reports/input
+      - run: node scripts/evidence-shards.cjs collect reports/input reports/output/data
+      - if: always()
+        run: |
+          node scripts/check-evidence.mjs reports/output/data
+          node scripts/evidence-summary.cjs reports/output/data > reports/output/summary.json
+          node scripts/evidence-artifact.cjs reports/output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-report
+          path: reports/output
+          if-no-files-found: error
+          retention-days: 14

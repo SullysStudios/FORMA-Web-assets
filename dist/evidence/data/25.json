@@ -1,0 +1,138 @@
+{
+  "id": 25,
+  "slug": "globe-links",
+  "name": "Globe Links",
+  "group": "Navigation",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T13:40:59.364Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211542,
+          "embed": 211344
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "7ae59f1b9cadcbd02391c9e561551306e825529bedf64164b9ec6072123a9593",
+            "01c992de3797e4e7050f9910d9bff11882113c3d4cb74779997b8c6f46f26303",
+            "1762e27721f1d895ae01c3332e7becf2114ca81ec7ea73fb83748cf38300b9e4"
+          ],
+          "repeat": [
+            "7ae59f1b9cadcbd02391c9e561551306e825529bedf64164b9ec6072123a9593",
+            "01c992de3797e4e7050f9910d9bff11882113c3d4cb74779997b8c6f46f26303",
+            "1762e27721f1d895ae01c3332e7becf2114ca81ec7ea73fb83748cf38300b9e4"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 33.35000000000002,
+            "p95": 50,
+            "droppedRatio": 0.9166666666666666,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.39999999999998,
+                "p95": 50,
+                "droppedRatio": 0.9166666666666666
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.35000000000002,
+                "p95": 83.40000000000009,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.299999999999955,
+                "p95": 50,
+                "droppedRatio": 0.9166666666666666
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.699999999999932,
+            "p95": 16.700000000000045,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 16.799999999999955,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": 113,
+  "slug": "training-studio",
+  "name": "Training Studio",
+  "group": "Brand Templates",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:45:13.335Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211507,
+          "embed": 211305
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "8511f2e6d00584986dffd4b907db52e996c3101ca286b283a72731dc66c95c48",
+            "e61ead0b64a3415c8ce79fba8aa2c1ea1d33d5b50cfe85297f1b69e441102ad5",
+            "1f37fccf2f0ef4d8c8f5b10ea56113a3b052e8182b4d394fbd991898fb152053"
+          ],
+          "repeat": [
+            "8511f2e6d00584986dffd4b907db52e996c3101ca286b283a72731dc66c95c48",
+            "e61ead0b64a3415c8ce79fba8aa2c1ea1d33d5b50cfe85297f1b69e441102ad5",
+            "1f37fccf2f0ef4d8c8f5b10ea56113a3b052e8182b4d394fbd991898fb152053"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 16.699999999999932,
+            "p95": 16.80000000000001,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 16.80000000000001,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.649999999999977,
+                "p95": 16.799999999999955,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.699999999999932,
+                "p95": 16.800000000000068,
+                "droppedRatio": 0
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999999,
+            "p95": 16.80000000000001,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.80000000000001,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999996,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.700000000000045,
+                "p95": 50,
+                "droppedRatio": 0.08333333333333333
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

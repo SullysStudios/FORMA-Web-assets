@@ -1,0 +1,138 @@
+{
+  "id": 37,
+  "slug": "spindle",
+  "name": "Spindle",
+  "group": "3D objects",
+  "kind": "3d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T13:42:28.617Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 32291,
+          "embed": 32097
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "503e6beebe85492733fe583023c4e7b6c1d7269049d1dbbb0914b3bd53ae6037",
+            "fc3b6c5598bbfcfa0b7087247ce0154193962c78eb7cde8f0dfe579a02ae5a30",
+            "663ead1cad3e433b054b2454f3a6e0dcf628878ab06c71fd476e97ce22743cd1"
+          ],
+          "repeat": [
+            "503e6beebe85492733fe583023c4e7b6c1d7269049d1dbbb0914b3bd53ae6037",
+            "fc3b6c5598bbfcfa0b7087247ce0154193962c78eb7cde8f0dfe579a02ae5a30",
+            "663ead1cad3e433b054b2454f3a6e0dcf628878ab06c71fd476e97ce22743cd1"
+          ]
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 33.34999999999991,
+            "p95": 50,
+            "droppedRatio": 0.8333333333333334,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 33.30000000000007,
+                "p95": 33.40000000000009,
+                "droppedRatio": 0.8333333333333334
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 33.35000000000002,
+                "p95": 50,
+                "droppedRatio": 0.75
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 33.34999999999991,
+                "p95": 100.09999999999991,
+                "droppedRatio": 1
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.700000000000045,
+            "p95": 33.30000000000001,
+            "droppedRatio": 0.08333333333333333,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 33.30000000000001,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.700000000000045,
+                "p95": 33.299999999999955,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.700000000000045,
+                "p95": 33.40000000000009,
+                "droppedRatio": 0.08333333333333333
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

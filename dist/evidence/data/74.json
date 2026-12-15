@@ -1,0 +1,138 @@
+{
+  "id": 74,
+  "slug": "light-folds",
+  "name": "Light Folds",
+  "group": "Hero backgrounds",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:41:17.281Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211497,
+          "embed": 211299
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "f0c71ef3f43940788effd81fdc42992136cf144d82dc68f35e41d46d8e751324",
+            "5cd08a42171fcce055d507e4c030583c319b9c382cb40d66e35af28094c112b1",
+            "7fe01a7a5e716835427b56f73ad80bfc91900ebe26b1c34e53779534951a5834"
+          ],
+          "repeat": [
+            "f0c71ef3f43940788effd81fdc42992136cf144d82dc68f35e41d46d8e751324",
+            "5cd08a42171fcce055d507e4c030583c319b9c382cb40d66e35af28094c112b1",
+            "7fe01a7a5e716835427b56f73ad80bfc91900ebe26b1c34e53779534951a5834"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 66.70000000000016,
+            "p95": 100.10000000000036,
+            "droppedRatio": 1,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 66.69999999999993,
+                "p95": 99.89999999999998,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 66.70000000000016,
+                "p95": 166.70000000000005,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 75,
+                "p95": 100.10000000000036,
+                "droppedRatio": 1
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.700000000000045,
+            "p95": 33.400000000000034,
+            "droppedRatio": 0.3333333333333333,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 33.400000000000034,
+                "droppedRatio": 0.3333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.700000000000045,
+                "p95": 50,
+                "droppedRatio": 0.3333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.700000000000045,
+                "p95": 33.39999999999998,
+                "droppedRatio": 0.4166666666666667
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

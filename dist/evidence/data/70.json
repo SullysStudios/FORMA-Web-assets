@@ -1,0 +1,138 @@
+{
+  "id": 70,
+  "slug": "mesh-gradient",
+  "name": "Mesh Gradient",
+  "group": "Hero backgrounds",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:40:54.776Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211501,
+          "embed": 211301
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "83faf09296d2d79763a855f9dfcdb2711d7306ab5b9184a47b35b498915d76ae",
+            "d376f5860fb9c9b8091bc163378b8af923a9cda008b83440c5a806e5c421b324",
+            "db94a4c03dd16602ec8073d775b5c536dfd02b726e4d0a06a750905b8f2b14f3"
+          ],
+          "repeat": [
+            "83faf09296d2d79763a855f9dfcdb2711d7306ab5b9184a47b35b498915d76ae",
+            "d376f5860fb9c9b8091bc163378b8af923a9cda008b83440c5a806e5c421b324",
+            "db94a4c03dd16602ec8073d775b5c536dfd02b726e4d0a06a750905b8f2b14f3"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 91.70000000000005,
+            "p95": 133.29999999999973,
+            "droppedRatio": 1,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 91.70000000000005,
+                "p95": 216.60000000000014,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 83.39999999999964,
+                "p95": 100,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 91.70000000000027,
+                "p95": 133.29999999999973,
+                "droppedRatio": 1
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 33.30000000000007,
+            "p95": 33.40000000000009,
+            "droppedRatio": 0.8333333333333334,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 33.30000000000001,
+                "p95": 33.400000000000034,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 33.30000000000007,
+                "p95": 50,
+                "droppedRatio": 0.8333333333333334
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 33.30000000000018,
+                "p95": 33.40000000000009,
+                "droppedRatio": 0.8333333333333334
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

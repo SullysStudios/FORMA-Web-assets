@@ -27,8 +27,10 @@ jobs:
       - run: node scripts/brandkit-browser.cjs
       - run: node scripts/analytics-browser.cjs
       - run: node scripts/shape-test.cjs
+      - run: node scripts/controls-browser.cjs
       - run: node scripts/catalogue-visual.cjs
       - run: node scripts/visual.cjs
+      - run: node scripts/evidence-pages-browser.cjs
       - run: node scripts/axe.cjs
       - run: node scripts/kits-browser.cjs
       - run: node scripts/pro-test.cjs
@@ -38,6 +40,30 @@ jobs:
           name: browser-reports
           path: reports/
           retention-days: 14
+  evidence:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the pinned measurement browser
+        run: |
+          npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 @sparticuz/chromium@138.0.2 axe-core@4.10.3
+          node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('FORMA_CHROME='+p))" >> "$GITHUB_ENV"
+      - run: node scripts/evidence-negative.mjs
+      - name: Measure 12 live templates including the slow 2D set
+        run: node scripts/evidence.mjs --ids 0,5,20,70,95,106,107,149,166,167,170,193 --out reports/evidence
+      - if: always()
+        run: node scripts/check-evidence.mjs reports/evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-sample
+          path: reports/evidence/
+          if-no-files-found: error
   engines:
     name: ${{ matrix.engine }} round trips
     runs-on: ubuntu-24.04 # Playwright 1.55 has no Firefox or WebKit build for ubuntu-latest (26.04)

@@ -1,0 +1,144 @@
+// Recipe picker shared by the Library, Composer and page builder.
+// A recipe is a named bundle of motion personality plus brand colour and typeface (recipes.js). This file is only the
+// interface: a listbox of recipes with live thumbnails, an "Applied" state, Reset to recipe and a restore for the
+// original values. What "applying" means on each page is supplied by an adapter, so one undo step is whatever
+// that page's own history calls one step. Needs presets.js, controls.js and recipes.js. The page also loads
+// forma.js and components.js for thumbnails; without them the options simply have no picture.
+//
+// adapter = {
+//   templateId()        id the picker previews and checks the matrix against, or null when nothing is selected
+//   snapshot()          the values to return to ("original"), opaque to the picker
+//   config()            current config of that template, used for thumbnails and the modified check
+//   apply(key,base)     apply recipe `key` computed from baseline `base`, as one undo step
+//   restore(base)       put the baseline back, as one undo step
+//   modified(key,base)  true when the current values differ from what the recipe gives
+//   undo,redo,canUndo,canRedo   optional: only for pages that have no history of their own
+// }
+const RECIPE_CSS=`
+.rp{display:grid;gap:10px;margin-top:12px}
+.rp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rp-head h3{margin:0;font-size:.92rem;letter-spacing:-.02em}
+.rp-actions{display:flex;gap:6px;flex-wrap:wrap}
+.rp-actions button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #383840;background:#111115;color:inherit;font:inherit;font-size:.82rem;cursor:pointer}
+.rp-actions button:hover:not(:disabled){border-color:#807697}
+.rp-actions button:disabled{opacity:.46;cursor:default}
+.rp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.rp-opt{display:grid;gap:5px;padding:8px;border:1px solid #383840;border-radius:12px;background:#111115;color:inherit;cursor:pointer;text-align:left;min-width:0;position:relative;font-size:.84rem}
+.rp-opt:hover{border-color:#807697}
+.rp-opt[aria-selected=true]{border-color:var(--accent,var(--tint,#a886ff));background:#352b4c;box-shadow:inset 0 0 0 1px var(--accent,var(--tint,#a886ff))}
+.rp-opt:focus-visible,.rp-actions button:focus-visible{outline:2px solid var(--accent,var(--tint,#a886ff));outline-offset:2px}
+.rp-opt canvas{width:100%;aspect-ratio:16/10;border-radius:8px;background:#0c0c10;display:block}
+.rp-opt b{font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rp-opt small{color:#c8c5d7;font-size:.74rem;line-height:1.35}
+.rp-opt .rp-tag{font-size:.7rem;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--accent,var(--tint,#a886ff));color:#151019}
+.rp-opt .rp-note{color:#ffd9a0;font-size:.72rem;line-height:1.35}
+.rp-status{margin:0;font-size:.8rem;color:#c1bfcb;line-height:1.45;min-height:2.4em}
+.rp-empty{margin:0;font-size:.82rem;color:#c1bfcb}
+@media (max-width:420px){.rp-list{grid-template-columns:minmax(0,1fr)}.rp-opt{grid-template-columns:42% minmax(0,1fr);align-items:center;column-gap:10px}.rp-opt canvas{grid-row:1/5}}
+@media (prefers-reduced-motion:no-preference){.rp-opt{transition:border-color .15s,background-color .15s}}
+`
+let recipePickerSeq=0
+function recipePicker(host,adapter,options={}){
+ if(!document.getElementById('rp-style')){const s=document.createElement('style');s.id='rp-style';s.textContent=RECIPE_CSS;document.head.append(s)}
+ const uid='rp'+(++recipePickerSeq),keys=Object.keys(recipes)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let applied=null,baseline=null,engines=[],templateId=null,drawn='',timer=null
+ const el=(tag,attrs={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);n.append(...kids);return n}
+ const head=el('h3',{id:uid+'-h'},options.title||'Recipes')
+ const undoBtn=el('button',{type:'button'},'Undo recipe'),redoBtn=el('button',{type:'button'},'Redo recipe')
+ const resetBtn=el('button',{type:'button'},'Reset to recipe'),origBtn=el('button',{type:'button'},'Original')
+ origBtn.title='Go back to the values from before the first recipe'
+ const actions=el('div',{class:'rp-actions'},...(adapter.undo?[undoBtn,redoBtn]:[]),resetBtn,origBtn)
+ const list=el('div',{class:'rp-list',role:'listbox','aria-labelledby':uid+'-h','aria-describedby':uid+'-s'})
+ const status=el('p',{class:'rp-status',id:uid+'-s',role:'status'})
+ const empty=el('p',{class:'rp-empty'},options.empty||'Choose a template to see how each recipe looks on it.')
+ const root=el('div',{class:'rp'},el('div',{class:'rp-head'},head,actions),list,empty,status)
+ host.replaceChildren(root)
+
+ const say=s=>{status.textContent='';requestAnimationFrame(()=>{status.textContent=s})}
+ function stopEngines(){for(const e of engines)try{e.destroy&&e.destroy()}catch{}engines=[]}
+ function thumb(canvas,config){
+  if(typeof Forma==='undefined'||typeof Studio==='undefined')return
+  try{
+   canvas.width=240;canvas.height=150
+   Object.defineProperty(canvas,'clientWidth',{configurable:true,get:()=>240});Object.defineProperty(canvas,'clientHeight',{configurable:true,get:()=>150})
+   const cfg={...config,paused:true,interactive:false,track:[],text:config.text},eng=(usesMesh(cfg.id)?Forma:Studio)(canvas,cfg,{preview:true,activate(){}})
+   engines.push(eng);return eng
+  }catch{}
+ }
+ function build(){
+  const id=adapter.templateId()
+  templateId=id
+  stopEngines();list.replaceChildren()
+  root.querySelector('.rp-empty').hidden=id!=null
+  list.hidden=id==null
+  if(id==null)return
+  const base=baseline&&applied?baseline:null,current=adapter.config()
+  keys.forEach((key,i)=>{
+   const r=recipes[key],notes=recipeNotes(id,key),isApplied=applied===key
+   const canvas=el('canvas',{'aria-hidden':'true'})
+   const name=el('b',{},r.label,...(isApplied?[el('span',{class:'rp-tag'},'Applied')]:[]))
+   const opt=el('div',{class:'rp-opt',role:'option',id:uid+'-'+key,'aria-selected':String(isApplied),tabindex:isApplied||(!applied&&i===0)?'0':'-1','data-recipe':key},canvas,name,el('small',{},r.hint),...notes.map(n=>el('small',{class:'rp-note'},n)))
+   opt.setAttribute('aria-describedby',uid+'-s')
+   list.append(opt)
+   const eng=thumb(canvas,applyRecipeFor(base?{...current,...baseline}:current,key))
+   if(eng&&!reduced.matches){
+    const on=()=>eng.set&&eng.set({paused:false}),off=()=>eng.set&&eng.set({paused:true})
+    opt.addEventListener('pointerenter',on);opt.addEventListener('pointerleave',off);opt.addEventListener('focus',on);opt.addEventListener('blur',off)
+   }
+  })
+  drawn=JSON.stringify([id,applied])
+  update()
+ }
+ function update(){
+  const id=templateId
+  const modified=applied&&baseline&&adapter.modified(applied,baseline)
+  resetBtn.disabled=!applied||!modified
+  origBtn.disabled=!applied
+  if(adapter.undo){undoBtn.disabled=!adapter.canUndo();redoBtn.disabled=!adapter.canRedo()}
+  for(const opt of list.children){const on=opt.dataset.recipe===applied;opt.setAttribute('aria-selected',String(on))}
+ }
+ function choose(key){
+  if(adapter.templateId()==null)return
+  if(!baseline)baseline=adapter.snapshot()
+  adapter.apply(key,baseline)
+  applied=key
+  const notes=recipeNotes(adapter.templateId(),key)
+  say(recipes[key].label+' applied.'+(notes.length?' '+notes.join('. ')+'.':'')+(adapter.undo?' Use Undo recipe to go back.':''))
+  refresh(true)
+ }
+ list.addEventListener('click',e=>{const o=e.target.closest('.rp-opt');if(o)choose(o.dataset.recipe)})
+ list.addEventListener('keydown',e=>{
+  const opts=[...list.children],i=opts.indexOf(document.activeElement)
+  if(i<0)return
+  const move=({ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1})[e.key]
+  let to=null
+  if(move)to=(i+move+opts.length)%opts.length
+  else if(e.key==='Home')to=0
+  else if(e.key==='End')to=opts.length-1
+  if(to!=null){e.preventDefault();opts.forEach((o,j)=>o.tabIndex=j===to?0:-1);opts[to].focus();return}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(opts[i].dataset.recipe)}
+ })
+ resetBtn.onclick=()=>{if(!applied)return;adapter.apply(applied,baseline);say('Reset to '+recipes[applied].label+'.');refresh()}
+ origBtn.onclick=()=>{if(!baseline)return;adapter.restore(baseline);const was=recipes[applied]?.label;applied=null;baseline=null;say('Original values restored'+(was?' (was '+was+')':'')+'.');refresh(true)}
+ undoBtn.onclick=()=>{adapter.undo();say('Recipe change undone.');refresh()}
+ redoBtn.onclick=()=>{adapter.redo();say('Recipe change redone.');refresh()}
+ // Thumbnails are redrawn when the template or the applied recipe changes, not on every slider move.
+ function refresh(force){
+  clearTimeout(timer)
+  timer=setTimeout(()=>{
+   const id=adapter.templateId()
+   if(id!==templateId){applied=null;baseline=null}
+   if(force||drawn!==JSON.stringify([id,applied]))build();else update()
+  },40)
+ }
+ build()
+ return {
+  refresh,build,update,
+  get applied(){return applied},get baseline(){return baseline},
+  reset(){applied=null;baseline=null;refresh(true)},
+  // For pages whose history changed the values from outside (their own undo and redo).
+  sync(){update()},
+  destroy(){clearTimeout(timer);stopEngines();host.replaceChildren()}
+ }
+}

@@ -115,6 +115,11 @@ $('timeline').onpointerdown=e=>{
   seek(k?k.at:v);timeline()
  },()=>{sort(l);timeline();inspector();save()})
 }
+// One line for values that are saved but unused, and a keyboard-reachable list of what does not apply here.
+function controlsNote(id,cfg){
+ const why=describeUnsupported(id),unused=savedButUnused(id,cfg,setup(id)).filter(c=>c!=='shape').map(c=>CONTROL_LABELS[c])
+ return (unused.length?'<small class="unusedNote">'+unused.join(' and ')+(unused.length>1?' are':' is')+' saved but not used by this template.</small>':'')+(why?'<details class="whyMissing"><summary>Why are some controls missing?</summary><p>'+esc(why)+'</p></details>':'')
+}
 function section(n,body){return '<article><h3>'+esc(n)+'</h3>'+body+'</article>'}
 const row=s=>'<div class="row">'+s+'</div>'
 function read(k){
@@ -196,7 +201,7 @@ function inspector(reset=true){
   if(l.kind==='image')html=section('Image',input('alt','Alternative text','text','placeholder="Alternative text"')+choice('fit','Fit',['cover','contain','fill'])+range('radius','Corners',0,50))
   if(l.kind==='asset'){
    let id=l.cfg.id
-   html=section(groups[category(id)],(presets[id][6]?textField('cfg.text','Text separated by |'):'')+colour('cfg.tint','Tint')+range('cfg.detail',presets[id][5])+(id>=39&&id<=44?range('cfg.density','Density',10,100)+range('cfg.radius','Point size'):'')+range('cfg.scale','Scale',40,160)+range('cfg.speed','Speed',.1,2.5,.05)+check('cfg.interactive','Interactive')+check('cfg.reverse','Reverse')+'<small>'+esc(tips[id])+' in Preview</small>')+section('Motion mixer',(usesMesh(id)&&!isCloud(id)?choice('cfg.finish','Material Lab',finishNames,true)+(l.cfg.finish?range('cfg.grain','Pattern scale')+range('cfg.angle','Angle',0,180)+range('cfg.sheen','Highlights'):choice('cfg.material','Material',['Chrome','Satin','Wire'],true)):choice('cfg.material','Material',['Bright','Soft','Outline'],true))+(usesMesh(id)?choice('cfg.rig','Camera',rigs,true)+range('cfg.travel','Travel'):'')+choice('cfg.physics','Physics',behaviours,true)+range('cfg.blend','Mix')+range('cfg.damping','Damping')+choice('cfg.motion','Motion',['Float','Spin','Pulse','Scroll'],true))
+   html=section(groups[category(id)],(presets[id][6]?textField('cfg.text','Text separated by |'):'')+(supports(id,'colour')?colour('cfg.tint','Tint'):'')+(supports(id,'intensity')?range('cfg.detail',presets[id][5]):'')+(id>=39&&id<=44?range('cfg.density','Density',10,100)+range('cfg.radius','Point size'):'')+range('cfg.scale','Scale',40,160)+(supports(id,'speed')?range('cfg.speed','Speed',.1,2.5,.05):'')+check('cfg.interactive','Interactive')+check('cfg.reverse','Reverse')+'<small>'+esc(tips[id])+' in Preview</small>'+controlsNote(id,l.cfg))+section('Motion mixer',(usesMesh(id)&&!isCloud(id)?choice('cfg.finish','Material Lab',finishNames,true)+(l.cfg.finish?range('cfg.grain','Pattern scale')+range('cfg.angle','Angle',0,180)+range('cfg.sheen','Highlights'):choice('cfg.material','Material',['Chrome','Satin','Wire'],true)):choice('cfg.material','Material',['Bright','Soft','Outline'],true))+(usesMesh(id)?choice('cfg.rig','Camera',rigs,true)+range('cfg.travel','Travel'):'')+choice('cfg.physics','Physics',behaviours,true)+(supports(id,'intensity')?range('cfg.blend','Mix'):'')+range('cfg.damping','Damping')+choice('cfg.motion','Motion',['Float','Spin','Pulse','Scroll'],true))
   }
   html+=section(phone?'Phone transform':'Transform',row(number('box.x','X')+number('box.y','Y'))+row(number('box.w','W',1)+number('box.h','H',1))+range('angle','Rotation',-180,180)+range('alpha','Opacity')+choice('blend','Blend',['normal','screen','multiply','overlay','lighten','difference','plus-lighter'])+(phone?btn('inherit','Use desktop layout','','Use desktop layout'):''))+
    section('Layer',input('name','Layer name','text','maxlength="55"')+row(btn('up','Move forward','up','Front')+btn('down','Move back','down','Back')))
@@ -382,3 +387,4 @@ try{let transfer=sessionStorage.getItem('forma-transfer');if(transfer){sessionSt
 
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)play(false)})
 window.FormaAnalytics&&FormaAnalytics.track('composer_open',{source:new URLSearchParams(location.search).has('demo')?'home-demo':'direct'})
+document.addEventListener('forma:controls',()=>inspector(false))
