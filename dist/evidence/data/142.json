@@ -1,0 +1,138 @@
+{
+  "id": 142,
+  "slug": "swiss-grid",
+  "name": "Swiss Grid",
+  "group": "Art styles",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:48:01.665Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211528,
+          "embed": 211331
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "1a35fe2e28d609d7bddb2cca2e0c2db40df3295cee4b4caa5d655b7d7948b9b3",
+            "73027849fcbf4a0ad8721a92f3fd6617ded9a88e19843e0b814f4e80bc8ee9aa",
+            "ea47ac6b397d5ca5120b3d00cec4d81212ff1c2d86250656d8b49ecb756a18c3"
+          ],
+          "repeat": [
+            "1a35fe2e28d609d7bddb2cca2e0c2db40df3295cee4b4caa5d655b7d7948b9b3",
+            "73027849fcbf4a0ad8721a92f3fd6617ded9a88e19843e0b814f4e80bc8ee9aa",
+            "ea47ac6b397d5ca5120b3d00cec4d81212ff1c2d86250656d8b49ecb756a18c3"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 16.69999999999999,
+            "p95": 16.800000000000068,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 33.30000000000001,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.649999999999977,
+                "p95": 16.799999999999955,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 16.800000000000068,
+                "droppedRatio": 0
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999999,
+            "p95": 16.700000000000045,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000017,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.649999999999977,
+                "p95": 16.800000000000068,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

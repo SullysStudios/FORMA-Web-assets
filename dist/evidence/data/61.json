@@ -1,0 +1,138 @@
+{
+  "id": 61,
+  "slug": "silk-noise",
+  "name": "Silk Noise",
+  "group": "Shaders",
+  "kind": "shader",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:39:48.419Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211495,
+          "embed": 211298
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "4ffa59710689f24830604a844963e6ee7d8f4c7fc6d56aff6822b01d5e870592",
+            "be2fc9b01295cb62544053958a8cfcd0cbd6daebb975e37de52d6f22f8f2498f",
+            "9db1bb355dc20e212cd206bdae8a475a0f3dbdefa7a0c2ea2c3c3826388c860c"
+          ],
+          "repeat": [
+            "4ffa59710689f24830604a844963e6ee7d8f4c7fc6d56aff6822b01d5e870592",
+            "be2fc9b01295cb62544053958a8cfcd0cbd6daebb975e37de52d6f22f8f2498f",
+            "9db1bb355dc20e212cd206bdae8a475a0f3dbdefa7a0c2ea2c3c3826388c860c"
+          ]
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 50,
+            "p95": 116.59999999999991,
+            "droppedRatio": 1,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 50,
+                "p95": 166.60000000000002,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 50,
+                "p95": 116.59999999999991,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 50,
+                "p95": 50.100000000000364,
+                "droppedRatio": 1
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.699999999999932,
+            "p95": 16.800000000000068,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.700000000000017,
+                "p95": 83.29999999999995,
+                "droppedRatio": 0.25
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 16.800000000000068,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

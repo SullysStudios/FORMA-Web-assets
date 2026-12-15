@@ -1,0 +1,138 @@
+{
+  "id": 160,
+  "slug": "ripple-tank",
+  "name": "Ripple Tank",
+  "group": "Physics",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:49:43.461Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211498,
+          "embed": 211300
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "cd1f845acc2a43c300ee46a9dcbfcee193c46e399d36aa2ab06e829e84b177d2",
+            "bdf820c07e0fdb4a3be0383d18b6c6936f3034e515ee62044d90e7bff4028930",
+            "14a3acdd4926532976ccec0186a4aab561c646c48beaf403cac317ab0af27ea4"
+          ],
+          "repeat": [
+            "cd1f845acc2a43c300ee46a9dcbfcee193c46e399d36aa2ab06e829e84b177d2",
+            "bdf820c07e0fdb4a3be0383d18b6c6936f3034e515ee62044d90e7bff4028930",
+            "14a3acdd4926532976ccec0186a4aab561c646c48beaf403cac317ab0af27ea4"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 16.700000000000045,
+            "p95": 33.40000000000009,
+            "droppedRatio": 0.3333333333333333,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.700000000000017,
+                "p95": 66.69999999999999,
+                "droppedRatio": 0.4166666666666667
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.700000000000045,
+                "p95": 33.40000000000009,
+                "droppedRatio": 0.3333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.700000000000045,
+                "p95": 33.299999999999955,
+                "droppedRatio": 0.25
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999996,
+            "p95": 16.80000000000001,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.80000000000001,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999996,
+                "p95": 16.80000000000001,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

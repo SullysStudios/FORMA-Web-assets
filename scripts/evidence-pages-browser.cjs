@@ -1,0 +1,47 @@
+const assert=require('node:assert/strict'),path=require('node:path')
+const {withFixture}=require('./evidence-pages-test.cjs')
+async function scan(page){
+ await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
+ const violations=await page.evaluate(async()=>{
+  await document.fonts.ready
+  const {violations}=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})
+  return violations.map(v=>[v.id,v.nodes.slice(0,2).map(n=>[n.target,n.failureSummary])])
+ })
+ assert.deepEqual(violations,[])
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Overflow '+page.url())
+}
+require('./browser.cjs').run(({browser,url})=>withFixture(async({out})=>{
+ for(const width of [390,1440])for(const colorScheme of ['light','dark']){
+  const page=await browser.newPage({viewport:{width,height:860},colorScheme,reducedMotion:'reduce'})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('response',r=>{if(!r.ok())errors.push(r.url())})
+  await page.goto(url+'/evidence/index.html')
+  await scan(page)
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Enter')
+  assert(await page.locator('main').evaluate(el=>document.activeElement===el))
+  await page.locator('.group summary').first().press('Enter')
+  await page.keyboard.press('Tab')
+  assert(await page.locator('.group a').first().evaluate(el=>document.activeElement===el))
+  await page.keyboard.press('Enter')
+  await page.waitForURL(/\/evidence\/(?!index)[a-z0-9-]+\.html$/)
+  await scan(page)
+  await page.route('**/evidence/preview.html',r=>r.fulfill({path:path.join(out,'preview.html')}))
+  await page.goto(url+'/evidence/preview.html')
+  await page.locator('td summary').first().press('Space')
+  assert(await page.locator('td pre').first().isVisible())
+  await scan(page)
+  await page.locator('header a[href$="#method"]').press('Enter')
+  await page.waitForURL('**/evidence/index.html#method')
+  assert(await page.locator('#method').isVisible())
+  await page.route('**/evidence/index.html',r=>r.fulfill({path:path.join(out,'index.html')}))
+  await page.reload()
+  await page.locator('.issues summary').first().press('Enter')
+  assert(await page.locator('.issues a').first().isVisible())
+  await scan(page)
+  assert.deepEqual(errors,[])
+  await page.close()
+  console.log('Evidence reports passed',width,colorScheme)
+ }
+}))

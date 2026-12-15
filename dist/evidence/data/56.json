@@ -1,0 +1,138 @@
+{
+  "id": 56,
+  "slug": "floating-label",
+  "name": "Floating Label",
+  "group": "Products",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:39:18.547Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211503,
+          "embed": 211302
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "16209c9efcff525ecc5d56c48f8d5b9c0614af271c01a5add7fd2e029a7c4a5c",
+            "ee21305c152ece2963698381b759ff1b307f1d57eeca34b390cba326be6db048",
+            "954247d56dd81f9c4c8ace5fbc4793bc5cb670cda7e7b1c83896e189aa529d0f"
+          ],
+          "repeat": [
+            "16209c9efcff525ecc5d56c48f8d5b9c0614af271c01a5add7fd2e029a7c4a5c",
+            "ee21305c152ece2963698381b759ff1b307f1d57eeca34b390cba326be6db048",
+            "954247d56dd81f9c4c8ace5fbc4793bc5cb670cda7e7b1c83896e189aa529d0f"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 16.700000000000045,
+            "p95": 66.60000000000014,
+            "droppedRatio": 0.3333333333333333,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 33.400000000000034,
+                "droppedRatio": 0.3333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.39999999999998,
+                "p95": 133.30000000000007,
+                "droppedRatio": 0.75
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.700000000000045,
+                "p95": 66.60000000000014,
+                "droppedRatio": 0.3333333333333333
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.699999999999932,
+            "p95": 16.700000000000045,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": 7,
+  "slug": "cascade",
+  "name": "Cascade",
+  "group": "Typography",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T13:39:15.631Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211493,
+          "embed": 211299
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "1ae602d1c0e45e712a2690f66244933c538a8a0fa457dab796f57e17f4996c20",
+            "f397fd0f5298d0e20f652e639b1b23c81ec2d0480c179be95466bf77377402a5",
+            "65c11d14de710bc662ba1fa7c79d12094af9e40032ec294c7c76a74fd14e0b38"
+          ],
+          "repeat": [
+            "1ae602d1c0e45e712a2690f66244933c538a8a0fa457dab796f57e17f4996c20",
+            "f397fd0f5298d0e20f652e639b1b23c81ec2d0480c179be95466bf77377402a5",
+            "65c11d14de710bc662ba1fa7c79d12094af9e40032ec294c7c76a74fd14e0b38"
+          ]
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 33.30000000000001,
+            "p95": 50.100000000000136,
+            "droppedRatio": 0.6666666666666666,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.299999999999955,
+                "p95": 33.40000000000009,
+                "droppedRatio": 0.6666666666666666
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.30000000000001,
+                "p95": 83.40000000000009,
+                "droppedRatio": 0.6666666666666666
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.30000000000007,
+                "p95": 50.100000000000136,
+                "droppedRatio": 1
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999999,
+            "p95": 16.80000000000001,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.80000000000001,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.800000000000068,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

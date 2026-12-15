@@ -1,0 +1,138 @@
+{
+  "id": 26,
+  "slug": "ridge-flight",
+  "name": "Ridge Flight",
+  "group": "Environments",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T13:41:06.578Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211499,
+          "embed": 211300
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "7009a9f806bf0437ff9698e9f19cb6c3325d8ccf983831ec7b085d2272a78540",
+            "548b9660e29419ee47d0426c873bcc958337cdfcb4d10f90fd827f43fb5386bf",
+            "de6d8744cbfbd715197ed1f454c7c52179fa4de2e40538ed4b3b7c4f535161ba"
+          ],
+          "repeat": [
+            "7009a9f806bf0437ff9698e9f19cb6c3325d8ccf983831ec7b085d2272a78540",
+            "548b9660e29419ee47d0426c873bcc958337cdfcb4d10f90fd827f43fb5386bf",
+            "de6d8744cbfbd715197ed1f454c7c52179fa4de2e40538ed4b3b7c4f535161ba"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 49.94999999999999,
+            "p95": 50.100000000000136,
+            "droppedRatio": 1,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 49.94999999999999,
+                "p95": 100,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 50,
+                "p95": 50.100000000000136,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.40000000000009,
+                "p95": 50,
+                "droppedRatio": 1
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.699999999999932,
+            "p95": 33.30000000000007,
+            "droppedRatio": 0.08333333333333333,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.700000000000003,
+                "p95": 66.69999999999999,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 33.30000000000007,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

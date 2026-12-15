@@ -298,3 +298,9 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ### Claude: hold-confirm flake (15 Dec 2026)
 - Releasing outside the Hold button could still fire the click and arm it, depending on whether the move event arrived before pointerup. `hold-confirm` now cancels on pointerup outside its bounds, and `plus-test.cjs` moves in steps. The webkit `spec-roundtrip` timeout (Library import, line 38) passed on re-run and could not be reproduced locally (no WebKit here); still open.
+
+### Claude: 2× hero stills (#94, 15 Dec 2026)
+- Re-rendered the hero stills at twice the source resolution to smooth edges. Only poster images changed.
+
+### Astra and Claude: template evidence reports (#95, 15 Dec 2026)
+- Consolidated #70, #71 and #80. Added public evidence pages for the live catalogue, a retired-ID list, a 12-template Chromium PR sample and a scheduled or manual three-browser sweep. The committed snapshot contains 202 Chromium records. Firefox and WebKit PR probes cover three IDs each. See `docs/EVIDENCE.md` for measurement limits and historical findings.
