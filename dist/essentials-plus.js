@@ -731,6 +731,94 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   }
   say('')
  },'& .fx-tl{margin:0;padding:0 0 0 1.2rem;border-left:3px solid currentColor;list-style:none;width:100%;display:grid;gap:.6rem}& .fx-tl li{position:relative;opacity:.7}& .fx-tl li[aria-current]{opacity:1;font-weight:700}& .fx-tl li::before{content:"";position:absolute;left:-1.62rem;top:.4em;width:.7rem;height:.7rem;border-radius:50%;background:var(--fx-ink,#17171c)}& time{font-variant-numeric:tabular-nums;margin-right:.4rem}& button:disabled{opacity:.5}')
+
+ add(6,'reorder-list','Reorder list','Move items with the Up and Down buttons or Alt+Arrow keys; pointer drag works too. Changes are announced.','<ul aria-label="Priorities">'+['Design','Build','Ship'].map(t=>'<li tabindex="0"><span>'+t+'</span><span><button type="button" aria-label="Move '+t+' up">↑</button><button type="button" aria-label="Move '+t+' down">↓</button></span></li>').join('')+'</ul>',({one,all,say})=>{
+  const ul=one('ul')
+  const items=()=>[...ul.children]
+  function move(li,d){
+   const a=items(),i=a.indexOf(li),j=i+d
+   if(j<0||j>=a.length){say(li.firstChild.textContent+' is already '+(d<0?'first':'last'));return}
+   ul.insertBefore(li,d<0?a[j]:a[j].nextSibling);li.querySelector(d<0?'[aria-label$=up]':'[aria-label$=down]').focus()
+   say(li.firstChild.textContent+' moved to position '+(j+1)+' of '+a.length)
+  }
+  all('li').forEach(li=>{
+   const [up,down]=li.querySelectorAll('button')
+   up.onclick=()=>move(li,-1);down.onclick=()=>move(li,1)
+   li.onkeydown=e=>{if(e.altKey&&e.key==='ArrowUp'){e.preventDefault();move(li,-1);li.focus()}if(e.altKey&&e.key==='ArrowDown'){e.preventDefault();move(li,1);li.focus()}}
+   li.onpointerdown=e=>{if(e.target.closest('button'))return;li.dataset.drag='true';li.setPointerCapture(e.pointerId)}
+   li.onpointermove=e=>{
+    if(!li.dataset.drag)return
+    const a=items(),i=a.indexOf(li);const t=a[i+(e.movementY>0?1:-1)]
+    if(!t)return;const r=t.getBoundingClientRect()
+    if(e.clientY>r.top&&e.clientY<r.bottom){move(li,t===a[i+1]?1:-1);li.focus()}
+   }
+   li.onpointerup=li.onpointercancel=()=>{delete li.dataset.drag}
+  })
+  say('')
+ },'& ul{width:100%}& li{padding:.4rem .6rem;border:1px solid currentColor;border-radius:12px;cursor:grab;touch-action:none}& li[data-drag]{box-shadow:0 8px 18px #1411203a;cursor:grabbing}& li button{min-width:44px;padding:.2em}& li:focus-visible{outline:3px solid var(--fx-ink,#17171c)}')
+ add(6,'sort-table','Sortable table','Click a header to sort; the sorted column is marked and the top row is highlighted. Announces the order.','<table><caption class="fx-cap">Plans</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Plan</button></th><th scope="col" aria-sort="none"><button type="button">Price</button></th></tr></thead><tbody><tr><td>Studio</td><td>29</td></tr><tr><td>Starter</td><td>9</td></tr><tr><td>Team</td><td>79</td></tr></tbody></table>',({one,all,say})=>{
+  const body=one('tbody'),ths=all('th')
+  ths.forEach((th,c)=>th.querySelector('button').onclick=()=>{
+   const dir=th.getAttribute('aria-sort')==='ascending'?-1:1
+   ths.forEach(x=>x.setAttribute('aria-sort','none'));th.setAttribute('aria-sort',dir>0?'ascending':'descending')
+   const rows=[...body.rows].sort((a,b)=>{const x=a.cells[c].textContent,y=b.cells[c].textContent;return (isNaN(x)?x.localeCompare(y):x-y)*dir})
+   rows.forEach(r=>{r.removeAttribute('data-top');body.append(r)});rows[0].dataset.top='true'
+   say('Sorted by '+th.textContent+', '+(dir>0?'ascending':'descending'))
+  })
+  say('')
+ },'& table{border-collapse:collapse;width:100%}& th,& td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid currentColor}& th button{border:0;padding:0;min-height:44px;background:transparent}& th[aria-sort=ascending] button::after{content:" ▲"}& th[aria-sort=descending] button::after{content:" ▼"}& tr[data-top] td{background:color-mix(in srgb,var(--fx-accent,#7452ef) 18%,transparent)}& .fx-cap{text-align:left;font-weight:650;margin-bottom:.3rem}')
+ add(6,'lightbox','Image lightbox','A thumbnail opens a larger view in a modal dialog. Escape closes it and focus returns to the thumbnail.','<button type="button" class="fx-thumb" aria-label="Open image: Harbour at dusk"><svg viewBox="0 0 120 80" role="img" aria-label="Harbour at dusk"><rect width="120" height="80" fill="#3b3f6b"/><circle cx="90" cy="22" r="10" fill="#ffd27a"/><path d="M0 60 Q30 48 60 60 T120 58 V80 H0Z" fill="#1f2347"/></svg></button><dialog aria-label="Harbour at dusk, enlarged"><svg viewBox="0 0 120 80" role="img" aria-label="Harbour at dusk, enlarged"><rect width="120" height="80" fill="#3b3f6b"/><circle cx="90" cy="22" r="10" fill="#ffd27a"/><path d="M0 60 Q30 48 60 60 T120 58 V80 H0Z" fill="#1f2347"/></svg><button type="button">Close</button></dialog>',({one,b,say})=>{
+  const dlg=one('dialog'),thumb=b[0],close=one('dialog button')
+  thumb.onclick=()=>{dlg.showModal();say('Image opened')}
+  close.onclick=()=>dlg.close()
+  dlg.onclose=()=>{thumb.focus();say('Image closed')}
+  dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+ },'& .fx-thumb{width:9rem;padding:0;overflow:hidden;border-radius:12px}& .fx-thumb svg{width:100%;display:block;transition:transform .25s}& .fx-thumb:hover svg{transform:scale(1.06)}& dialog{width:min(90vw,32rem)}& dialog svg{width:100%;border-radius:12px;display:block;margin-bottom:.8rem}')
+ add(6,'mega-menu','Mega menu','A disclosure menu that opens on hover with intent delay or on Enter. Escape closes and returns focus.','<nav aria-label="Products"><button type="button" aria-expanded="false" aria-controls="fx-mega-p">Products</button><div id="fx-mega-p" hidden><a href="#templates">Templates</a><a href="#essentials">Essentials</a><a href="#composer">Composer</a><a href="#cli">CLI</a></div></nav>',({one,b,say})=>{
+  const btn=b[0],panel=one('#fx-mega-p'),nav=one('nav');let t
+  const set=on=>{clearTimeout(t);btn.setAttribute('aria-expanded',on);panel.hidden=!on;say(on?'Products menu open':'')}
+  btn.onclick=()=>set(panel.hidden)
+  nav.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(t);t=setTimeout(()=>set(true),120)}}
+  nav.onpointerleave=e=>{if(e.pointerType==='mouse'){clearTimeout(t);t=setTimeout(()=>set(false),200)}}
+  nav.onkeydown=e=>{if(e.key==='Escape'&&!panel.hidden){set(false);btn.focus()}}
+  nav.onfocusout=e=>{if(!nav.contains(e.relatedTarget)&&!panel.hidden)set(false)}
+  say('')
+ },'& nav{width:100%;position:relative}& [hidden]{display:none}& #fx-mega-p{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.6rem;margin-top:.4rem;border:1px solid currentColor;border-radius:14px;background:var(--fx-paper,#fff)}& #fx-mega-p a{border:0;min-height:44px;display:flex;align-items:center}')
+
+ add(6,'audio-scrubber','Audio player','A generated tone clip with a waveform scrubber. Space plays and pauses, arrows seek, and the slider announces the time.','<div class="fx-wave" aria-hidden="true">'+Array.from({length:32},(_,i)=>'<i style="height:'+(22+Math.round(Math.abs(Math.sin(i*.7))*60))+'%"></i>').join('')+'</div><label>Position<input type="range" min="0" max="30" value="0" step="1" aria-label="Seek" aria-valuetext="0 of 30 seconds"></label>'+button('Play'),({one,b,say})=>{
+  const seek=one('input'),bars=[...one('.fx-wave').children];let t=0,id=0,ctx,osc
+  const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+  function paint(){seek.value=t;seek.setAttribute('aria-valuetext',fmt(t)+' of '+fmt(30));bars.forEach((x,i)=>x.dataset.on=i/bars.length<=t/30?'true':'')}
+  function stop(){clearInterval(id);id=0;b[0].textContent='Play';try{osc&&osc.stop();ctx&&ctx.close()}catch(e){}osc=ctx=null}
+  function play(){
+   b[0].textContent='Pause'
+   try{ctx=new (window.AudioContext||window.webkitAudioContext)();osc=ctx.createOscillator();const g=ctx.createGain();g.gain.value=.03;osc.connect(g);g.connect(ctx.destination);osc.frequency.value=330;osc.start()}catch(e){}
+   id=setInterval(()=>{t++;paint();if(t>=30){stop();t=0;paint();say('Finished')}},1000)
+  }
+  b[0].onclick=()=>{if(id){stop();say('Paused at '+fmt(t))}else{play();say('Playing')}}
+  seek.oninput=()=>{t=+seek.value;paint();say(fmt(t))}
+  paint();say('')
+ },'& .fx-wave{display:flex;align-items:center;gap:2px;height:3.4rem;width:100%}& .fx-wave i{flex:1;background:currentColor;opacity:.3;border-radius:2px}& .fx-wave i[data-on=true]{opacity:1;background:var(--fx-accent,#7452ef)}& label{width:100%;display:grid;gap:.25rem}')
+ add(6,'swipe-dismiss','Swipe to dismiss','Swipe a card sideways to dismiss it, or press Delete or the Dismiss button. Undo restores it.','<ul aria-label="Notifications">'+['Invoice paid','New comment'].map(t=>'<li tabindex="0"><span>'+t+'</span><button type="button" aria-label="Dismiss '+t+'">Dismiss</button></li>').join('')+'</ul>'+button('Undo'),({one,all,b,say})=>{
+  const ul=one('ul'),undo=b[b.length-1];let last=null
+  undo.hidden=true
+  function drop(li){
+   last={li,next:li.nextSibling};li.remove();undo.hidden=false;say(li.firstChild.textContent+' dismissed');(ul.querySelector('li')||undo).focus()
+  }
+  all('li').forEach(li=>{
+   let x0=null,dx=0
+   li.querySelector('button').onclick=()=>drop(li)
+   li.onkeydown=e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();drop(li)}}
+   li.onpointerdown=e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;li.setPointerCapture(e.pointerId)}
+   li.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;li.style.transform='translateX('+dx+'px)';li.style.opacity=String(1-Math.min(Math.abs(dx)/240,.7))}
+   li.onpointerup=li.onpointercancel=()=>{
+    if(x0===null)return;const far=Math.abs(dx)>90;x0=null
+    li.style.transform='';li.style.opacity='';if(far)drop(li)
+   }
+  })
+  undo.onclick=()=>{if(!last)return;ul.insertBefore(last.li,last.next);say(last.li.firstChild.textContent+' restored');last.li.focus();last=null;undo.hidden=true}
+  say('')
+ },'& ul{width:100%}& li{padding:.5rem .7rem;border:1px solid currentColor;border-radius:12px;touch-action:pan-y;transition:transform .2s,opacity .2s}& li:focus-visible{outline:3px solid var(--fx-ink,#17171c)}& li button{min-height:44px}')
  // Wide layouts adapt to the embedding container, including narrow gallery cards.
  for(const e of essentials.filter(x=>x.slug==="feature-tiles"||x.slug==="feature-tour"))e.css+="."+e.scope+" details{flex:1 1 10rem}"
 })()

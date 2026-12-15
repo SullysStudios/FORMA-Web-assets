@@ -275,6 +275,9 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 ### Claude: Essentials v2, batch 2 (14 Dec 2026)
 - New group "Commerce & media", 7 components: colour swatches, low-stock notice, discount reveal, checkout steps, reaction bar, snap carousel, timeline (106 to 113). Behaviour covered by `scripts/essentials-forms.cjs`; axe and gallery pass. Not done: audio player with waveform scrubber, mega menu, lightbox zoom, drag-to-reorder.
 
+### Claude: Essentials v2, batch 3 (14 Dec 2026)
+- Four more in "Commerce & media": reorder list (keyboard and pointer), sortable table, image lightbox, mega menu (113 to 117). Covered by `scripts/essentials-forms.cjs`, `plus-test.cjs`, gallery and axe. Not done: audio player with waveform scrubber, swipe-to-dismiss.
+
 ### Claude: S1-C2 Compatibility matrix (14 Dec 2026)
 - Every template in registry.json (and the MCP snapshot) now has `controls`: the subset of `speed`, `intensity`, `colour`, `personality`, `brand`, `shape` that changes what it draws, in that order. A control that is absent does nothing for that template, so a UI can hide it. Astra reads it (read-only); `get_template` in the MCP returns it as `compatibility` because `controls` there already means the settings list.
 - Measured, not guessed: `scripts/controls.cjs` renders each template in both engines at ten moments across a loop and compares pictures per control (speed .4 vs 2.2, driven along the scroll path for the six scroll templates because the engine warps scroll by speed; Motion strength and Distortion low vs high; two tints; every personality; applyBrand tint and font; a supplied mesh). Over 0.02% of pixels counts. Results in `dist/controls.json`; `build-pack.cjs` copies them into the registry and fails if a template has no entry. Needs `@napi-rs/canvas` (not a dependency), like grade-audit.cjs; it runs in child processes because the canvas leaks native memory, and it stops if Georgia and Courier New are not distinct on the machine.
@@ -286,3 +289,6 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 ### Claude: S1-C4 Swappable 3D shapes (14 Dec 2026)
 
 - 2026-12-14 · Claude · S1-C4 on `claude/swappable-shapes`, stacked on the compatibility matrix. Every 3D template (28, `usesMesh`) now accepts an uploaded `model` and a new optional `shape` (sphere, cube, torus, cylinder, cone) in `validate()`, the spec schema, the Library (Shape select, model import keeps the current template) and MCP (`shape` setting, mesh templates only). Same IDs, material, finish, camera and motion; defaults gain no keys, so old files load unchanged. Matrix re-measured: shape now applies to all 28 mesh templates. Added scripts/shape-test.cjs (browser, 1440 and 390 px, reduced motion, keyboard, export/import) to browser CI. Touches Astra's lane (dist/forma.js, app.js, portable.js, tools.js, library.html, mcp/worker/core.js). The "studio object" source (another template's geometry) is deferred. Real-device WebGL untested.
+
+### Claude: Essentials v2, batch 4 (15 Dec 2026)
+- Audio player with waveform scrubber (generated tone, no audio file) and swipe-to-dismiss with undo (117 to 119). Wave 2 of the Essentials plan is now complete except address autocomplete shell. Covered by `essentials-forms.cjs`, `plus-test.cjs`, gallery and axe.
