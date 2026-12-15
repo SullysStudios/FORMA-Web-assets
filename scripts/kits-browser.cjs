@@ -34,7 +34,7 @@ const server=http.createServer((req,res)=>{
    for(const slug of slugs){
     const ctx=await browser.newContext({viewport:{width,height:880},reducedMotion:reduced?'reduce':'no-preference'})
     const page=await ctx.newPage(),errors=[]
-    page.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GL Driver Message/.test(m.text()))errors.push(m.text())})
+    page.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GL Driver Message|Automatic fallback to software WebGL has been deprecated/.test(m.text()))errors.push(m.text())})
     page.on('pageerror',e=>errors.push(String(e)))
     await page.goto(url+'/'+variant+'/'+slug+'.html');await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(reduced?200:1600)
     const tag=slug+' ['+variant+'] @'+width+(reduced?' reduced':'')
