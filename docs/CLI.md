@@ -9,6 +9,7 @@ From a checkout: `node bin/forma.mjs help`, or `npm link` once and then `forma h
 | `forma list [query]` | Search the 154 templates (`--limit`, `--offset`) |
 | `forma show <template>` | Defaults, supported settings, preview link |
 | `forma init` | Detects React, Vue, Svelte or plain HTML from package.json and saves `forma.config.json` (format and folder). `forma add` then uses them when you leave `--format` and `--out` out |
+| `forma init --pages ... --hero liquid-knot` | Add a 3D hero with still poster to the kits that have a hero slot |
 | `forma kits` | List the eight page kits |
 | `forma init --pages home,about,work` | Pro: multi-page plain-HTML starter (`--site`, `--brand`, `--dir`) |
 | `forma list --free` / `--pro` | Filter templates by plan; Pro ones are marked |

@@ -1,7 +1,7 @@
 import {esc} from './util.mjs'
 import {field,submit} from './forms.mjs'
 export default {
- slug:'coming-soon',title:'Coming soon',blurb:'A dark launch page: huge live countdown, a rising sun, and an email notify form.',
+ slug:'coming-soon',hero:true,title:'Coming soon',blurb:'A dark launch page: huge live countdown, a rising sun, and an email notify form.',
  chrome:'bare',inNav:false,dark:true,forms:true,essentials:['countdown','field-validate','submit-states','count-up'],
  css:`.kit-coming-soon main{position:relative;isolation:isolate;min-height:calc(100vh - 5rem);display:flex;flex-direction:column;overflow:hidden}
 .cs-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.6rem clamp(1.25rem,5vw,4rem)}
@@ -17,6 +17,7 @@ export default {
 .kit-coming-soon .fx-cd b{font-size:clamp(2.6rem,10.5vw,7rem);font-weight:800;letter-spacing:-.06em}
 .kit-coming-soon .fx-cd small{font-size:clamp(.62rem,1.5vw,.8rem);margin-top:.6rem}
 .cs-form{width:min(34rem,100%);text-align:left}
+.cs-stage{width:min(62rem,100%)}
 .cs-form .fx-submit-btn{min-width:9rem}
 .cs-count{margin:0;color:var(--fx-muted);font-size:.95rem}
 .cs-count [data-fx]{color:var(--fx-ink);font-weight:700}
@@ -25,12 +26,13 @@ export default {
 @keyframes cs-rise{from{translate:-50% 30%;opacity:0}}
 @keyframes cs-breathe{50%{scale:1.05;opacity:.7}}
 @media (max-width:520px){.cs-top .k-eyebrow{display:none}.kit-coming-soon .fx-cd>span{padding:0 .45rem}}`,
- body:({site,until})=>`<main id="main">
-<div class="cs-sun" aria-hidden="true"></div><div class="cs-grain" aria-hidden="true"></div>
+ body:({site,until,hero})=>`<main id="main">
+${hero?'':'<div class="cs-sun" aria-hidden="true"></div>'}<div class="cs-grain" aria-hidden="true"></div>
 <div class="cs-top"><a class="cs-mark" href="index.html">${site}</a><p class="k-eyebrow">Opening soon</p></div>
 <div class="cs-hero">
 <h1>Something good is <em>almost</em> here.</h1>
 <p class="cs-lede">We&rsquo;re putting the final touches on ${site}. Leave your email and we&rsquo;ll write once, the day the doors open.</p>
+${hero?`<div class="k-stage cs-stage">${hero}</div>`:''}
 <div class="fx-cd" data-fx="countdown" data-until="${esc(until)}" role="group" aria-label="Time until launch"><span><b data-u="d">00</b><small>days</small></span><span><b data-u="h">00</b><small>hours</small></span><span><b data-u="m">00</b><small>mins</small></span><span><b data-u="s">00</b><small>secs</small></span><p class="fx-sr" aria-live="polite"></p></div>
 <form class="k-form cs-form" data-kit-form data-endpoint="" data-thanks="You&rsquo;re on the list. We&rsquo;ll be in touch." novalidate>
 ${field('cs-email','Email address')}${submit('Notify me')}
