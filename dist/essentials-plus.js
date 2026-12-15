@@ -784,6 +784,41 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   nav.onfocusout=e=>{if(!nav.contains(e.relatedTarget)&&!panel.hidden)set(false)}
   say('')
  },'& nav{width:100%;position:relative}& [hidden]{display:none}& #fx-mega-p{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.6rem;margin-top:.4rem;border:1px solid currentColor;border-radius:14px;background:var(--fx-paper,#fff)}& #fx-mega-p a{border:0;min-height:44px;display:flex;align-items:center}')
+
+ add(6,'audio-scrubber','Audio player','A generated tone clip with a waveform scrubber. Space plays and pauses, arrows seek, and the slider announces the time.','<div class="fx-wave" aria-hidden="true">'+Array.from({length:32},(_,i)=>'<i style="height:'+(22+Math.round(Math.abs(Math.sin(i*.7))*60))+'%"></i>').join('')+'</div><label>Position<input type="range" min="0" max="30" value="0" step="1" aria-label="Seek" aria-valuetext="0 of 30 seconds"></label>'+button('Play'),({one,b,say})=>{
+  const seek=one('input'),bars=[...one('.fx-wave').children];let t=0,id=0,ctx,osc
+  const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+  function paint(){seek.value=t;seek.setAttribute('aria-valuetext',fmt(t)+' of '+fmt(30));bars.forEach((x,i)=>x.dataset.on=i/bars.length<=t/30?'true':'')}
+  function stop(){clearInterval(id);id=0;b[0].textContent='Play';try{osc&&osc.stop();ctx&&ctx.close()}catch(e){}osc=ctx=null}
+  function play(){
+   b[0].textContent='Pause'
+   try{ctx=new (window.AudioContext||window.webkitAudioContext)();osc=ctx.createOscillator();const g=ctx.createGain();g.gain.value=.03;osc.connect(g);g.connect(ctx.destination);osc.frequency.value=330;osc.start()}catch(e){}
+   id=setInterval(()=>{t++;paint();if(t>=30){stop();t=0;paint();say('Finished')}},1000)
+  }
+  b[0].onclick=()=>{if(id){stop();say('Paused at '+fmt(t))}else{play();say('Playing')}}
+  seek.oninput=()=>{t=+seek.value;paint();say(fmt(t))}
+  paint();say('')
+ },'& .fx-wave{display:flex;align-items:center;gap:2px;height:3.4rem;width:100%}& .fx-wave i{flex:1;background:currentColor;opacity:.3;border-radius:2px}& .fx-wave i[data-on=true]{opacity:1;background:var(--fx-accent,#7452ef)}& label{width:100%;display:grid;gap:.25rem}')
+ add(6,'swipe-dismiss','Swipe to dismiss','Swipe a card sideways to dismiss it, or press Delete or the Dismiss button. Undo restores it.','<ul aria-label="Notifications">'+['Invoice paid','New comment'].map(t=>'<li tabindex="0"><span>'+t+'</span><button type="button" aria-label="Dismiss '+t+'">Dismiss</button></li>').join('')+'</ul>'+button('Undo'),({one,all,b,say})=>{
+  const ul=one('ul'),undo=b[b.length-1];let last=null
+  undo.hidden=true
+  function drop(li){
+   last={li,next:li.nextSibling};li.remove();undo.hidden=false;say(li.firstChild.textContent+' dismissed');(ul.querySelector('li')||undo).focus()
+  }
+  all('li').forEach(li=>{
+   let x0=null,dx=0
+   li.querySelector('button').onclick=()=>drop(li)
+   li.onkeydown=e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();drop(li)}}
+   li.onpointerdown=e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;li.setPointerCapture(e.pointerId)}
+   li.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;li.style.transform='translateX('+dx+'px)';li.style.opacity=String(1-Math.min(Math.abs(dx)/240,.7))}
+   li.onpointerup=li.onpointercancel=()=>{
+    if(x0===null)return;const far=Math.abs(dx)>90;x0=null
+    li.style.transform='';li.style.opacity='';if(far)drop(li)
+   }
+  })
+  undo.onclick=()=>{if(!last)return;ul.insertBefore(last.li,last.next);say(last.li.firstChild.textContent+' restored');last.li.focus();last=null;undo.hidden=true}
+  say('')
+ },'& ul{width:100%}& li{padding:.5rem .7rem;border:1px solid currentColor;border-radius:12px;touch-action:pan-y;transition:transform .2s,opacity .2s}& li:focus-visible{outline:3px solid var(--fx-ink,#17171c)}& li button{min-height:44px}')
  // Wide layouts adapt to the embedding container, including narrow gallery cards.
  for(const e of essentials.filter(x=>x.slug==="feature-tiles"||x.slug==="feature-tour"))e.css+="."+e.scope+" details{flex:1 1 10rem}"
 })()
