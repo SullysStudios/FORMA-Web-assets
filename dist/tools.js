@@ -67,15 +67,10 @@ function mountTemplate(canvas,options){
  const hostBg=host.style.background,canvasFade=canvas.style.transition,canvasOpacity=canvas.style.opacity
  // poster: undefined paints a gradient from the template tint behind the canvas until the first frame, then fades the canvas in.
  // Pass a CSS background string to use your own, or false to skip it.
+ const fade=options.poster!==false&&!reduced()
  if(options.poster!==false){
   if(typeof options.poster==='string')host.style.background=options.poster
   else if(!host.style.background&&getComputedStyle(host).backgroundImage==='none'&&/^#[0-9a-f]{6}$/i.test(o.tint||''))host.style.background='radial-gradient(ellipse at center,'+o.tint+'32,transparent 74%),#131317'
-  if(!reduced()){
-   canvas.style.opacity='0';canvas.style.transition='opacity .5s ease'
-   // The still is only a placeholder: once the canvas has faded in, drop it so it never shows through a transparent canvas.
-   const show=()=>{canvas.style.opacity='1';setTimeout(()=>{if(still)still.remove()},600)}
-   requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
-  }else requestAnimationFrame(()=>requestAnimationFrame(()=>{if(still)still.remove()}))
  }
  // posterTint (or data-poster-tint) names the still's colour; a different tint skips the still. posterImage and optional posterSet "a.webp 600w, b.webp 1440w" (or data-poster and data-poster-set on the canvas): a real still of the template shown under the canvas until it fades in.
  // If the file is missing it removes itself and the gradient stays.
@@ -96,6 +91,20 @@ function mountTemplate(canvas,options){
   else if(!isNaN(z))still.style.zIndex=String(z-1)
  }
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
+ let showTimer
+ if(fade){
+  canvas.style.transition='opacity .5s ease'
+  canvas.style.opacity='0'
+  // Remove the still after the fade so it cannot show through a translucent effect.
+  const show=()=>{
+   if(!showTimer)return
+   clearTimeout(showTimer);showTimer=null
+   canvas.style.opacity=effect.state().opacity??1
+   if(still)setTimeout(()=>still.remove(),600)
+  }
+  showTimer=setTimeout(show,600)
+  requestAnimationFrame(()=>requestAnimationFrame(show))
+ }else if(still)requestAnimationFrame(()=>requestAnimationFrame(()=>still.remove()))
  // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
  // or false to supply your own and call canvas.forma.set({paused}). Style it with --forma-pause-* custom properties.
  const slot=options.controls===false?null:typeof options.controls==='string'?document.querySelector(options.controls):options.controls instanceof Element?options.controls:host
@@ -119,6 +128,7 @@ function mountTemplate(canvas,options){
  control.onclick=()=>effect.set({paused:!o.paused})
  label();if(slot)slot.appendChild(control)
  effect.destroy=()=>{
+  clearTimeout(showTimer);showTimer=null
   preference.removeEventListener('change',reduce)
   watch.disconnect()
   control.remove()
@@ -149,9 +159,19 @@ $('export').onclick=()=>{
  const tokenSettings=document.createElement('details')
  $('inside').append(tokenSettings)
  mountTokenPanel(tokenSettings,motionChoice?.name)
+ async function poster(){
+  const blob=await engine.poster()
+  if(!blob||c.opacity==null||c.opacity===1)return blob
+  const image=await createImageBitmap(blob)
+  const canvas=document.createElement('canvas')
+  canvas.width=image.width;canvas.height=image.height
+  const ctx=canvas.getContext('2d')
+  ctx.globalAlpha=c.opacity;ctx.drawImage(image,0,0);image.close()
+  return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+ }
  const still=document.createElement('button')
  still.className='action';still.textContent='Download PNG poster'
- still.onclick=async()=>{const a=document.createElement('a'),blob=await engine.poster();if(!blob){still.textContent='Try again';return}window.FormaAnalytics&&FormaAnalytics.track('export',{format:'png',action:'download',surface:'library'});a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ still.onclick=async()=>{const a=document.createElement('a'),blob=await poster().catch(()=>null);if(!blob){still.textContent='Try again';return}window.FormaAnalytics&&FormaAnalytics.track('export',{format:'png',action:'download',surface:'library'});a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  $('inside').append(still)
  // Practical exports: 1200x630 social card from the live frame, and a favicon in the template colour (see social.js).
  const saveBlob=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
@@ -159,7 +179,7 @@ $('export').onclick=()=>{
  card.className='action';card.textContent='Download social card (1200×630)'
  card.onclick=async()=>{
   try{
-   const frame=await engine.poster(),href=frame?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(frame)}):''
+   const frame=await poster(),href=frame?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(frame)}):''
    const svg=socialCardSvg({title:presets[c.id][0],subtitle:c.text||'',tint:/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff',imageHref:/^data:image\/png;base64,/.test(href)?href:'',credit:FormaPro.socialCredit()})
    const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})
    const cv=document.createElement('canvas');cv.width=1200;cv.height=630;cv.getContext('2d').drawImage(img,0,0,1200,630)
@@ -394,6 +414,7 @@ function mixURL(c){
  const url=new URL('library.html',location.href),params=new URLSearchParams()
  for(const key of mixKeys)params.set(key,String(c[key]))
  if(c.shape)params.set('shape',c.shape)
+ if(c.opacity!=null)params.set('opacity',String(c.opacity))
  url.hash=slug(presets[c.id][0])+'?'+params.toString()
  return url.href
 }
@@ -409,6 +430,7 @@ function readMix(){
    config[key]=typeof config[key]==='number'?Number(v):typeof config[key]==='boolean'?v==='true':v
   }
   if(params.has('shape'))config.shape=params.get('shape')
+  if(params.has('opacity'))config.opacity=Number(params.get('opacity'))
   loadPreset(validate(config))
   history.replaceState(null,'',mixURL(config))
  }catch{notify('Invalid mix. Using the original template.')}
@@ -458,8 +480,10 @@ function videoMenu(config){
   else renderer.seek(time,phase,now)
   ctx.fillStyle='#131317';ctx.fillRect(0,0,view.width,view.height)
   const w=view.width,h=view.height
+  ctx.globalAlpha=config.opacity??1
   if(eight)ctx.drawImage(source,w*(.055*Math.sin(angle)-.06),h*(.035*Math.sin(2*angle)-.06),1.12*w,1.12*h)
   else ctx.drawImage(source,0,0,w,h)
+  ctx.globalAlpha=1
  }
  function reset(){
   if(url)URL.revokeObjectURL(url)

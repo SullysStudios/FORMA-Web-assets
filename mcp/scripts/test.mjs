@@ -49,6 +49,12 @@ try{
    exportsChecked++
   }
  }
+ const opacityArgs={template:'liquid-knot',settings:{opacity:.35}}
+ assert.equal((await get('mix_template',opacityArgs)).template.opacity,.35)
+ const exportedOpacity=await get('export_component',{...opacityArgs,format:'preset'})
+ assert.equal(JSON.parse(exportedOpacity.source).template.opacity,.35)
+ assert((await get('validate_file',{file:exportedOpacity.source})).valid)
+ for(const opacity of [0,1.01,'.35'])assert((await invoke(tool('mix_template',{...opacityArgs,settings:{opacity}}))).isError)
  assert.equal((await get('mix_template',{template:'mobius-fold',settings:{camera:'Crane',finish:'Opal'}})).template.rig,3)
  assert.equal((await get('mix_template',{template:'ripple-disc',settings:{shape:'Torus'}})).template.shape,'torus')
  assert.equal((await get('mix_template',{template:'ripple-disc',settings:{shape:'Template'}})).template.shape,undefined)
