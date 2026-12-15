@@ -289,3 +289,6 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 ### Claude: S1-C4 Swappable 3D shapes (14 Dec 2026)
 
 - 2026-12-14 · Claude · S1-C4 on `claude/swappable-shapes`, stacked on the compatibility matrix. Every 3D template (28, `usesMesh`) now accepts an uploaded `model` and a new optional `shape` (sphere, cube, torus, cylinder, cone) in `validate()`, the spec schema, the Library (Shape select, model import keeps the current template) and MCP (`shape` setting, mesh templates only). Same IDs, material, finish, camera and motion; defaults gain no keys, so old files load unchanged. Matrix re-measured: shape now applies to all 28 mesh templates. Added scripts/shape-test.cjs (browser, 1440 and 390 px, reduced motion, keyboard, export/import) to browser CI. Touches Astra's lane (dist/forma.js, app.js, portable.js, tools.js, library.html, mcp/worker/core.js). The "studio object" source (another template's geometry) is deferred. Real-device WebGL untested.
+
+### Claude: Essentials v2, batch 4 (15 Dec 2026)
+- Audio player with waveform scrubber (generated tone, no audio file) and swipe-to-dismiss with undo (117 to 119). Wave 2 of the Essentials plan is now complete except address autocomplete shell. Covered by `essentials-forms.cjs`, `plus-test.cjs`, gallery and axe.
