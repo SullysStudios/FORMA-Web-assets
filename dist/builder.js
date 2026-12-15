@@ -1,6 +1,6 @@
 'use strict'
 const storageKey='forma.page.1', kits=[[112,106,55],[113,110,104],[114,107,89],[115,108,103],[116,109,91],[117,111,102]]
-let pages=[],players=[]
+let pages=[],players=[],builderRecipe,recipeLayers=[]
 const note=s=>$('saved').textContent=s
 groups.forEach((group,i)=>{
  if(typeof liveGroup==='function'&&!liveGroup(i))return
@@ -33,7 +33,7 @@ function branded(page){
   const colour=$('accent').value
   p.bg=$('baseB').value;p.halo=colour
   for(const l of p.layers){
-   if(l.kind==='asset')l.cfg.tint=colour
+   if(l.kind==='asset'&&supports(l.cfg.id,'colour'))l.cfg.tint=colour
    if(l.kind==='light')l.colors=l.colors.map((c,i)=>i%2?c:colour)
    if(l.kind==='dust'||l.kind==='button')l.tint=colour
    if(l.kind==='button')l.ink=[1,3,5].reduce((s,n,i)=>s+[.299,.587,.114][i]*parseInt(colour.slice(n,n+2),16),0)>150?'#111111':'#ffffff'
@@ -43,7 +43,7 @@ function branded(page){
 }
 function data(){return {title:$('titleB').value,sync:$('sync').checked,accent:$('accent').value,bg:$('baseB').value,pages}}
 const past=[],future=[]
-let previous=null,editing=null
+let previous=null,previousRecipe=null,editing=null
 $('titleB').insertAdjacentHTML('beforebegin',`
 <div class="rowB"><button id="undoB" title="Undo (Ctrl or Cmd Z)">Undo</button><button id="redoB" title="Redo (Ctrl or Cmd Shift Z)">Redo</button></div>
 <button id="previewB">Preview page ↗</button>`)
@@ -79,9 +79,12 @@ $('previewB').onclick=()=>withExportFont(()=>{
 })
 function historyStep(from,to){
  if(!from.length)return
- to.push(previous)
- previous=from.pop();editing=null
- restore(JSON.parse(previous));render()
+ to.push([previous,previousRecipe])
+ ;[previous,previousRecipe]=from.pop();editing=null
+ restore(JSON.parse(previous))
+ recipeLayers=pageAssets()
+ builderRecipe.loadSelection(previousRecipe)
+ render()
 }
 $('undoB').onclick=()=>historyStep(past,future)
 $('redoB').onclick=()=>historyStep(future,past)
@@ -97,11 +100,12 @@ function save(event){
  const next=JSON.stringify(data())
  const field=event?.type==='input'?event.target:null
  if(previous!==next){
-  if(previous&&(!field||editing!==field))past.push(previous)
+  if(previous&&(!field||editing!==field))past.push([previous,previousRecipe])
   editing=field;future.length=0
-  while(past.length>30||past.length>1&&past.reduce((n,x)=>n+x.length,0)>12000000)past.shift()
+  while(past.length>30||past.length>1&&past.reduce((n,[x])=>n+x.length,0)>12000000)past.shift()
   previous=next
  }
+ previousRecipe=builderRecipe?.selection()??null
  $('undoB').disabled=!past.length;$('redoB').disabled=!future.length
  $('previewB').disabled=!pages.length
  try{localStorage.setItem(storageKey,next);note(pages.length+(pages.length===1?' section':' sections')+' · Saved on this device');return true}
@@ -113,6 +117,11 @@ function restore(d){
  $('sync').checked=d.sync===true;$('accent').value=d.accent;$('baseB').value=d.bg
 }
 function render(focus){
+ const layers=pageAssets()
+ if(layers.length!==recipeLayers.length||layers.some((layer,i)=>layer!==recipeLayers[i])){
+  recipeLayers=layers
+  builderRecipe.reset()
+ }else builderRecipe.refresh()
  players.forEach(x=>x.destroy());players=[];$('stack').replaceChildren()
  pages.forEach((p,i)=>{
   const wrap=document.createElement('div'),bar=document.createElement('div'),title=document.createElement('b'),frame=document.createElement('div'),host=document.createElement('div')
@@ -196,6 +205,27 @@ $('fileB').onchange=async e=>{
  }catch{note('Choose a valid Forma page, scene or preset file.')}
  e.target.value=''
 }
+function pageAssets(){return pages.flatMap(page=>page.layers.filter(layer=>layer.kind==='asset'))}
+builderRecipe=recipePicker($('recipePanel'),{
+ templateId:()=>pageAssets()[0]?.cfg.id??null,
+ config:()=>pageAssets()[0]?.cfg,
+ snapshot:()=>({values:pageAssets().map(layer=>recipeValues(layer.cfg)),accent:$('accent').value,sync:$('sync').checked}),
+ previewBase:base=>base?.values[0],
+ apply(key,base){
+  pageAssets().forEach((layer,i)=>Object.assign(layer.cfg,recipePatch(layer.cfg,key,base.values[i])))
+  $('accent').value=recipes[key].tint
+  $('sync').checked=true
+ },
+ restore(base){
+  pageAssets().forEach((layer,i)=>Object.assign(layer.cfg,base.values[i]))
+  $('accent').value=base.accent
+  $('sync').checked=base.sync
+ },
+ modified:(key,base)=>!$('sync').checked||$('accent').value!==recipes[key].tint||
+  pageAssets().some((layer,i)=>recipeDiffers(layer.cfg,key,base.values[i])),
+ changed:()=>render()
+},{title:'Page recipes',empty:'Add a template to preview page recipes.'})
+document.addEventListener('forma:controls',()=>{builderRecipe.refresh(true);render()})
 $('titleB').oninput=save
 for(const k of ['accent','baseB','sync'])$(k).onchange=()=>{if(k!=='sync')$('sync').checked=true;render()}
 $('add').onclick=()=>{pages.push(scene(+$('pick').value));render(pages.length-1)}
