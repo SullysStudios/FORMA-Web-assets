@@ -1,5 +1,8 @@
 process.chdir(require('path').join(__dirname,'..','dist'))
 const fs=require('fs'),assert=require('node:assert/strict')
+// Prebuilt packs are one static build for everyone: free by default, so they carry the credit once licensing is live (a public key is set in licence.js). Pro users use the CLI or the Library.
+const packCredit=(()=>{const lic=require(require('node:path').resolve('licence.js')),cr=require(require('node:path').resolve('credit.js')),t=JSON.parse(fs.readFileSync('tiers.json','utf8')),b=JSON.parse(fs.readFileSync('brand.json','utf8'))
+ return (s,f)=>lic.licenceEnforced()?cr.creditSource(s,f,{name:b.name,site:b.site,creditFormats:t.creditFormats,commentFormats:t.commentFormats}):s})()
 let source=['presets','forma','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
 let {starters,portable,readScene,fromSpec,elementLayer,pose,presets}=new Function(source+'\nreturn {starters,portable,readScene,fromSpec,elementLayer,pose,presets}')()
 const dir=fs.mkdtempSync('/tmp/scenes-')
@@ -12,7 +15,7 @@ for(const [i,p] of starters().entries()){
   if(f==='json'){const doc=JSON.parse(data);assert.deepEqual([doc.spec,doc.kind],['forma/1','scene']);assert.deepEqual(fromSpec(doc).scene,p)}
   if(f==='module')new Function(data.replaceAll('export ',''))
   if(f==='embed'||f==='html')new Function(data.split('<script>')[1].split('</script>')[0])
-  fs.writeFileSync(dir+'/'+folder+'/'+file,data)
+  fs.writeFileSync(dir+'/'+folder+'/'+file,packCredit(data,f))
  }
  fs.copyFileSync('scene'+i+'.webp',dir+'/'+folder+'/cover.webp')
  cards+='<a href="'+folder+'/index.html"><img src="'+folder+'/cover.webp">'+p.name+'</a>'

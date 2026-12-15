@@ -1,5 +1,8 @@
 process.chdir(require("path").join(__dirname,"..","dist"))
 const fs=require('fs'),assert=require('assert'),path=require('path'),os=require('os'),{execFileSync}=require('child_process')
+// Prebuilt packs are one static build for everyone: free by default, so they carry the credit once licensing is live (a public key is set in licence.js). Pro users use the CLI or the Library.
+const packCredit=(()=>{const lic=require(require('node:path').resolve('licence.js')),cr=require(require('node:path').resolve('credit.js')),t=JSON.parse(fs.readFileSync('tiers.json','utf8')),b=JSON.parse(fs.readFileSync('brand.json','utf8'))
+ return (s,f)=>lic.licenceEnforced()?cr.creditSource(s,f,{name:b.name,site:b.site,creditFormats:t.creditFormats,commentFormats:t.commentFormats}):s})()
 const read=n=>fs.readFileSync(n+'.js','utf8'),root=fs.mkdtempSync(path.join(os.tmpdir(),'forma-export-'))
 let body=read('tools')
 let code=['presets','components','forma','spec'].map(read).join('\n')+'\n'+body.slice(0,body.indexOf('function encodeFile'))+body.slice(body.indexOf('function mountTemplate'),body.indexOf('function current'))+body.slice(body.indexOf('function validate'),body.indexOf('function importPreset'))
@@ -27,7 +30,7 @@ for(let id=0;id<presets.length;id++){
   else if(format==='module')new Function(value.replaceAll('export ',''))
   else {new Function(value.split('<script>')[1].split('</script>')[0]);assert.equal((output({...c,text:'</script>'},format).match(/<\/script>/g)||[]).length,1)}
   let file={html:'index.html',embed:'embed.txt',module:'motion.mjs',json:'preset.json'}[format]
-  fs.writeFileSync(path.join(root,dir,file),value)
+  fs.writeFileSync(path.join(root,dir,file),packCredit(value,format))
  }
  fs.copyFileSync(id+'.webp',path.join(root,dir,'cover.webp'))
  items+='<a href="'+dir+'/index.html"><img src="'+dir+'/cover.webp" alt=""><small>'+group+'</small>'+name+'</a>'
