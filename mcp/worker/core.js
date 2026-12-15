@@ -15,7 +15,7 @@ const settings={
  interactive:{type:'boolean'},reverse:{type:'boolean'},frameCap:{type:'integer',enum:[0,15,24,30,60]},
  quality:num(.4,1.5,'number'),text:str('Editable text. Separate multiple labels with |.',250),font:{type:'string',pattern:'^[- A-Za-z0-9_]{1,56}$'},
  finish:choice(finishNames),angle:num(0,180),grain:num(0,100),sheen:num(0,100),camera:choice(rigs),travel:num(0,100),
- density:num(10,100),radius:num(0,100),material:choice(['Chrome','Satin','Wireframe','Bright','Soft','Fine','Luminous','Outline'])
+ shape:choice(['Template','Sphere','Cube','Torus','Cylinder','Cone']),density:num(10,100),radius:num(0,100),material:choice(['Chrome','Satin','Wireframe','Bright','Soft','Fine','Luminous','Outline'])
 }
 const personalityNames=Object.keys(catalogue.motion.personalities),recipeNames=Object.keys(catalogue.motion.recipes)
 const mix={template,settings:obj(settings),personality:{...choice(personalityNames),description:'Motion personality applied before settings'},recipe:{...choice(recipeNames),description:'Named bundle of personality, tint and font. Settings still win.'}}
@@ -25,7 +25,7 @@ function add(name,title,description,properties={},required=[]){
  tools.push({name,title,description,inputSchema:obj(properties,required),annotations:{title,readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}})
 }
 add('search_templates','Search Forma','Find reusable website animations by name, collection, interaction, mood, colour or use. Omit query to browse.',{query:str('Try particles, typography, scroll or sculpture'),limit:num(1,templates.length),offset:num(0,templates.length-1)})
-add('get_template','Inspect a template','Get default values, supported controls, interaction hints and original module link.',{template},['template'])
+add('get_template','Inspect a template','Get default values, supported settings, which public controls (speed, intensity, colour, personality, brand, shape) change this template, interaction hints and original module link.',{template},['template'])
 add('preview_template','Preview a template','Return a static image of the original template and its live gallery link. Custom settings are not rendered.',{template},['template'])
 add('mix_template','Mix a preset','Make an editable Forma JSON preset with validated overrides. No changes to saved projects.',mix,['template'])
 add('generate_variations','Generate variations','Generate reproducible settings for one template. Supplied settings stay locked. Pass a result to export_component.',{...mix,seed:num(1,999999999),count:num(1,8)},['template'])
@@ -57,7 +57,7 @@ const summary=t=>({name:t.name,slug:t.slug,group:t.group,mood:t.mood,colour:t.co
 function supported(t){
  let fields={...settings}
  if(!t.solid)for(const k of ['finish','angle','grain','sheen'])delete fields[k]
- if(t.kind!=='mesh'){delete fields.camera;delete fields.travel}
+ if(t.kind!=='mesh'){delete fields.camera;delete fields.travel;delete fields.shape}
  if(t.group!=='Particles'){delete fields.radius;delete fields.density}
  if(!t.defaults.text){delete fields.text;delete fields.font}
  fields.material=choice(t.solid?['Chrome','Satin','Wireframe']:t.kind==='mesh'?['Bright','Soft','Fine']:['Luminous','Soft','Outline'])
@@ -73,7 +73,9 @@ function personalise(t,o,name){
  return out
 }
 function customise(t,overrides,style={}){
- const allowed=supported(t)
+ const allowed=supported(t),shaped=overrides.shape&&overrides.shape!=='Template'
+ // A plain solid has no point cloud: Density and Point size do nothing and the material buttons are the solid ones.
+ if(shaped){delete allowed.density;delete allowed.radius;allowed.material=choice(['Chrome','Satin','Wireframe'])}
  check(obj(allowed),overrides,'settings')
  let base={...t.defaults}
  const r=catalogue.motion.recipes[style.recipe]
@@ -83,7 +85,8 @@ function customise(t,overrides,style={}){
  for(const key of ['motion','physics','camera','material','finish'])if(Object.hasOwn(overrides,key)){
   o[key==='camera'?'rig':key]=allowed[key].enum.indexOf(overrides[key])
  }
- delete o.camera
+ delete o.camera;delete o.shape
+ if(overrides.shape&&overrides.shape!=='Template')o.shape=overrides.shape.toLowerCase()
  if(overrides.physics!==undefined&&overrides.blend===undefined)o.blend=68
  if(overrides.material!==undefined&&overrides.finish===undefined)o.finish=0
  if(o.finish&&o.material===2)throw Error('Choose a solid material for a lab finish.')
@@ -204,7 +207,7 @@ function run(name,args){
  const t=templates.find(t=>norm(t.name)===norm(args.template))
  if(!t)throw Error('Unknown template. Call search_templates to find its slug.')
  if(name==='preview_template')return {content:[textBlock(summary(t)),{type:'image',mimeType:'image/jpeg',data:images[t.id]}]}
- if(name==='get_template')return reply({...summary(t),module:home+t.module,interaction:t.interaction,detailLabel:t.detailLabel,defaults:t.defaults,controls:supported(t)})
+ if(name==='get_template')return reply({...summary(t),module:home+t.module,interaction:t.interaction,detailLabel:t.detailLabel,defaults:t.defaults,controls:supported(t),compatibility:t.controls})
  const overrides=args.settings||{},style={personality:args.personality,recipe:args.recipe},preset=customise(t,overrides,style)
  if(name==='mix_template')return reply(preset)
  if(name==='generate_variations'){

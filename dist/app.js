@@ -93,6 +93,7 @@ function apply(change){
  Object.assign(state,change);engine.set(change);delete state.restart;sync()
 }
 function loadPreset(c,personality=null){
+ window.FormaAnalytics&&FormaAnalytics.track('template_view',{template:c.id,surface:'library'})
  motionChoice=personality
  if(recording)stopRecording()
  clearTimeout(paintTimer)
@@ -103,6 +104,7 @@ function choose(id,hold=keep){
  const next=defaults(id)
  if(hold)for(let k of [...Object.keys(labDefaults),'density','radius','tint','material','motion','speed','scale','interactive','physics','blend','damping','reverse','font','quality','track','frameCap'])next[k]=state[k]
  if(hold&&next.track.length&&(usesMesh(id))!==(usesMesh(state.id)))next.track=next.track.map(([t,x,y])=>usesMesh(id)?[t,y*.95,x*1.7]:[t,Math.tanh(y/1.7),Math.tanh(x)])
+ if(state.shape&&usesMesh(id))next.shape=state.shape
  next.paused=state.paused
  if(hold&&motionChoice){
   const baseline=motionValues(defaults(id))
@@ -293,10 +295,10 @@ function sync(){
  $('rigBox').hidden=$('camLock').hidden=!usesMesh(id)
  $('rig').value=state.rig
  $('travelBox').hidden=!state.rig&&motion!==3
- $('modelTools').hidden=!usesMesh(id)
+ $('modelTools').hidden=!usesMesh(id);$('shapeSource').value=state.shape||'';$('shapeSource').disabled=!!state.model
  $('removeModel').hidden=!state.model
  $('modelStatus').textContent=state.model?state.model.indices.length/3+' triangles · Stored in this preset':'Local GLB or embedded glTF · 16 MB'
- $('cloudTools').hidden=id<39||id>44
+ $('cloudTools').hidden=id<39||id>44||!!state.shape||!!state.model
  $('shape').value=id;$('behaviour').value=state.physics
  let donor=presets.findIndex((v,i)=>!retired.has(i)&&v[1]===tint&&v[2]===material&&(!solid(id)||setup(i).finish===state.finish));$('surface').value=donor<0?'custom':donor
  $('reverse').setAttribute('aria-checked',state.reverse)
@@ -312,8 +314,8 @@ function sync(){
  $('interactive').setAttribute('aria-checked',interactive);$('motion').selectedIndex=motion
  $('keep').setAttribute('aria-checked',keep)
  Array.from($('tiles').children).forEach((el,i)=>el.setAttribute('aria-pressed',+el.dataset.id===id))
- $('materialLabel').textContent=isCloud(id)?'Particle style':!usesMesh(id)?'Finish':'Material'
- Array.from($('material').children).forEach((el,i)=>{el.textContent=(isCloud(id)?['Bright','Soft','Fine']:!usesMesh(id)?['Luminous','Soft','Outline']:['Chrome','Satin','Wireframe'])[i];el.setAttribute('aria-pressed',i===material&&(!solid(id)||!state.finish))})
+ $('materialLabel').textContent=isCloud(id)&&!state.shape&&!state.model?'Particle style':!usesMesh(id)?'Finish':'Material'
+ Array.from($('material').children).forEach((el,i)=>{el.textContent=(isCloud(id)&&!state.shape&&!state.model?['Bright','Soft','Fine']:!usesMesh(id)?['Luminous','Soft','Outline']:['Chrome','Satin','Wireframe'])[i];el.setAttribute('aria-pressed',i===material&&(!solid(id)||!state.finish))})
  document.querySelector('label[for=detail]').textContent=presets[id][5]
  sliders.forEach(k=>{
   let el=$(k);el.value=state[k];el.style.setProperty('--fill',(el.value-el.min)/(el.max-el.min)*100+'%')
@@ -413,6 +415,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  for(const ext of ['JSON','CSS'])$('token'+ext).onclick=()=>{
   const name=motionChoice?.name
+  window.FormaAnalytics&&FormaAnalytics.track('export',{format:ext==='CSS'?'tokens-css':'tokens-json',action:'download',surface:'library'});
   const data=ext==='CSS'?motionCSS(name):JSON.stringify(motionTokens(name),null,2)
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([data],{type:ext==='CSS'?'text/css':'application/json'}))
@@ -467,6 +470,66 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!b)return note('No brand saved on this device.')
   setBrand(b);note('Saved colour and typeface applied.')
  }
+ // Import from logo: palette and typeface hints from an SVG or image, all in this browser tab. Nothing is uploaded.
+ let logoKit=null,tierKeys=null,logoSeq=0
+ // Pro hook (S2-A3). Brand kit files are Pro once licensing is live. The site's Pro unlock should define window.formaProUnlocked()
+ // (true when a verified licence is held). Until it exists nothing is blocked here; once it exists and licensing is enforced, the download needs it.
+ const proLocked=()=>typeof licenceEnforced==='function'&&licenceEnforced()&&typeof window.formaProUnlocked==='function'&&!window.formaProUnlocked()
+ const logoNote=text=>{$('logoNotes').textContent=text}
+ $('logoPick').onclick=()=>$('logoFile').click()
+ $('logoFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value=''
+  if(!file)return
+  const mine=++logoSeq
+  try{
+   if(file.size>8e6)throw Error('That file is larger than 8 MB.')
+   let palette
+   if(file.type==='image/svg+xml'||/\.svg$/i.test(file.name))palette=paletteFromSvg(await file.text())
+   else if(/^image\/(png|jpeg|webp)$/.test(file.type)){
+    const bmp=await createImageBitmap(file,{resizeWidth:256,resizeQuality:'low'}).catch(()=>createImageBitmap(file)),scale=Math.min(1,256/Math.max(bmp.width,bmp.height)),w=Math.max(1,Math.round(bmp.width*scale)),h=Math.max(1,Math.round(bmp.height*scale))
+    const c=document.createElement('canvas');c.width=w;c.height=h
+    const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0,w,h);bmp.close?.()
+    palette=paletteFromPixels(w,h,g.getImageData(0,0,w,h).data)
+   }else throw Error('Choose an SVG, PNG, JPEG or WebP logo.')
+   const {kit,report}=buildBrandKit(palette,{name:file.name.replace(/\.[^.]+$/,'')})
+   try{tierKeys=tierKeys||(await (await fetch('tiers.json')).json()).brandKeys}catch{tierKeys=null}
+   if(mine!==logoSeq)return
+   logoKit=kit
+   const first=kit.headingFont?kit.headingFont.split(',')[0].trim():null
+   setBrand(first&&validFont(first)?{tint:kit.accent,font:first}:{tint:kit.accent})
+   const list=$('logoSwatches');list.textContent=''
+   for(const [label,key] of [['Accent','accent'],['Ink','ink'],['Muted','muted'],['Page','paper'],['Card','cardBg'],['Line','line']]){
+    const li=document.createElement('li'),sw=document.createElement('i'),name=document.createElement('span'),code=document.createElement('code')
+    sw.style.background=kit[key];sw.setAttribute('aria-hidden','true');name.textContent=label;code.textContent=kit[key]
+    li.append(sw,name,code);list.append(li)
+   }
+   const c=report.contrast
+   $('logoContrast').textContent='Contrast on the '+report.mode+' page: text '+c.inkOnPaper+':1, muted text '+c.mutedOnPaper+':1, accent '+c.accentOnPaper+':1. Text on the accent: '+(c.textOnAccent==='#ffffff'?'white':'black')+' ('+c.textOnAccentRatio+':1).'
+   logoNote(report.notes.join(' '))
+   $('logoResult').hidden=false
+   const gated=proLocked()
+   $('logoDownload').setAttribute('aria-disabled',!tierKeys||gated)
+   if(typeof licenceEnforced==='function'&&licenceEnforced())logoNote((report.notes.join(' ')+' Brand kit files are part of Pro: using one needs a licence.').trim())
+   note('Colour'+(first?' and typeface':'')+' taken from your logo. Contrast checked.')
+   $('logoHeading').tabIndex=-1;$('logoHeading').focus()
+  }catch(err){
+   if(mine!==logoSeq)return
+   logoKit=null;$('logoResult').hidden=true;logoNote('')
+   note(err.message&&err.message.length<140?err.message:'That logo could not be read.')
+   $('logoPick').focus()
+  }
+ }
+ $('logoDownload').onclick=()=>{
+  if(!logoKit)return logoNote('Could not check the kit. Reload and try again.')
+  if(proLocked())return logoNote('Brand kit files are part of Pro. Add your licence to download.')
+  if(!tierKeys)return logoNote('Could not check the kit. Reload and try again.')
+  try{brandKitCss(logoKit,tierKeys)}catch{return logoNote('That kit did not pass validation.')}
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(logoKit,null,2)+'\n'],{type:'application/json'}))
+  a.download='brand.json';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  logoNote('Saved brand.json. Use it with: forma add <template> --brand brand.json')
+ }
  styleReady=true
  syncStyle()
 })
@@ -479,10 +542,13 @@ $('modelFile').onchange=async e=>{
  try{
   const model=await loadModel(file)
   if(state!==before)return
-  loadPreset({...defaults(0),model,tint:state.tint,finish:state.finish,material:state.material,paused:state.paused,physics:0,blend:0})
+  // Any 3D template can wear the model: it keeps its own material, finish and camera. A 2D template falls back to template 0.
+  const keepTemplate=usesMesh(state.id),{shape,...rest}=state
+  loadPreset(keepTemplate?{...rest,model}:{...defaults(0),model,tint:state.tint,finish:state.finish,material:state.material,paused:state.paused,physics:0,blend:0})
   notify('Model loaded locally. Export a preset to keep the geometry.')
  }catch(error){$('modelStatus').textContent='Cannot import. '+error.message.slice(0,120)}
 }
+$('shapeSource').onchange=e=>{const value=e.target.value;if(value)apply({shape:value});else{const {shape,...config}=state;loadPreset(config)}}
 $('removeModel').onclick=()=>{const {model,...config}=state;loadPreset(config)}
 
 for(const [id,[name]] of presets.entries()){

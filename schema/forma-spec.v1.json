@@ -265,7 +265,8 @@
       "positions",
       "normals",
       "indices"
-     ]
+     ],
+     "description": "Optional uploaded triangle mesh for 3D templates, drawn in place of the template's own surface (see shape)."
     },
     "opacity": {
      "type": "number",
@@ -281,6 +282,16 @@
      "type": "number",
      "minimum": 300,
      "maximum": 900
+    },
+    "shape": {
+     "enum": [
+      "sphere",
+      "cube",
+      "torus",
+      "cylinder",
+      "cone"
+     ],
+     "description": "Optional shape source for 3D templates: a plain solid drawn in place of the template's own surface, keeping its material, finish, camera and motion. Ignored when `model` is present."
     }
    }
   },
@@ -504,6 +515,22 @@
       "$ref": "#/$defs/scene"
      }
     }
+   }
+  },
+  "controls": {
+   "type": "array",
+   "maxItems": 6,
+   "uniqueItems": true,
+   "description": "Which public controls change what a template draws, in this order: speed, intensity, colour, personality, brand, shape. Measured by scripts/controls.cjs and published per template as `controls` in registry.json. A control missing here does nothing for that template, so a UI can hide it.",
+   "items": {
+    "enum": [
+     "speed",
+     "intensity",
+     "colour",
+     "personality",
+     "brand",
+     "shape"
+    ]
    }
   }
  }

@@ -106,11 +106,11 @@ Source: docs/STRATEGY.md. Same lanes, rules and definition of done as above. Eac
 ### Claude: engine, spec and catalogue
 
 - [x] S1-C1 Forma spec v1: `schema/forma-spec.v1.json` (JSON Schema) covering template config, scene and project, with a `spec` version field; `dist/spec.js` validate + migrate; fixtures from today's presets and saved projects; wired into `npm test`
-- [ ] S1-C2 Compatibility matrix: per-template `controls` list in registry.json (which of speed, intensity, colour, personality, brand, shape apply), generated from presets.js; validated by the spec
+- [x] S1-C2 Compatibility matrix: per-template `controls` list in registry.json (which of speed, intensity, colour, personality, brand, shape apply), generated from presets.js; validated by the spec
 - [x] S1-C3 Motion tokens: DTCG 2025.10 export (`duration`, `cubicBezier`, `color`) from tokens.js personalities, plus CSS custom properties; recipes = named token bundles in `dist/recipes.js`
 - [x] S1-C7 MCP 1.2: personality and recipe options on mix, variation and export tools; new `get_motion_tokens`, `compose_scene` and `validate_file`; parity tests against the app engine
 - [x] S1-C8 Forma CLI (`bin/forma.mjs`): list, show, add, variations, compose, tokens, validate, mcp; shares the MCP engine; end-to-end tests
-- [ ] S1-C4 Swappable 3D shapes: one shape-source interface in forma.js so 3D presets can take another shape (primitive, studio object or uploaded model) without new IDs
+- [x] S1-C4 Swappable 3D shapes: one shape-source interface in forma.js so 3D presets can take another shape (primitive, studio object or uploaded model) without new IDs
 - [ ] S1-C5 Brand kit from logo colours: extract palette from an uploaded SVG or PNG in the browser, map to `applyBrand`, deterministic and tested
 - [ ] S1-C6 Close C4 and C12 (remaining polish and 2D grade scores)
 
@@ -176,6 +176,6 @@ Plan and quality bar: docs/CATALOGUE-V2.md. Claude temporarily covers Astra's la
 - [x] V2-1 Essentials v1: 32 working components (`dist/essentials.js`), gallery (`dist/essentials.html`), CLI and MCP 1.3 support, static checks, real-browser and axe checks in CI
 - [ ] V2-2 Essentials v2: the next 30 (forms, app states, navigation, content, data, commerce, social)
 - [ ] V2-3 Brand kit from logo (was S1-C5) wired into Essentials and templates
-- [ ] V2-4 Page kits: 404, coming soon, maintenance, link-in-bio, event, menu, case study, waitlist
-- [~] V2-5 Practical exports: social card PNG, animated favicon, poster stills (social card and favicon: dist/social.js, forma social, forma favicon, library export buttons; email GIF banner still open)
+- [x] V2-4 Page kits: 404, coming soon, maintenance, link-in-bio, event, menu, case study, waitlist
+- [x] V2-5 Practical exports: social card PNG, animated favicon, poster stills, email GIF banner (dist/social.js, forma social, forma favicon, library export buttons; 600x200 email banner GIF in the Video or GIF dialog, library only because it needs WebGL)
 - [ ] V2-6 Link canvas "UI pictures" to their working Essentials
