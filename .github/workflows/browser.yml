@@ -29,6 +29,7 @@ jobs:
       - run: node scripts/analytics-browser.cjs
       - run: node scripts/shape-test.cjs
       - run: node scripts/controls-browser.cjs
+      - run: node scripts/recipes-browser.cjs
       - run: node scripts/catalogue-visual.cjs
       - run: node scripts/visual.cjs
       - run: node scripts/evidence-pages-browser.cjs

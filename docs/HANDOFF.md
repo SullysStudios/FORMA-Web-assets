@@ -321,3 +321,5 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ### Release preparation (#99)
 - Kept candidate notes and the release checklist separate from version changes, publishing and deployment. The CLI and MCP still report 1.3.0.
+
+- Brief 4 PR 2 wires template-compatible recipe pickers into the Library, Composer and Builder, with paused thumbnails, keyboard selection, reset and original values, and undo/redo. The exported Forma spec carries the resulting motion and brand values. The selected recipe label and baseline belong to the editing session. The recipe determinism and Chromium suites cover four recipes across six templates and desktop and phone entry points.

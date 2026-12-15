@@ -94,6 +94,7 @@ function apply(change){
 }
 function loadPreset(c,personality=null){
  window.FormaAnalytics&&FormaAnalytics.track('template_view',{template:c.id,surface:'library'})
+ libraryRecipe?.reset();recipePast.length=0;recipeFuture.length=0
  motionChoice=personality
  if(recording)stopRecording()
  clearTimeout(paintTimer)
@@ -287,7 +288,7 @@ function syncControls(){
  $('brandColour').hidden=!on('colour')
  $('speedBox').hidden=!on('speed')
  $('detailBox').hidden=$('blendBox').hidden=!on('intensity')
- $('personalities').hidden=$('recipe').parentElement.hidden=!on('personality')
+ $('personalities').hidden=!on('personality')
  $('brandKit').hidden=!on('brand')
  if(!on('shape'))$('modelTools').hidden=true
  $('whyMissing').hidden=!why;$('whyText').textContent=why
@@ -383,7 +384,8 @@ function list(){
  })
 }
 $('saved').onclick=list
-let motionChoice=null,styleReady=false
+let motionChoice=null,styleReady=false,libraryRecipe
+const recipePast=[],recipeFuture=[]
 mount();renderTiles();sync();centreTile()
 document.addEventListener('forma:controls',()=>sync());if(typeof controlMatrix!=='undefined'&&controlMatrix)sync()
 {const b=$('browse');if(b){b.querySelector('span').textContent='Browse all '+liveCount();b.ariaLabel=b.title='Browse all '+liveCount()+' templates'}}
@@ -392,6 +394,7 @@ document.addEventListener('forma:controls',()=>sync());if(typeof controlMatrix!=
 function motionValues({speed,damping,physics,blend}){return {speed,damping,physics,blend}}
 function syncStyle(){
  if(!styleReady)return
+ libraryRecipe?.refresh()
  if(motionChoice){
   const expected=motionValues(applyPersonality({...state,...motionChoice.baseline},motionChoice.name))
   if(Object.keys(expected).some(key=>expected[key]!==state[key]))motionChoice=null
@@ -419,17 +422,35 @@ document.addEventListener('DOMContentLoaded',()=>{
   }
   $('personalities').append(button)
  }
- for(const [key,r] of Object.entries(recipes))$('recipe').add(new Option(r.label,key))
- $('recipe').onchange=e=>{
-  const key=e.target.value
-  if(!key)return
+ function changeRecipe(values,selection,choice){
+  recipePast.push({values:recipeValues(state),selection,choice:motionChoice})
+  if(recipePast.length>35)recipePast.shift()
+  recipeFuture.length=0
   clearTimeout(paintTimer)
-  const baseline=motionChoice?.baseline||motionValues(state)
-  const c=applyRecipe({...state,...baseline},key)
-  motionChoice={name:recipes[key].personality,baseline}
-  apply({...motionValues(c),tint:c.tint,font:c.font})
-  e.target.value=''
+  motionChoice=choice
+  apply(values)
  }
+ function recipeHistory(from,to){
+  const {values,selection,choice}=from.pop()
+  to.push({values:recipeValues(state),selection:libraryRecipe.selection(),choice:motionChoice})
+  clearTimeout(paintTimer)
+  motionChoice=choice
+  apply(values)
+  return selection
+ }
+ libraryRecipe=recipePicker($('recipePanel'),{
+  templateId:()=>state.id,config:()=>state,snapshot:()=>recipeValues(state),
+  apply(key,base,selection=libraryRecipe.selection()){
+   const patch=recipePatch(state,key,base)
+   const choice=supports(state.id,'personality')?{name:recipes[key].personality,baseline:motionValues(base)}:null
+   changeRecipe(patch,selection,choice)
+  },
+  restore(base,selection){changeRecipe(base,selection,null)},
+  modified:(key,base)=>recipeDiffers(state,key,base),
+  undo:()=>recipeHistory(recipePast,recipeFuture),redo:()=>recipeHistory(recipeFuture,recipePast),
+  canUndo:()=>!!recipePast.length,canRedo:()=>!!recipeFuture.length
+ })
+ document.addEventListener('forma:controls',()=>libraryRecipe.refresh(true))
  for(const ext of ['JSON','CSS'])$('token'+ext).onclick=()=>{
   const name=motionChoice?.name
   window.FormaAnalytics&&FormaAnalytics.track('export',{format:ext==='CSS'?'tokens-css':'tokens-json',action:'download',surface:'library'});
