@@ -35,3 +35,27 @@ The test serves eight core files on a temporary loopback port and switches from 
 2. Check existing deep links, the homepage, Library, Composer, Builder, one template page and one copied embed against the approved build. Record the release identifier and time.
 3. If pages are missing, IDs shift, a saved project fails to load, exports fail, or access controls regress, halt rollout. Follow the agreed rollback authorisation. Restore the last known good version of the affected surface, including its matching renderer and catalogue. Avoid overwriting browser drafts or rewriting Git history.
 4. Refresh the affected caches if necessary. Repeat the previous version’s smoke checks and compare with the saved checksums. Record the incident, observed impact, restoration time and follow-up owner. Schedule a new rehearsal before the next major release.
+
+## 1.0 go/no-go
+
+Nothing below is done by the repository merge. Each item needs a named owner and a recorded decision before anything is published.
+
+### Sully
+- [ ] **Version and name.** Decide the release number. CLI and MCP `info.version` say 1.3.0 (`mcp/worker/core.js`, `mcp/worker/index.js`); `scripts/pack-cli.mjs` writes 1.1.0-rc.0 for the npm tarball. Make all three agree.
+- [ ] **Trademark search** for Swayform in classes 9 and 42 before any rename of package, CLI, domain or copy. Until then the product ships as Forma.
+- [ ] **Licence key.** On a desktop run `node scripts/licence-keygen.mjs <path outside the repo>`, keep the private key offline, and paste only the public key into `dist/licence.js` (`LICENCE_PUBLIC_KEY`, currently null so gating is OFF). Never commit the private key.
+- [ ] **Licence terms** reviewed by a professional.
+- [ ] **Real devices:** Safari on iPhone and Chrome on Android (S2-A2). Automated tests cover Chromium, Firefox and WebKit engines only.
+- [ ] **Checkout** (S2-A3): merchant-of-record account, if Pro is sold at launch.
+- [ ] **Analytics** provider chosen or left off (currently off).
+- [ ] Approve the exact deploy target and version.
+
+### Build
+- [ ] Main is green, then run the Prepare the candidate commands above.
+- [ ] Regenerate `dist/Forma-205.zip` and `dist/Forma-Scenes.zip` for the release (not committed to the tree) and test both downloads.
+- [ ] Rollback rehearsal (S2-A6) with the previous production dist.
+- [ ] Secret scan of the release commit: no private keys, tokens, .env or .pem files. Last scan of main was clean; the repository is public.
+- [ ] Hosted MCP stays private. Verify an unauthorised client is denied.
+
+### Go/no-go
+Go only if every box above is ticked or has a recorded exception. Known open item: the intermittent WebKit `spec-roundtrip` timeout. Re-run once; if it fails twice, treat it as no-go.
