@@ -24,6 +24,7 @@ jobs:
       - run: node scripts/essentials-states.cjs
       - run: node scripts/essentials-forms.cjs
       - run: node scripts/brands-test.cjs
+      - run: node scripts/brandkit-browser.cjs
       - run: node scripts/analytics-browser.cjs
       - run: node scripts/shape-test.cjs
       - run: node scripts/catalogue-visual.cjs
