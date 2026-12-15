@@ -52,7 +52,7 @@ Nothing below is done by the repository merge. Each item needs a named owner and
 
 ### Build
 - [ ] Main is green, then run the Prepare the candidate commands above.
-- [ ] Regenerate `dist/Forma-205.zip` and `dist/Forma-Scenes.zip` for the release and test both downloads.
+- [ ] Regenerate `dist/Forma-240.zip` and `dist/Forma-Scenes.zip` for the release and test both downloads.
 - [ ] Rollback rehearsal (S2-A6) with the previous production dist.
 - [ ] Secret scan of the release commit: no private keys, tokens, .env or .pem files. Last scan of main was clean; the repository is public.
 - [ ] Hosted MCP stays private. Verify an unauthorised client is denied.

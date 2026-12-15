@@ -24,8 +24,9 @@ for(const t of web.templates){
 // Pinned results. Every other control applies to every template, so a matrix that quietly lost entries (or gained
 // them everywhere) fails here. Changing one is a deliberate act: re-measure with scripts/controls.cjs, review, update.
 const lacking=k=>web.templates.filter(t=>!t.controls.includes(k)).map(t=>t.slug).sort()
-assert.deepEqual(lacking('colour'),['bauhaus-beat','blueprint','deco-sunburst'],'fixed palettes: the tint changes nothing')
-for(const k of ['speed','intensity','personality','brand'])assert.deepEqual(lacking(k),[],k+' applies to every template')
+assert.deepEqual(lacking('colour'),['bauhaus-beat','blueprint','deco-sunburst','star-rating'],'fixed palettes with no significant tint response')
+assert.deepEqual(lacking('speed'),['product-status','programme-ledger'],'subtle motion below the speed measurement threshold')
+for(const k of ['intensity','personality','brand'])assert.deepEqual(lacking(k),[],k+' applies to every template')
 const shaped=web.templates.filter(t=>t.controls.includes('shape'))
 assert.equal(shaped.length,28,'shape: every mesh template and no other')
 assert.deepEqual(shaped.map(t=>t.slug).sort(),web.templates.filter(t=>P.usesMesh(t.id)).map(t=>t.slug).sort(),'shape matches usesMesh')

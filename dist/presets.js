@@ -7,7 +7,7 @@ const presets=[
 ]
 const groups=['3D objects','Typography','Transitions','Interactions','Products','Scroll','Shaders','Navigation','Environments','Sculptures','Particles']
 // Retired templates stay loadable for saved projects and old links, but are hidden from listings.
-const retired=new Set([21,22,73]),liveCount=()=>presets.length-retired.size
+const retired=new Set([17,18,19,21,22,25,52,58,59,60,73,199]),liveCount=()=>presets.length-retired.size
 const rawCategory=i=>i>=51?newGroups[i]:i>=48?2:i>=45?1:i>=39?10:i>=29?9:i<5?0:1+Math.floor((i-5)/3)
 presets.push(
  ['Liquid Type','#b699ff',0,0,48,'Ripple','Forma'],
@@ -20,7 +20,7 @@ presets.push(
  ['Elastic Mesh','#ff82b3',0,0,64,'Tension',''],
  ['Spotlight Lens','#78d7ff',0,0,54,'Radius','Discover'],
  ['Exploded Lens','#ff9c59',0,0,66,'Separation','Optic 50'],
- ['Tilt Showcase','#c7a7ff',0,0,54,'Perspective','AURA'],
+ ['Tilt Showcase','#c7a7ff',0,0,54,'Perspective','AURA|Limited edition'],
  ['Split Compare','#5addc7',1,0,50,'Split','Before|After'],
  ['Depth Journey','#95acff',0,3,60,'Focal length','Imagine|Design|Deliver'],
  ['Tile Assembly','#ff964f',0,3,64,'Distance','Unite'],
@@ -40,8 +40,15 @@ const sources=[0,1,2,3,4,11,12,27]
 const tips=['Drag to rotate','Drag to rotate','Drag to rotate','Drag to rotate','Drag to rotate','Sweep across the type','Move through the particles','Move across the letters','Click to switch','Click to switch','Click to switch','Hover or tap the button','Pull the mesh','Move the lens','Drag to separate','Move to tilt','Drag to compare','Scroll through chapters','Scroll to assemble','Scroll through chapters','Move to bend light','Move to shift colour','Move to refract','Choose a link','Drag or select a card','Choose a location','Move to steer','Move to steer','Move to look around']
 function setup(id){
  const [,tint,material,motion,detail,,text='']=presets[id]
+ const destinationPaths={
+  64:['gallery.html','index.html','privacy.html'],
+  234:['library.html','composer.html','builder.html'],
+  235:['index.html','library.html','gallery.html','essentials.html','brands.html','pricing.html'],
+  236:['gallery.html','library.html','brands.html'],
+ }
+ const urls=(destinationPaths[id]||[]).map(path=>'https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/'+path)
  const [finish,rig,force]=studies[id-29]||[0,0,0]
- return {density:65,radius:55,finish,grain:50,angle:0,sheen:50,rig,travel:50,id,tint,material,motion,detail,text,scale:100,speed:1,interactive:true,physics:id<5?id:force,blend:id<5?68:usesMesh(id)?34:0,damping:48,reverse:false,font:'Inter',quality:1,frameCap:0,urls:[],images:[],track:[],paused:false}
+ return {density:65,radius:55,finish,grain:50,angle:0,sheen:50,rig,travel:50,id,tint,material,motion,detail,text,scale:100,speed:1,interactive:true,physics:id<5?id:force,blend:id<5?68:usesMesh(id)?34:0,damping:48,reverse:false,font:'Inter',quality:1,frameCap:0,urls,images:[],track:[],paused:false}
 }
 
 const finishGroups=[
@@ -110,8 +117,8 @@ const packs=[
  ['Wave Edge','Paper Tear','Liquid Divide','Folded Peak','Pulse Edge','Scallop'],
  ['Supper Club','Training Studio','Course Finder','Cloud Desk','Design Practice','Travel Journal']
 ]
-const newLabels=['Aperture','Tension','Amplitude','Spacing','Lift','Rotation','Distance','Zoom','Depth','Flow','Frequency','Ripple','Spacing','Offset','Radius','Height','Mist','Perspective','Spread','Layers','Height','Blur','Folds','Radius','Lift','Bounce','Tension','Radius','Duration','Travel','Length','Pull','Radius','Curl','Size','Orbit','Tilt','Opening','Spread','Tilt','Lift','Spacing','Tiles','Depth','Scatter','Feather','Copies','Spin','Target','Depth','Arc','Rise','Progress','Fill','Height','Roughness','Flow','Height','Pulse','Depth','Rotation','Speed','Lift','Rise','Spacing','Depth']
-const words={55:'Studio',56:'Edition',57:'AURA',58:'Gather|Build|Launch',59:'Beyond',60:'Layers',64:'Work|About|Contact',65:'Studio|Projects|Journal',66:'North|East|South|West',69:'OPEN|NOODLES|HOTEL|24H|ARCADE|RECORDS',76:'Continue',77:'Confirm',78:'Notifications',79:'Loading',80:'Upload',81:'Unlock',84:'Reveal',88:'Forma',89:'Workspace',90:'Twin',91:'Portfolio',92:'Studio',93:'Gallery',100:'Visits',101:'Revenue',102:'Network',103:'Growth',104:'Complete',105:'Capacity',112:'Supper Club',113:'Ironwell',114:'Kestrel Academy',115:'Cloud Desk',116:'Atelier Nine',117:'Roam'}
+const newLabels=['Aperture','Tension','Amplitude','Spacing','Lift','Rotation','Distance','Zoom','Depth','Flow','Frequency','Ripple','Engraving','Offset','Radius','Height','Mist','Perspective','Spread','Layers','Height','Blur','Folds','Radius','Lift','Bounce','Tension','Radius','Duration','Travel','Length','Pull','Radius','Curl','Size','Orbit','Tilt','Opening','Spread','Tilt','Lift','Spacing','Tiles','Depth','Scatter','Feather','Copies','Spin','Target','Depth','Arc','Rise','Progress','Fill','Height','Roughness','Flow','Height','Pulse','Depth','Rotation','Speed','Lift','Rise','Spacing','Depth']
+const words={55:'Terra Editions',56:'Field Notes|Cedar & wild fig',57:'AURA|Rose|Amber|Rain|Moss',58:'Gather|Build|Launch',59:'Beyond',60:'Layers',64:'Gallery|About|Privacy',65:'Studio|Projects|Journal',66:'North|East|South|West',69:'OPEN|NOODLES|HOTEL|24H|ARCADE|RECORDS',76:'Continue',77:'Confirm',78:'Notifications',79:'Loading',80:'Upload',81:'Slide to confirm',84:'Reveal',88:'Forma',89:'Workspace',90:'Twin',91:'Portfolio',92:'Studio',93:'Gallery',100:'Monthly visits|5842',101:'Monthly revenue|24,31,27,48,45,64,82|Jan,Feb,Mar,Apr,May,Jun,Jul',102:'Global network|6|Active routes',103:'Product adoption|12,19,16,33,38,32,53,55,74|Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep',104:'Launch checklist|78|Tasks completed',105:'Workshop capacity|68|Seats reserved',112:'Supper Club',113:'Ironwell',114:'Kestrel Academy',115:'Cloud Desk',116:'Atelier Nine',117:'Roam'}
 const newGroups=[]
 packs.forEach((names,g)=>names.forEach((name,j)=>{
  const i=presets.length
@@ -129,13 +136,19 @@ function metadata(id){
  return {colour,mood,use,light,retired:retired.has(id),tags:[name,groups[category(id)],mood,colour,use,words[id]||'',light?'mobile safe':'adaptive'].join(' ').toLowerCase()}
 }
 
+// Refreshed data templates retain their original IDs and accept legacy title-only content.
+;['Field height','Column width','Route height','Line weight','Ring width','Cell size'].forEach((label,i)=>{
+ presets[100+i][5]=label
+ tips[100+i]=i===1||i===3?'Move across the chart to inspect values':i===2?'Move to rotate the network':'Watch the value reveal'
+})
+
 // Page sections. Appended after the industry kits so earlier IDs stay stable.
 groups.push('Page sections')
 ;[
  ['Pricing Lift','#a691ff','Lift','Starter · £9|Pro · £29|Team · £79','Choose a plan'],
- ['Quote Stack','#ff9c69','Pace','Shipped our launch page in an afternoon.|Clients keep asking who built our site.|Motion that never slows the page down.','Move to tilt the cards'],
- ['Logo Marquee','#61e6da','Speed','Calder|Lumen|Arcadia|Kite|Vanta|Orbit','Move across the logos'],
- ['Bento Glow','#91bdff','Glow','Fast|Secure|Global|Private|Insights','Move across the tiles'],
+ ['Quote Stack','#ff9c69','Pace','Shipped our launch page in an afternoon.|Clients keep asking who built our site.|Motion that never slows the page down.','Choose a testimonial'],
+ ['Logo Marquee','#61e6da','Speed','Calder|Lumen|Arcadia|Kite|Vanta|Orbit','Choose a partner'],
+ ['Bento Glow','#91bdff','Glow','Fast|Secure|Global|Private|Insights','Choose a feature'],
  ['Launch Countdown','#ff84af','Days','Launching soon|Notify me','Press the button'],
  ['Lost in Space','#d6ed87','Drift','Lost in space|Back home','Press the button']
 ].forEach(([name,tint,label,text,tip])=>{
@@ -302,6 +315,89 @@ groups.push('Art styles','Physics')
  newGroups[i]=3;if(text)words[i]=text;tips.push(tip)
 })
 
+// Surreal hero backgrounds (205–214).
+;[
+ ['Stair Loop','#ff9c69','Steps','Move to tilt the light'],
+ ['Doorways','#7fd8be','Door swing','Move to shift the horizon'],
+ ['Hollow City','#9fb4ff','Skyline density','Move to shift the eclipse'],
+ ['Moire Tunnel','#ff5fa2','Drift','Move to pull the rings apart'],
+ ['Rorschach Bloom','#b28cff','Bloom','Move to stir the ink'],
+ ['Infinite Library','#e8c27a','Depth','Move to lean down the aisle'],
+ ['Shard Sky','#5ad1e6','Shards','Move to slide the shards'],
+ ['Under the Sheet','#ff885e','Creatures','Move to wake a new bump'],
+ ['Time Smear','#ffb46b','Lag','Move to drag the lag'],
+ ['Dew Lens','#78d7ff','Droplets','Move to wipe the glass']
+].forEach(([name,tint,label,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,''])
+ newGroups[i]=11;tips.push(tip)
+})
+
+// Micro-interactions 2 (15 Dec 2026): nine more buttons and controls, listed under Buttons & micro-interactions (group 12). IDs 215 to 223.
+;[
+ ['Heart Burst','#ff6b95','Pop','Like','Press the heart'],
+ ['Magnetic Button','#a691ff','Pull','Get started','Move near the button'],
+ ['Bell Ring','#ffb46b','Swing','Notifications','Press the bell'],
+ ['Hold to Confirm','#ff7a6b','Fill','Hold to delete','Press and hold'],
+ ['Segmented Control','#61e6da','Stretch','Day|Week|Month','Choose a range'],
+ ['Add to Cart','#7fd8be','Bounce','Add to cart','Add or adjust quantity'],
+ ['Copy Check','#91bdff','Snap','Copy link|forma.so','Press to copy'],
+ ['Dynamic Island','#c9b7fa','Open','Now playing','Press the island'],
+ ['Star Rating','#ffd166','Pop','Rate it','Choose a star']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=12;words[i]=text;tips.push(tip)
+})
+
+// Product launches. IDs 224–227 follow the typography, shader and physics additions.
+;[
+ ['Automatic Watch','#87d5ce','Parallax','Meridian|Automatic · 38 mm','Move to tilt the watch'],
+ ['Studio Headphones','#d8a0a8','Parallax','Resonance|Wireless over-ear','Move to tilt the headphones'],
+ ['Fragrance Reveal','#d9904d','Parallax','Santal No. 4|Sandalwood & amber|EAU DE PARFUM','Move to turn the bottle'],
+ ['Material Swatches','#a3b18a','Parallax','Weave Collection|Moss|Clay|Sand','Choose a material']
+].forEach(([name,tint,label,text,tip])=>{
+ const id=presets.length
+ presets[id]=[name,tint,0,0,58,label,text]
+ newGroups[id]=4;words[id]=text;tips[id]=tip
+})
+
+// Data & stats additions. IDs 228–233 follow the earlier category expansions.
+;[
+ ['Funnel Steps','#99db83','Bar thickness','Trial conversion|100,78,48,36,23|Visit,Sign-up,Trial,Active,Paid'],
+ ['Share Breakdown','#aeb4ff','Ring width','Traffic sources|52,31,17|Organic,Direct,Referral'],
+ ['Activity Heatmap','#8ce8c5','Color intensity','Weekly activity|22,48,36,86,65,99,75|Mon,Tue,Wed,Thu,Fri,Sat,Sun'],
+ ['Revenue Bridge','#fac386','Bar width','Net revenue|52,14,-8,25,-5|Opening,New,Churn,Expansion,Fees'],
+ ['Goal Tracker','#f3a9ba','Bar thickness','Quarterly goals|79,54,88,65|Activation,Retention,Revenue,Referrals'],
+ ['Milestone Ladder','#9ac6ff','Marker size','Rollout progress|20,48,65,76,82,98|Jan,Feb,Mar,Apr,May,Jun']
+].forEach(([name,tint,label,text])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=16;words[i]=text;tips.push('Move across the chart to inspect values')
+})
+
+// Navigation patterns (IDs 234–236).
+;[
+ ['Waypoint Line','#87d5fe','Contours','Library|Composer|Builder'],
+ ['Modular Launchpad','#c7a7ff','Contours','Home|Library|Gallery|Essentials|Brands|Pricing'],
+ ['Filmstrip Index','#f6ad80','Reveal','Gallery|Library|Brands']
+].forEach(([name,tint,label,text])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=7;words[i]=text;tips.push('Choose a link')
+})
+
+// Page sections continued. Keep the original section IDs stable.
+;[
+ ['Programme Ledger','#eac071','Line spacing','Fieldwork Summit|Research in the wild|Prototyping with clay|Designing for repair','Choose a session'],
+ ['Edition Index','#f6aa99','Page turn','Common Ground|Field notes|In conversation|From the archive','Choose an article'],
+ ['Product Status','#7cdeb8','Pulse','System status|API|Dashboard|Exports','Choose a service']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=19;words[i]=text;tips.push(tip)
+})
+
 // Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
 // Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
 const mergedGroups={9:0,21:0,22:18}
@@ -319,10 +415,10 @@ const sectionControls=(()=>{
  const mesh=[size,opacity,{key:'finish',label:'Gloss',min:0,max:40,step:1},{key:'sheen',label:'Sheen',min:0,max:100,step:1},{key:'grain',label:'Grain',min:0,max:100,step:1},{key:'angle',label:'Camera angle',min:0,max:180,step:1,unit:'°'},{key:'rig',label:'Lighting rig',min:0,max:5,step:1},{key:'travel',label:'Float',min:0,max:100,step:1}]
  const ui=[size,motion,follow],type=[size,weight,tracking,motion]
  return {
-  '3D objects':mesh,'Products':mesh,'Particles':[{key:'density',label:'Density',min:10,max:100,step:1},size,{key:'travel',label:'Drift',min:0,max:100,step:1},opacity],
+  '3D objects':mesh,'Products':[size,opacity,motion,follow],'Particles':[{key:'density',label:'Density',min:10,max:100,step:1},size,{key:'travel',label:'Drift',min:0,max:100,step:1},opacity],
   'Shaders':[opacity,res],'Environments':[opacity,size,motion],'Hero backgrounds':[opacity,size,motion],'Art styles':[opacity,size,motion],
   'Typography':type,'Logo reveals':type,'Brand Templates':type,'Page sections':[...type.slice(0,3),follow],'Content blocks':[...type.slice(0,3),follow],
   'Transitions':[size,motion],'Interactions':ui,'Navigation':ui,'Buttons & micro-interactions':ui,'Cursors':[size,follow],'Scroll':[size,motion],
-  'Device mockups':[size,motion],'Data & stats':ui,'Section dividers':[opacity,motion],'Physics':[size,{key:'blend',label:'Wobble',min:0,max:100,step:1},follow]
+  'Device mockups':[size,motion],'Data & stats':[size,weight,opacity,follow],'Section dividers':[opacity,motion],'Physics':[size,{key:'blend',label:'Wobble',min:0,max:100,step:1},follow]
  }
 })()

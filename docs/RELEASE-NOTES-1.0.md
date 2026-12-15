@@ -3,11 +3,11 @@
 Draft for Sully's approval. Not published.
 
 ## Headline
-A library of 205 interactive 3D and canvas motion templates (202 live) for websites, plus 119 working UI components, a CLI, page kits and an MCP server, so you can find a motion, see it on your own site, and add it with one command.
+A library of 240 interactive 3D and canvas motion templates (228 live) for websites, plus 124 working UI components, a CLI, page kits and an MCP server, so you can find a motion, see it on your own site, and add it with one command.
 
 ## What you get
-- **Templates:** 205, with 22 hero templates with poster stills. Adaptive quality can lower detail on slower devices.
-- **Essentials:** 119 components (forms, commerce, media, navigation, feedback), each a small copy-paste block.
+- **Templates:** 240, with 22 hero templates with poster stills. Adaptive quality can lower detail on slower devices.
+- **Essentials:** 124 components (forms, commerce, media, navigation, feedback), each a small copy-paste block.
 - **See it on your site:** preview a live template or supported component over your own screenshot. Nothing is uploaded.
 - **CLI:** `forma add <slug>` in 11 formats, `forma init --pages` to scaffold with page kits, brand, poster, social and favicon exports.
 - **MCP:** 11 tools so an AI assistant can search, preview, mix, compose and export.
