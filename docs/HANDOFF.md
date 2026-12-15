@@ -303,3 +303,9 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ### Claude: Essentials v2, batch 4 (15 Dec 2026)
 - Audio player with waveform scrubber (generated tone, no audio file) and swipe-to-dismiss with undo (117 to 119). Wave 2 of the Essentials plan is now complete except address autocomplete shell. Covered by `essentials-forms.cjs`, `plus-test.cjs`, gallery and axe.
+
+### Claude · 15 Dec 2026 · evidence stack landed as one PR
+- PR 95 replaces astra PRs 70, 71 and 80 (stacked on astra/* branches, merged with main).
+- Reviewed mountTemplate as Astra asked: standalone templates ignored `<html data-motion="reduce">` (only Essentials honoured it), which is why 188 IDs failed the attribute half of the reduced-motion check. dist/tools.js now treats the OS setting or the attribute as reduced motion, pauses on a later attribute change, and disconnects its observer on destroy. Liquid Knot (0) and Aurora Drift (20) re-measured as passing.
+- The 202 published records and evidence pages are Astra's dated observations from before this fix. Regenerate them with a full `scripts/evidence.mjs` sweep when convenient; the pages say so.
+- scripts/evidence-negative.mjs follows the slot-based control mount from main.
