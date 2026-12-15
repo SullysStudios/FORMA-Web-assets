@@ -212,6 +212,13 @@ function heroFor(a,pl,dir){
  const src=free?credit(w.source,'embed'):w.source
  return {template,source:src,files:w.files,pro:proSlugs.has(template)&&pl.preview}
 }
+// Designed default for pages that are not kits: a real home and a real inner page, not lorem boxes.
+function plain(n,site,others,title,file){
+ const esc=x=>String(x).replace(/[<>&"']/g,'')
+ const card=(h,t,href)=>'<'+(href?'a href="'+href+'"':'div')+' class="pg-card"><strong>'+esc(h)+'</strong><span>'+esc(t)+'</span>'+(href?'<i aria-hidden="true">&rarr;</i>':'')+'</'+(href?'a':'div')+'>'
+ if(n==='home')return '<main id="main" class="pg">\n<section class="pg-hero"><p class="pg-eyebrow">'+esc(site)+'</p><h1 class="fx-split" data-fx="split-heading">Say what you do in one clear line.</h1><p>Replace this with a sentence a stranger understands in five seconds. Then give them one obvious next step.</p>'+(others[0]?'<p class="pg-cta"><a class="pg-btn" href="'+file(others[0])+'">'+esc(title(others[0]))+'</a></p>':'')+'</section>\n'+(others.length?'<ul class="pg-grid">'+others.map(o=>'<li>'+card(title(o),'A short line about the '+title(o).toLowerCase()+' page.',file(o))+'</li>').join('')+'</ul>':'')+'\n</main>'
+ return '<main id="main" class="pg">\n<section class="pg-hero"><p class="pg-eyebrow">'+esc(site)+'</p><h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1><p>Replace this paragraph with the real copy for the '+title(n)+' page.</p></section>\n<ul class="pg-grid"><li>'+card('First point','One honest sentence that earns the next.')+'</li><li>'+card('Second point','Say what changes for the reader.')+'</li><li>'+card('Third point','Finish with proof, then a next step.')+'</li></ul>\n</main>'
+}
 function scaffold(a,dir,brandCssText,hero){
  const names=String(a.pages).split(',').map(x=>x.trim().toLowerCase()).filter(Boolean)
  if(!names.length||names.length>12||new Set(names).size!==names.length||names.some(n=>!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)||n.length>30))throw Error('--pages takes 1 to 12 distinct names like home,about,work (lowercase letters, numbers, hyphens, up to 30 characters)')
@@ -227,6 +234,13 @@ main{flex:1;width:min(60rem,100% - 2.5rem);margin:0 auto;padding:7rem 0 5rem;dis
 main h1{font-size:clamp(2.2rem,6vw,4rem)}main p{max-width:40rem;color:var(--fx-muted,#6b6b78)}
 footer{border-top:1px solid var(--fx-line,#e4e4ea);padding:2rem 1.25rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 a{color:inherit}nav a[aria-current=page]{text-decoration:underline;text-underline-offset:.3em}
+.pg{gap:3rem}.pg-hero{display:grid;gap:1.1rem;justify-items:start}.pg-hero h1{max-width:16ch;line-height:1;letter-spacing:-.04em}
+.pg-eyebrow{margin:0;font:600 .78rem/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fx-muted,#6b6b78)}
+.pg-btn{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.5rem;border-radius:99px;background:var(--fx-accent,#6d4aff);color:var(--fx-on-accent,#fff);font-weight:600;text-decoration:none}
+.pg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.pg-card{display:grid;gap:.4rem;height:100%;box-sizing:border-box;padding:1.4rem;border:1px solid var(--fx-line,#e4e4ea);border-radius:18px;text-decoration:none;position:relative}
+.pg-card strong{font-size:1.15rem}.pg-card span{color:var(--fx-muted,#6b6b78)}.pg-card i{position:absolute;right:1.2rem;top:1.2rem;font-style:normal}
+a.pg-card:hover{border-color:var(--fx-accent,#6d4aff)}
 `+pick('.css')+(used.length?'\n'+KIT_BASE+used.map(k=>'\n/* kit: '+k.slug+' */\n'+k.css).join('\n'):'')
  const js=pick('.js')+'\n'+used.map(k=>k.js?k.js+';':'').join('\n')+(used.some(k=>k.forms)?'\n'+FORM_JS:'')+'\n'
  const links=names.filter(n=>!kit(n)||kit(n).inNav)
@@ -236,7 +250,7 @@ a{color:inherit}nav a[aria-current=page]{text-decoration:underline;text-underlin
  const shell=(n,k)=>{
   const pre=k&&k.root?base:'',bare=k&&k.chrome==='bare'
   return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title(n)+' · '+site+'</title><link rel="stylesheet" href="'+pre+'site.css"></head>\n<body'+(k?' class="kit kit-'+k.slug+(k.dark?' kit-dark':'')+'"':'')+'>\n<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>\n'+(bare?'':nav(n,pre)+'\n')+
-  (k?k.body({site,until,base,hero:k.hero&&hero?hero.source:'',pages:links.filter(x=>x!==n).map(x=>({href:file(x),title:title(x)}))}):'<main id="main">\n<h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1>\n<p>Replace this paragraph with the real copy for the '+title(n)+' page.</p>\n<ul class="fx-reveal" data-fx="reveal"><li>One</li><li>Two</li><li>Three</li></ul>\n</main>')+
+  (k?k.body({site,until,base,hero:k.hero&&hero?hero.source:'',pages:links.filter(x=>x!==n).map(x=>({href:file(x),title:title(x)}))}):plain(n,site,links.filter(x=>x!==n&&x!=='home'),title,file))+
   '\n<footer><span>'+site+'</span><button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button></footer>\n<script src="'+pre+'site.js"></script>\n</body></html>\n'
  }
  mkdirSync(dir,{recursive:true})
