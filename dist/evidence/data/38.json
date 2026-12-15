@@ -4,17 +4,17 @@
   "name": "Silk Canopy",
   "group": "3D objects",
   "kind": "3d",
-  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "engineHash": "9605dc9c4c6831eb74bbd57df887d538519aa1027a48f7873e8d5021d3e318bb",
   "browsers": {
     "chromium": {
       "browser": "chromium",
       "version": "138.0.7204.0",
-      "os": "linux 6.18.64 x64",
+      "os": "linux 7.0.0-1020-azure x64",
       "webgl": {
         "renderer": "",
         "type": "unavailable"
       },
-      "timestamp": "2026-12-14T13:42:35.777Z",
+      "timestamp": "2026-12-15T08:58:35.074Z",
       "checks": {
         "spec": {
           "pass": true
@@ -27,8 +27,8 @@
         },
         "weight": {
           "pass": true,
-          "html": 32299,
-          "embed": 32101
+          "html": 37439,
+          "embed": 37241
         },
         "axe": {
           "pass": true,
@@ -48,9 +48,9 @@
           ]
         },
         "reducedMotion": {
-          "pass": false,
+          "pass": true,
           "preference": true,
-          "attribute": false
+          "attribute": true
         },
         "errors": {
           "pass": true,
@@ -64,17 +64,17 @@
           "card": {
             "throttle": 4,
             "p50": 16.699999999999932,
-            "p95": 33.30000000000018,
-            "droppedRatio": 0.16666666666666666,
+            "p95": 16.700000000000045,
+            "droppedRatio": 0,
             "runs": [
               {
                 "frames": 12,
                 "width": 488,
                 "height": 300,
                 "dpr": 3,
-                "p50": 16.699999999999932,
-                "p95": 33.30000000000007,
-                "droppedRatio": 0.16666666666666666
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
               },
               {
                 "frames": 12,
@@ -82,23 +82,23 @@
                 "height": 300,
                 "dpr": 3,
                 "p50": 16.699999999999932,
-                "p95": 33.30000000000018,
-                "droppedRatio": 0.25
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
               },
               {
                 "frames": 12,
                 "width": 488,
                 "height": 300,
                 "dpr": 3,
-                "p50": 16.700000000000045,
-                "p95": 33.399999999999864,
-                "droppedRatio": 0.16666666666666666
+                "p50": 16.699999999999932,
+                "p95": 16.799999999999955,
+                "droppedRatio": 0
               }
             ]
           },
           "desktop": {
             "throttle": 1,
-            "p50": 16.699999999999932,
+            "p50": 16.650000000000006,
             "p95": 16.80000000000001,
             "droppedRatio": 0,
             "runs": [
@@ -107,7 +107,7 @@
                 "width": 890,
                 "height": 501,
                 "dpr": 1,
-                "p50": 16.69999999999999,
+                "p50": 16.650000000000006,
                 "p95": 16.80000000000001,
                 "droppedRatio": 0
               },
@@ -116,8 +116,8 @@
                 "width": 890,
                 "height": 501,
                 "dpr": 1,
-                "p50": 16.699999999999932,
-                "p95": 16.700000000000045,
+                "p50": 16.69999999999999,
+                "p95": 16.799999999999955,
                 "droppedRatio": 0
               },
               {
@@ -125,9 +125,265 @@
                 "width": 890,
                 "height": 501,
                 "dpr": 1,
-                "p50": 16.650000000000034,
+                "p50": 16.649999999999977,
                 "p95": 16.800000000000068,
                 "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    "firefox": {
+      "browser": "firefox",
+      "version": "141.0",
+      "os": "linux 7.0.0-1018-aws x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-15T08:58:53.047Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 37439,
+          "embed": 37241
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "eaef46fc57c36a30041863df1dc42815639fd36ab62adcf82f4318f3d09a3ddc",
+            "db4ebde79f1919760a66860b19960af3ca9a574395b7d1f59285357a4c5a1803",
+            "9ee69a706a426cc8f320cd41772e311c75cdedb1c488766032c64dfcc8ab70fa"
+          ],
+          "repeat": [
+            "eaef46fc57c36a30041863df1dc42815639fd36ab62adcf82f4318f3d09a3ddc",
+            "db4ebde79f1919760a66860b19960af3ca9a574395b7d1f59285357a4c5a1803",
+            "9ee69a706a426cc8f320cd41772e311c75cdedb1c488766032c64dfcc8ab70fa"
+          ]
+        },
+        "reducedMotion": {
+          "pass": true,
+          "preference": true,
+          "attribute": true
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 1,
+            "p50": 16.62999999999998,
+            "p95": 17.180000000000064,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 16.62999999999998,
+                "p95": 17.120000000000005,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 17.069999999999993,
+                "p95": 17.180000000000064,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 16.620000000000005,
+                "p95": 17.24000000000001,
+                "droppedRatio": 0
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.659999999999997,
+            "p95": 17.160000000000082,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.659999999999997,
+                "p95": 17.140000000000043,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.629999999999995,
+                "p95": 17.160000000000082,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.660000000000025,
+                "p95": 17.200000000000045,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    "webkit": {
+      "browser": "webkit",
+      "version": "26.0",
+      "os": "linux 7.0.0-1018-aws x64",
+      "webgl": {
+        "renderer": "Apple GPU",
+        "type": "unknown"
+      },
+      "timestamp": "2026-12-15T08:58:55.925Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 37439,
+          "embed": 37241
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "eca95b0dc8d8211d7ce7837af73255455874dadf47238003a2a0f8d202946dad",
+            "a9e1aee31782bf7ff0c41b6ac98fb9d9511925cef2a13aebf610ca1b13864b29",
+            "06b9971446d264cbf4a49a4bb9495e6b39bac2682caec69f8580d2b896344498"
+          ],
+          "repeat": [
+            "eca95b0dc8d8211d7ce7837af73255455874dadf47238003a2a0f8d202946dad",
+            "a9e1aee31782bf7ff0c41b6ac98fb9d9511925cef2a13aebf610ca1b13864b29",
+            "06b9971446d264cbf4a49a4bb9495e6b39bac2682caec69f8580d2b896344498"
+          ]
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": false,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 1,
+            "p50": 16,
+            "p95": 17,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16,
+                "p95": 17,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16,
+                "p95": 16,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16,
+                "p95": 18,
+                "droppedRatio": 0
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 18,
+            "p95": 21,
+            "droppedRatio": 0.08333333333333333,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 18,
+                "p95": 21,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 18,
+                "p95": 19,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 18,
+                "p95": 22,
+                "droppedRatio": 0.08333333333333333
               }
             ]
           }

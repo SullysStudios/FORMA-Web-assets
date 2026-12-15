@@ -53,6 +53,21 @@ Essentials are separate DOM snippets with no template IDs. Run `node scripts/evi
 
 To propose new limits for review, run `node scripts/evidence-summary.cjs dist/evidence/data --essentials reports/essentials-cost.json --calibrate reports/candidate.json`. The optional Essentials file must match both current source files. The template results must cover every live ID in each supplied browser with successful frame measurements. Calibration rejects mixed browser versions, OS values and WebGL types. The command creates a new candidate file and prints the summary using the existing limits. Review measured changes before updating `scripts/evidence-budgets.json` and this table in a PR. No nightly job changes limits.
 
+## 15 December 2026 run
+
+[Run 49502539527](https://github.com/SullysStudios/FORMA-Web-assets/actions/runs/49502539527) measured all 202 live templates in each of three browser engines at commit `33e9b2d`. The checked-in JSON comes from its evidence-report artifact. These Linux runs used simulated viewports. They do not establish hardware phone performance.
+
+| Check | Chromium | Firefox | WebKit |
+| --- | ---: | ---: | ---: |
+| Two-load pixel repeatability | 202/202 | 202/202 | 201/202 |
+| Both reduced-motion modes | 202/202 | 202/202 | 172/202 |
+| Keyboard playback, spec, runtime errors, automated axe rules and import round trip, each | 202/202 | 202/202 | 202/202 |
+| Timing and export sizes recorded, each | 202/202 | 202/202 | 202/202 |
+
+WebKit recorded different first-frame hashes for ID 172. Its reduced-motion check failed on 28 3D and two 2D templates. This check requires a nonblank, unchanged canvas. A failure alone does not distinguish a blank readback from continued animation. The report retains all failures.
+
+Chromium exceeded the configured budgets for 26 templates. Firefox and WebKit have no calibrated limits for this run. Capturing timings does not imply a budget pass.
+
 ## 14 December 2026 run
 
 Chromium 138.0.7204.0 on Linux, WebGL unavailable. Of 205 registry positions, 202 were live and IDs 21, 22 and 73 were retired. The sweep used the exports after #30 and the linked landing pages in the report stack. Its engine hash is `19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86`. Active time was approximately 20 minutes 57 seconds across two sessions. The workspace paused after ID 41. The second session reused the 40 records with matching fingerprints and measured the remaining 162.
