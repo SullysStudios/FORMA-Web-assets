@@ -30,7 +30,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   assert.deepEqual(JSON.parse(exported.text),shown)
   const importPreset=async(content,expect)=>{
    await page.evaluate(()=>{if($('dialog').open)$('dialog').close();choose(5,false)})
-   await page.locator('#tools').click()
+   await page.locator('#tools').press('Enter')
    await page.getByRole('button',{name:/Import preset/}).click()
    await page.locator('#uploadPreset').setInputFiles(file(content))
    await page.waitForFunction(e=>e.ok?(state.id===e.id&&state.tint===e.tint):$('status').textContent.includes(e.say),expect,{timeout:20000})

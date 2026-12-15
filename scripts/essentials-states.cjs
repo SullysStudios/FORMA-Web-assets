@@ -86,6 +86,14 @@ require('./browser.cjs').run(async({browser,url,root})=>{
   assert.match(await block('partner-wall').locator('p').textContent(),/cinema/)
   await block('story-shift').locator('button').last().tap()
   assert.equal(await block('story-shift').locator('h3').innerText(),'6 min wait')
+  // Sample the widest keyframe directly, even on fast runners.
+  if(width===1440)await block('story-shift').locator('h3').evaluate(heading=>{
+   for(const animation of heading.getAnimations()){
+    if(animation.animationName!=='fx-land')continue
+    animation.pause()
+    animation.currentTime=animation.effect.getTiming().duration*.75
+   }
+  })
   const team=block('people-band')
   await team.locator('select').selectOption('Tuesday')
   assert.deepEqual(await team.locator('article:visible b').allTextContents(),['Rae'])
