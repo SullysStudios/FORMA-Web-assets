@@ -21,10 +21,10 @@ Cookieless, privacy-first usage events. **Off by default.** Nothing is sent unti
 | `export` | `format`, `action`: download or copy, `surface` | Library export dialog, PNG, GIF and video, motion tokens; Composer export; Builder HTML and JSON; homepage snippet |
 | `cli_copy` | `command`: add, init, list, mcp, licence or other | Manual copy of an `npx forma ...` command anywhere on the site (only the sub-command is classified) |
 | `pricing_view` | `plan` | Call `FormaAnalytics.track('pricing_view',{plan:'pro'})` from the pricing page (S2-A3) |
-| `checkout_start` | `plan` | `<button data-fx-event="checkout_start" data-fx-plan="pro">` |
-| `waitlist_join` | `plan` | `<form data-fx-event="waitlist_join" data-fx-plan="pro">` (fires on submit; the email field is never read) |
+| `checkout_start` | `plan` | `<a data-fx-event="checkout_start" data-fx-plan="pro">` |
+| `waitlist_join` | `plan` | `<button data-fx-event="waitlist_join" data-fx-plan="pro">` |
 
-There is no pricing, checkout or waitlist page yet, so those three events have no emitter. They are declared so the pages need only the attribute.
+The standalone pricing page emits a Pro pricing view. Its waitlist button records interest on the current device while the mailing list is pending. When checkout is configured, the checkout link uses the same markup hook. Analytics remains off by default.
 
 ## Configuring a provider (owner action)
 Edit `CONFIG`, or call `FormaAnalytics.configure({...})` from a tiny inline script.
