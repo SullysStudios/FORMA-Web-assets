@@ -51,3 +51,29 @@ function loadControls(url){
 }
 if(typeof document!=='undefined'&&document.currentScript&&/^https?:|^file:/.test(document.currentScript.src)&&!/^file:/.test(document.currentScript.src))
  loadControls(document.currentScript.src.replace(/controls\.js(\?.*)?$/,'controls.json'))
+
+// Recipes (recipes.js) respect the matrix: a brand tint never lands on a template that ignores colour,
+// and no recipe part lands where its control does not apply. Pure; needs recipes.js and tokens.js.
+const RECIPE_MOTION=['speed','damping','physics','blend']
+function recipeEffects(id){
+ const brand=supports(id,'brand')
+ return {personality:supports(id,'personality'),tint:brand&&supports(id,'colour'),font:brand}
+}
+function applyRecipeFor(config,name){
+ if(!recipes[name])return {...config}
+ const out=applyRecipe(config,name),e=recipeEffects(config.id)
+ const keep=k=>{if(k in config)out[k]=config[k];else delete out[k]}
+ if(!e.personality)RECIPE_MOTION.forEach(keep)
+ if(!e.tint)keep('tint')
+ if(!e.font)keep('font')
+ return out
+}
+// Plain-language lines for a recipe that is only partly applied to this template.
+function recipeNotes(id,name){
+ const e=recipeEffects(id),notes=[]
+ if(!recipes[name])return notes
+ if(!e.personality)notes.push('Motion personality does not apply here')
+ if(!e.tint)notes.push('Brand colour is not used: '+CONTROL_REASONS.colour)
+ if(!e.font)notes.push('Typeface is not used by this template')
+ return notes
+}
