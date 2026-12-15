@@ -298,3 +298,7 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ### Claude: hold-confirm flake (15 Dec 2026)
 - Releasing outside the Hold button could still fire the click and arm it, depending on whether the move event arrived before pointerup. `hold-confirm` now cancels on pointerup outside its bounds, and `plus-test.cjs` moves in steps. The webkit `spec-roundtrip` timeout (Library import, line 38) passed on re-run and could not be reproduced locally (no WebKit here); still open.
+
+### Claude: See it on your site (15 Dec 2026)
+- New page `dist/site-preview.html` (+ `site-preview.js`): choose a screenshot (or a built-in sample page), then place a Forma hero (placement, strength, blend, colour, pause) or a working Essential on it and copy the `npx forma add <slug>` command. The screenshot stays in the browser (blob URL, no network). Linked from the site nav and menu, in the sitemap, and covered by `scripts/site-preview.cjs`, `discovery-test`, and `axe.cjs`. On phones the preview sticks to the top while the controls scroll.
+- Not done: dragging or resizing the overlay freehand, URL capture (needs a server), saving a preview image.
