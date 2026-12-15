@@ -38,7 +38,7 @@ require('./browser.cjs').run(({browser,url})=>withFixture(async({out})=>{
   await page.route('**/evidence/index.html',r=>r.fulfill({path:path.join(out,'index.html')}))
   await page.reload()
   await page.locator('.issues summary').first().press('Enter')
-  assert(await page.locator('.issues a').first().isVisible())
+  await page.locator('.issues a').first().waitFor({state:'visible'})
   await scan(page)
   assert.deepEqual(errors,[])
   await page.close()

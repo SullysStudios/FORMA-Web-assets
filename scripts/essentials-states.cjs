@@ -10,7 +10,10 @@ require('./browser.cjs').run(async({browser,url,root})=>{
   page.setDefaultTimeout(5000)
   const errors=[],requests=[]
   page.on('pageerror',e=>errors.push(e.message))
-  await page.goto(url+'/essentials.html')
+  // Standalone snippets need no gallery scripts or pending font requests.
+  // Allow navigation its own budget while retaining the five-second interaction limit.
+  if(width!==390)await page.route(url+'/essentials.html',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Standalone</title>'}),{times:1})
+  await page.goto(url+'/essentials.html',{timeout:30000})
   page.on('request',r=>requests.push(r.url()))
   const block=id=>page.locator('[data-fx="'+id+'"]')
   if(width!==390){
@@ -83,6 +86,14 @@ require('./browser.cjs').run(async({browser,url,root})=>{
   assert.match(await block('partner-wall').locator('p').textContent(),/cinema/)
   await block('story-shift').locator('button').last().tap()
   assert.equal(await block('story-shift').locator('h3').innerText(),'6 min wait')
+  // Sample the widest keyframe directly, even on fast runners.
+  if(width===1440)await block('story-shift').locator('h3').evaluate(heading=>{
+   for(const animation of heading.getAnimations()){
+    if(animation.animationName!=='fx-land')continue
+    animation.pause()
+    animation.currentTime=animation.effect.getTiming().duration*.75
+   }
+  })
   const team=block('people-band')
   await team.locator('select').selectOption('Tuesday')
   assert.deepEqual(await team.locator('article:visible b').allTextContents(),['Rae'])

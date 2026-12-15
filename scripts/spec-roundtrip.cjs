@@ -29,8 +29,16 @@ require('./browser.cjs').run(async({browser,url})=>{
   assert(exported.name.endsWith('.forma.json'),label('Library file name '+exported.name))
   assert.deepEqual(JSON.parse(exported.text),shown)
   const importPreset=async(content,expect)=>{
-   await page.evaluate(()=>{if($('dialog').open)$('dialog').close();choose(5,false)})
-   await page.locator('#tools').click()
+   // The close handler clears the dialog contents. Wait before reusing it for tools.
+   await page.evaluate(async()=>{
+    const dialog=$('dialog')
+    if(dialog.open)await new Promise(resolve=>{
+     dialog.addEventListener('close',resolve,{once:true})
+     dialog.close()
+    })
+    choose(5,false)
+   })
+   await page.locator('#tools').press('Enter')
    await page.getByRole('button',{name:/Import preset/}).click()
    await page.locator('#uploadPreset').setInputFiles(file(content))
    await page.waitForFunction(e=>e.ok?(state.id===e.id&&state.tint===e.tint):$('status').textContent.includes(e.say),expect,{timeout:20000})

@@ -447,7 +447,7 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
     one('p').textContent=i?'One numbered ticket saves 20 minutes per visit.':'Four separate queues for one visit.'
     say(one('h3').textContent+'. '+one('p').textContent,one('h3'))
    });b[0].click()
-  },'& figure{margin-block:.8rem;background:#8883;border-radius:18px;overflow:hidden}& figure div{height:1.6rem;background:var(--fx-accent,#7452ef);transform-origin:left;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}')
+  },'& article h3{width:fit-content;max-width:96%}& figure{margin-block:.8rem;background:#8883;border-radius:18px;overflow:hidden}& figure div{height:1.6rem;background:var(--fx-accent,#7452ef);transform-origin:left;transition:transform var(--fx-dur,320ms) var(--fx-spring,ease)}')
 
  disclosures(3,'feature-tiles','Feature grid',[['Sync','Pick up on another device.'],['Share','Send a read only link.'],['Restore','Roll back any edit.'],['Archive','Keep a private copy.']])
  rotate(3,'review-stack','Client stack',['“The proofs came in a day.” · Kim','“A perfect match for the paper.” · Lou'])
