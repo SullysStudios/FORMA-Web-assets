@@ -14,7 +14,7 @@ for(const item of templates){
  if(!/^[a-z0-9-]+$/.test(slug)||urls.includes('t/'+slug+'.html'))throw Error('Invalid or duplicate slug '+slug)
  const route='t/'+slug+'.html',url=base+route,title=esc(name+' · '+group+' | Forma'),desc=esc('Preview '+name+' in motion. Customise the '+colour+' palette and timing for your '+use+', then export the design for your website.')
  made.push(route);if(!item.retired)urls.push(route)
- const working=item.essentials&&item.essentials.length?`<section class="working" aria-labelledby="workingForma"><h2 id="workingForma">Need the working version?</h2><p>This template is a picture of an interface part. These Essentials are real HTML with keyboard and screen reader support:</p><div class="cards">${item.essentials.map(s=>`<a href="../essentials.html#${s}">${esc(names[s]||s)} ↗</a>`).join('')}</div></section>`:''
+ const working=item.essentials&&item.essentials.length?`<section class="working" style="margin-bottom:3rem" aria-labelledby="workingForma"><h2 id="workingForma">Need the working version?</h2><p>This template is a picture of an interface part. These Essentials are real HTML with keyboard and screen reader support:</p><div class="cards">${item.essentials.map(s=>`<a href="../essentials.html#${s}">${esc(names[s]||s)} ↗</a>`).join('')}</div></section>`:''
  const related=templates.filter(t=>t.group===group&&t.id!==id&&!t.retired).slice(0,3)
  const page=`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
