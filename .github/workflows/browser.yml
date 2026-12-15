@@ -30,6 +30,7 @@ jobs:
       - run: node scripts/catalogue-visual.cjs
       - run: node scripts/visual.cjs
       - run: node scripts/axe.cjs
+      - run: node scripts/kits-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

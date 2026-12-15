@@ -3,6 +3,7 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync,statSync} from 'node:fs'
 import {resolve,join,basename} from 'node:path'
 import {createRequire} from 'node:module'
+import {kits,kitList,BASE as KIT_BASE,FORM_JS} from '../kits/index.mjs'
 import {deflateSync} from 'node:zlib'
 
 const root=new URL('../',import.meta.url)
@@ -20,8 +21,11 @@ Usage: forma <command> [options]
   essentials [query]           Working UI components (--group name)
   init                         Detect your framework and save forma.config.json
                                (--format f, --dir path, --force)
+  kits                         List the page kits (404, coming-soon, maintenance, link-in-bio,
+                               event, menu, case-study, waitlist) for init --pages
   init --pages home,about,work Pro: multi-page plain-HTML starter sharing one nav and
-                               theme (--site "Name", --brand kit.json, --dir path)
+                               theme (--site "Name", --brand kit.json, --dir path,
+                               --base /sub/path/ for the 404 page's links and assets)
   add <template|essential>     Write a ready-to-use component
                                (essentials: --format snippet or split)
       --format <f>             html (default), embed, module, react, preset,
@@ -196,21 +200,32 @@ function scaffold(a,dir,brandCssText){
  const names=String(a.pages).split(',').map(x=>x.trim().toLowerCase()).filter(Boolean)
  if(!names.length||names.length>12||new Set(names).size!==names.length||names.some(n=>!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)||n.length>30))throw Error('--pages takes 1 to 12 distinct names like home,about,work (lowercase letters, numbers, hyphens, up to 30 characters)')
  if(names[0]!=='home')names.unshift('home')
- const title=n=>n.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()),file=n=>n==='home'?'index.html':n+'.html'
- const parts=SCAFFOLD_PARTS.map(n=>call('get_essential',{name:n,format:'split'}).files)
+ const kit=n=>kits[n],used=names.map(kit).filter(Boolean)
+ const title=n=>kit(n)?kit(n).title:n.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()),file=n=>n==='home'?'index.html':n+'.html'
+ const parts=[...new Set([...SCAFFOLD_PARTS,...used.flatMap(k=>k.essentials)])].map(n=>call('get_essential',{name:n,format:'split'}).files)
  const pick=ext=>parts.map(f=>Object.entries(f).filter(([k])=>k.endsWith(ext)).map(([,v])=>v).join('\n')).join('\n')
  const site=(a.site||'Your site').replace(/[<>&"']/g,'').slice(0,40)
+ const until=new Date(Date.now()+45*864e5).toISOString().slice(0,10)
  const css=(brandCssText?brandCssText+'\n':'')+`body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:400 1.0625rem/1.6 system-ui,sans-serif;color:var(--fx-ink,#17171c);background:var(--fx-paper,#fff)}
 main{flex:1;width:min(60rem,100% - 2.5rem);margin:0 auto;padding:7rem 0 5rem;display:grid;gap:2rem}
 main h1{font-size:clamp(2.2rem,6vw,4rem)}main p{max-width:40rem;color:var(--fx-muted,#6b6b78)}
 footer{border-top:1px solid var(--fx-line,#e4e4ea);padding:2rem 1.25rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 a{color:inherit}nav a[aria-current=page]{text-decoration:underline;text-underline-offset:.3em}
-`+pick('.css')
- const nav=cur=>'<header class="fx-head" data-fx="shrink-header"><a href="index.html" class="fx-head-logo">'+site+'</a><nav aria-label="Main">'+names.map(n=>'<a href="'+file(n)+'"'+(n===cur?' aria-current="page"':'')+'>'+title(n)+'</a>').join('')+'</nav></header>'
- const page=n=>'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title(n)+' · '+site+'</title><link rel="stylesheet" href="site.css"></head>\n<body>\n<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>\n'+nav(n)+'\n<main id="main">\n<h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1>\n<p>Replace this paragraph with the real copy for the '+title(n)+' page.</p>\n<ul class="fx-reveal" data-fx="reveal"><li>One</li><li>Two</li><li>Three</li></ul>\n</main>\n<footer><span>'+site+'</span><button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button></footer>\n<script src="site.js"></script>\n</body></html>\n'
+`+pick('.css')+(used.length?'\n'+KIT_BASE+used.map(k=>'\n/* kit: '+k.slug+' */\n'+k.css).join('\n'):'')
+ const js=pick('.js')+'\n'+used.map(k=>k.js?k.js+';':'').join('\n')+(used.some(k=>k.forms)?'\n'+FORM_JS:'')+'\n'
+ const links=names.filter(n=>!kit(n)||kit(n).inNav)
+ const base=a.base===undefined?'/':String(a.base)
+ if(!/^(\.\/|\/|\/[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~-]+)*\/)$/.test(base))throw Error('--base takes /, ./ or a path like /my-site/')
+ const nav=(cur,pre)=>'<header class="fx-head" data-fx="shrink-header"><a href="'+pre+'index.html" class="fx-head-logo">'+site+'</a><nav aria-label="Main">'+links.map(n=>'<a href="'+pre+file(n)+'"'+(n===cur?' aria-current="page"':'')+'>'+title(n)+'</a>').join('')+'</nav></header>'
+ const shell=(n,k)=>{
+  const pre=k&&k.root?base:'',bare=k&&k.chrome==='bare'
+  return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title(n)+' · '+site+'</title><link rel="stylesheet" href="'+pre+'site.css"></head>\n<body'+(k?' class="kit kit-'+k.slug+(k.dark?' kit-dark':'')+'"':'')+'>\n<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>\n'+(bare?'':nav(n,pre)+'\n')+
+  (k?k.body({site,until,base,pages:links.filter(x=>x!==n).map(x=>({href:file(x),title:title(x)}))}):'<main id="main">\n<h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1>\n<p>Replace this paragraph with the real copy for the '+title(n)+' page.</p>\n<ul class="fx-reveal" data-fx="reveal"><li>One</li><li>Two</li><li>Three</li></ul>\n</main>')+
+  '\n<footer><span>'+site+'</span><button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button></footer>\n<script src="'+pre+'site.js"></script>\n</body></html>\n'
+ }
  mkdirSync(dir,{recursive:true})
- save(join(dir,'site.css'),css,a.force);save(join(dir,'site.js'),pick('.js')+'\n',a.force)
- for(const n of names)save(join(dir,file(n)),page(n),a.force)
+ save(join(dir,'site.css'),css,a.force);save(join(dir,'site.js'),js,a.force)
+ for(const n of names)save(join(dir,file(n)),shell(n,kit(n)),a.force)
  return names
 }
 async function main(argv){
@@ -266,6 +281,7 @@ async function main(argv){
   const r=call('get_template',{template:need()})
   return show(a,r,r.name+' ('+r.slug+')'+(proSlugs.has(r.slug)?' · Pro':'')+'\n'+r.group+' · '+r.use+' · '+r.mood+'\n'+r.interaction+'\n\nSettings: '+Object.keys(r.controls).join(', ')+'\nPreview: '+r.preview)
  }
+ if(cmd==='kits')return console.log(kitList.map(k=>k.slug.padEnd(14)+k.blurb).join('\n')+'\n'+kitList.length+' page kits. Scaffold them with: forma init --pages home,'+kitList.slice(0,3).map(k=>k.slug).join(',')+' --site "Your Name"')
  if(cmd==='essentials'){
   const r=call('search_essentials',{...(rest.length&&{query:rest.join(' ')}),...(a.group&&{group:a.group})})
   return show(a,r,r.results.map(e=>e.slug.padEnd(20)+e.group.padEnd(22)+e.name).join('\n')+'\n'+r.total+' essentials. Add one with: forma add <slug>')

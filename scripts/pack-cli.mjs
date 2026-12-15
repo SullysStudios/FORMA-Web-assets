@@ -13,9 +13,10 @@ const files=['bin/forma.mjs','dist/platforms.js','dist/social.js','dist/licence.
 const pkgDir=join(stage,'pkg')
 rmSync(pkgDir,{recursive:true,force:true})
 for(const f of files){mkdirSync(dirname(join(pkgDir,f)),{recursive:true});copyFileSync(join(root,f),join(pkgDir,f))}
+for(const f of readdirSync(join(root,'kits')).filter(f=>f.endsWith('.mjs'))){mkdirSync(join(pkgDir,'kits'),{recursive:true});copyFileSync(join(root,'kits',f),join(pkgDir,'kits',f))}
 for(const f of readdirSync(join(root,'dist/posters'))){mkdirSync(join(pkgDir,'dist/posters'),{recursive:true});copyFileSync(join(root,'dist/posters',f),join(pkgDir,'dist/posters',f))}
 const name=brand.npmPackage||'forma-motion'
-writeFileSync(join(pkgDir,'package.json'),JSON.stringify({name,version:'1.1.0-rc.0',description:'Website motion from the terminal: add 3D templates and working components to any project.',license:'UNLICENSED',bin:{[brand.cliCommand||'forma']:'bin/forma.mjs'},files,engines:{node:'>=20'}},null,2)+'\n')
+writeFileSync(join(pkgDir,'package.json'),JSON.stringify({name,version:'1.1.0-rc.0',description:'Website motion from the terminal: add 3D templates and working components to any project.',license:'UNLICENSED',bin:{[brand.cliCommand||'forma']:'bin/forma.mjs'},files:[...files,'kits'],engines:{node:'>=20'}},null,2)+'\n')
 writeFileSync(join(pkgDir,'README.md'),'# '+name+'\n\nRun `npx '+name+' init`, then `npx '+name+' add liquid-knot`. Offline; nothing is sent over the network. Commands: `forma help`.\n')
 const out=execFileSync('npm',['pack','--silent','--pack-destination',stage],{cwd:pkgDir,encoding:'utf8'}).trim().split('\n').pop()
 const tgz=join(stage,out)
@@ -29,6 +30,7 @@ if(check){
   assert.match(run('list','knot').stdout,/liquid-knot/)
   assert.equal(run('init').status,0);assert.equal(JSON.parse(readFileSync(join(proj,'forma.config.json'),'utf8')).format,'react')
   {const r=run('add','liquid-knot');assert.equal(r.status,0,r.stderr)}assert(existsSync(join(proj,'motion/liquid-knot.jsx'))||readdirSync(join(proj,'motion')).some(f=>f.startsWith('liquid-knot')))
+  {const r=run('init','--pages','404,waitlist','--dir','site');assert.equal(r.status,0,r.stderr);assert(existsSync(join(proj,'site/404.html'))&&existsSync(join(proj,'site/waitlist.html')),'packed CLI scaffolds page kits')}
   const mcp=spawnSync(bin,['mcp'],{cwd:proj,input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'})
   assert(JSON.parse(mcp.stdout).result.tools.length>0,'packed MCP server answers')
   console.log('Packed CLI installs from the tarball and runs: list, init, add and mcp passed.')
