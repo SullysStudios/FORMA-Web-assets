@@ -1,4 +1,5 @@
 // Run from the repository root. Only trusted local sources are evaluated.
+import compositedStill from './composited-still.cjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
@@ -28,7 +29,7 @@ if(args.ids!==undefined&&(!/^\d+(,\d+)*$/.test(args.ids)||ids.some(id=>!template
 if(args.sample!==undefined&&!/^[1-9]\d*$/.test(args.sample))throw Error('Expected positive sample size')
 const selected=live.filter(t=>!ids||ids.includes(t.id)).slice(0,Number(args.sample)||Infinity)
 const hash=createHash('sha256')
-for(const p of ['scripts/evidence.mjs','scripts/browser.cjs','dist/registry.json',...fs.readdirSync('dist').filter(n=>/\.(js|css|woff2)$/.test(n)).sort().map(n=>'dist/'+n),...live.map(t=>'dist/t/'+t.slug+'.html')]){
+for(const p of ['scripts/evidence.mjs','scripts/composited-still.cjs','scripts/browser.cjs','dist/registry.json',...fs.readdirSync('dist').filter(n=>/\.(js|css|woff2)$/.test(n)).sort().map(n=>'dist/'+n),...live.map(t=>'dist/t/'+t.slug+'.html')]){
  hash.update(p+'\0').update(fs.readFileSync(p))
 }
 hash.update(require('axe-core/package.json').version).update(require('playwright/package.json').version)
@@ -122,8 +123,9 @@ async function still(browser,url,attribute){
    apply()
   })
   await page.goto(url)
+  await page.evaluate(async()=>{await document.fonts.ready})
+  if(await page.locator('canvas').first().evaluate(c=>!!c.getContext('webgl')))return compositedStill(page,attribute)
   return page.evaluate(async attribute=>{
-   await document.fonts.ready
    const wait=t=>new Promise(ok=>setTimeout(ok,t))
    await wait(250)
    const canvas=document.querySelector('canvas')

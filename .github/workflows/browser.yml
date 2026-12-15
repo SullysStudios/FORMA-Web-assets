@@ -58,6 +58,7 @@ jobs:
           npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 @sparticuz/chromium@138.0.2 axe-core@4.10.3
           node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('FORMA_CHROME='+p))" >> "$GITHUB_ENV"
       - run: node scripts/evidence-negative.mjs
+      - run: node scripts/composited-still-test.cjs
       - name: Measure 12 live templates including the slow 2D set
         run: node scripts/evidence.mjs --ids 0,5,20,70,95,106,107,149,166,167,170,193 --out reports/evidence
       - if: always()
