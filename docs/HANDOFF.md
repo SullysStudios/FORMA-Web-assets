@@ -296,3 +296,6 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ### Claude: hold-confirm flake (15 Dec 2026)
 - Releasing outside the Hold button could still fire the click and arm it, depending on whether the move event arrived before pointerup. `hold-confirm` now cancels on pointerup outside its bounds, and `plus-test.cjs` moves in steps. The webkit `spec-roundtrip` timeout (Library import, line 38) passed on re-run and could not be reproduced locally (no WebKit here); still open.
+
+### Motion tokens panel (Brief 4, PR 3)
+- Brief 4 PR 3 adds a Library Motion tokens panel in Style and in the export dialog. It previews easing at the selected personality’s medium duration, copies or downloads CSS and Design Tokens JSON, and uses a 1 ms preview under reduced motion. The parity check compares CLI files and MCP output for every personality and the full set. The browser check covers keyboard access, reduced motion, downloads, clipboard and an editable preset round trip.
