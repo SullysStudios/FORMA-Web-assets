@@ -1,0 +1,138 @@
+{
+  "id": 99,
+  "slug": "logo-spin",
+  "name": "Logo Spin",
+  "group": "Logo reveals",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:43:49.376Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211494,
+          "embed": 211298
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "e6dcf58d37cb2ae3c65a19420f2a018baac6a3faa74e4f978446bd118ed4d084",
+            "779b18a0875a6e115c7a53bbd8d2bc28e5c33a8a97c9e75eccc6b88b61d76989",
+            "e6dcf58d37cb2ae3c65a19420f2a018baac6a3faa74e4f978446bd118ed4d084"
+          ],
+          "repeat": [
+            "e6dcf58d37cb2ae3c65a19420f2a018baac6a3faa74e4f978446bd118ed4d084",
+            "779b18a0875a6e115c7a53bbd8d2bc28e5c33a8a97c9e75eccc6b88b61d76989",
+            "e6dcf58d37cb2ae3c65a19420f2a018baac6a3faa74e4f978446bd118ed4d084"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": true,
+          "preference": true,
+          "attribute": true
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 16.699999999999932,
+            "p95": 16.800000000000068,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 50,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.699999999999932,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.699999999999875,
+                "p95": 16.800000000000068,
+                "droppedRatio": 0
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999999,
+            "p95": 16.700000000000045,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.799999999999983,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

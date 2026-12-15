@@ -280,6 +280,21 @@ for(let [name,tint] of Object.entries(colours)){
  const b=document.createElement('button');b.className='swatch';b.style.setProperty('--sw',tint);b.title=name;b.ariaLabel=name;b.dataset.tint=tint;b.onclick=()=>apply({tint});$('palette').insertBefore(b,$('palette').lastElementChild)
 }
 const sliders=['density','radius','grain','angle','sheen','travel','speed','scale','detail','blend','damping']
+// Hide controls this template ignores (controls.js). Values stay in state, exports are unchanged.
+function syncControls(){
+ const {id}=state,on=c=>supports(id,c),why=describeUnsupported(id)
+ $('colourBox').hidden=!on('colour')
+ $('brandColour').hidden=!on('colour')
+ $('speedBox').hidden=!on('speed')
+ $('detailBox').hidden=$('blendBox').hidden=!on('intensity')
+ $('personalities').hidden=$('recipe').parentElement.hidden=!on('personality')
+ $('brandKit').hidden=!on('brand')
+ if(!on('shape'))$('modelTools').hidden=true
+ $('whyMissing').hidden=!why;$('whyText').textContent=why
+ const unused=savedButUnused(id,state,setup(id)).filter(c=>c!=='shape').map(c=>CONTROL_LABELS[c])
+ $('unusedNote').hidden=!unused.length
+ $('unusedNote').textContent=unused.length?unused.join(' and ')+(unused.length>1?' are':' is')+' saved but not used by this template.':''
+}
 function sync(){
  syncSection()
  syncStyle()
@@ -317,6 +332,7 @@ function sync(){
  $('materialLabel').textContent=isCloud(id)&&!state.shape&&!state.model?'Particle style':!usesMesh(id)?'Finish':'Material'
  Array.from($('material').children).forEach((el,i)=>{el.textContent=(isCloud(id)&&!state.shape&&!state.model?['Bright','Soft','Fine']:!usesMesh(id)?['Luminous','Soft','Outline']:['Chrome','Satin','Wireframe'])[i];el.setAttribute('aria-pressed',i===material&&(!solid(id)||!state.finish))})
  document.querySelector('label[for=detail]').textContent=presets[id][5]
+ syncControls()
  sliders.forEach(k=>{
   let el=$(k);el.value=state[k];el.style.setProperty('--fill',(el.value-el.min)/(el.max-el.min)*100+'%')
   el.previousElementSibling.lastElementChild.textContent=k==='speed'?Number(state[k].toFixed(2))+'×':state[k]+(k==='angle'?'°':'%')
@@ -369,6 +385,7 @@ function list(){
 $('saved').onclick=list
 let motionChoice=null,styleReady=false
 mount();renderTiles();sync();centreTile()
+document.addEventListener('forma:controls',()=>sync());if(typeof controlMatrix!=='undefined'&&controlMatrix)sync()
 {const b=$('browse');if(b){b.querySelector('span').textContent='Browse all '+liveCount();b.ariaLabel=b.title='Browse all '+liveCount()+' templates'}}
 
 // Store the motion fields before the first choice so mesh blend never compounds.

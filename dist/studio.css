@@ -186,3 +186,9 @@ nav #guide{display:none}
 #logoContrast,#logoNotes{font-size:.78rem;line-height:1.4;color:#ccc9d4;margin:8px 0 0}
 #logoDownload{width:100%;margin-top:10px}
 #logoDownload[aria-disabled=true]{opacity:.6}
+/* Controls that do not apply to the current template (controls.js) */
+.whyMissing{margin:2px 0 10px;font-size:.84rem;color:#b9b4c7}
+.whyMissing summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box;display:flex;align-items:center;color:#cdc7dc;text-decoration:underline;text-underline-offset:3px}
+.whyMissing summary:focus-visible{outline:2px solid var(--tint,#a886ff);outline-offset:2px;border-radius:4px}
+.whyMissing p{margin:0 0 6px;line-height:1.5}
+.unusedNote{margin:0 0 10px;font-size:.84rem;color:#b9b4c7;line-height:1.45}

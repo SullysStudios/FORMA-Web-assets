@@ -1,0 +1,138 @@
+{
+  "id": 16,
+  "slug": "split-compare",
+  "name": "Split Compare",
+  "group": "Products",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T13:40:09.936Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211512,
+          "embed": 211312
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "cd754cf728061178f8d091d70f15570bfb27ffd9ebdec713f4870d3c64dbdab9",
+            "35b1b48ed14a68d8ae2eb1c4505b4c75b345aadc5fca49f114ea4ad672640ac5",
+            "ff83bf9a561d6797b585f3bc66adb68c8401588c5e383c4c09acc797aee7894d"
+          ],
+          "repeat": [
+            "cd754cf728061178f8d091d70f15570bfb27ffd9ebdec713f4870d3c64dbdab9",
+            "35b1b48ed14a68d8ae2eb1c4505b4c75b345aadc5fca49f114ea4ad672640ac5",
+            "ff83bf9a561d6797b585f3bc66adb68c8401588c5e383c4c09acc797aee7894d"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 24.950000000000045,
+            "p95": 33.40000000000009,
+            "droppedRatio": 0.5,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 33.29999999999998,
+                "p95": 83.30000000000007,
+                "droppedRatio": 0.75
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.700000000000045,
+                "p95": 33.40000000000009,
+                "droppedRatio": 0.4166666666666667
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 24.950000000000045,
+                "p95": 33.40000000000009,
+                "droppedRatio": 0.5
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999999,
+            "p95": 33.39999999999998,
+            "droppedRatio": 0.08333333333333333,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 33.400000000000006,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.700000000000045,
+                "p95": 33.39999999999998,
+                "droppedRatio": 0.4166666666666667
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

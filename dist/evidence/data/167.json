@@ -1,0 +1,138 @@
+{
+  "id": 167,
+  "slug": "pop-halftone",
+  "name": "Pop Halftone",
+  "group": "Art styles",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:50:21.095Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211496,
+          "embed": 211297
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "20c97105cbea9ff1d943ac322d89763b63e9acb0241d110e9b0b78f948111764",
+            "2ca8d4551115d80cc08bfb6ac06aea50ad150ff8f6c438517ed61c56f0e0c8f3",
+            "b6c017f83cb723bf7b5f491dfaa430a5f7b3b123650b14651561bbf71bb89cde"
+          ],
+          "repeat": [
+            "20c97105cbea9ff1d943ac322d89763b63e9acb0241d110e9b0b78f948111764",
+            "2ca8d4551115d80cc08bfb6ac06aea50ad150ff8f6c438517ed61c56f0e0c8f3",
+            "b6c017f83cb723bf7b5f491dfaa430a5f7b3b123650b14651561bbf71bb89cde"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 16.69999999999999,
+            "p95": 33.39999999999998,
+            "droppedRatio": 0.16666666666666666,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 33.400000000000034,
+                "droppedRatio": 0.3333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.699999999999932,
+                "p95": 33.39999999999998,
+                "droppedRatio": 0.16666666666666666
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 33.399999999999864,
+                "droppedRatio": 0.16666666666666666
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.649999999999977,
+            "p95": 16.80000000000001,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.799999999999983,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.649999999999977,
+                "p95": 16.80000000000001,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.600000000000023,
+                "p95": 16.800000000000068,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

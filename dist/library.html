@@ -6,7 +6,7 @@
 <title>Forma — 3D Motion Library</title>
 <link rel="icon" href="mark.svg"><link rel="preload" href="inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="analytics.js"></script><script defer src="presets.js"></script><script defer src="tokens.js"></script><script defer src="recipes.js"></script><script defer src="forma.js"></script><script defer src="components.js"></script><script defer src="gltf.js"></script><script defer src="spec.js"></script><script defer src="brandkit.js"></script><script defer src="licence.js"></script><script defer src="app.js"></script><script defer src="platforms.js"></script><script defer src="social.js"></script><script defer src="gif.js"></script><script defer src="tools.js"></script>
+<script defer src="analytics.js"></script><script defer src="presets.js"></script><script defer src="tokens.js"></script><script defer src="controls.js"></script><script defer src="recipes.js"></script><script defer src="forma.js"></script><script defer src="components.js"></script><script defer src="gltf.js"></script><script defer src="spec.js"></script><script defer src="brandkit.js"></script><script defer src="licence.js"></script><script defer src="app.js"></script><script defer src="platforms.js"></script><script defer src="social.js"></script><script defer src="gif.js"></script><script defer src="tools.js"></script>
 <link rel="stylesheet" href="studio.css">
 <link rel="canonical" href="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/library.html">
 <meta name="description" content="Browse customisable 3D and 2D motion templates. Filter by mood, use and colour, then share your mix or export it for your website.">
@@ -52,6 +52,7 @@
 </div>
 <aside>
 <div class="row head"><div id="editTabs"><button data-i="tune" id="customise" aria-pressed="true">Customise</button><button data-i="mix" id="mix" aria-pressed="false">Motion mixer</button><button id="sectionTab" aria-controls="sectionPanel" aria-pressed="false"></button><button id="styleTab" aria-controls="stylePanel" aria-pressed="false">Style</button></div><button id="reset" aria-label="Reset" data-i="reset"></button></div>
+<details id="whyMissing" class="whyMissing" hidden><summary>Why are some controls missing?</summary><p id="whyText"></p></details><p id="unusedNote" class="unusedNote" role="status" hidden></p>
 <div class="options" id="basic">
 <div id="modelTools"><div class="row"><button class="action" id="modelPick">Import 3D model</button><button id="removeModel" hidden>Remove</button></div>
 <label class="row" for="shapeSource">Shape <select id="shapeSource"><option value="">Template surface</option><option value="sphere">Sphere</option><option value="cube">Cube</option><option value="torus">Torus</option><option value="cylinder">Cylinder</option><option value="cone">Cone</option></select></label>
@@ -60,14 +61,14 @@
 <button id="edit" data-i="edit" hidden>Edit content</button>
 <div><div class="row"><span id="materialLabel">Material</span></div>
 <div class="tabs" id="material" role="group" aria-labelledby="materialLabel"><button>Chrome</button><button>Satin</button><button>Wireframe</button></div><button class="action labBtn" id="lab">Material Lab</button></div>
-<div><div class="row"><label for="colour">Colour</label><output id="hex"></output></div>
+<div id="colourBox"><div class="row"><label for="colour">Colour</label><output id="hex"></output></div>
 <div id="palette"><label class="more" data-i="plus" title="Custom colour"><input id="colour" type="color" aria-label="Custom colour"></label></div>
 </div>
 <div class="sliders">
 <div id="cloudTools" hidden><div><div class="row"><label for="density">Density</label><output for="density"></output></div><input type="range" id="density" min="10" max="100"></div><div><div class="row"><label for="radius">Point size</label><output for="radius"></output></div><input type="range" id="radius" min="0" max="100"></div></div>
-<div><div class="row"><label for="speed">Speed</label><output for="speed"></output></div><input type="range" id="speed" min=".1" max="2.5" step=".05"></div>
+<div id="speedBox"><div class="row"><label for="speed">Speed</label><output for="speed"></output></div><input type="range" id="speed" min=".1" max="2.5" step=".05"></div>
 <div><div class="row"><label for="scale">Scale</label><output for="scale"></output></div><input type="range" id="scale" min="40" max="160" step="1"></div>
-<div><div class="row"><label for="detail">Distortion</label><output for="detail"></output></div><input type="range" id="detail" min="0" max="100"></div>
+<div id="detailBox"><div class="row"><label for="detail">Distortion</label><output for="detail"></output></div><input type="range" id="detail" min="0" max="100"></div>
 </div>
 <div class="row"><label for="motion">Motion</label><div class="select"><select id="motion"><option>Float</option><option>Spin</option><option>Pulse</option><option>On scroll</option></select></div></div>
 <div class="row"><label for="interactive">Pointer interaction</label><button id="interactive" role="switch" aria-label="Pointer interaction"></button></div>
@@ -79,7 +80,7 @@
  <details id="fine"><summary>Surface controls</summary><div class="sliders"><div><div class="row"><label for="grain">Pattern scale</label><output for="grain"></output></div><input type="range" id="grain" min="0" max="100"></div><div><div class="row"><label for="angle">Angle</label><output for="angle"></output></div><input type="range" id="angle" min="0" max="180"></div><div><div class="row"><label for="sheen">Highlights</label><output for="sheen"></output></div><input type="range" id="sheen" min="0" max="100"></div></div></details></div>
  <div class="mixrow" id="legacySurface"><label for="surface">Base style from</label><div class="select"><select id="surface"></select></div></div>
 <div class="sliders">
-<div><div class="row"><label for="blend">Motion strength</label><output for="blend"></output></div><input type="range" id="blend" min="0" max="100"></div>
+<div id="blendBox"><div class="row"><label for="blend">Motion strength</label><output for="blend"></output></div><input type="range" id="blend" min="0" max="100"></div>
 <div><div class="row"><label for="damping">Damping</label><output for="damping"></output></div><input type="range" id="damping" min="0" max="100"></div>
 </div>
 <div id="rigBox" class="mixrow"><label for="rig">Camera</label><div class="select"><select id="rig"></select></div><div class="sliders" id="travelBox"><div><div class="row"><label for="travel">Travel</label><output for="travel"></output></div><input type="range" id="travel" min="0" max="100"></div></div></div>
@@ -98,7 +99,7 @@
  <div id="brandKit">
   <div class="row"><h2>Brand</h2><button id="scanBrand">Import style</button></div>
   <div class="brandFields">
-   <label>Colour<span class="brandValue"><input type="color" id="brandTint" aria-label="Brand colour"><input id="brandHex" aria-label="Brand hex" maxlength="7" spellcheck="false"></span></label>
+   <label id="brandColour">Colour<span class="brandValue"><input type="color" id="brandTint" aria-label="Brand colour"><input id="brandHex" aria-label="Brand hex" maxlength="7" spellcheck="false"></span></label>
    <label>Typeface<input list="fontList" id="brandFace" maxlength="56" autocomplete="off" spellcheck="false"></label>
    <datalist id="fontList"><option>Inter</option><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Courier New</option><option>Trebuchet MS</option></datalist>
   </div>
