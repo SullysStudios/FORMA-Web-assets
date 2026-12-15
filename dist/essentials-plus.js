@@ -83,6 +83,8 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   }
   btn.onpointerup=e=>{
    if(e.pointerId!==contact)return
+   const r=btn.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){cancel();return}
    if(btn.dataset.holding){ignore=true;finish()}
    else if(meter.value>25)cancel()
    else clear()
