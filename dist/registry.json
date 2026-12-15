@@ -3075,6 +3075,9 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "field-validate"
+      ],
       "preview": "library.html#floating-label",
       "thumbnail": "56.webp",
       "module": "registry/floating-label.mjs",
@@ -3552,6 +3555,9 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "tab-indicator"
+      ],
       "preview": "library.html#ribbon-tabs",
       "thumbnail": "65.webp",
       "module": "registry/ribbon-tabs.mjs",
@@ -4188,6 +4194,9 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "submit-states"
+      ],
       "preview": "library.html#success-check",
       "thumbnail": "77.webp",
       "module": "registry/success-check.mjs",
@@ -4294,6 +4303,10 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "progress-ring",
+        "thinking-dots"
+      ],
       "preview": "library.html#orbit-loader",
       "thumbnail": "79.webp",
       "module": "registry/orbit-loader.mjs",
@@ -5407,6 +5420,9 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "count-up"
+      ],
       "preview": "library.html#stat-counter",
       "thumbnail": "100.webp",
       "module": "registry/stat-counter.mjs",
@@ -6361,6 +6377,10 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "price-grid",
+        "price-toggle"
+      ],
       "preview": "library.html#pricing-lift",
       "thumbnail": "118.webp",
       "module": "registry/pricing-lift.mjs",
@@ -6679,6 +6699,10 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "accordion",
+        "faq-filter"
+      ],
       "preview": "library.html#faq-accordion",
       "thumbnail": "124.webp",
       "module": "registry/faq-accordion.mjs",
@@ -6732,6 +6756,9 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "mail-signup"
+      ],
       "preview": "library.html#newsletter-signup",
       "thumbnail": "125.webp",
       "module": "registry/newsletter-signup.mjs",
@@ -6785,6 +6812,10 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "price-grid",
+        "sort-table"
+      ],
       "preview": "library.html#compare-table",
       "thumbnail": "126.webp",
       "module": "registry/compare-table.mjs",
@@ -6838,6 +6869,9 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "people-band"
+      ],
       "preview": "library.html#team-grid",
       "thumbnail": "127.webp",
       "module": "registry/team-grid.mjs",
@@ -6944,6 +6978,9 @@
         "brand"
       ],
       "tier": "free",
+      "essentials": [
+        "star-rating"
+      ],
       "preview": "library.html#rating-summary",
       "thumbnail": "129.webp",
       "module": "registry/rating-summary.mjs",
