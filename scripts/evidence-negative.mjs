@@ -23,7 +23,7 @@ try{
   if(format==='json')c={...c,speed:2}
  }
  if(format==='json')`)
- change('dist/tools.js','label();host.appendChild(control)',`label();host.appendChild(control)
+ change('dist/tools.js','label();if(slot)slot.appendChild(control)',`label();if(slot)slot.appendChild(control)
  if(o.id===6){
   console.error('Deliberate evidence error')
   control.hidden=true
