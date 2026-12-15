@@ -63,4 +63,4 @@ footer{border-top:1px solid var(--fx-line);padding:3rem 0 4rem}
 .foot{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:end}
 .foot .muted{display:block;max-width:30rem;margin-top:.6rem}
 .fx-motion{color:var(--fx-ink)}
-@media (max-width:40rem){.hero{padding-bottom:3.5rem}.hero canvas{height:62%;bottom:auto}.hero::after{background:linear-gradient(180deg,rgba(18,16,13,.1) 0,rgba(18,16,13,.2) 45%,var(--bg) 75%)}.fx-head nav a:nth-child(-n+2){display:none}}
+@media (max-width:40rem){.hero{padding-top:calc(min(100vw,26rem) + 2rem);padding-bottom:3.5rem}.hero canvas{height:min(100vw,26rem)!important;top:3.5rem;bottom:auto}.hero::after{background:linear-gradient(180deg,rgba(18,16,13,.1) 0,rgba(18,16,13,.2) 45%,var(--bg) 75%)}.fx-head nav a:nth-child(-n+2){display:none}}
