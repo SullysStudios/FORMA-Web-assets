@@ -323,3 +323,6 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - Kept candidate notes and the release checklist separate from version changes, publishing and deployment. The CLI and MCP still report 1.3.0.
 
 - Brief 4 PR 2 wires template-compatible recipe pickers into the Library, Composer and Builder, with paused thumbnails, keyboard selection, reset and original values, and undo/redo. The exported Forma spec carries the resulting motion and brand values. The selected recipe label and baseline belong to the editing session. The recipe determinism and Chromium suites cover four recipes across six templates and desktop and phone entry points.
+
+### Motion tokens panel (Brief 4, PR 3)
+- Brief 4 PR 3 adds a Library Motion tokens panel in Style and in the export dialog. It previews easing at the selected personality’s medium duration, copies or downloads CSS and Design Tokens JSON, and uses a 1 ms preview under reduced motion. The parity check compares CLI files and MCP output for every personality and the full set. The browser check covers keyboard access, reduced motion, downloads, clipboard and an editable preset round trip.

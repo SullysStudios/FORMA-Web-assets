@@ -392,6 +392,7 @@ document.addEventListener('forma:controls',()=>sync());if(typeof controlMatrix!=
 
 // Store the motion fields before the first choice so mesh blend never compounds.
 function motionValues({speed,damping,physics,blend}){return {speed,damping,physics,blend}}
+let updateTokenPersonality
 function syncStyle(){
  if(!styleReady)return
  libraryRecipe?.refresh()
@@ -401,6 +402,7 @@ function syncStyle(){
  }
  for(const button of $('personalities').children)button.setAttribute('aria-pressed',button.dataset.name===motionChoice?.name)
  $('originalMotion').disabled=!motionChoice
+ updateTokenPersonality?.(motionChoice?.name)
  $('personalityHint').textContent=motionChoice?personalities[motionChoice.name].hint:'Choose a feel to preview the motion.'
  $('carryStyle').setAttribute('aria-checked',keep)
  $('brandTint').value=state.tint
@@ -451,17 +453,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   canUndo:()=>!!recipePast.length,canRedo:()=>!!recipeFuture.length
  })
  document.addEventListener('forma:controls',()=>libraryRecipe.refresh(true))
- for(const ext of ['JSON','CSS'])$('token'+ext).onclick=()=>{
-  const name=motionChoice?.name
-  window.FormaAnalytics&&FormaAnalytics.track('export',{format:ext==='CSS'?'tokens-css':'tokens-json',action:'download',surface:'library'});
-  const data=ext==='CSS'?motionCSS(name):JSON.stringify(motionTokens(name),null,2)
-  const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([data],{type:ext==='CSS'?'text/css':'application/json'}))
-  a.download='forma-'+(name||'all')+'.'+ext.toLowerCase()
-  a.click()
-  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- }
  $('originalMotion').onclick=()=>{const {baseline}=motionChoice;motionChoice=null;apply(baseline)}
+ updateTokenPersonality=mountTokenPanel($('styleTokens'),motionChoice?.name)
  $('styleTab').onclick=()=>switchTab('style')
  $('carryStyle').onclick=()=>$('keep').click()
  $('scanBrand').onclick=()=>brand()
