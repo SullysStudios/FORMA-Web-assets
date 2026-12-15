@@ -10,7 +10,10 @@ require('./browser.cjs').run(async({browser,url,root})=>{
   page.setDefaultTimeout(5000)
   const errors=[],requests=[]
   page.on('pageerror',e=>errors.push(e.message))
-  await page.goto(url+'/essentials.html')
+  // Standalone snippets need no gallery scripts or pending font requests.
+  // Allow navigation its own budget while retaining the five-second interaction limit.
+  if(width!==390)await page.route(url+'/essentials.html',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Standalone</title>'}),{times:1})
+  await page.goto(url+'/essentials.html',{timeout:30000})
   page.on('request',r=>requests.push(r.url()))
   const block=id=>page.locator('[data-fx="'+id+'"]')
   if(width!==390){

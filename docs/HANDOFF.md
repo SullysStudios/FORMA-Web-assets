@@ -333,3 +333,7 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - `dist/pricing.html` shows the Free and planned Pro offers and flags draft terms for legal review. `dist/pricing.js` keeps checkout pending until the owner supplies a hosted HTTPS `checkoutUrl`. With a pending mailing list, the page can save a local interest flag and tells visitors to check back for updates.
 - Follow up with a shared navigation link, a hosted waitlist or contact destination, legal review and merchant checkout.
 - Targeted browser coverage runs with `node scripts/pricing-browser.cjs`.
+
+### Essentials browser checks and candidate rehearsal
+- The standalone checks at 320 and 1440 px now start with a blank same-origin document. The 390 px check still loads the full gallery. Navigation has a separate timeout after a local five-second page-load failure. Interaction timeouts and assertions are unchanged.
+- The combined candidate at 72f48e6 passed the offline rollback rehearsal against 33e9b2d (repository baseline, not a production backup). The local MCP build passed artifact validation. No deployment, publication, version change or production key activation.
