@@ -23,6 +23,7 @@ jobs:
       - run: node scripts/plus-test.cjs
       - run: node scripts/essentials-states.cjs
       - run: node scripts/essentials-forms.cjs
+      - run: node scripts/site-preview.cjs
       - run: node scripts/brands-test.cjs
       - run: node scripts/brandkit-browser.cjs
       - run: node scripts/analytics-browser.cjs

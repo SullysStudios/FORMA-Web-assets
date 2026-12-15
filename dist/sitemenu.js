@@ -1,7 +1,7 @@
 // "Site" menu for the Library and Composer app toolbars. Same link list and look as sitenav.js, collapsed to save toolbar space.
 (function(){
  var here=location.pathname.split('/').pop()||'index.html'
- var links=[['Home','index.html'],['Library','library.html'],['Composer','composer.html'],['Essentials','essentials.html'],['Page builder','builder.html'],['Mix gallery','gallery.html'],['Brands','brands.html'],['Privacy','privacy.html']]
+ var links=[['Home','index.html'],['Library','library.html'],['Composer','composer.html'],['Essentials','essentials.html'],['Page builder','builder.html'],['Mix gallery','gallery.html'],['See it on your site','site-preview.html'],['Brands','brands.html'],['Privacy','privacy.html']]
  var h=document.querySelector('header .brand');if(!h)return
  var d=document.createElement('details');d.className='sitemenu'
  var s=document.createElement('summary');s.textContent='Site';s.setAttribute('aria-label','Site menu');d.appendChild(s)

@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../dist'),out=path.join(root,'t')
 const {templates}=JSON.parse(fs.readFileSync(path.join(root,'registry.json'),'utf8'))
 const base=new URL('./',fs.readFileSync(path.join(root,'index.html'),'utf8').match(/property="og:url" content="([^"]+)"/)[1]).href
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const urls=['','library.html','essentials.html','builder.html','composer.html','gallery.html','privacy.html']
+const urls=['','library.html','essentials.html','site-preview.html','builder.html','composer.html','gallery.html','privacy.html']
 urls.push('evidence/index.html',...templates.filter(t=>!t.retired).map(t=>'evidence/'+t.slug+'.html'))
 urls.push('brands.html',...fs.readdirSync(path.join(root,'brands')).filter(n=>n.endsWith('.html')).sort().map(n=>'brands/'+n))
 const names=Object.fromEntries(new Function(fs.readFileSync(path.join(root,'essentials.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'essentials-plus.js'),'utf8')+'\nreturn essentials')().map(e=>[e.slug,e.name]))
