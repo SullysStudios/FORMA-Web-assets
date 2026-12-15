@@ -119,9 +119,16 @@ function tile(i){
  const [name,tint]=presets[i],el=document.createElement('button')
  el.className='tile'+([20,21,22,26,27,28].includes(i)?' fill':'');el.style.setProperty('--c',tint);el.dataset.id=i
  el.innerHTML='<span class="art"><img loading="lazy" alt="" src="'+i+'.webp"></span><span class="caption">'+name+'</span><span class="check">'+icon('check')+'</span>'
+ if(FormaPro.tierOf(slug(name))==='pro'){
+  const badge=document.createElement('span');badge.className='proBadge'
+  updateProBadge(badge);el.append(badge)
+ }
  el.onclick=()=>{if($('dialog').open)$('dialog').close();choose(i);if(innerWidth<=900&&$('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})}
  return el
 }
+FormaPro.onProChange(state=>{
+ document.querySelectorAll('.tile .proBadge').forEach(badge=>updateProBadge(badge,state))
+})
 groups.forEach((name,i)=>{
  if(typeof liveGroup==='function'&&!liveGroup(i))return
  let button=document.createElement('button')
@@ -502,10 +509,15 @@ document.addEventListener('DOMContentLoaded',()=>{
   setBrand(b);note('Saved colour and typeface applied.')
  }
  // Import from logo: palette and typeface hints from an SVG or image, all in this browser tab. Nothing is uploaded.
- let logoKit=null,tierKeys=null,logoSeq=0
- // Pro hook (S2-A3). Brand kit files are Pro once licensing is live. The site's Pro unlock should define window.formaProUnlocked()
- // (true when a verified licence is held). Until it exists nothing is blocked here; once it exists and licensing is enforced, the download needs it.
- const proLocked=()=>typeof licenceEnforced==='function'&&licenceEnforced()&&typeof window.formaProUnlocked==='function'&&!window.formaProUnlocked()
+ const tierKeys=FormaPro.brandKeys()
+ let logoKit=null,logoSeq=0
+ const proLocked=()=>!window.formaProUnlocked()
+ function syncBrandDownload(state=FormaPro.proState()){
+  $('logoDownload').setAttribute('aria-disabled',!state.unlocked)
+  updateProBadge($('brandProBadge'),state)
+ }
+ FormaPro.onProChange(syncBrandDownload)
+ syncBrandDownload()
  const logoNote=text=>{$('logoNotes').textContent=text}
  $('logoPick').onclick=()=>$('logoFile').click()
  $('logoFile').onchange=async e=>{
@@ -523,7 +535,6 @@ document.addEventListener('DOMContentLoaded',()=>{
     palette=paletteFromPixels(w,h,g.getImageData(0,0,w,h).data)
    }else throw Error('Choose an SVG, PNG, JPEG or WebP logo.')
    const {kit,report}=buildBrandKit(palette,{name:file.name.replace(/\.[^.]+$/,'')})
-   try{tierKeys=tierKeys||(await (await fetch('tiers.json')).json()).brandKeys}catch{tierKeys=null}
    if(mine!==logoSeq)return
    logoKit=kit
    const first=kit.headingFont?kit.headingFont.split(',')[0].trim():null
@@ -538,9 +549,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    $('logoContrast').textContent='Contrast on the '+report.mode+' page: text '+c.inkOnPaper+':1, muted text '+c.mutedOnPaper+':1, accent '+c.accentOnPaper+':1. Text on the accent: '+(c.textOnAccent==='#ffffff'?'white':'black')+' ('+c.textOnAccentRatio+':1).'
    logoNote(report.notes.join(' '))
    $('logoResult').hidden=false
-   const gated=proLocked()
-   $('logoDownload').setAttribute('aria-disabled',!tierKeys||gated)
-   if(typeof licenceEnforced==='function'&&licenceEnforced())logoNote((report.notes.join(' ')+' Brand kit files are part of Pro: using one needs a licence.').trim())
+   syncBrandDownload()
    note('Colour'+(first?' and typeface':'')+' taken from your logo. Contrast checked.')
    $('logoHeading').tabIndex=-1;$('logoHeading').focus()
   }catch(err){
@@ -553,7 +562,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('logoDownload').onclick=()=>{
   if(!logoKit)return logoNote('Could not check the kit. Reload and try again.')
   if(proLocked())return logoNote('Brand kit files are part of Pro. Add your licence to download.')
-  if(!tierKeys)return logoNote('Could not check the kit. Reload and try again.')
   try{brandKitCss(logoKit,tierKeys)}catch{return logoNote('That kit did not pass validation.')}
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([JSON.stringify(logoKit,null,2)+'\n'],{type:'application/json'}))
