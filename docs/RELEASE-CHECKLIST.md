@@ -41,7 +41,7 @@ The test serves eight core files on a temporary loopback port and switches from 
 Nothing below is done by the repository merge. Each item needs a named owner and a recorded decision before anything is published.
 
 ### Sully
-- [x] **Version** set to 1.0.0 (CLI, MCP `info.version`, npm tarball in `scripts/pack-cli.mjs`); the package was never published. Still open: **name**, see the trademark item below.
+- [ ] **Version** Confirm the release number before changing CLI, MCP or package metadata. Record the selected version and target together.
 - [ ] **Trademark search** for Swayform in classes 9 and 42 before any rename of package, CLI, domain or copy. Until then the product ships as Forma.
 - [ ] **Licence key.** On a desktop run `node scripts/licence-keygen.mjs <path outside the repo>`, keep the private key offline, and paste only the public key into `dist/licence.js` (`LICENCE_PUBLIC_KEY`, currently null so gating is OFF). Never commit the private key.
 - [ ] **Licence terms** reviewed by a professional.
@@ -52,7 +52,7 @@ Nothing below is done by the repository merge. Each item needs a named owner and
 
 ### Build
 - [ ] Main is green, then run the Prepare the candidate commands above.
-- [ ] Regenerate `dist/Forma-205.zip` and `dist/Forma-Scenes.zip` for the release (not committed to the tree) and test both downloads.
+- [ ] Regenerate `dist/Forma-205.zip` and `dist/Forma-Scenes.zip` for the release and test both downloads.
 - [ ] Rollback rehearsal (S2-A6) with the previous production dist.
 - [ ] Secret scan of the release commit: no private keys, tokens, .env or .pem files. Last scan of main was clean; the repository is public.
 - [ ] Hosted MCP stays private. Verify an unauthorised client is denied.

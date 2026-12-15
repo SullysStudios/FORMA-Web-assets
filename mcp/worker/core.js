@@ -1,7 +1,7 @@
 const home='https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/'
 const {templates,finishNames,rigs,images,bundles}=catalogue
 const physics=['Drift','Spring','Wave','Twist','Orbit','Magnet','Elastic','Vortex'],motion=['Float','Spin','Pulse','Scroll']
-const info={name:'forma-motion',title:'Forma Motion',version:'1.0.0'}
+const info={name:'forma-motion',title:'Forma Motion',version:'1.3.0'}
 const versions=['2026-07-28','2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 const capabilities={tools:{}}
 const str=(description,maxLength=120)=>({type:'string',description,maxLength})

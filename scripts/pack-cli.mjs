@@ -16,7 +16,7 @@ for(const f of files){mkdirSync(dirname(join(pkgDir,f)),{recursive:true});copyFi
 for(const f of readdirSync(join(root,'kits')).filter(f=>f.endsWith('.mjs'))){mkdirSync(join(pkgDir,'kits'),{recursive:true});copyFileSync(join(root,'kits',f),join(pkgDir,'kits',f))}
 for(const f of readdirSync(join(root,'dist/posters'))){mkdirSync(join(pkgDir,'dist/posters'),{recursive:true});copyFileSync(join(root,'dist/posters',f),join(pkgDir,'dist/posters',f))}
 const name=brand.npmPackage||'forma-motion'
-writeFileSync(join(pkgDir,'package.json'),JSON.stringify({name,version:'1.0.0',description:'Website motion from the terminal: add 3D templates and working components to any project.',license:'UNLICENSED',bin:{[brand.cliCommand||'forma']:'bin/forma.mjs'},files:[...files,'kits'],engines:{node:'>=20'}},null,2)+'\n')
+writeFileSync(join(pkgDir,'package.json'),JSON.stringify({name,version:'1.1.0-rc.0',description:'Website motion from the terminal: add 3D templates and working components to any project.',license:'UNLICENSED',bin:{[brand.cliCommand||'forma']:'bin/forma.mjs'},files:[...files,'kits'],engines:{node:'>=20'}},null,2)+'\n')
 writeFileSync(join(pkgDir,'README.md'),'# '+name+'\n\nRun `npx '+name+' init`, then `npx '+name+' add liquid-knot`. Offline; nothing is sent over the network. Commands: `forma help`.\n')
 const out=execFileSync('npm',['pack','--silent','--pack-destination',stage],{cwd:pkgDir,encoding:'utf8'}).trim().split('\n').pop()
 const tgz=join(stage,out)

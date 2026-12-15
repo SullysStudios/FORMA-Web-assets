@@ -11,7 +11,7 @@ Forma (preferred new name: Swayform, pending trademark clearance) is versioned b
 - Spec v1 (`forma/1`) writers for saved scenes and presets.
 
 ### Essentials (working components)
-- 119 real HTML/CSS/JS components in 14 groups, each under 9 KB, keyboard and screen-reader tested, reduced-motion safe.
+- 119 real HTML/CSS/JS components in 14 groups, each under 9 KB, with automated keyboard and accessibility checks.
 - New groups: Forms & app states, Commerce & media.
 - 11 canvas "UI picture" templates now point to their working Essentials (`dist/pairs.json`); template pages, `forma show` and the MCP `get_template` show the working version.
 
@@ -29,4 +29,4 @@ Forma (preferred new name: Swayform, pending trademark clearance) is versioned b
 
 ### Known issues
 - A WebKit `spec-roundtrip` Library-import timeout has failed once or twice in CI and passed on re-run. It has not been reproduced locally.
-- Version set to 1.0.0 everywhere (CLI, MCP, npm tarball). The package was never published, so no one is stepping backwards.
+- The candidate name is provisional. CLI and MCP report 1.3.0 and the unpublished package is 1.1.0-rc.0.
