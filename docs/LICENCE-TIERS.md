@@ -17,9 +17,11 @@
 
 ## How it works
 - **Offline and honour-based.** `verifyLicence()` checks an Ed25519 signature. No account, no network, no obfuscation. Anyone can delete a credit from a file; the licence is the permission, not a lock.
-- **Preview mode.** Gating only switches on when a licence public key is set in `dist/licence.js`. Until Mo generates the keypair (`scripts/licence-keygen.mjs`), nothing can be sold or verified, so **everything stays open**: no credit, no refusals, just a note on Pro templates ("free while licensing is in preview"). `forma licence` says so.
+- **Preview mode.** Gating only switches on when a licence public key is set in `dist/licence.js`. Until Mo generates the keypair (`scripts/licence-keygen.mjs`), CLI and site exports remain open and credit-free, with a note on Pro templates ("free while licensing is in preview"). `forma licence` says so.
 - **Once live:** a Pro template or `--brand` without a valid licence stops with a plain message and `forma list --free`. A bad key never silently downgrades: it errors. Exported code keeps working forever after a licence ends.
-- Not enforced in the hosted MCP or the website yet. The site's Pro unlock is S2-A3 (Astra) and should read `dist/tiers.json` and `verifyLicence()`.
+- The prebuilt packs (`Forma-205.zip`, `Forma-Scenes.zip`) are one static build for everyone. They carry the free-plan credit in HTML, embed and module files, including during preview. Pro users can export credit-free files from the Library or CLI.
+- The site (Library, Composer, Builder) applies the same credit through `dist/pro.js` and `dist/credit.js` (S2-A3 PR 1).
+- Not enforced in the hosted MCP yet. The site's Pro unlock is S2-A3 (Astra) and should read `dist/tiers.json` and `verifyLicence()`.
 
 ## Draft terms (needs a professional review before sale)
 Pro: one named holder, any number of personal and client projects, commercial use of exports, 12 months of new templates, exports usable after the licence ends. Free: personal and non-commercial use only. Resale of the templates themselves, or of a library built from them, is not allowed on either plan. UK VAT and consumer rights need advice (STRATEGY section 5).

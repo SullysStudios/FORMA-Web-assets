@@ -152,17 +152,9 @@ async function plan(a){
  return {enforced,pro:true,preview:false,licence:r}
 }
 const upgrade=what=>what+' needs a Pro licence (one-time, includes commercial use). Get one at '+(brandInfo.site||'the project site')+' and pass it with --licence <key> or FORMA_LICENCE.\nEverything else is free: forma list --free'
-function credit(source,format){
- const name=brandInfo.name,text='Made with '+name
- const link=brandInfo.site?'<a href="'+brandInfo.site+'" rel="noopener" ':'<span '
- const badge='\n<!-- '+text+' (free plan). A Pro licence removes this credit. -->\n'+link+'style="position:fixed;left:12px;bottom:12px;z-index:5;padding:4px 10px;border-radius:99px;background:rgba(20,20,24,.72);color:#fff;font:500 12px/1.4 system-ui;text-decoration:none">'+text+(brandInfo.site?'</a>':'</span>')+'\n'
- if(tiers.creditFormats.includes(format)){
-  const i=source.lastIndexOf('</body>')
-  return i<0?source+badge:source.slice(0,i)+badge+source.slice(i)
- }
- if(tiers.commentFormats.includes(format))return '// '+text+' (free plan). A Pro licence removes this note.\n'+source
- return source
-}
+const creditLib=()=>createRequire(import.meta.url)(new URL('dist/credit.js',root).pathname)
+// Credit wording and placement live in dist/credit.js, shared with the site. The CLI only supplies the data.
+const credit=(source,format)=>creditLib().creditSource(source,format,{name:brandInfo.name,site:brandInfo.site,creditFormats:tiers.creditFormats,commentFormats:tiers.commentFormats})
 const brandLib=()=>createRequire(import.meta.url)(new URL('dist/brandkit.js',root).pathname)
 // One validator for every brand kit: dist/brandkit.js. Reading a kit file never changes it.
 function brandCss(file){
@@ -412,7 +404,7 @@ async function main(argv){
   else imageNote=entry.use==='hero'?'':'This template has no shipped still, so the card is a colour wash. Pass your own screenshot with --image.'
   const free=pl.enforced&&!pl.pro
   const meta=social.socialMeta({title:a.title||entry.name,description:a.subtitle,image:a.png?template+'-social.png':template+'-social.svg',url:a.url}) // validates --url before anything is written
-  const svg=social.socialCardSvg({title:a.title||entry.name,subtitle:a.subtitle,tint,imageHref,credit:free?'Made with '+brandInfo.name:''})
+  const svg=social.socialCardSvg({title:a.title||entry.name,subtitle:a.subtitle,tint,imageHref,credit:free?creditLib().creditText({name:brandInfo.name}):''})
   const dir=resolve(a.out||'.');mkdirSync(dir,{recursive:true})
   const svgPath=join(dir,template+'-social.svg'),pngPath=join(dir,template+'-social.png')
   if(a.png&&existsSync(pngPath)&&!a.force)throw Error(pngPath+' exists. Use --force to overwrite.')
