@@ -1,0 +1,13 @@
+{
+ "faq-accordion":["accordion","faq-filter"],
+ "newsletter-signup":["mail-signup"],
+ "success-check":["submit-states"],
+ "floating-label":["field-validate"],
+ "compare-table":["price-grid","sort-table"],
+ "team-grid":["people-band"],
+ "rating-summary":["star-rating"],
+ "pricing-lift":["price-grid","price-toggle"],
+ "ribbon-tabs":["tab-indicator"],
+ "stat-counter":["count-up"],
+ "orbit-loader":["progress-ring","thinking-dots"]
+}
