@@ -17,7 +17,7 @@
   "customElement": "forma-motion",
   "events": ["forma:select"],
   "cssVariablePrefix": "--forma-",
-  "storagePrefixes": ["forma.book.", "forma-transfer", "forma-page-add"],
+  "storagePrefixes": ["forma.book.", "forma-transfer", "forma-page-add", "forma-licence"],
   "engineFunctions": ["Forma", "Studio", "startForma"]
  }
 }
