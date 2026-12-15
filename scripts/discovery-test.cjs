@@ -3,6 +3,7 @@ process.chdir(__dirname+'/../dist')
 const read=p=>fs.readFileSync(p,'utf8'),catalogue=JSON.parse(read('registry.json')).templates
 const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]))
 const pages=['','library.html','essentials.html','site-preview.html','builder.html','composer.html','gallery.html','privacy.html','brands.html',...fs.readdirSync('brands').filter(n=>n.endsWith('.html')).map(n=>'brands/'+n)]
+pages.push('evidence/index.html',...catalogue.filter(t=>!t.retired).map(t=>'evidence/'+t.slug+'.html'))
 for(const page of pages)assert(urls.some(u=>u.pathname==='/'+page),page)
 assert.equal(urls.length,catalogue.filter(t=>!t.retired).length+pages.length)
 assert.equal(new Set(urls.map(u=>u.href)).size,urls.length)
@@ -11,6 +12,7 @@ for(const item of catalogue){
  const route='t/'+item.slug+'.html',s=read(route)
  const url=urls.find(u=>u.pathname==='/'+route)
  assert(item.retired?!url:url&&s.includes('rel="canonical" href="'+url.href+'"'),item.slug)
+ assert.equal(s.includes('href="../evidence/'+item.slug+'.html"'),!item.retired,item.slug)
  assert(s.includes('data-preview="'+item.id+'"'))
  assert(s.includes('../library.html#'+item.slug+'"'))
  for(const [,file] of s.matchAll(/(?:href|src)="([^"#]+)"/g)){

@@ -56,7 +56,9 @@ $('edit').onclick=()=>{
 }
 function mountTemplate(canvas,options){
  const preference=matchMedia('(prefers-reduced-motion: reduce)')
- const o={...options,paused:!!options.paused||preference.matches}
+ // The OS setting or the site switch <html data-motion="reduce"> (the same one Essentials honour) holds the template still.
+ const reduced=()=>preference.matches||document.documentElement.dataset.motion==='reduce'
+ const o={...options,paused:!!options.paused||reduced()}
  canvas.style.display='block';canvas.style.width='100%';canvas.style.height='100%'
  const host=canvas.parentElement
  const position=host.style.position
@@ -68,7 +70,7 @@ function mountTemplate(canvas,options){
  if(options.poster!==false){
   if(typeof options.poster==='string')host.style.background=options.poster
   else if(!host.style.background&&getComputedStyle(host).backgroundImage==='none'&&/^#[0-9a-f]{6}$/i.test(o.tint||''))host.style.background='radial-gradient(ellipse at center,'+o.tint+'32,transparent 74%),#131317'
-  if(!preference.matches){
+  if(!reduced()){
    canvas.style.opacity='0';canvas.style.transition='opacity .5s ease'
    // The still is only a placeholder: once the canvas has faded in, drop it so it never shows through a transparent canvas.
    const show=()=>{canvas.style.opacity='1';setTimeout(()=>{if(still)still.remove()},600)}
@@ -110,12 +112,15 @@ function mountTemplate(canvas,options){
   set(change)
   if(change.paused!==undefined){o.paused=!!change.paused;label()}
  }
- const reduce=e=>{if(e.matches)effect.set({paused:true})}
+ const reduce=()=>{if(reduced())effect.set({paused:true})}
  preference.addEventListener('change',reduce)
+ const watch=new MutationObserver(reduce)
+ watch.observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']})
  control.onclick=()=>effect.set({paused:!o.paused})
  label();if(slot)slot.appendChild(control)
  effect.destroy=()=>{
   preference.removeEventListener('change',reduce)
+  watch.disconnect()
   control.remove()
   if(adjust)host.style.position=position
   if(still)still.remove()

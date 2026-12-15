@@ -1,0 +1,138 @@
+{
+  "id": 31,
+  "slug": "solar-flare",
+  "name": "Solar Flare",
+  "group": "3D objects",
+  "kind": "3d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T13:41:41.032Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 32298,
+          "embed": 32100
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "ea27a430e16af25eb48fa36087abd38970aca6bf73387e86ef537725ca43daed",
+            "6e7296b77037094cf0b62b34f6068bebc8a013b7cf6f21ca0c369410c31431b6",
+            "d8ecd2318deca374628b8fb01d64bf647db2b2d7188edecdc052697d0b7fb7ef"
+          ],
+          "repeat": [
+            "ea27a430e16af25eb48fa36087abd38970aca6bf73387e86ef537725ca43daed",
+            "6e7296b77037094cf0b62b34f6068bebc8a013b7cf6f21ca0c369410c31431b6",
+            "d8ecd2318deca374628b8fb01d64bf647db2b2d7188edecdc052697d0b7fb7ef"
+          ]
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 33.34999999999968,
+            "p95": 50,
+            "droppedRatio": 0.75,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 33.299999999999955,
+                "p95": 33.39999999999998,
+                "droppedRatio": 0.6666666666666666
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 33.35000000000002,
+                "p95": 66.69999999999982,
+                "droppedRatio": 0.8333333333333334
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 33.34999999999968,
+                "p95": 50,
+                "droppedRatio": 0.75
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999999,
+            "p95": 16.80000000000001,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.650000000000006,
+                "p95": 16.80000000000001,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 49.899999999999864,
+                "droppedRatio": 0.08333333333333333
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

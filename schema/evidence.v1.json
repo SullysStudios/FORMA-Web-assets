@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forma.local/schema/evidence.v1.json",
+  "title": "Template evidence v1",
+  "type": "object",
+  "required": ["id", "slug", "name", "group", "kind", "engineHash", "browsers"],
+  "properties": {
+    "id": {"type": "integer", "minimum": 0},
+    "slug": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "group": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["2d", "shader", "3d"]},
+    "engineHash": {"$ref": "#/$defs/sha256"},
+    "browsers": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "chromium": {"$ref": "#/$defs/browser"},
+        "firefox": {"$ref": "#/$defs/browser"},
+        "webkit": {"$ref": "#/$defs/browser"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "browser": {
+      "type": "object",
+      "required": ["browser", "version", "os", "timestamp", "webgl", "checks"],
+      "properties": {
+        "browser": {"enum": ["chromium", "firefox", "webkit"]},
+        "version": {"type": "string", "minLength": 1},
+        "os": {"type": "string", "minLength": 1},
+        "timestamp": {"type": "string", "format": "date-time"},
+        "webgl": {
+          "type": "object",
+          "required": ["type", "renderer"],
+          "properties": {
+            "type": {"enum": ["hardware", "software", "unavailable", "unknown"]},
+            "renderer": {"type": "string"}
+          }
+        },
+        "checks": {"$ref": "#/$defs/checks"}
+      }
+    },
+    "checks": {
+      "type": "object",
+      "required": ["determinism", "reducedMotion", "pause", "spec", "frameCost", "errors", "axe", "weight", "roundTrip"],
+      "properties": {
+        "determinism": {
+          "type": "object",
+          "required": ["pass"],
+          "properties": {
+            "pass": {"type": "boolean"},
+            "error": {"type": "string", "minLength": 1},
+            "hashes": {"type": "array", "items": {"$ref": "#/$defs/sha256"}, "minItems": 3, "maxItems": 3},
+            "repeat": {"type": "array", "items": {"$ref": "#/$defs/sha256"}, "minItems": 3, "maxItems": 3}
+          },
+          "anyOf": [{"required": ["hashes", "repeat"]}, {"properties": {"pass": {"const": false}}, "required": ["error"]}]
+        },
+        "reducedMotion": {
+          "type": "object",
+          "required": ["pass"],
+          "properties": {
+            "pass": {"type": "boolean"},
+            "error": {"type": "string", "minLength": 1},
+            "preference": {"type": "boolean"},
+            "attribute": {"type": "boolean"}
+          },
+          "anyOf": [{"required": ["preference", "attribute"]}, {"properties": {"pass": {"const": false}}, "required": ["error"]}]
+        },
+        "pause": {"$ref": "#/$defs/result"},
+        "spec": {"$ref": "#/$defs/result"},
+        "frameCost": {
+          "type": "object",
+          "required": ["pass"],
+          "properties": {
+            "pass": {"type": "boolean"},
+            "error": {"type": "string", "minLength": 1},
+            "card": {"$ref": "#/$defs/profile"},
+            "desktop": {"$ref": "#/$defs/profile"}
+          },
+          "anyOf": [{"required": ["card", "desktop"]}, {"properties": {"pass": {"const": false}}, "required": ["error"]}]
+        },
+        "errors": {
+          "type": "object",
+          "required": ["pass"],
+          "properties": {
+            "pass": {"type": "boolean"},
+            "error": {"type": "string", "minLength": 1},
+            "messages": {"type": "array", "items": {"type": "string"}}
+          },
+          "anyOf": [{"required": ["messages"]}, {"properties": {"pass": {"const": false}}, "required": ["error"]}]
+        },
+        "axe": {
+          "type": "object",
+          "required": ["pass"],
+          "properties": {
+            "pass": {"type": "boolean"},
+            "error": {"type": "string", "minLength": 1},
+            "violations": {"type": "array", "items": {"type": "string"}}
+          },
+          "anyOf": [{"required": ["violations"]}, {"properties": {"pass": {"const": false}}, "required": ["error"]}]
+        },
+        "weight": {
+          "type": "object",
+          "required": ["pass"],
+          "properties": {
+            "pass": {"type": "boolean"},
+            "error": {"type": "string", "minLength": 1},
+            "html": {"type": "integer", "minimum": 0},
+            "embed": {"type": "integer", "minimum": 0}
+          },
+          "anyOf": [{"required": ["html", "embed"]}, {"properties": {"pass": {"const": false}}, "required": ["error"]}]
+        },
+        "roundTrip": {"$ref": "#/$defs/result"}
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": ["pass"],
+      "properties": {"pass": {"type": "boolean"}, "error": {"type": "string", "minLength": 1}}
+    },
+    "profile": {
+      "type": "object",
+      "required": ["throttle", "p50", "p95", "droppedRatio", "runs"],
+      "properties": {
+        "throttle": {"enum": [1, 4]},
+        "p50": {"type": "number", "minimum": 0},
+        "p95": {"type": "number", "minimum": 0},
+        "droppedRatio": {"type": "number", "minimum": 0, "maximum": 1},
+        "runs": {"type": "array", "items": {"$ref": "#/$defs/run"}, "minItems": 3}
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": ["p50", "p95", "droppedRatio", "width", "height", "dpr", "frames"],
+      "properties": {
+        "p50": {"type": "number", "minimum": 0},
+        "p95": {"type": "number", "minimum": 0},
+        "droppedRatio": {"type": "number", "minimum": 0, "maximum": 1},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "dpr": {"type": "number", "minimum": 1},
+        "frames": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}
