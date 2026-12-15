@@ -4,6 +4,8 @@ const read=n=>fs.readFileSync(n+'.js','utf8'),root=fs.mkdtempSync(path.join(os.t
 let body=read('tools')
 let code=['presets','components','forma','spec'].map(read).join('\n')+'\n'+body.slice(0,body.indexOf('function encodeFile'))+body.slice(body.indexOf('function mountTemplate'),body.indexOf('function current'))+body.slice(body.indexOf('function validate'),body.indexOf('function importPreset'))
 const {output,validate,fromSpec,presets,setup,groups,category,metadata}=new Function(code+'\nreturn {output,validate,fromSpec,presets,setup,groups,category,metadata}')()
+let controlMatrix // measured by scripts/controls.cjs
+try{controlMatrix=JSON.parse(fs.readFileSync('controls.json','utf8')).templates}catch{throw Error('dist/controls.json is missing or unreadable. Run node scripts/controls.cjs (needs @napi-rs/canvas) or restore it from git.')}
 const registry={version:1,usage:'Download a module next to your page. Import { mount } and call mount(canvas, overrides) inside a sized container. Call .destroy() when unmounting. Keep navigation and headings in HTML. Scroll scenes require a sticky container inside a taller section.',templates:[]}
 // Free or Pro comes from tiers.json (docs/LICENCE-TIERS.md); registry.json carries it for the site, CLI and MCP.
 const proSlugs=new Set(JSON.parse(fs.readFileSync('tiers.json','utf8')).pro)
@@ -13,7 +15,8 @@ for(let id=0;id<presets.length;id++){
  let c=setup(id),name=presets[id][0],dir=slug(name),group=groups[category(id)]
  const modulePath='registry/'+dir+'.mjs'
  fs.writeFileSync(modulePath,output(c,'module',false))
- registry.templates.push({...metadata(id),id,name,group,slug:dir,tier:proSlugs.has(dir)?'pro':'free',preview:'library.html#'+dir,thumbnail:id+'.webp',...(fs.existsSync('posters/'+dir+'.webp')&&{poster:{src:'posters/'+dir+'.webp',srcset:'posters/'+dir+'-600.webp 600w, posters/'+dir+'.webp 1440w'}}),module:modulePath,defaults:c})
+ if(!controlMatrix[dir])throw Error('No controls for '+dir+'. Run node scripts/controls.cjs (needs @napi-rs/canvas).')
+ registry.templates.push({...metadata(id),id,name,group,slug:dir,controls:controlMatrix[dir],tier:proSlugs.has(dir)?'pro':'free',preview:'library.html#'+dir,thumbnail:id+'.webp',...(fs.existsSync('posters/'+dir+'.webp')&&{poster:{src:'posters/'+dir+'.webp',srcset:'posters/'+dir+'-600.webp 600w, posters/'+dir+'.webp 1440w'}}),module:modulePath,defaults:c})
  fs.mkdirSync(path.join(root,dir))
  for(let format of ['embed','html','module','json']){
   let value=output(c,format,format!=='embed')

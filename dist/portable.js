@@ -17,7 +17,8 @@ function validate(c){
  for(let k in p)p[k]=c[k]
  for(const [k,a,b] of [['opacity',.1,1],['tracking',-5,30],['weight',300,900]])if(c[k]!==undefined){if(!Number.isFinite(c[k])||c[k]<a||c[k]>b)throw Error();p[k]=c[k]}
  for(let k of ['time','rx','ry','scroll'])if(Number.isFinite(c[k]))p[k]=c[k]
- if(c.model){if(c.id!==0)throw Error();p.model=checkedModel(c.model)}
+ if(c.model){if(!usesMesh(c.id))throw Error();p.model=checkedModel(c.model)}
+ if(c.shape!==undefined){if(!usesMesh(c.id)||!['sphere','cube','torus','cylinder','cone'].includes(c.shape))throw Error();if(!c.model)p.shape=c.shape}
  if(!c.model&&Number.isFinite(c.morph))p.morph=Math.max(0,Math.min(1,c.morph))
  return p
 }

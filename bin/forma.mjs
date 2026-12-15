@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Forma CLI. Uses the same engine as the MCP server, so results match the hosted and local MCP exactly.
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync,statSync} from 'node:fs'
-import {resolve,join} from 'node:path'
+import {resolve,join,basename} from 'node:path'
 import {createRequire} from 'node:module'
+import {kits,kitList,BASE as KIT_BASE,FORM_JS} from '../kits/index.mjs'
 import {deflateSync} from 'node:zlib'
 
 const root=new URL('../',import.meta.url)
@@ -20,8 +21,11 @@ Usage: forma <command> [options]
   essentials [query]           Working UI components (--group name)
   init                         Detect your framework and save forma.config.json
                                (--format f, --dir path, --force)
+  kits                         List the page kits (404, coming-soon, maintenance, link-in-bio,
+                               event, menu, case-study, waitlist) for init --pages
   init --pages home,about,work Pro: multi-page plain-HTML starter sharing one nav and
-                               theme (--site "Name", --brand kit.json, --dir path)
+                               theme (--site "Name", --brand kit.json, --dir path,
+                               --base /sub/path/ for the 404 page's links and assets)
   add <template|essential>     Write a ready-to-use component
                                (essentials: --format snippet or split)
       --format <f>             html (default), embed, module, react, preset,
@@ -29,6 +33,8 @@ Usage: forma <command> [options]
       --set key=value          Override a setting (repeatable)
       --personality <p>        calm, luxury, playful or bold
       --recipe <r>             quiet-studio, clear-clinic, launch-night, weekend-club
+  brand <logo.svg|png>         Pro: build a brand kit (brand.json) from a logo's colours and fonts
+                               (--out file, --name text, --mode auto|light|dark, --accent #hex)
   poster <template>            Pro: render a still in your brand colours (--brand kit.json, --set tint=#hex)
                                Needs Playwright with Chromium; the CLI does not install it
   social <template>            1200x630 social card (SVG, offline) from the template's still; add --png to render a PNG
@@ -156,21 +162,36 @@ function credit(source,format){
  if(tiers.commentFormats.includes(format))return '// '+text+' (free plan). A Pro licence removes this note.\n'+source
  return source
 }
-const CSS_SAFE={colour:/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([0-9 ,.%/]+\)|var\(--[a-z0-9-]+\))$/i,length:/^[0-9.]+(px|rem|em|%|ch)?$|^clamp\([0-9a-z.,% ()+*-]+\)$/i,font:/^[A-Za-z0-9 ,'"-]{1,80}$/,gradient:/^(linear|radial)-gradient\([#0-9a-zA-Z .,%()\-]+\)$/}
+const brandLib=()=>createRequire(import.meta.url)(new URL('dist/brandkit.js',root).pathname)
+// One validator for every brand kit: dist/brandkit.js. Reading a kit file never changes it.
 function brandCss(file){
  let b;try{b=JSON.parse(readFileSync(resolve(file),'utf8'))}catch(e){throw Error('Brand kit '+file+' is not valid JSON: '+e.message)}
- const out=[]
- for(const [k,v] of Object.entries(b)){
-  if(k==='name')continue
-  const prop=tiers.brandKeys[k]
-  if(!prop)throw Error('Brand kit key "'+k+'" is not supported. Use: '+Object.keys(tiers.brandKeys).join(', '))
-  const kind=/Font$/.test(k)?'font':/Size$|Max$|Pad$|^radius$/.test(k)?'length':k==='cardBg'?'any':'colour'
-  const ok=kind==='any'?CSS_SAFE.colour.test(String(v))||CSS_SAFE.gradient.test(String(v)):CSS_SAFE[kind].test(String(v))
-  if(!ok)throw Error('Brand kit value for "'+k+'" is not a safe '+(kind==='any'?'colour or gradient':kind)+': '+String(v).slice(0,40))
-  out.push(prop+':'+v)
- }
- if(!out.length)throw Error('Brand kit has no values')
- return ':root{'+out.join(';')+'}'
+ return brandLib().brandKitCss(b,tiers.brandKeys)
+}
+// forma brand <logo.svg|logo.png>: palette and font hints from a logo into a brand kit file. Pro, offline, nothing is uploaded.
+async function brandFromLogo(a,file){
+ const pl=await plan(a)
+ if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits from a logo'))
+ const lib=brandLib(),path=resolve(file),ext=path.split('.').pop().toLowerCase()
+ if(!existsSync(path))throw Error('No such file: '+file)
+ if(!['svg','png'].includes(ext))throw Error('Use an SVG or PNG logo. For JPEG or WebP, open the Library and use Import from logo, or export a PNG.')
+ const bytes=readFileSync(path)
+ if(bytes.length>8e6)throw Error('Logo is larger than 8 MB')
+ const mode=a.mode||'auto'
+ if(!['auto','light','dark'].includes(mode))throw Error('--mode is auto, light or dark')
+ const palette=ext==='svg'?lib.paletteFromSvg(bytes.toString('utf8')):(()=>{const {width,height,data}=lib.decodePng(new Uint8Array(bytes),(b,o)=>createRequire(import.meta.url)('node:zlib').inflateSync(b,o));return lib.paletteFromPixels(width,height,data)})()
+ if(a.accent&&!/^#[0-9a-f]{6}$/i.test(String(a.accent)))throw Error('--accent must be #rrggbb')
+ const {kit,report}=lib.buildBrandKit(palette,{mode,accent:a.accent,name:a.name||basename(path).replace(/\.[^.]+$/,'')})
+ lib.brandKitCss(kit,tiers.brandKeys) // the kit we write must pass the same check as one the user writes
+ const out=resolve(a.out||'brand.json')
+ if(existsSync(out)&&!a.force)throw Error(out+' exists. Use --force to overwrite.')
+ try{writeFileSync(out,JSON.stringify(kit,null,2)+'\n')}catch(e){throw Error('Could not write '+out+'. Use --out with a file name.')}
+ if(a.json)return console.log(JSON.stringify({file:out,kit,report},null,2))
+ console.log('Wrote '+out)
+ const c=report.contrast
+ console.log('Palette: '+report.palette.slice(0,6).join(' ')+'\nAccent '+kit.accent+' ('+report.mode+' page '+kit.paper+')'+(kit.headingFont?', heading font '+kit.headingFont:'')+'\nContrast: ink '+c.inkOnPaper+':1, muted '+c.mutedOnPaper+':1, accent '+c.accentOnPaper+':1, text on accent '+c.textOnAccent+' '+c.textOnAccentRatio+':1')
+ for(const n of report.notes)console.log('Note: '+n)
+ console.log('Use it: forma add <template> --brand '+(a.out||'brand.json'))
 }
 
 // forma init --pages home,about,work: a plain-HTML multi-page starter sharing one nav, one theme and the same Essentials. Pro.
@@ -179,21 +200,32 @@ function scaffold(a,dir,brandCssText){
  const names=String(a.pages).split(',').map(x=>x.trim().toLowerCase()).filter(Boolean)
  if(!names.length||names.length>12||new Set(names).size!==names.length||names.some(n=>!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)||n.length>30))throw Error('--pages takes 1 to 12 distinct names like home,about,work (lowercase letters, numbers, hyphens, up to 30 characters)')
  if(names[0]!=='home')names.unshift('home')
- const title=n=>n.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()),file=n=>n==='home'?'index.html':n+'.html'
- const parts=SCAFFOLD_PARTS.map(n=>call('get_essential',{name:n,format:'split'}).files)
+ const kit=n=>kits[n],used=names.map(kit).filter(Boolean)
+ const title=n=>kit(n)?kit(n).title:n.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()),file=n=>n==='home'?'index.html':n+'.html'
+ const parts=[...new Set([...SCAFFOLD_PARTS,...used.flatMap(k=>k.essentials)])].map(n=>call('get_essential',{name:n,format:'split'}).files)
  const pick=ext=>parts.map(f=>Object.entries(f).filter(([k])=>k.endsWith(ext)).map(([,v])=>v).join('\n')).join('\n')
  const site=(a.site||'Your site').replace(/[<>&"']/g,'').slice(0,40)
+ const until=new Date(Date.now()+45*864e5).toISOString().slice(0,10)
  const css=(brandCssText?brandCssText+'\n':'')+`body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:400 1.0625rem/1.6 system-ui,sans-serif;color:var(--fx-ink,#17171c);background:var(--fx-paper,#fff)}
 main{flex:1;width:min(60rem,100% - 2.5rem);margin:0 auto;padding:7rem 0 5rem;display:grid;gap:2rem}
 main h1{font-size:clamp(2.2rem,6vw,4rem)}main p{max-width:40rem;color:var(--fx-muted,#6b6b78)}
 footer{border-top:1px solid var(--fx-line,#e4e4ea);padding:2rem 1.25rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 a{color:inherit}nav a[aria-current=page]{text-decoration:underline;text-underline-offset:.3em}
-`+pick('.css')
- const nav=cur=>'<header class="fx-head" data-fx="shrink-header"><a href="index.html" class="fx-head-logo">'+site+'</a><nav aria-label="Main">'+names.map(n=>'<a href="'+file(n)+'"'+(n===cur?' aria-current="page"':'')+'>'+title(n)+'</a>').join('')+'</nav></header>'
- const page=n=>'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title(n)+' · '+site+'</title><link rel="stylesheet" href="site.css"></head>\n<body>\n<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>\n'+nav(n)+'\n<main id="main">\n<h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1>\n<p>Replace this paragraph with the real copy for the '+title(n)+' page.</p>\n<ul class="fx-reveal" data-fx="reveal"><li>One</li><li>Two</li><li>Three</li></ul>\n</main>\n<footer><span>'+site+'</span><button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button></footer>\n<script src="site.js"></script>\n</body></html>\n'
+`+pick('.css')+(used.length?'\n'+KIT_BASE+used.map(k=>'\n/* kit: '+k.slug+' */\n'+k.css).join('\n'):'')
+ const js=pick('.js')+'\n'+used.map(k=>k.js?k.js+';':'').join('\n')+(used.some(k=>k.forms)?'\n'+FORM_JS:'')+'\n'
+ const links=names.filter(n=>!kit(n)||kit(n).inNav)
+ const base=a.base===undefined?'/':String(a.base)
+ if(!/^(\.\/|\/|\/[A-Za-z0-9._~-]+(\/[A-Za-z0-9._~-]+)*\/)$/.test(base))throw Error('--base takes /, ./ or a path like /my-site/')
+ const nav=(cur,pre)=>'<header class="fx-head" data-fx="shrink-header"><a href="'+pre+'index.html" class="fx-head-logo">'+site+'</a><nav aria-label="Main">'+links.map(n=>'<a href="'+pre+file(n)+'"'+(n===cur?' aria-current="page"':'')+'>'+title(n)+'</a>').join('')+'</nav></header>'
+ const shell=(n,k)=>{
+  const pre=k&&k.root?base:'',bare=k&&k.chrome==='bare'
+  return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title(n)+' · '+site+'</title><link rel="stylesheet" href="'+pre+'site.css"></head>\n<body'+(k?' class="kit kit-'+k.slug+(k.dark?' kit-dark':'')+'"':'')+'>\n<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>\n'+(bare?'':nav(n,pre)+'\n')+
+  (k?k.body({site,until,base,pages:links.filter(x=>x!==n).map(x=>({href:file(x),title:title(x)}))}):'<main id="main">\n<h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1>\n<p>Replace this paragraph with the real copy for the '+title(n)+' page.</p>\n<ul class="fx-reveal" data-fx="reveal"><li>One</li><li>Two</li><li>Three</li></ul>\n</main>')+
+  '\n<footer><span>'+site+'</span><button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button></footer>\n<script src="'+pre+'site.js"></script>\n</body></html>\n'
+ }
  mkdirSync(dir,{recursive:true})
- save(join(dir,'site.css'),css,a.force);save(join(dir,'site.js'),pick('.js')+'\n',a.force)
- for(const n of names)save(join(dir,file(n)),page(n),a.force)
+ save(join(dir,'site.css'),css,a.force);save(join(dir,'site.js'),js,a.force)
+ for(const n of names)save(join(dir,file(n)),shell(n,kit(n)),a.force)
  return names
 }
 async function main(argv){
@@ -249,6 +281,7 @@ async function main(argv){
   const r=call('get_template',{template:need()})
   return show(a,r,r.name+' ('+r.slug+')'+(proSlugs.has(r.slug)?' · Pro':'')+'\n'+r.group+' · '+r.use+' · '+r.mood+'\n'+r.interaction+'\n\nSettings: '+Object.keys(r.controls).join(', ')+'\nPreview: '+r.preview)
  }
+ if(cmd==='kits')return console.log(kitList.map(k=>k.slug.padEnd(14)+k.blurb).join('\n')+'\n'+kitList.length+' page kits. Scaffold them with: forma init --pages home,'+kitList.slice(0,3).map(k=>k.slug).join(',')+' --site "Your Name"')
  if(cmd==='essentials'){
   const r=call('search_essentials',{...(rest.length&&{query:rest.join(' ')}),...(a.group&&{group:a.group})})
   return show(a,r,r.results.map(e=>e.slug.padEnd(20)+e.group.padEnd(22)+e.name).join('\n')+'\n'+r.total+' essentials. Add one with: forma add <slug>')
@@ -270,7 +303,7 @@ async function main(argv){
    if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits'))
    const kit=JSON.parse(readFileSync(resolve(a.brand),'utf8'));brandCss(a.brand)
    if(kit.accent&&set.tint===undefined)set.tint=kit.accent
-   if(kit.headingFont&&set.font===undefined)set.font=String(kit.headingFont).split(',')[0].replace(/['"]/g,'').trim()
+   if(kit.headingFont&&set.font===undefined&&catalogue.templates.find(t=>t.slug===template)?.defaults?.text)set.font=String(kit.headingFont).split(',')[0].replace(/['"]/g,'').trim()
   }
   const base={template,format,settings:set,...style(a)}
   const r=full(base),dir=resolve(a.out||'.'),free=pl.enforced&&!pl.pro
@@ -286,6 +319,10 @@ async function main(argv){
   if(free&&(tiers.creditFormats.includes(format)||tiers.commentFormats.includes(format)))console.log('Free plan: the file carries a small "Made with '+brandInfo.name+'" credit. A Pro licence removes it and covers commercial use.')
   if(r.instructions||r.usage)console.log(r.instructions||r.usage)
   return
+ }
+ if(cmd==='brand'){
+  if(!rest[0])throw Error('Name a logo. Try: forma brand logo.svg')
+  return brandFromLogo(a,rest[0])
  }
  if(cmd==='poster'){
   // Pro, opt-in: render a still in your colours. Needs Playwright and a Chromium with WebGL, which the CLI does not install.

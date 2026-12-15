@@ -30,6 +30,7 @@ try{
  let mixes=0,exportsChecked=0
  for(const {slug:template} of all){
   const t=await get('get_template',{template})
+  assert(Array.isArray(t.compatibility)&&t.compatibility.includes('personality'),template+' compatibility')
   const pic=await invoke(tool('preview_template',{template}))
   assert.equal(Buffer.from(pic.content[1].data,'base64').readUInt16BE(),0xffd8)
   const settings={tint:'#abc123',speed:1.4}
@@ -49,6 +50,11 @@ try{
   }
  }
  assert.equal((await get('mix_template',{template:'mobius-fold',settings:{camera:'Crane',finish:'Opal'}})).template.rig,3)
+ assert.equal((await get('mix_template',{template:'ripple-disc',settings:{shape:'Torus'}})).template.shape,'torus')
+ assert.equal((await get('mix_template',{template:'ripple-disc',settings:{shape:'Template'}})).template.shape,undefined)
+ assert((await invoke(tool('mix_template',{template:'echo-press',settings:{shape:'Cube'}}))).isError,'shape on a 2D template')
+ assert((await invoke(tool('mix_template',{template:'ion-shell',settings:{shape:'Cube',density:40}}))).isError,'point cloud settings on a solid shape')
+ assert.equal((await get('mix_template',{template:'ion-shell',settings:{shape:'Cube',material:'Wireframe'}})).template.material,2)
  for(const settings of [{finish:'Opal'},{density:1},{speed:50},{text:'x'},{unknown:true},{tint:'abc'}])assert((await invoke(tool('mix_template',{template:'ion-shell',settings}))).isError)
  const html=await get('export_component',{template:'echo-press',settings:{text:'</script><script>test'},format:'html'})
  assert(!html.source.includes('</script><script>test'))

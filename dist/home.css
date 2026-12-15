@@ -6,3 +6,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 #demo{position:relative;min-width:0}#demo canvas{position:absolute;inset:0}.code pre{min-height:370px}#reel{scroll-snap-type:x proximity}
 @media(max-width:740px){.bottom,.heading,.start{flex-wrap:wrap}.heading{gap:14px}.bottom{gap:14px}.hero .buttons{flex-wrap:wrap}.hero .copy{width:100%}.hero .aura{width:110%;left:-5%}}#reel{scroll-snap-type:none}
+
+.privacyLink{margin:22px 0 0;font-size:14px}.privacyLink a{color:#aaa9b6;text-decoration:underline;text-underline-offset:3px}.privacyLink a:hover,.privacyLink a:focus-visible{color:#fff}
