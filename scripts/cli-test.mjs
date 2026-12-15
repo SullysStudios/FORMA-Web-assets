@@ -16,11 +16,11 @@ const refused=(name,args)=>{try{return run(name,args).isError}catch{return true}
 // Personalities and recipes match tokens.js and recipes.js for every template.
 for(const [id,template] of slugs.entries()){
  for(const personality of Object.keys(E.personalities)){
-  const mine=call('mix_template',{template,personality}).options,app=E.applyPersonality(E.setup(id),personality)
+  const mine=call('mix_template',{template,personality}).template,app=E.applyPersonality(E.setup(id),personality)
   for(const k of keys)assert.deepEqual(mine[k],app[k],template+' '+personality+' '+k);n++
  }
  for(const recipe of Object.keys(E.recipes)){
-  const mine=call('mix_template',{template,recipe}).options,app=E.applyRecipe(E.setup(id),recipe)
+  const mine=call('mix_template',{template,recipe}).template,app=E.applyRecipe(E.setup(id),recipe)
   for(const k of keys)assert.deepEqual(mine[k],app[k],template+' '+recipe+' '+k);n++
  }
 }
@@ -38,6 +38,11 @@ assert(refused('compose_scene',{items:[{template:'nope'}]}))
 // validate_file agrees with the runtime.
 for(const s of E.starters())assert(call('validate_file',{file:JSON.stringify(s)}).valid,s.name)
 for(let id=0;id<slugs.length;id+=7)assert(call('validate_file',{file:JSON.stringify({forma:2,options:E.setup(id)})}).valid)
+// Builder pages validate bare and enveloped; bad colours are caught.
+const pageFile={title:'T',sync:false,accent:'#112233',bg:'#445566',pages:E.starters().slice(0,2)}
+assert(call('validate_file',{file:JSON.stringify(pageFile)}).valid)
+assert.equal(call('validate_file',{file:JSON.stringify({spec:'forma/1',kind:'project',project:pageFile})}).kind,'project')
+assert(!call('validate_file',{file:JSON.stringify({spec:'forma/1',kind:'project',project:{...pageFile,accent:'red'}})}).valid)
 const base=E.setup(5)
 for(const [k,v] of Object.entries({density:5,finish:41,tint:'red',frameCap:20,speed:3,font:'<b>',images:Array(8).fill(''),physics:8})){
  const c={...base,[k]:v}
@@ -47,8 +52,12 @@ for(const [k,v] of Object.entries({density:5,finish:41,tint:'red',frameCap:20,sp
 assert.deepEqual(call('validate_file',{file:'nope'}).valid,false)
 assert(call('validate_file',{file:JSON.stringify({id:2})}).errors.length)
 // Essentials through MCP.
-const found=call('search_essentials',{});assert.equal(found.total,32)
-for(const e of found.results){const g=call('get_essential',{name:e.slug});assert(g.source.includes('prefers-reduced-motion'),e.slug)}
+const site=new Function(['essentials','essentials-plus'].map(js).join('\n')+'\nreturn {essentials,essentialGroups,essentialSource}')()
+const found=call('search_essentials',{})
+assert.equal(found.total,site.essentials.length)
+assert.deepEqual(found.groups,site.essentialGroups)
+assert.deepEqual(found.results.map(e=>e.slug),site.essentials.map(e=>e.slug))
+for(const e of site.essentials)assert.equal(call('get_essential',{name:e.slug}).source,site.essentialSource(e),e.slug)
 assert.equal(call('search_essentials',{group:'Loading'}).total,4)
 assert(call('get_essential',{name:'Toast notifications',format:'split'}).files['toast.js'])
 assert(refused('get_essential',{name:'nope'}))
@@ -78,6 +87,8 @@ try{
  assert.equal(sh('tokens','--format','css','--out','m.css').status,0)
  assert.equal(sh('add','toast','--out','ess').status,0);assert(readFileSync(dir+'/ess/toast.html','utf8').includes('fxToast'))
  assert.equal(sh('add','tab-indicator','--format','split','--out','ess').status,0);for(const x of ['html','css','js'])assert(existsSync(dir+'/ess/tab-indicator.'+x),x)
+ assert.equal(sh('add','hold-confirm','--out','ess').status,0)
+ assert.equal(readFileSync(dir+'/ess/hold-confirm.html','utf8').trim(),site.essentialSource(site.essentials.find(e=>e.slug==='hold-confirm')).trim())
  assert.match(sh('essentials','password').stdout,/password-strength/)
  assert.notEqual(sh('add','no-such-template').status,0)
  // init detects the framework, add follows forma.config.json, and a bad licence stops add.
@@ -86,8 +97,20 @@ try{
  assert.match(inApp('init').stdout,/Detected Vue/);assert.deepEqual(JSON.parse(readFileSync(app+'/forma.config.json','utf8')),{format:'vue',dir:'src/motion'})
  assert.notEqual(inApp('init').status,0,'init must not overwrite')
  assert.equal(inApp('add','echo-press').status,0);assert(readdirSync(app+'/src/motion').some(f=>f.endsWith('.vue')))
- assert.equal(inApp('add','echo-press','--out','x','--licence','FORMA1.a.b').status,1);assert(!existsSync(app+'/x'))
+ assert.equal(inApp('add','echo-press','--out','x','--licence','FORMA1.a.b').status,0,'before licensing launches a bad key is tolerated; scripts/check-tiers.mjs covers the enforced case');assert(existsSync(app+'/x'))
  assert.equal(inApp('init','--format','nope','--force').status,1)
+ // hero templates: stills are copied beside the component and wired in; non-hero templates are untouched
+ {const h=sh('add','silk-canopy','--out','hero');assert.equal(h.status,0,h.stderr);assert.match(h.stdout,/Hero layout/)
+  assert(existsSync(dir+'/hero/silk-canopy.webp')&&existsSync(dir+'/hero/silk-canopy-600.webp'))
+  assert.match(readFileSync(dir+'/hero/silk-canopy.html','utf8'),/<canvas data-poster="silk-canopy.webp" data-poster-set="silk-canopy-600.webp 600w, silk-canopy.webp 1440w" data-poster-tint="#[0-9a-f]{6}"/)
+  assert.equal(sh('add','silk-canopy','--format','module','--out','heromod').status,0);assert.match(readFileSync(dir+'/heromod/silk-canopy.mjs','utf8'),/posterImage:new URL\("silk-canopy.webp",import.meta.url\).href,posterTint:"#[0-9a-f]{6}"/)
+  assert.equal(sh('add','silk-canopy','--format','preset','--out','herojson').status,0);assert(!existsSync(dir+'/herojson/silk-canopy.webp'),'no stray stills for formats that cannot use them')
+  const plain=sh('add','echo-press','--out','plain');assert(!/Hero layout/.test(plain.stdout)&&!existsSync(dir+'/plain/echo-press.webp'))}
+ // forma poster: renders with Playwright when it is installed, otherwise explains how to get it
+ {const r=sh('poster','silk-canopy','--set','tint=#c8a46b','--out','posters');const has=!/needs Playwright/.test(r.stderr)
+  if(has&&r.status===0){assert(existsSync(dir+'/posters/silk-canopy.jpg')&&existsSync(dir+'/posters/silk-canopy-600.jpg'));assert.match(r.stdout,/data-poster-tint="#c8a46b"/)}
+  else if(!has){assert.notEqual(r.status,0);assert.match(r.stderr,/npx playwright install chromium/)}
+  else assert.match(r.stderr,/Chromium|WebGL/,'a failed render explains itself')}
  const out=execFileSync(process.execPath,[cli,'mcp'],{input:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})+'\n',encoding:'utf8'})
  assert.equal(JSON.parse(out).result.tools.length,11)
  console.log('MCP and CLI: '+n+' personality and recipe mixes match the app, 18 composed scenes open, validation agrees with runtime, 11 CLI export formats written.')

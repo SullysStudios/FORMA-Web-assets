@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs')
 const js=n=>fs.readFileSync(__dirname+'/../dist/'+n+'.js','utf8')
 const tools=js('tools')
-const {loadModel,validate,setup,output}=new Function(['presets','gltf','forma'].map(js).join('\n')+'\n'+tools.slice(0,tools.indexOf('function encodeFile'))+tools.slice(tools.indexOf('function mountTemplate'),tools.indexOf('function current'))+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))+'\nreturn {loadModel,validate,setup,output}')()
+const {loadModel,validate,fromSpec,setup,output}=new Function(['presets','gltf','forma','spec'].map(js).join('\n')+'\n'+tools.slice(0,tools.indexOf('function encodeFile'))+tools.slice(tools.indexOf('function mountTemplate'),tools.indexOf('function current'))+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))+'\nreturn {loadModel,validate,fromSpec,setup,output}')()
 async function test(){
  const bin=Buffer.from(new Float32Array([0,0,0,1,0,0,0,1,0]).buffer)
  const doc={asset:{version:'2.0'},buffers:[{byteLength:36}],bufferViews:[{buffer:0,byteLength:36}],accessors:[{bufferView:0,componentType:5126,type:'VEC3',count:3}],meshes:[{primitives:[{attributes:{POSITION:0}}]}],nodes:[{mesh:0,translation:[3,1,2]}],scenes:[{nodes:[0]}]}
@@ -14,7 +14,7 @@ async function test(){
  const file=()=>new Blob([JSON.stringify(doc)])
  assert.deepEqual(await loadModel(file()),model)
  const opts={...setup(0),model}
- assert.deepEqual(validate(JSON.parse(output(opts,'json')).options),opts)
+ assert.deepEqual(fromSpec(JSON.parse(output(opts,'json'))).template,opts)
  assert.throws(()=>validate({...opts,model:{...model,indices:[0,1,3]}}))
  doc.accessors[0].count=70000;await assert.rejects(loadModel(file()))
  doc.buffers[0].uri='other.bin';await assert.rejects(loadModel(file()))

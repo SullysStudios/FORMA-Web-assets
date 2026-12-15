@@ -1,6 +1,6 @@
 // Each installer is serialised with its own markup. Keep callbacks free of outer bindings.
 ;(()=>{
- const groups=['Buttons & micro-interactions','Data & stats','Navigation','Content blocks','Page sections']
+ const groups=['Buttons & micro-interactions','Data & stats','Navigation','Content blocks','Page sections','Forms & app states','Commerce & media']
  for(const g of groups)if(!essentialGroups.includes(g))essentialGroups.push(g)
  const button=(label,attrs='')=>'<button type="button" '+attrs+'>'+label+'</button>'
  const buttons=(...names)=>names.map(n=>button(n)).join('')
@@ -25,7 +25,9 @@
    '&{font-variant-numeric:tabular-nums;background:var(--fx-paper,#fff);border-top:3px solid var(--fx-accent,#7452ef)}& input[type=range]{width:100%}& strong{font-weight:630}',
    '&{border-radius:14px;gap:.5rem}& button{font-size:.93em;padding-inline:.62em}',
    '&{padding:.65rem;background:transparent;box-shadow:none;border:none}& summary{border-radius:5px;border-width:0 0 1px}',
-   '&{padding:1.25rem;border-radius:0;background:var(--fx-paper,#fff);border:0;border-left:4px solid var(--fx-accent,#7452ef)}& h3{font-size:1.7em}& form button{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}'
+   '&{padding:1.25rem;border-radius:0;background:var(--fx-paper,#fff);border:0;border-left:4px solid var(--fx-accent,#7452ef)}& h3{font-size:1.7em}& form button{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}',
+   '&{border-radius:16px;gap:.6rem}& input,& textarea{width:100%}& ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}& li{display:flex;gap:.5rem;align-items:center;justify-content:space-between}',
+   '&{border-radius:16px;gap:.6rem}& [role=group]{display:flex;gap:.5rem;flex-wrap:wrap;width:100%}& [aria-pressed=true],& [aria-checked=true]{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}'
   ][group]
   const quiet=['partner-wall','story-shift','bottom-dock','period-switch','order-steps','locale-change','session-prices','impact-band','leader-sort','bar-race','sales-funnel','quote-wheel','review-stack','project-history','feature-tiles','read-rest','release-notes','feature-tour','voices-band','questions-band'].includes(slug)
   const css=`${S}{box-sizing:border-box;width:100%;min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;padding:1rem;border:1px solid ${LINE};border-radius:18px;color:${INK};background:linear-gradient(130deg,color-mix(in srgb,${A} 8%,${PAPER}),${PAPER});font:inherit;line-height:1.45;box-shadow:0 12px 24px #1411200d}
@@ -547,6 +549,276 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   b.forEach(el=>el.onclick=()=>{show(el.textContent);try{localStorage.setItem('fx-analytics',el.textContent)}catch{say('Choice applies to this visit only')}})
  })
  disclosures(4,'release-notes','Changelog',[['2.1 · Easier booking','Move a reservation to another date without calling.'],['2.0 · Group passes','Invite five friends with one link.']])
+
+ add(5,'otp-code','One-time code','Six boxes that move on as you type, accept a pasted code and step back on Backspace.','<div role="group" aria-label="Verification code" class="fx-otp">'+[1,2,3,4,5,6].map(n=>'<input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit '+n+'">').join('')+'</div>',({all,say})=>{
+  const f=all('input')
+  const code=()=>f.map(i=>i.value).join('')
+  const check=()=>{const c=code();say(c.length===6?'Code '+c+' entered':'')}
+  f.forEach((el,i)=>{
+   el.oninput=()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&f[i+1])f[i+1].focus();check()}
+   el.onkeydown=e=>{
+    if(e.key==='Backspace'&&!el.value&&f[i-1]){f[i-1].value='';f[i-1].focus();check();e.preventDefault()}
+    if(e.key==='ArrowLeft'&&f[i-1])f[i-1].focus()
+    if(e.key==='ArrowRight'&&f[i+1])f[i+1].focus()
+   }
+   el.onpaste=e=>{
+    const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6)
+    if(!d)return
+    e.preventDefault();f.forEach((x,k)=>x.value=d[k]||'');f[Math.min(d.length,5)].focus();check()
+   }
+   el.onfocus=()=>el.select()
+  })
+ },'& .fx-otp{display:flex;gap:.4rem;width:100%}& .fx-otp input{width:100%;text-align:center;font-size:1.3em;font-variant-numeric:tabular-nums;padding-inline:0}')
+ add(5,'file-drop','File drop zone','Drop files or browse. Each file shows progress and can be removed. Nothing is uploaded.','<label class="fx-zone">Drop files here or <span>browse</span><input type="file" multiple aria-label="Choose files"></label><ul aria-label="Files"></ul>',({one,say})=>{
+  const zone=one('.fx-zone'),input=one('input'),list=one('ul')
+  function add(file){
+   const li=document.createElement('li'),name=document.createElement('span'),bar=document.createElement('progress'),rm=document.createElement('button')
+   name.textContent=file.name;bar.max=100;bar.value=0;bar.setAttribute('aria-label','Progress for '+file.name)
+   rm.type='button';rm.textContent='Remove';rm.setAttribute('aria-label','Remove '+file.name)
+   li.append(name,bar,rm);list.append(li)
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='reduce'
+   const t=setInterval(()=>{bar.value=reduce?100:Math.min(100,bar.value+10);if(bar.value>=100){clearInterval(t);say(file.name+' ready')}},90)
+   rm.onclick=()=>{clearInterval(t);li.remove();say(file.name+' removed');(list.querySelector('button')||input).focus()}
+  }
+  const take=files=>[...files].forEach(add)
+  input.onchange=()=>{take(input.files);input.value=''}
+  zone.ondragover=e=>{e.preventDefault();zone.dataset.over='true'}
+  zone.ondragleave=zone.ondrop=e=>{e.preventDefault();delete zone.dataset.over;if(e.type==='drop')take(e.dataTransfer.files)}
+ },'& .fx-zone{display:grid;place-items:center;width:100%;min-height:6rem;border:2px dashed currentColor;border-radius:14px;text-align:center;cursor:pointer;padding:1rem}& .fx-zone[data-over]{background:color-mix(in srgb,var(--fx-accent,#7452ef) 16%,transparent)}& .fx-zone span{text-decoration:underline}& .fx-zone input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}& .fx-zone:focus-within{outline:3px solid var(--fx-ink,#17171c);outline-offset:3px}& li{flex-wrap:wrap}& li progress{flex:1 1 6rem;width:auto}')
+ add(5,'step-form','Multi-step form','Three steps with a progress bar. Back keeps what you typed; the step heading takes focus.','<progress max="3" value="1" aria-label="Form progress"></progress><h3 tabindex="-1">Step 1 of 3: Your name</h3><label>Value<input aria-label="Answer" autocomplete="off"></label><div class="fx-nav"><button type="button">Back</button><button type="button">Next</button></div>',({one,b,say})=>{
+  const titles=['Your name','Your email','Review'],bar=one('progress'),h=one('h3'),input=one('input'),vals=['','','']
+  let i=0
+  function show(move){
+   bar.value=i+1;h.textContent='Step '+(i+1)+' of 3: '+titles[i]
+   input.hidden=i===2;input.value=vals[i];b[0].disabled=i===0;b[1].textContent=i===2?'Finish':'Next'
+   if(i===2)h.textContent+=' ('+vals[0]+', '+vals[1]+')'
+   if(move){h.focus()}
+   say(i===2?'Review your answers':'Step '+(i+1)+' of 3')
+  }
+  b[0].onclick=()=>{vals[i]=input.value;i--;show(true)}
+  b[1].onclick=()=>{
+   if(i===2){say('Submitted');return}
+   vals[i]=input.value
+   if(!vals[i].trim()){say('Fill this in to continue');input.focus();return}
+   i++;show(true)
+  }
+  show(false);say('')
+ },'& .fx-nav{display:flex;gap:.5rem;justify-content:space-between;width:100%}& label{width:100%;display:grid;gap:.25rem}& button:disabled{opacity:.5}')
+ add(5,'inline-edit','Edit in place','Press Edit to change text where it sits. Enter saves, Escape cancels, focus returns to the button.','<p class="fx-val">Project Atlas</p><input hidden aria-label="Project name"><button type="button">Edit</button>',({one,b,say})=>{
+  const val=one('.fx-val'),input=one('input')
+  let editing=false
+  function end(save){
+   if(save&&input.value.trim())val.textContent=input.value.trim()
+   editing=false;input.hidden=true;val.hidden=false;b[0].textContent='Edit';b[0].focus();say(save?'Saved':'Cancelled')
+  }
+  b[0].onclick=()=>{
+   if(editing)return end(true)
+   editing=true;input.value=val.textContent;val.hidden=true;input.hidden=false;b[0].textContent='Save';input.focus();input.select();say('Editing. Enter saves, Escape cancels')
+  }
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();end(true)}if(e.key==='Escape')end(false)}
+ },'& .fx-val{font-weight:650;font-size:1.15em;flex:1}& input{flex:1;width:auto}')
+ add(5,'offline-banner','Offline banner','Announces when the connection drops and when it returns. Buttons simulate it for the demo.','<p class="fx-bar" hidden role="status">You are offline. Changes will sync when you reconnect.</p>'+buttons('Simulate offline','Simulate online'),({one,b,say})=>{
+  const bar=one('.fx-bar')
+  const set=on=>{bar.hidden=on;say(on?'Back online':'You are offline')}
+  b[0].onclick=()=>set(false)
+  b[1].onclick=()=>{if(!bar.hidden)set(true)}
+  addEventListener('offline',()=>set(false));addEventListener('online',()=>{if(!bar.hidden)set(true)})
+  if(navigator.onLine===false)set(false);else say('')
+ },'& .fx-bar{padding:.6rem .8rem;border-radius:12px;background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}')
+ add(5,'save-state','Saving indicator','Shows Saving, then Saved, after you stop typing. A failed save keeps your text and offers Retry.','<label>Notes<textarea rows="2" aria-label="Notes"></textarea></label><p class="fx-st" aria-hidden="true">All changes saved</p><button type="button" hidden>Retry</button>',({one,b,say})=>{
+  const box=one('textarea'),st=one('.fx-st')
+  let timer,fail=false
+  function save(){
+   st.textContent='Saving…';say('Saving')
+   timer=setTimeout(()=>{
+    if(box.value.includes('!fail')){st.textContent='Not saved';b[0].hidden=false;say('Save failed. Your text is kept.')}
+    else{st.textContent='Saved '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});b[0].hidden=true;say('Saved')}
+   },reduceLag())
+  }
+  function reduceLag(){return 600}
+  box.oninput=()=>{clearTimeout(timer);b[0].hidden=true;st.textContent='Unsaved changes';timer=setTimeout(save,500)}
+  b[0].onclick=()=>{box.value=box.value.replace('!fail','');save()}
+  say('')
+ },'& label{width:100%;display:grid;gap:.25rem}& .fx-st{margin:0;font-size:.9em;opacity:.8}')
+ add(5,'session-warning','Session expiry warning','Warns before a session ends and lets people extend it. Start the short demo to see it.',button('Start 8 second demo')+'<dialog aria-labelledby="fx-sw-t"><h3 id="fx-sw-t">Still there?</h3><p>Your session ends in <span class="fx-left">5</span> seconds.</p><button type="button">Stay signed in</button></dialog>',({one,b,say})=>{
+  const dlg=one('dialog'),left=one('.fx-left')
+  let end,tick,warn
+  function stop(){clearTimeout(warn);clearInterval(tick);if(dlg.open)dlg.close()}
+  b[0].onclick=()=>{
+   stop();say('Session started')
+   warn=setTimeout(()=>{
+    let n=5;left.textContent=n;dlg.showModal()
+    tick=setInterval(()=>{n--;left.textContent=n;if(n<=0){stop();b[0].focus();say('Session ended')}},1000)
+   },3000)
+  }
+  b[1].onclick=()=>{stop();b[0].focus();say('Session extended')}
+  dlg.onclose=()=>clearInterval(tick)
+  say('')
+ })
+ add(5,'empty-state','Empty state','An empty list explains itself and offers the next step. Adding an item replaces it; clearing brings it back.','<ul aria-label="Projects" hidden></ul><div class="fx-empty"><h3>No projects yet</h3><p>Create one to see it here.</p></div>'+buttons('Create project','Clear all'),({one,b,say})=>{
+  const ul=one('ul'),empty=one('.fx-empty')
+  let n=0
+  const sync=()=>{ul.hidden=!n;empty.hidden=!!n;b[1].hidden=!n}
+  b[0].onclick=()=>{n++;const li=document.createElement('li');li.textContent='Project '+n;ul.append(li);sync();say(n+' project'+(n>1?'s':''))}
+  b[1].onclick=()=>{ul.textContent='';n=0;sync();b[0].focus();say('List cleared')}
+  sync();say('')
+ })
+
+ add(6,'variant-swatch','Colour swatches','Pick a colour and the product name, preview and price follow. Arrow keys move between swatches.','<div class="fx-prev" aria-hidden="true"></div><p class="fx-vname"><strong>Linen tote</strong>, <span>Sand</span></p><div role="radiogroup" aria-label="Colour">'+[['Sand','#d9c7a3'],['Moss','#6f8a5b'],['Ink','#25263a']].map((c,i)=>'<button type="button" role="radio" aria-checked="'+(i===0)+'" aria-label="'+c[0]+'" tabindex="'+(i?-1:0)+'" data-c="'+c[1]+'" style="background:'+c[1]+'"></button>').join('')+'</div>',({one,all,say})=>{
+  const sw=all('[role=radio]'),prev=one('.fx-prev'),name=one('.fx-vname span')
+  function pick(i,focus){
+   sw.forEach((b,k)=>{b.setAttribute('aria-checked',k===i);b.tabIndex=k===i?0:-1})
+   prev.style.background=sw[i].dataset.c;name.textContent=sw[i].getAttribute('aria-label');if(focus)sw[i].focus();say(sw[i].getAttribute('aria-label')+' selected')
+  }
+  sw.forEach((b,i)=>{
+   b.onclick=()=>pick(i)
+   b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();pick((i+d+sw.length)%sw.length,true)}
+  })
+  prev.style.background=sw[0].dataset.c;say('')
+ },'& .fx-prev{width:100%;height:5rem;border-radius:12px;transition:background .25s}& [role=radio]{width:44px;height:44px;border-radius:50%;padding:0;border-width:2px}& [role=radio][aria-checked=true]{outline:3px solid var(--fx-ink,#17171c);outline-offset:3px;background-clip:padding-box}& .fx-vname{width:100%}')
+ add(6,'low-stock','Low stock notice','A calm stock message that updates as quantity drops. Pulses once, never loops.',button('Buy one')+'<p class="fx-stock" role="status">12 in stock</p>',({one,b,say})=>{
+  let n=12;const st=one('.fx-stock')
+  b[0].onclick=()=>{
+   if(n<=0)return
+   n--;st.textContent=n>5?n+' in stock':n>0?'Only '+n+' left':'Sold out'
+   st.dataset.low=n<=5?'true':'';if(!n){b[0].disabled=true;b[0].textContent='Sold out'}
+   st.classList.remove('fx-land');void st.offsetWidth;if(n<=5)st.classList.add('fx-land');say(st.textContent)
+  }
+  say('')
+ },'& .fx-stock{margin:0;font-weight:600}& .fx-stock[data-low=true]{color:var(--fx-danger,#b3261e)}& button:disabled{opacity:.55}')
+ add(6,'discount-reveal','Discount reveal','Enter a code to reveal the saving. Wrong codes explain themselves; the total updates once.','<label>Code<input aria-label="Discount code" autocomplete="off" placeholder="Try SWAY10"></label>'+button('Apply')+'<p class="fx-total">Total: <strong>$80.00</strong></p>',({one,b,say})=>{
+  const input=one('input'),tot=one('.fx-total strong')
+  b[0].onclick=()=>{
+   const c=input.value.trim().toUpperCase()
+   if(c==='SWAY10'){tot.textContent='$72.00';tot.closest('p').dataset.saved='true';say('Code applied. You save $8.00')}
+   else{tot.textContent='$80.00';delete tot.closest('p').dataset.saved;say(c?'That code is not valid':'Enter a code first');input.focus()}
+  }
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();b[0].click()}}
+  say('')
+ },'& label{width:100%;display:grid;gap:.25rem}& .fx-total{width:100%}& .fx-total[data-saved] strong{color:var(--fx-ok,#17663a)}')
+ add(6,'checkout-steps','Checkout steps','Cart, details, pay: the current step is announced, finished steps stay reachable.','<ol class="fx-steps" aria-label="Checkout">'+['Cart','Details','Pay'].map((t,i)=>'<li'+(i?'':' aria-current="step"')+'>'+t+'</li>').join('')+'</ol><div class="fx-nav">'+buttons('Back','Continue')+'</div>',({one,all,b,say})=>{
+  const li=all('li');let i=0
+  function show(){li.forEach((x,k)=>{k===i?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current');x.dataset.done=k<i?'true':''});b[0].disabled=i===0;b[1].textContent=i===2?'Place order':'Continue';say(i===3?'Order placed':'Step '+(i+1)+' of 3: '+li[i].textContent)}
+  b[0].onclick=()=>{i--;show()}
+  b[1].onclick=()=>{if(i===2){say('Order placed');return}i++;show()}
+  b[0].disabled=true;say('')
+ },'& .fx-steps{display:flex;gap:.4rem;list-style:none;margin:0;padding:0;width:100%}& .fx-steps li{flex:1;padding:.4rem;border-bottom:3px solid currentColor;opacity:.55;text-align:center}& .fx-steps li[aria-current]{opacity:1;font-weight:700}& .fx-steps li[data-done=true]{opacity:.85}& .fx-nav{display:flex;justify-content:space-between;width:100%}& button:disabled{opacity:.5}')
+ add(6,'reaction-bar','Reaction bar','Toggle one reaction each, with live counts. Each button states its own state.','<div role="group" aria-label="Reactions">'+[['👍','Like',12],['🎉','Celebrate',4],['💡','Insightful',2]].map(r=>'<button type="button" aria-pressed="false" data-n="'+r[2]+'" aria-label="'+r[1]+', '+r[2]+'">'+r[0]+' <span>'+r[2]+'</span></button>').join('')+'</div>',({all,say})=>{
+  all('button').forEach(b=>b.onclick=()=>{
+   const on=b.getAttribute('aria-pressed')!=='true',base=+b.dataset.n,n=base+(on?1:0),label=b.getAttribute('aria-label').split(',')[0]
+   b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=n;b.setAttribute('aria-label',label+', '+n);say(label+(on?' added':' removed')+', '+n)
+  })
+ })
+ add(6,'snap-carousel','Snap carousel','Native scroll-snap with Previous and Next, a progress bar and a Pause for the auto-advance.','<div class="fx-track" tabindex="0" role="region" aria-label="Slides, scroll horizontally">'+[1,2,3,4].map(n=>'<figure><span>Slide '+n+'</span></figure>').join('')+'</div><progress max="4" value="1" aria-label="Slide position"></progress><div class="fx-nav">'+buttons('Previous','Next','Pause')+'</div>',({one,all,b,say})=>{
+  const tr=one('.fx-track'),bar=one('progress'),slides=all('figure');let i=0,auto=true
+  const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='reduce'
+  function go(n,announce){i=(n+slides.length)%slides.length;tr.scrollTo({left:slides[i].offsetLeft-tr.offsetLeft,behavior:reduce()?'auto':'smooth'});bar.value=i+1;if(announce)say('Slide '+(i+1)+' of '+slides.length)}
+  tr.onscroll=()=>{const k=Math.round(tr.scrollLeft/(slides[0].offsetWidth||1));if(k!==i&&k>=0&&k<slides.length){i=k;bar.value=i+1}}
+  b[0].onclick=()=>go(i-1,true);b[1].onclick=()=>go(i+1,true)
+  b[2].onclick=()=>{auto=!auto;b[2].textContent=auto?'Pause':'Play';say(auto?'Auto-advance on':'Auto-advance paused')}
+  b[2].textContent='Play';auto=false
+  tr.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(i+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1,true)}}
+  setInterval(()=>{if(auto&&!reduce()&&!tr.matches(':focus-within'))go(i+1,false)},4000)
+  say('')
+ },'& .fx-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.5rem;width:100%;border-radius:12px}& figure{flex:0 0 100%;scroll-snap-align:start;margin:0;min-height:7rem;display:grid;place-items:center;background:color-mix(in srgb,var(--fx-accent,#7452ef) 18%,var(--fx-paper,#fff));border-radius:12px;font-weight:650}& .fx-nav{display:flex;gap:.5rem;width:100%}& progress{height:.4rem}')
+ add(6,'timeline','Timeline','A dated list that reads as an ordered list, with the latest event marked.','<ol class="fx-tl" aria-label="Order history">'+[['Order placed','Mon'],['Packed','Tue'],['Out for delivery','Thu']].map((r,i,a)=>'<li'+(i===a.length-1?' aria-current="step"':'')+'><time>'+r[1]+'</time> '+r[0]+'</li>').join('')+'</ol>'+button('Add next event'),({one,b,say})=>{
+  const ol=one('ol'),next=['Delivered']
+  b[0].onclick=()=>{
+   if(!next.length)return
+   ol.querySelector('[aria-current]').removeAttribute('aria-current')
+   const li=document.createElement('li');li.setAttribute('aria-current','step');li.innerHTML='<time>Fri</time> '+next.shift();ol.append(li);say(li.textContent+' added')
+   if(!next.length){b[0].disabled=true}
+  }
+  say('')
+ },'& .fx-tl{margin:0;padding:0 0 0 1.2rem;border-left:3px solid currentColor;list-style:none;width:100%;display:grid;gap:.6rem}& .fx-tl li{position:relative;opacity:.7}& .fx-tl li[aria-current]{opacity:1;font-weight:700}& .fx-tl li::before{content:"";position:absolute;left:-1.62rem;top:.4em;width:.7rem;height:.7rem;border-radius:50%;background:var(--fx-ink,#17171c)}& time{font-variant-numeric:tabular-nums;margin-right:.4rem}& button:disabled{opacity:.5}')
+
+ add(6,'reorder-list','Reorder list','Move items with the Up and Down buttons or Alt+Arrow keys; pointer drag works too. Changes are announced.','<ul aria-label="Priorities">'+['Design','Build','Ship'].map(t=>'<li tabindex="0"><span>'+t+'</span><span><button type="button" aria-label="Move '+t+' up">↑</button><button type="button" aria-label="Move '+t+' down">↓</button></span></li>').join('')+'</ul>',({one,all,say})=>{
+  const ul=one('ul')
+  const items=()=>[...ul.children]
+  function move(li,d){
+   const a=items(),i=a.indexOf(li),j=i+d
+   if(j<0||j>=a.length){say(li.firstChild.textContent+' is already '+(d<0?'first':'last'));return}
+   ul.insertBefore(li,d<0?a[j]:a[j].nextSibling);li.querySelector(d<0?'[aria-label$=up]':'[aria-label$=down]').focus()
+   say(li.firstChild.textContent+' moved to position '+(j+1)+' of '+a.length)
+  }
+  all('li').forEach(li=>{
+   const [up,down]=li.querySelectorAll('button')
+   up.onclick=()=>move(li,-1);down.onclick=()=>move(li,1)
+   li.onkeydown=e=>{if(e.altKey&&e.key==='ArrowUp'){e.preventDefault();move(li,-1);li.focus()}if(e.altKey&&e.key==='ArrowDown'){e.preventDefault();move(li,1);li.focus()}}
+   li.onpointerdown=e=>{if(e.target.closest('button'))return;li.dataset.drag='true';li.setPointerCapture(e.pointerId)}
+   li.onpointermove=e=>{
+    if(!li.dataset.drag)return
+    const a=items(),i=a.indexOf(li);const t=a[i+(e.movementY>0?1:-1)]
+    if(!t)return;const r=t.getBoundingClientRect()
+    if(e.clientY>r.top&&e.clientY<r.bottom){move(li,t===a[i+1]?1:-1);li.focus()}
+   }
+   li.onpointerup=li.onpointercancel=()=>{delete li.dataset.drag}
+  })
+  say('')
+ },'& ul{width:100%}& li{padding:.4rem .6rem;border:1px solid currentColor;border-radius:12px;cursor:grab;touch-action:none}& li[data-drag]{box-shadow:0 8px 18px #1411203a;cursor:grabbing}& li button{min-width:44px;padding:.2em}& li:focus-visible{outline:3px solid var(--fx-ink,#17171c)}')
+ add(6,'sort-table','Sortable table','Click a header to sort; the sorted column is marked and the top row is highlighted. Announces the order.','<table><caption class="fx-cap">Plans</caption><thead><tr><th scope="col" aria-sort="none"><button type="button">Plan</button></th><th scope="col" aria-sort="none"><button type="button">Price</button></th></tr></thead><tbody><tr><td>Studio</td><td>29</td></tr><tr><td>Starter</td><td>9</td></tr><tr><td>Team</td><td>79</td></tr></tbody></table>',({one,all,say})=>{
+  const body=one('tbody'),ths=all('th')
+  ths.forEach((th,c)=>th.querySelector('button').onclick=()=>{
+   const dir=th.getAttribute('aria-sort')==='ascending'?-1:1
+   ths.forEach(x=>x.setAttribute('aria-sort','none'));th.setAttribute('aria-sort',dir>0?'ascending':'descending')
+   const rows=[...body.rows].sort((a,b)=>{const x=a.cells[c].textContent,y=b.cells[c].textContent;return (isNaN(x)?x.localeCompare(y):x-y)*dir})
+   rows.forEach(r=>{r.removeAttribute('data-top');body.append(r)});rows[0].dataset.top='true'
+   say('Sorted by '+th.textContent+', '+(dir>0?'ascending':'descending'))
+  })
+  say('')
+ },'& table{border-collapse:collapse;width:100%}& th,& td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid currentColor}& th button{border:0;padding:0;min-height:44px;background:transparent}& th[aria-sort=ascending] button::after{content:" ▲"}& th[aria-sort=descending] button::after{content:" ▼"}& tr[data-top] td{background:color-mix(in srgb,var(--fx-accent,#7452ef) 18%,transparent)}& .fx-cap{text-align:left;font-weight:650;margin-bottom:.3rem}')
+ add(6,'lightbox','Image lightbox','A thumbnail opens a larger view in a modal dialog. Escape closes it and focus returns to the thumbnail.','<button type="button" class="fx-thumb" aria-label="Open image: Harbour at dusk"><svg viewBox="0 0 120 80" role="img" aria-label="Harbour at dusk"><rect width="120" height="80" fill="#3b3f6b"/><circle cx="90" cy="22" r="10" fill="#ffd27a"/><path d="M0 60 Q30 48 60 60 T120 58 V80 H0Z" fill="#1f2347"/></svg></button><dialog aria-label="Harbour at dusk, enlarged"><svg viewBox="0 0 120 80" role="img" aria-label="Harbour at dusk, enlarged"><rect width="120" height="80" fill="#3b3f6b"/><circle cx="90" cy="22" r="10" fill="#ffd27a"/><path d="M0 60 Q30 48 60 60 T120 58 V80 H0Z" fill="#1f2347"/></svg><button type="button">Close</button></dialog>',({one,b,say})=>{
+  const dlg=one('dialog'),thumb=b[0],close=one('dialog button')
+  thumb.onclick=()=>{dlg.showModal();say('Image opened')}
+  close.onclick=()=>dlg.close()
+  dlg.onclose=()=>{thumb.focus();say('Image closed')}
+  dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+ },'& .fx-thumb{width:9rem;padding:0;overflow:hidden;border-radius:12px}& .fx-thumb svg{width:100%;display:block;transition:transform .25s}& .fx-thumb:hover svg{transform:scale(1.06)}& dialog{width:min(90vw,32rem)}& dialog svg{width:100%;border-radius:12px;display:block;margin-bottom:.8rem}')
+ add(6,'mega-menu','Mega menu','A disclosure menu that opens on hover with intent delay or on Enter. Escape closes and returns focus.','<nav aria-label="Products"><button type="button" aria-expanded="false" aria-controls="fx-mega-p">Products</button><div id="fx-mega-p" hidden><a href="#templates">Templates</a><a href="#essentials">Essentials</a><a href="#composer">Composer</a><a href="#cli">CLI</a></div></nav>',({one,b,say})=>{
+  const btn=b[0],panel=one('#fx-mega-p'),nav=one('nav');let t
+  const set=on=>{clearTimeout(t);btn.setAttribute('aria-expanded',on);panel.hidden=!on;say(on?'Products menu open':'')}
+  btn.onclick=()=>set(panel.hidden)
+  nav.onpointerenter=e=>{if(e.pointerType==='mouse'){clearTimeout(t);t=setTimeout(()=>set(true),120)}}
+  nav.onpointerleave=e=>{if(e.pointerType==='mouse'){clearTimeout(t);t=setTimeout(()=>set(false),200)}}
+  nav.onkeydown=e=>{if(e.key==='Escape'&&!panel.hidden){set(false);btn.focus()}}
+  nav.onfocusout=e=>{if(!nav.contains(e.relatedTarget)&&!panel.hidden)set(false)}
+  say('')
+ },'& nav{width:100%;position:relative}& [hidden]{display:none}& #fx-mega-p{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.6rem;margin-top:.4rem;border:1px solid currentColor;border-radius:14px;background:var(--fx-paper,#fff)}& #fx-mega-p a{border:0;min-height:44px;display:flex;align-items:center}')
+
+ add(6,'audio-scrubber','Audio player','A generated tone clip with a waveform scrubber. Space plays and pauses, arrows seek, and the slider announces the time.','<div class="fx-wave" aria-hidden="true">'+Array.from({length:32},(_,i)=>'<i style="height:'+(22+Math.round(Math.abs(Math.sin(i*.7))*60))+'%"></i>').join('')+'</div><label>Position<input type="range" min="0" max="30" value="0" step="1" aria-label="Seek" aria-valuetext="0 of 30 seconds"></label>'+button('Play'),({one,b,say})=>{
+  const seek=one('input'),bars=[...one('.fx-wave').children];let t=0,id=0,ctx,osc
+  const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+  function paint(){seek.value=t;seek.setAttribute('aria-valuetext',fmt(t)+' of '+fmt(30));bars.forEach((x,i)=>x.dataset.on=i/bars.length<=t/30?'true':'')}
+  function stop(){clearInterval(id);id=0;b[0].textContent='Play';try{osc&&osc.stop();ctx&&ctx.close()}catch(e){}osc=ctx=null}
+  function play(){
+   b[0].textContent='Pause'
+   try{ctx=new (window.AudioContext||window.webkitAudioContext)();osc=ctx.createOscillator();const g=ctx.createGain();g.gain.value=.03;osc.connect(g);g.connect(ctx.destination);osc.frequency.value=330;osc.start()}catch(e){}
+   id=setInterval(()=>{t++;paint();if(t>=30){stop();t=0;paint();say('Finished')}},1000)
+  }
+  b[0].onclick=()=>{if(id){stop();say('Paused at '+fmt(t))}else{play();say('Playing')}}
+  seek.oninput=()=>{t=+seek.value;paint();say(fmt(t))}
+  paint();say('')
+ },'& .fx-wave{display:flex;align-items:center;gap:2px;height:3.4rem;width:100%}& .fx-wave i{flex:1;background:currentColor;opacity:.3;border-radius:2px}& .fx-wave i[data-on=true]{opacity:1;background:var(--fx-accent,#7452ef)}& label{width:100%;display:grid;gap:.25rem}')
+ add(6,'swipe-dismiss','Swipe to dismiss','Swipe a card sideways to dismiss it, or press Delete or the Dismiss button. Undo restores it.','<ul aria-label="Notifications">'+['Invoice paid','New comment'].map(t=>'<li tabindex="0"><span>'+t+'</span><button type="button" aria-label="Dismiss '+t+'">Dismiss</button></li>').join('')+'</ul>'+button('Undo'),({one,all,b,say})=>{
+  const ul=one('ul'),undo=b[b.length-1];let last=null
+  undo.hidden=true
+  function drop(li){
+   last={li,next:li.nextSibling};li.remove();undo.hidden=false;say(li.firstChild.textContent+' dismissed');(ul.querySelector('li')||undo).focus()
+  }
+  all('li').forEach(li=>{
+   let x0=null,dx=0
+   li.querySelector('button').onclick=()=>drop(li)
+   li.onkeydown=e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();drop(li)}}
+   li.onpointerdown=e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;li.setPointerCapture(e.pointerId)}
+   li.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;li.style.transform='translateX('+dx+'px)';li.style.opacity=String(1-Math.min(Math.abs(dx)/240,.7))}
+   li.onpointerup=li.onpointercancel=()=>{
+    if(x0===null)return;const far=Math.abs(dx)>90;x0=null
+    li.style.transform='';li.style.opacity='';if(far)drop(li)
+   }
+  })
+  undo.onclick=()=>{if(!last)return;ul.insertBefore(last.li,last.next);say(last.li.firstChild.textContent+' restored');last.li.focus();last=null;undo.hidden=true}
+  say('')
+ },'& ul{width:100%}& li{padding:.5rem .7rem;border:1px solid currentColor;border-radius:12px;touch-action:pan-y;transition:transform .2s,opacity .2s}& li:focus-visible{outline:3px solid var(--fx-ink,#17171c)}& li button{min-height:44px}')
  // Wide layouts adapt to the embedding container, including narrow gallery cards.
  for(const e of essentials.filter(x=>x.slug==="feature-tiles"||x.slug==="feature-tour"))e.css+="."+e.scope+" details{flex:1 1 10rem}"
 })()

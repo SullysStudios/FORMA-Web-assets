@@ -23,6 +23,10 @@ dist/tools.js packages individual assets. dist/portable.js validates scene files
 
 scripts/build-pack.cjs writes dist/registry.json, one ES module per template and the offline template archive. scripts/scenes-pack.cjs creates the eight-scene download. Both invoke Python for ZIP creation. Rebuilt archive timestamps can vary. The earlier 29 and 51 packs are historical downloads. The 162 WebP files cover 154 templates and eight scenes. scripts/studies.cjs renders newer template thumbnails. scripts/posters.cjs draws scene posters and refers to font paths on the original build machine. Adjust font paths for other installations. Existing previews are bundled.
 
+## Page kits
+
+kits/ holds eight designed pages (404, coming soon, maintenance, link-in-bio, event, menu, case study, waitlist) that `forma init --pages` writes beside the shared nav and theme. Each kit is a plain module of HTML and scoped CSS built on Essentials. See [Page kits](docs/PAGE-KITS.md).
+
 ## MCP
 
 mcp/scripts/sync.mjs reads the site registry and deduplicates renderer code into mcp/snapshot/catalogue.json together with thumbnail previews. mcp/worker/core.js implements search_templates, get_template, preview_template, mix_template, generate_variations and export_component. The source export can span multiple parts. Join them in numerical order without separators.

@@ -17,7 +17,8 @@ function validate(c){
  for(let k in p)p[k]=c[k]
  for(const [k,a,b] of [['opacity',.1,1],['tracking',-5,30],['weight',300,900]])if(c[k]!==undefined){if(!Number.isFinite(c[k])||c[k]<a||c[k]>b)throw Error();p[k]=c[k]}
  for(let k of ['time','rx','ry','scroll'])if(Number.isFinite(c[k]))p[k]=c[k]
- if(c.model){if(c.id!==0)throw Error();p.model=checkedModel(c.model)}
+ if(c.model){if(!usesMesh(c.id))throw Error();p.model=checkedModel(c.model)}
+ if(c.shape!==undefined){if(!usesMesh(c.id)||!['sphere','cube','torus','cylinder','cone'].includes(c.shape))throw Error();if(!c.model)p.shape=c.shape}
  if(!c.model&&Number.isFinite(c.morph))p.morph=Math.max(0,Math.min(1,c.morph))
  return p
 }
@@ -42,8 +43,8 @@ function readScene(o){
 }
 function imageLayer(src){return base('image','Image',50,50,48,56,{src,alt:'',fit:'cover',radius:0,tone:layerTones[5]})}
 function portable(p,format){
+ if(format==='json')return serial(toSpec(p))
  let data=serial(p)
- if(format==='json')return data
  const settings='// Forma settings — edit the JSON below or copy it into Forma.\nconst formaSettings = '+serial({spec:'forma/1',kind:'scene',scene:p})+';\n// End Forma settings\n'
  const has=f=>p.layers.some(f)
  let source=[usesMesh,samplePath,has(l=>l.kind==='light')&&spectra,has(l=>usesMesh(l.cfg?.id))&&Forma,has(l=>l.cfg&&!usesMesh(l.cfg.id))&&Studio,pose,playScene].filter(Boolean).map(x=>x.toString()).join('\n')

@@ -176,3 +176,13 @@ nav #guide{display:none}
 #removeModel{color:#dbcbff}
 
 #categories[data-more=end]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}#categories[data-less=start]:not([data-more=end]){-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 56px),transparent)}#categories[data-less=start][data-more=end]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+
+.logoImport{margin-top:10px}.logoImport>button{width:100%;height:39px;background:#111115;border:1px solid #383840;border-radius:10px;color:white;font-size:.82rem}.logoImport>button:hover{border-color:#807697}
+#logoResult{margin-top:10px}#logoResult h3{margin:0 0 6px;font-size:.85rem;font-weight:600;color:#ccc9d4}
+#logoSwatches{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#logoSwatches li{display:flex;flex-direction:column;gap:3px;font-size:.74rem;color:#ccc9d4;min-width:0}
+#logoSwatches i{display:block;height:28px;border-radius:7px;border:1px solid #5a5a66}
+#logoSwatches code{font:inherit;overflow:hidden;text-overflow:ellipsis}
+#logoContrast,#logoNotes{font-size:.78rem;line-height:1.4;color:#ccc9d4;margin:8px 0 0}
+#logoDownload{width:100%;margin-top:10px}
+#logoDownload[aria-disabled=true]{opacity:.6}

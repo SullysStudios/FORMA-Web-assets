@@ -35,6 +35,9 @@ const formaSettings = {
 };
 // End Forma settings
 // Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.
+// Poster: a tint gradient shows until the first frame (poster:"css background" to change, poster:false to skip).
+// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).
+// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.
 export const preset=formaSettings.template;
 export function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}
 function usesMesh(id){return id===51||id<5||(id>=29&&id<=44)||(id>=130&&id<=135)}
@@ -78,6 +81,23 @@ function Forma(canvas,config,signal={}) {
    for(let j=0;j<faces.length;j+=3){
     const a=faces[j],b=faces[j+1],c=faces[j+2]
     I.push(a,b,c);L.push(a,b,b,c,c,a)
+   }
+  }else if(o.shape){
+   // Shape source: a plain solid in place of the template's own geometry. The template keeps its material,
+   // finish, camera rig, lighting and motion; only the surface changes. Same IDs, same saved settings.
+   const r=.62,plane=fn=>surface(2,2,(u,v)=>fn(2*u-1,2*v-1)),pole=v=>.002+.996*v
+   switch(o.shape){
+    case 'sphere':surface(48,24,(u,v)=>[r*S(pole(v)*PI)*C(u*T),r*C(pole(v)*PI),r*S(pole(v)*PI)*S(u*T)]);break
+    case 'cube':{const h=.5;for(const [a,b,c] of [[0,1,2],[2,0,1],[1,2,0]])for(const k of [-h,h]){plane((x,y)=>{const q=[0,0,0];q[a]=k;q[b]=x*h;q[c]=y*h*(k<0?-1:1);return [q[0],q[1],q[2]]})}}break
+    case 'torus':surface(64,28,(u,v)=>{const a=u*T,b=v*T,q=.5+.2*C(b);return [q*C(a),q*S(a),.2*S(b)]});break
+    case 'cylinder':
+     surface(48,2,(u,v)=>[.46*C((1-u)*T),(v-.5)*1.1,.46*S((1-u)*T)])
+     for(const y of [-.55,.55])surface(48,2,(u,v)=>[pole(v)*.46*C(u*T),y,pole(v)*.46*S(u*T)*(y<0?-1:1)])
+     break
+    case 'cone':
+     surface(48,12,(u,v)=>[.56*(1-pole(v))*C((1-u)*T),(v-.5)*1.1,.56*(1-pole(v))*S((1-u)*T)])
+     surface(48,2,(u,v)=>[pole(v)*.56*C(u*T),-.55,-pole(v)*.56*S(u*T)])
+     break
    }
   }else if(o.id>=29&&o.id<=38){
    // Each surface returns a position and optional light attenuation.
@@ -231,7 +251,7 @@ function Forma(canvas,config,signal={}) {
    surface(48,24,(u,v)=>[.205*S(v*PI)*S(u*T),.205*S(v*PI)*C(u*T),.205*C(v*PI)])
   }
   destination=null
-  if(!o.model&&(signal.morph||o.morph)&&o.id===0){
+  if(!o.model&&!o.shape&&(signal.morph||o.morph)&&o.id===0){
    const saved=V.splice(0),a=I.length,b=L.length
    surface(300,84,(u,v)=>tide(u*T,v*T,f))
    destination=new Float32Array(V);V.length=0;I.length=a;L.length=b
@@ -329,7 +349,7 @@ function Forma(canvas,config,signal={}) {
     if(o.material!==2){
      const rim=edge*(.23+.21*clamp(.5+.45*y-.28*x))
      out=out*.94+rim*(.52+.48*color)+(.055+.045*color)*(1-a)
-     if(o.model)out+=.17*color*band(u-.22*v,.45,.32)
+     if(o.model||o.shape)out+=.17*color*band(u-.22*v,.45,.32)
     }
     data[id+c]=255*out
    }
@@ -356,7 +376,7 @@ function Forma(canvas,config,signal={}) {
   make();light()
  }
  function draw(){
-  let W=canvas.width,H=canvas.height,dots=!o.model&&(o.id===2||(o.id>=39&&o.id<=44)),f=o.detail/100,s=min(W,H)*.403*o.scale/100*(W/H<1.28?.86:1)*(o.id===1?.93:1),time=t*(o.reverse?-1:1),amp=o.motion===1?1:0
+  let W=canvas.width,H=canvas.height,dots=!o.model&&!o.shape&&(o.id===2||(o.id>=39&&o.id<=44)),f=o.detail/100,s=min(W,H)*.403*o.scale/100*(W/H<1.28?.86:1)*(o.id===1?.93:1),time=t*(o.reverse?-1:1),amp=o.motion===1?1:0
   let a=rx+py+.15*S(time*.72),b=ry+px+.27*S(time*.55)+amp*time*.51,d=.09*C(time*.54)+.13*time*(o.physics===0||o.physics===3?o.blend/68:0),lift=.032*S(time*1.14)
   if(o.motion===2){a=rx+py;b=ry+px;d=0;lift=0;s*=1+.1*S(time*2.2)}
 
@@ -412,7 +432,7 @@ function Forma(canvas,config,signal={}) {
    if(o.physics===2&&!dots){let wave=3*x+time*2+z;y+=.19*mix*S(wave);u-=v*.57*mix*C(wave)}
    if(o.physics===3){let theta=.65*y*mix*S(phase),cs=C(theta),sn=S(theta),q=x;x=x*cs-z*sn;z=q*sn+z*cs;q=u;u=u*cs-w*sn;w=q*sn+w*cs}
    if(o.physics===6){x*=1-.2*mix*S(phase*1.8);y*=1+.2*mix*S(phase*1.8)}
-   if(o.id>=39&&o.id<=44){
+   if(o.id>=39&&o.id<=44&&!o.shape&&!o.model){
     const rate=time*(.36+mix),osc=rate+u
     if(o.id===39){const h=rate*(1.2-w),X=x;x=X*C(h)-y*S(h);y=X*S(h)+y*C(h)}
     if(o.id===40){const r=1+.17*f*S(8*y+rate*2+3*x);x*=r;y*=r;z*=r}
@@ -471,11 +491,11 @@ function Forma(canvas,config,signal={}) {
  // Adaptive resolution (Dec 2026): live previews only (never clock, force or frame-capped renders). When the median frame
  // gap over 30 drawn frames is slow, render at 80% of the previous resolution (floor 50%); step back up after a calm spell.
  // If a step down brings no gain (a display capped at 30 fps, for example), restore it and stop adapting.
- let adapt=1,gaps=[],prevDraw=0,calm=0,cool=0,locked=false,before=0
+ let adapt=1,gaps=[],prevDraw=0,calm=0,cool=0,locked=false,before=0,step=.8
  function adaptFrame(now,target){if(signal.clock||signal.force||o.frameCap||locked)return;const gap=now-prevDraw;prevDraw=now;if(gap>250||gap<=0)return;gaps.push(gap);if(gaps.length<30)return
   gaps.sort((a,b)=>a-b);const med=gaps[15];gaps.length=0;if(cool>0)cool--
-  if(before){const was=before;before=0;if(med>was*.93){adapt=min(1,adapt/.8);locked=true;resize();return}}
-  if(med>target*1.15&&adapt>.5){before=med;adapt=max(.5,adapt*.8);calm=0;cool=20;resize()}
+  if(before){const was=before;before=0;if(step<.9&&med>was*.93){adapt=min(1,adapt/.8);locked=true;resize();return}}
+  if(med>target*1.15&&adapt>.5){before=med;const prior=adapt;adapt=max(.5,adapt*.8);step=adapt/prior;calm=0;cool=20;resize()}
   else if(med<target*1.04&&adapt<1&&!cool){if(++calm>=5){adapt=min(1,adapt*1.15);calm=0;resize()}}else calm=0}
  function resize(){let r=signal.clock?{width:canvas.clientWidth,height:canvas.clientHeight}:canvas.getBoundingClientRect(),dpr=(gl?min(2,devicePixelRatio):min(1.25,890/max(r.width,r.height)))*o.quality*(signal.clock?1:adapt);canvas.width=max(1,Math.round(r.width*dpr));canvas.height=max(1,Math.round(r.height*dpr));dirty=true}
  function tick(now){
@@ -504,13 +524,13 @@ function Forma(canvas,config,signal={}) {
  on('webglcontextlost',e=>{e.preventDefault();enabled=false})
  on('webglcontextrestored',()=>{init();enabled=dirty=true})
  function set(p){
-  let reset=p.id!=null||p.restart,geo="model" in p||p.density!=null||p.id!=null||p.detail!=null||p.material!=null
+  let reset=p.id!=null||p.restart,geo="model" in p||"shape" in p||p.density!=null||p.id!=null||p.detail!=null||p.material!=null
   Object.assign(o,p)
   if(reset){offset=0;t=p.time||0;rx=p.rx||0;ry=p.ry||0;px=py=tx=ty=vx=vy=0}
   if(!o.interactive){tx=ty=vx=vy=0;drag=false}
   if(o.paused){vx=vy=0;tx=px;ty=py}
   if(p.quality)resize();if(geo||p.quality&&!gl)make()
-  if(p.tint||['material','finish','grain','angle','sheen'].some(key=>p[key]!=null))light()
+  if(p.tint||'shape' in p||'model' in p||['material','finish','grain','angle','sheen'].some(key=>p[key]!=null))light()
   canvas.style.touchAction=o.interactive&&o.motion!==3?'none':'pan-y';canvas.style.cursor=o.interactive?'grab':'default'
   canvas.tabIndex=o.interactive?0:-1;canvas.style.opacity=o.opacity==null?'':String(o.opacity);dirty=true
  }
@@ -528,12 +548,47 @@ function mountTemplate(canvas,options){
  const position=host.style.position
  const adjust=getComputedStyle(host).position==='static'
  if(adjust)host.style.position='relative'
+ const hostBg=host.style.background,canvasFade=canvas.style.transition,canvasOpacity=canvas.style.opacity
+ // poster: undefined paints a gradient from the template tint behind the canvas until the first frame, then fades the canvas in.
+ // Pass a CSS background string to use your own, or false to skip it.
+ if(options.poster!==false){
+  if(typeof options.poster==='string')host.style.background=options.poster
+  else if(!host.style.background&&getComputedStyle(host).backgroundImage==='none'&&/^#[0-9a-f]{6}$/i.test(o.tint||''))host.style.background='radial-gradient(ellipse at center,'+o.tint+'32,transparent 74%),#131317'
+  if(!preference.matches){
+   canvas.style.opacity='0';canvas.style.transition='opacity .5s ease'
+   // The still is only a placeholder: once the canvas has faded in, drop it so it never shows through a transparent canvas.
+   const show=()=>{canvas.style.opacity='1';setTimeout(()=>{if(still)still.remove()},600)}
+   requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
+  }else requestAnimationFrame(()=>requestAnimationFrame(()=>{if(still)still.remove()}))
+ }
+ // posterTint (or data-poster-tint) names the still's colour; a different tint skips the still. posterImage and optional posterSet "a.webp 600w, b.webp 1440w" (or data-poster and data-poster-set on the canvas): a real still of the template shown under the canvas until it fades in.
+ // If the file is missing it removes itself and the gradient stays.
+ const posterSrc=options.posterImage||canvas.dataset.poster,posterSet=options.posterSet||canvas.dataset.posterSet
+ // posterTint is the colour the still was rendered in. If the page asks for a different tint, skip the still and keep the tinted gradient.
+ const posterTint=options.posterTint||canvas.dataset.posterTint,retinted=!!(posterTint&&o.tint&&String(o.tint).toLowerCase()!==String(posterTint).toLowerCase())
+ let still=null
+ if(posterSrc&&options.poster!==false&&!retinted){
+  still=document.createElement('img')
+  still.alt='';still.setAttribute('aria-hidden','true');still.decoding='async';still.src=posterSrc
+  if(posterSet){still.srcset=posterSet;still.sizes='100vw'}
+  still.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0'
+  still.onerror=()=>still.remove()
+  host.insertBefore(still,canvas)
+  // Sit one layer below the canvas whatever stacking the page gave it (a negative z-index is common in heroes).
+  const cs=getComputedStyle(canvas),z=parseInt(cs.zIndex,10)
+  if(cs.position==='static'){canvas.style.position='relative';canvas.style.zIndex='1';still.style.zIndex='0'}
+  else if(!isNaN(z))still.style.zIndex=String(z-1)
+ }
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
+ // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
+ // or false to supply your own and call canvas.forma.set({paused}). Style it with --forma-pause-* custom properties.
+ const slot=options.controls===false?null:typeof options.controls==='string'?document.querySelector(options.controls):options.controls instanceof Element?options.controls:host
  const control=document.createElement('button')
  control.type='button'
  control.dataset.formaPlayback=''
- control.style.cssText='position:absolute;z-index:12;bottom:12px;right:12px;min-height:44px;padding:9px 15px;background:#191623;color:#fff;border:1px solid #bdb3d1;border-radius:22px;font:600 14px/1.3 system-ui;cursor:pointer'
- control.onfocus=()=>{control.style.outline='3px solid #ffdf86'}
+ control.className='forma-playback'
+ control.style.cssText=(slot===host?'position:absolute;z-index:var(--forma-pause-z,12);bottom:var(--forma-pause-bottom,12px);right:var(--forma-pause-right,12px);':'')+'min-height:44px;padding:9px 15px;background:var(--forma-pause-bg,#191623);color:var(--forma-pause-ink,#fff);border:1px solid var(--forma-pause-border,#bdb3d1);border-radius:var(--forma-pause-radius,22px);font:var(--forma-pause-font,600 14px/1.3 system-ui);cursor:pointer'
+ control.onfocus=()=>{control.style.outline='3px solid var(--forma-pause-focus,#ffdf86)'}
  control.onblur=()=>{control.style.outline=''}
  const label=()=>{control.textContent=o.paused?'Play animation':'Pause animation'}
  const set=effect.set,destroy=effect.destroy
@@ -544,11 +599,13 @@ function mountTemplate(canvas,options){
  const reduce=e=>{if(e.matches)effect.set({paused:true})}
  preference.addEventListener('change',reduce)
  control.onclick=()=>effect.set({paused:!o.paused})
- label();host.appendChild(control)
+ label();if(slot)slot.appendChild(control)
  effect.destroy=()=>{
   preference.removeEventListener('change',reduce)
   control.remove()
   if(adjust)host.style.position=position
+  if(still)still.remove()
+  host.style.background=hostBg;canvas.style.transition=canvasFade;canvas.style.opacity=canvasOpacity
   delete canvas.forma
   destroy()
  }

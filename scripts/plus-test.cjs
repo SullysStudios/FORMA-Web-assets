@@ -17,12 +17,17 @@ require('./browser.cjs').run(async({browser,url})=>{
     await root.locator('input').fill('reader@example.invalid')
     if(id==='contact-panel')await root.locator('textarea').fill('Dates?')
    }
+   if(id==='step-form')await root.locator('input').fill('Ada')
    if(id==='faq-filter')await root.locator('input').fill('repair')
    else if(await root.locator('[type=range]').count())await root.locator('input').press('ArrowRight')
    else if(id==="page-morph")await root.locator("button").nth(2).press("Enter")
    else if(id==="command-search")await page.keyboard.press('Control+k')
+   else if(id==='otp-code')await root.locator('input').first().fill('7')
+   else if(id==='file-drop')await root.locator('input[type=file]').setInputFiles({name:'a.txt',mimeType:'text/plain',buffer:Buffer.from('a')})
+   else if(id==='save-state')await root.locator('textarea').fill('note')
+   else if(['step-form','checkout-steps'].includes(id))await root.locator('button').nth(1).press('Enter')
    else await root.locator('button:visible,summary:visible').nth(id==='chapter-spy'?1:0).press('Enter')
-   if(['command-search','mobile-drawer','zoom-print'].includes(id)){
+   if(['command-search','mobile-drawer','zoom-print','lightbox'].includes(id)){
     assert(await root.locator('dialog').isVisible(),id)
     await page.keyboard.press('Escape')
    }

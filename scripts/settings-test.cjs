@@ -18,7 +18,7 @@ for(const [id] of presets.entries()){
  check(reactCode(c,true),c)
  const t=m.templates[id]
  for(const fmt of ['html','embed','module','react',...Object.keys(m.platformFormats)]){
-  check(m.output(t,{options:c},fmt,1).source,c)
+  check(m.output(t,{spec:"forma/1",kind:"template",template:c},fmt,1).source,c)
  }
 }
 for(const scene of F.starters())for(const fmt of ['html','module','embed'])check(F.portable(scene,fmt),scene)

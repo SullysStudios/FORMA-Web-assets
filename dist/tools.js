@@ -62,12 +62,47 @@ function mountTemplate(canvas,options){
  const position=host.style.position
  const adjust=getComputedStyle(host).position==='static'
  if(adjust)host.style.position='relative'
+ const hostBg=host.style.background,canvasFade=canvas.style.transition,canvasOpacity=canvas.style.opacity
+ // poster: undefined paints a gradient from the template tint behind the canvas until the first frame, then fades the canvas in.
+ // Pass a CSS background string to use your own, or false to skip it.
+ if(options.poster!==false){
+  if(typeof options.poster==='string')host.style.background=options.poster
+  else if(!host.style.background&&getComputedStyle(host).backgroundImage==='none'&&/^#[0-9a-f]{6}$/i.test(o.tint||''))host.style.background='radial-gradient(ellipse at center,'+o.tint+'32,transparent 74%),#131317'
+  if(!preference.matches){
+   canvas.style.opacity='0';canvas.style.transition='opacity .5s ease'
+   // The still is only a placeholder: once the canvas has faded in, drop it so it never shows through a transparent canvas.
+   const show=()=>{canvas.style.opacity='1';setTimeout(()=>{if(still)still.remove()},600)}
+   requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
+  }else requestAnimationFrame(()=>requestAnimationFrame(()=>{if(still)still.remove()}))
+ }
+ // posterTint (or data-poster-tint) names the still's colour; a different tint skips the still. posterImage and optional posterSet "a.webp 600w, b.webp 1440w" (or data-poster and data-poster-set on the canvas): a real still of the template shown under the canvas until it fades in.
+ // If the file is missing it removes itself and the gradient stays.
+ const posterSrc=options.posterImage||canvas.dataset.poster,posterSet=options.posterSet||canvas.dataset.posterSet
+ // posterTint is the colour the still was rendered in. If the page asks for a different tint, skip the still and keep the tinted gradient.
+ const posterTint=options.posterTint||canvas.dataset.posterTint,retinted=!!(posterTint&&o.tint&&String(o.tint).toLowerCase()!==String(posterTint).toLowerCase())
+ let still=null
+ if(posterSrc&&options.poster!==false&&!retinted){
+  still=document.createElement('img')
+  still.alt='';still.setAttribute('aria-hidden','true');still.decoding='async';still.src=posterSrc
+  if(posterSet){still.srcset=posterSet;still.sizes='100vw'}
+  still.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0'
+  still.onerror=()=>still.remove()
+  host.insertBefore(still,canvas)
+  // Sit one layer below the canvas whatever stacking the page gave it (a negative z-index is common in heroes).
+  const cs=getComputedStyle(canvas),z=parseInt(cs.zIndex,10)
+  if(cs.position==='static'){canvas.style.position='relative';canvas.style.zIndex='1';still.style.zIndex='0'}
+  else if(!isNaN(z))still.style.zIndex=String(z-1)
+ }
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
+ // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
+ // or false to supply your own and call canvas.forma.set({paused}). Style it with --forma-pause-* custom properties.
+ const slot=options.controls===false?null:typeof options.controls==='string'?document.querySelector(options.controls):options.controls instanceof Element?options.controls:host
  const control=document.createElement('button')
  control.type='button'
  control.dataset.formaPlayback=''
- control.style.cssText='position:absolute;z-index:12;bottom:12px;right:12px;min-height:44px;padding:9px 15px;background:#191623;color:#fff;border:1px solid #bdb3d1;border-radius:22px;font:600 14px/1.3 system-ui;cursor:pointer'
- control.onfocus=()=>{control.style.outline='3px solid #ffdf86'}
+ control.className='forma-playback'
+ control.style.cssText=(slot===host?'position:absolute;z-index:var(--forma-pause-z,12);bottom:var(--forma-pause-bottom,12px);right:var(--forma-pause-right,12px);':'')+'min-height:44px;padding:9px 15px;background:var(--forma-pause-bg,#191623);color:var(--forma-pause-ink,#fff);border:1px solid var(--forma-pause-border,#bdb3d1);border-radius:var(--forma-pause-radius,22px);font:var(--forma-pause-font,600 14px/1.3 system-ui);cursor:pointer'
+ control.onfocus=()=>{control.style.outline='3px solid var(--forma-pause-focus,#ffdf86)'}
  control.onblur=()=>{control.style.outline=''}
  const label=()=>{control.textContent=o.paused?'Play animation':'Pause animation'}
  const set=effect.set,destroy=effect.destroy
@@ -78,11 +113,13 @@ function mountTemplate(canvas,options){
  const reduce=e=>{if(e.matches)effect.set({paused:true})}
  preference.addEventListener('change',reduce)
  control.onclick=()=>effect.set({paused:!o.paused})
- label();host.appendChild(control)
+ label();if(slot)slot.appendChild(control)
  effect.destroy=()=>{
   preference.removeEventListener('change',reduce)
   control.remove()
   if(adjust)host.style.position=position
+  if(still)still.remove()
+  host.style.background=hostBg;canvas.style.transition=canvasFade;canvas.style.opacity=canvasOpacity
   delete canvas.forma
   destroy()
  }
@@ -91,10 +128,10 @@ function mountTemplate(canvas,options){
 }
 function output(c,format='embed',bg=true){
  let title=presets[c.id][0],back=bg?'radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317':'transparent',full=format==='html',story=c.motion===3
- if(format==='json')return JSON.stringify({forma:2,template:title,options:c},null,2)
+ if(format==='json')return JSON.stringify(toSpec(c),null,2)
  const settings='// Forma settings — edit the JSON below or copy it into Forma.\nconst formaSettings = '+serial({spec:'forma/1',kind:'template',template:c})+';\n// End Forma settings\n'
  let bundle=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
- if(format==='module')return settings+'// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\nexport const preset=formaSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
+ if(format==='module')return settings+'// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\n// Poster: a tint gradient shows until the first frame (poster:\"css background\" to change, poster:false to skip).\n// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).\n// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.\nexport const preset=formaSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
  let block='<div style="width:100%;position:relative;'+(story?'height:300vh;':'')+'"><div style="width:100%;height:'+(full||story?'100dvh':'clamp(320px,60vh,840px)')+';'+(story?'position:sticky;top:0;':'')+'background:'+back+'">'+
  '<canvas aria-label="'+escapeText(c.text||title)+'"></canvas>\n<script>\n(()=>{\n'+settings+bundle+'\nmountTemplate(document.currentScript.previousElementSibling,formaSettings.template);\n})();\n<\/script>\n</div></div>'
  if(!full)return block
@@ -106,8 +143,29 @@ $('export').onclick=()=>{
  modal('Export '+presets[c.id][0],'<div class="tabs" id="formats"><button>Embed</button><button>HTML</button><button>Module</button><button>Preset</button><button>React</button></div><div class="row" id="bgrow"><label for="bg">Include background</label><button id="bg" role="switch" aria-label="Include background"></button></div><p id="note"></p><textarea id="code" aria-label="Exported code" spellcheck="false" readonly></textarea><div class="actions"><button class="action" id="copy">Copy code</button><button class="primary" id="download">Download HTML</button></div>')
  const still=document.createElement('button')
  still.className='action';still.textContent='Download PNG poster'
- still.onclick=async()=>{const a=document.createElement('a'),blob=await engine.poster();if(!blob){still.textContent='Try again';return}a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ still.onclick=async()=>{const a=document.createElement('a'),blob=await engine.poster();if(!blob){still.textContent='Try again';return}window.FormaAnalytics&&FormaAnalytics.track('export',{format:'png',action:'download',surface:'library'});a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  $('inside').append(still)
+ // Practical exports: 1200x630 social card from the live frame, and a favicon in the template colour (see social.js).
+ const saveBlob=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ const card=document.createElement('button')
+ card.className='action';card.textContent='Download social card (1200×630)'
+ card.onclick=async()=>{
+  try{
+   const frame=await engine.poster(),href=frame?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(frame)}):''
+   const svg=socialCardSvg({title:presets[c.id][0],subtitle:c.text||'',tint:/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff',imageHref:/^data:image\/png;base64,/.test(href)?href:''})
+   const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})
+   const cv=document.createElement('canvas');cv.width=1200;cv.height=630;cv.getContext('2d').drawImage(img,0,0,1200,630)
+   const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob)throw Error('no blob')
+   saveBlob(blob,slug(presets[c.id][0])+'-social.png');card.textContent='Download social card (1200×630)'
+  }catch{card.textContent='Try again'}
+ }
+ const fav=document.createElement('button')
+ fav.className='action';fav.textContent='Download animated favicon'
+ fav.onclick=()=>{const tint=/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff';saveBlob(new Blob([faviconSvg({tint,animated:true})],{type:'image/svg+xml'}),'favicon.svg')}
+ const touch=document.createElement('button')
+ touch.className='action';touch.textContent='Download favicon PNG (180)'
+ touch.onclick=()=>{const tint=/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff';saveBlob(new Blob([encodePng(faviconPixels(180,tint,true),180)],{type:'image/png'}),'apple-touch-icon.png')}
+ $('inside').append(card,fav,touch)
  addExtras(c)
  const formats=['embed','html','module','json','react',...Object.keys(platformFormats)]
  for(const [name] of Object.values(platformFormats)){
@@ -132,8 +190,8 @@ $('export').onclick=()=>{
  }
  Array.from($('formats').children).forEach((b,j)=>b.onclick=()=>{format=formats[j];update()})
  $('bg').onclick=()=>{bg=!bg;update()};update()
- $('copy').onclick=async()=>{let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
- $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Forma'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):'forma-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ $('copy').onclick=async()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format,action:'copy',surface:'library'});let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
+ $('download').onclick=()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format,action:'download',surface:'library'});let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Forma'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):format==='json'?slug(presets[c.id][0]):'forma-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.forma.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 }
 function validate(c){
  if(!c||!Number.isInteger(c.id)||!presets[c.id])throw Error()
@@ -151,15 +209,16 @@ function validate(c){
  for(let k in p)p[k]=c[k]
  for(const [k,a,b] of [['opacity',.1,1],['tracking',-5,30],['weight',300,900]])if(c[k]!==undefined){if(!Number.isFinite(c[k])||c[k]<a||c[k]>b)throw Error();p[k]=c[k]}
  for(let k of ['time','rx','ry','scroll'])if(Number.isFinite(c[k]))p[k]=c[k]
- if(c.model){if(c.id!==0)throw Error();p.model=checkedModel(c.model)}
+ if(c.model){if(!usesMesh(c.id))throw Error();p.model=checkedModel(c.model)}
+ if(c.shape!==undefined){if(!usesMesh(c.id)||!['sphere','cube','torus','cylinder','cone'].includes(c.shape))throw Error();if(!c.model)p.shape=c.shape}
  if(Number.isFinite(c.morph)&&!c.model)p.morph=Math.max(0,Math.min(1,c.morph))
  return p
 }
 function importPreset(){
- modal('Import a preset','<label for="uploadPreset">Select a Forma JSON export</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
+ modal('Import a preset','<label for="uploadPreset">Select a Forma preset file (.forma.json)</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
  $('uploadPreset').onchange=async e=>{
   let f=e.target.files[0];if(!f)return
-  try{if(f.size>23000000)throw Error();let data=JSON.parse(await f.text());if(data.forma!==2)throw Error();if(Array.isArray(data.options?.images))data.options.images=data.options.images.map(v=>v??'');let o=validate(data.options);o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma 2 JSON preset under 23 MB.'}
+  try{if(f.size>23000000)throw Error();let doc=toSpec(JSON.parse(await f.text()));if(doc.kind!=='template'){$('status').textContent='This file is a '+(doc.kind==='scene'?'scene. Import it in Composer or the page builder.':'page. Import it in the page builder.');return}let o=fromSpec(doc).template;o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma preset (.forma.json) under 23 MB.'}
  }
 }
 function webPreview(){
@@ -325,6 +384,7 @@ const mixKeys=['tint','material','speed','motion','physics','blend','scale','det
 function mixURL(c){
  const url=new URL('library.html',location.href),params=new URLSearchParams()
  for(const key of mixKeys)params.set(key,String(c[key]))
+ if(c.shape)params.set('shape',c.shape)
  url.hash=slug(presets[c.id][0])+'?'+params.toString()
  return url.href
 }
@@ -339,6 +399,7 @@ function readMix(){
    const v=params.get(key)
    config[key]=typeof config[key]==='number'?Number(v):typeof config[key]==='boolean'?v==='true':v
   }
+  if(params.has('shape'))config.shape=params.get('shape')
   loadPreset(validate(config))
   history.replaceState(null,'',mixURL(config))
  }catch{notify('Invalid mix. Using the original template.')}
@@ -362,15 +423,16 @@ function videoMenu(config){
  const mime=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&formats.find(m=>MediaRecorder.isTypeSupported(m))
 
  const ext=mime?.includes('mp4')?'mp4':'webm'
- modal('Export motion','<label>Format<select id="outputV">'+(mime?'<option value="video">'+ext.toUpperCase()+' · 30 fps target</option>':'')+'<option value="gif">Animated GIF · 480 px · 12 fps</option></select></label><label>Playback<select id="loopV"><option value="normal">Original</option><option value="eight">Figure eight · seamless return</option></select></label><p>Keep this tab visible. GIFs use a reduced colour palette.</p><label>Canvas<select id="ratioV"><option value="1080,1920">Vertical · 9:16</option><option value="1080,1080">Square · 1:1</option><option value="1920,1080">Landscape · 16:9</option></select></label><label>Length (seconds)<select id="timeV"><option>3</option><option selected>6</option><option>10</option><option>15</option><option>30</option></select></label><canvas id="videoCanvas"></canvas><div class="actions"><button class="primary" id="startV">Record '+ext.toUpperCase()+'</button><a class="action" id="saveV" hidden>Download '+ext.toUpperCase()+'</a></div><p role="status" id="statusV"></p>')
+ modal('Export motion','<label>Format<select id="outputV">'+(mime?'<option value="video">'+ext.toUpperCase()+' · 30 fps target</option>':'')+'<option value="gif">Animated GIF · 480 px · 12 fps</option></select></label><label>Playback<select id="loopV"><option value="normal">Original</option><option value="eight">Figure eight · seamless return</option></select></label><p>Keep this tab visible. GIFs use a reduced colour palette.</p><label>Canvas<select id="ratioV"><option value="1080,1920">Vertical · 9:16</option><option value="1080,1080">Square · 1:1</option><option value="1920,1080">Landscape · 16:9</option><option value="600,200">Email banner · 600×200 GIF</option></select></label><label>Length (seconds)<select id="timeV"><option>3</option><option selected>6</option><option>10</option><option>15</option><option>30</option></select></label><canvas id="videoCanvas"></canvas><div class="actions"><button class="primary" id="startV">Record '+ext.toUpperCase()+'</button><a class="action" id="saveV" hidden>Download '+ext.toUpperCase()+'</a></div><p role="status" id="statusV"></p><textarea id="emailV" aria-label="Email HTML for the banner" readonly hidden rows="4" spellcheck="false"></textarea>')
  const view=$('videoCanvas'),ctx=view.getContext('2d'),ratio=$('ratioV'),duration=$('timeV'),button=$('startV'),save=$('saveV'),status=$('statusV'),source=document.createElement('canvas')
- const mesh=usesMesh(config.id),format=$('outputV'),loop=$('loopV'),gif=()=>format.value==='gif'
+ save.addEventListener('click',()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format:/\.gif$/.test(save.download)?'gif':'video',action:'download',surface:'library'})})
+ const mesh=usesMesh(config.id),format=$('outputV'),loop=$('loopV'),email=()=>ratio.value==='600,200',gif=()=>format.value==='gif'||email()
  let renderer,stream,recorder,url,raf,start=0,closed=false,failed=false
  source.style.cssText='position:fixed;left:-10000px;top:0;pointer-events:none'
  document.body.append(source)
  function size(){
   let [w,h]=ratio.value.split(',').map(Number)
-  if(gif()){const scale=480/Math.max(w,h);w=Math.round(w*scale);h=Math.round(h*scale)}
+  if(gif()&&!email()){const scale=480/Math.max(w,h);w=Math.round(w*scale);h=Math.round(h*scale)}
   view.width=w;view.height=h;view.style.width='auto'
   source.style.width=w+'px';source.style.height=h+'px'
   if(renderer)renderer.resize()
@@ -378,6 +440,7 @@ function videoMenu(config){
  size()
  renderer=(mesh?Forma:Studio)(source,{...config,quality:1/Math.min(devicePixelRatio,2),paused:false,interactive:false,frameCap:0},{clock:true,force:true,preview:true,sample:samplePath})
  function paint(t){
+  if(email()&&!recorder)t+=.75
   const progress=Math.min(1,t/+duration.value),now=performance.now()
   const eight=loop.value==='eight',angle=progress*Math.PI*2
   const phase=eight?(1-Math.cos(angle))/2:progress
@@ -391,7 +454,8 @@ function videoMenu(config){
  }
  function reset(){
   if(url)URL.revokeObjectURL(url)
-  url=null;save.hidden=true;save.removeAttribute('href')
+  url=null;save.hidden=true;save.removeAttribute('href');$('emailV').hidden=true
+  if(email())format.value='gif'
   button.textContent=gif()?'Create GIF':'Record '+ext.toUpperCase()
   save.textContent=gif()?'Download GIF':'Download '+ext.toUpperCase()
   status.textContent=!gif()&&ext==='webm'?'MP4 unavailable in this browser. Recording WebM instead.':''
@@ -417,20 +481,26 @@ function videoMenu(config){
  let rendering=false
  function makeGIF(){
   reset()
-  const writer=gifWriter(view.width,view.height),frames=12*Number(duration.value)
+  const fps=email()?8:12,writer=gifWriter(view.width,view.height),frames=fps*Math.min(Number(duration.value),email()?6:30)
   rendering=true;button.textContent='Cancel'
   format.disabled=loop.disabled=ratio.disabled=duration.disabled=true
   let i=0
   function advance(){
    if(closed||!rendering)return
    try{
-    paint(i/12)
-    writer.frame(ctx.getImageData(0,0,view.width,view.height).data,Math.round(100*(i+1)/12)-Math.round(100*i/12))
+    paint(i/fps)
+    writer.frame(ctx.getImageData(0,0,view.width,view.height).data,Math.round(100*(i+1)/fps)-Math.round(100*i/fps))
     status.textContent='Encoding frame '+(++i)+' of '+frames
     if(i<frames){raf=requestAnimationFrame(advance);return}
     const clip=writer.finish()
     save.href=url=URL.createObjectURL(clip);save.download=slug(presets[config.id][0])+'.gif'
     save.hidden=false;status.textContent='Ready · '+(clip.size/1e6).toFixed(2)+' MB'
+    if(email()){
+     const name=slug(presets[config.id][0])+'.gif',alt=escapeText(presets[config.id][0]+' motion banner')
+     $('emailV').value='<a href="https://example.com"><img src="'+name+'" width="600" height="200" alt="'+alt+'" style="display:block;border:0;width:100%;max-width:600px;height:auto"></a>'
+     $('emailV').hidden=false
+     status.textContent+=(clip.size>1e6?' · Large for email: try 3 seconds. ':' · ')+'Upload the GIF and use the HTML below. Outlook desktop shows only the first frame, so put the message in the text around it.'
+    }
    }catch{status.textContent='GIF failed. Try a shorter clip.'}
    rendering=false;unlock()
   }
