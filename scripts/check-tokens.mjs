@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 process.chdir(new URL('../dist',import.meta.url).pathname)
 const js=n=>fs.readFileSync(n+'.js','utf8')
 const tools=js('tools')
-const source=['presets','tokens'].map(js).join('\n')+'\n'+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))
+const source=['presets','tokens'].map(js).join('\n')+'\n'+tools.slice(tools.indexOf('const fileURL='),tools.indexOf('const isLink='))+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))
 const {presets,setup,usesMesh,personalities,applyPersonality,applyBrand,validate,remixConfig}=new Function(source+'\nreturn {presets,setup,usesMesh,personalities,applyPersonality,applyBrand,validate,remixConfig}')()
 const names=Object.keys(personalities)
 assert.deepEqual(names,['calm','luxury','playful','bold'])

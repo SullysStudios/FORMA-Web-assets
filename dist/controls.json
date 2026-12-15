@@ -1470,6 +1470,248 @@
    "colour",
    "personality",
    "brand"
+  ],
+  "stair-loop": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "doorways": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "hollow-city": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "moire-tunnel": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "rorschach-bloom": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "infinite-library": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "shard-sky": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "under-the-sheet": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "time-smear": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "dew-lens": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "heart-burst": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "magnetic-button": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "bell-ring": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "hold-to-confirm": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "segmented-control": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "add-to-cart": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "copy-check": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "dynamic-island": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "star-rating": [
+   "speed",
+   "intensity",
+   "personality",
+   "brand"
+  ],
+  "automatic-watch": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "studio-headphones": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "fragrance-reveal": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "material-swatches": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "funnel-steps": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "share-breakdown": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "activity-heatmap": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "revenue-bridge": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "goal-tracker": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "milestone-ladder": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "waypoint-line": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "modular-launchpad": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "filmstrip-index": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "programme-ledger": [
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "edition-index": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "product-status": [
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
   ]
  }
 }

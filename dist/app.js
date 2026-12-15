@@ -160,7 +160,7 @@ $('browse').onclick=()=>{
  const selects=fields.map((k,j)=>{
   const el=document.createElement('select'),title=['All moods','All colours','All uses'][j]
   el.setAttribute('aria-label',title);el.add(new Option(title,''))
-  for(const value of [...new Set(meta.map(m=>m[k]))].sort())el.add(new Option(value,value))
+  for(const value of [...new Set(meta.filter(m=>!m.retired).map(m=>m[k]))].sort())el.add(new Option(value,value))
   filters.append(el);return el
  })
  filters.insertAdjacentHTML('afterend','<label><input type="checkbox" id="lightOnly"> Mobile-safe only · estimated by effect complexity</label>')

@@ -5,13 +5,13 @@ Forma (preferred new name: Swayform, pending trademark clearance) is versioned b
 ## 1.0 (release candidate, unpublished)
 
 ### Library
-- 205 templates (202 live), stable IDs and slugs. 22 hero templates have poster stills (`dist/posters/`), wired into the CLI.
+- 240 templates (228 live), stable IDs and slugs. 22 hero templates have poster stills (`dist/posters/`), wired into the CLI.
 - 31 Pro templates. Gating is OFF until a licence public key is set in `dist/licence.js`.
 - Adaptive quality: the engine lowers detail on slow devices and respects reduced motion.
 - Spec v1 (`forma/1`) writers for saved scenes and presets.
 
 ### Essentials (working components)
-- 119 real HTML/CSS/JS components in 14 groups, each under 9 KB, with automated keyboard and accessibility checks.
+- 124 real HTML/CSS/JS components in 14 groups, each under 9 KB, with automated keyboard and accessibility checks.
 - New groups: Forms & app states, Commerce & media.
 - 11 canvas "UI picture" templates now point to their working Essentials (`dist/pairs.json`); template pages, `forma show` and the MCP `get_template` show the working version.
 

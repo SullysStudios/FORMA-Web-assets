@@ -821,6 +821,66 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   undo.onclick=()=>{if(!last)return;ul.insertBefore(last.li,last.next);say(last.li.firstChild.textContent+' restored');last.li.focus();last=null;undo.hidden=true}
   say('')
  },'& ul{width:100%}& li{padding:.5rem .7rem;border:1px solid currentColor;border-radius:12px;touch-action:pan-y;transition:transform .2s,opacity .2s}& li:focus-visible{outline:3px solid var(--fx-ink,#17171c)}& li button{min-height:44px}')
+ // Interactive HTML counterparts to the Library's page-section scenes.
+ add(4,'page-voices','Customer testimonials','Read customer stories using Previous and Next.',
+  '<h3>In their words</h3>'+
+  [['Shipped our launch page in an afternoon.','Avery Chen · Founder'],['Clients keep asking who built our site.','Rae Wilson · Creative director'],['Motion that never slows the page down.','Noor Ali · Product designer']].map(([quote,name],i)=>'<article'+(i?' hidden':'')+'><blockquote>'+quote+'</blockquote><p>'+name+'</p></article>').join('')+buttons('Previous','Next'),({all,b,say})=>{
+   const stories=all('article');let active=0
+   b.forEach((control,i)=>control.onclick=()=>{
+    stories[active].hidden=true
+    active=(active+(i?1:-1)+stories.length)%stories.length
+    stories[active].hidden=false
+    say('Story '+(active+1)+' of '+stories.length+' · '+stories[active].textContent,stories[active])
+   })
+  },'&{background:color-mix(in srgb,var(--fx-accent,#e6b27d) 12%,var(--fx-paper,#fff));border-radius:var(--fx-radius,16px)}& blockquote{font:1.5em/1.3 Georgia,serif;margin:.7em 0}& article p{font-size:.9em}')
+ add(4,'launch-reminder','Launch reminder','Add the launch to your calendar.',
+  '<h3>Launching soon</h3><p><time></time></p>'+button('Download calendar reminder'),({root,one,b,say})=>{
+   const date=one('time')
+   function target(){
+    const configured=Date.parse(root.dataset.launchAt||'')
+    return new Date(Number.isFinite(configured)?configured:Date.now()+7*86400000)
+   }
+   function display(when){
+    date.dateTime=when.toISOString()
+    date.textContent=new Intl.DateTimeFormat(undefined,{dateStyle:'full',timeStyle:'short'}).format(when)
+   }
+   let when=target();display(when)
+   root.fxSetLaunchDate=value=>{root.dataset.launchAt=value;when=target();display(when)}
+   b[0].onclick=()=>{
+    const timestamp=value=>value.toISOString().replace(/[-:]|\.\d+/g,'')
+    const start=timestamp(when)
+    const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Forma//Launch Reminder//EN','BEGIN:VEVENT','UID:'+start+'@forma','DTSTAMP:'+timestamp(new Date()),'DTSTART:'+start,'SUMMARY:Product launch','END:VEVENT','END:VCALENDAR',''].join('\r\n')
+    const url=URL.createObjectURL(new Blob([content],{type:'text/calendar'}))
+    const link=document.createElement('a')
+    link.href=url;link.download='launch.ics';link.click()
+    setTimeout(()=>URL.revokeObjectURL(url),1000)
+    say('Calendar file downloaded')
+   }
+  },'&{border-radius:var(--fx-radius,22px)}& button{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}')
+ essentials.at(-1).api='Set data-launch-at to an ISO 8601 date containing a timezone or call root.fxSetLaunchDate(isoDate). Listen for fx-change.'
+ function pageDetails(slug,title,intro,rows,style){
+  add(4,slug,title,intro,section(title,intro)+rows.map(([label,body])=>'<details><summary>'+label+'</summary><p>'+body+'</p></details>').join(''),({all,say})=>{
+   all('details').forEach(row=>row.ontoggle=()=>{
+    if(row.open)say(row.querySelector('summary').textContent+' expanded',row)
+   })
+  },'& details p{padding:1em}& summary{background:transparent;list-style-position:inside}& details[open] summary{background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff)}'+style)
+ }
+ pageDetails('summit-programme','Fieldwork Summit','Thursday 10 September · Programme',[
+  ['09:30 · Research in the wild','Rae Wilson · Main hall. Turn street observations into a field journal.'],
+  ['11:00 · Prototyping with clay','Noor Ali · Studio B. Bring an idea and leave with a physical prototype.'],
+  ['14:00 · Designing for repair','Avery Chen · Main hall. Design a product around its most replaceable part.']
+ ],'&{border-radius:var(--fx-radius,14px)}& summary{font-variant-numeric:tabular-nums}')
+ pageDetails('journal-edition','Common Ground','Read the latest edition.',[
+  ['Field notes','Along the estuary, fishers mark repair jobs with a spare length of cord. Each knot represents a morning of work.'],
+  ['In conversation','Rae Wilson on why the smallest workshop in town leaves its doors open on Fridays.'],
+  ['From the archive','A 1976 map records the route of a long-closed tram line. Its cobbles still surface after heavy rain.']
+ ],'&{background:color-mix(in srgb,var(--fx-accent,#e6b27d) 8%,var(--fx-paper,#fff))}& h3{font-family:Georgia,serif}')
+ pageDetails('service-health','System status','All systems operational · Sample data',[
+  ['API · Operational','No active issues. The last recorded incident was an elevated error rate during a deployment.'],
+  ['Dashboard · Operational','No active issues. The last recorded incident affected sign-in for eight minutes.'],
+  ['Exports · Operational','No active issues. The last recorded incident delayed report downloads.']
+ ],'&{border-radius:var(--fx-radius,18px)}& details{border-bottom:1px solid var(--fx-line,#e4e4ea)}')
+
  // Wide layouts adapt to the embedding container, including narrow gallery cards.
  for(const e of essentials.filter(x=>x.slug==="feature-tiles"||x.slug==="feature-tour"))e.css+="."+e.scope+" details{flex:1 1 10rem}"
 })()

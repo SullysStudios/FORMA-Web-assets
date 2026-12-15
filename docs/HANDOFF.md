@@ -346,3 +346,4 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 - 2026-12-15 · Codex · Added 3D effect opacity controls in Library, Composer and MCP with export parity for self-contained HTML, PNG, social cards and recording on `codex/3d-opacity`. Included browser and MCP regression coverage.
 - Fixed a delayed drawer close handler that could pull keyboard focus back from the next menu. The new immediate-focus regression failed before the fix and passed twice at 320, 390 and 1440 px.
+- 2026-12-15 · Codex · astra/catalogue-v2 adds 10 heroes and 3 navigation patterns, brings products to 10, microinteractions to 15, stats to 12 and page samples to 9. Updated Spring Push and Index Rail. Retired Scroll and three individual effects while preserving saved IDs. 228 live templates across 240 IDs.
