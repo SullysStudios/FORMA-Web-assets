@@ -6,8 +6,9 @@
 <title>Forma — 3D Motion Library</title>
 <link rel="icon" href="mark.svg"><link rel="preload" href="inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script defer src="analytics.js"></script><script defer src="presets.js"></script><script defer src="tokens.js"></script><script defer src="recipes.js"></script><script defer src="forma.js"></script><script defer src="components.js"></script><script defer src="gltf.js"></script><script defer src="spec.js"></script><script defer src="brandkit.js"></script><script defer src="licence.js"></script><script defer src="tiers-data.js"></script><script defer src="credit.js"></script><script defer src="pro.js"></script><script defer src="app.js"></script><script defer src="platforms.js"></script><script defer src="social.js"></script><script defer src="gif.js"></script><script defer src="tools.js"></script>
+<script defer src="analytics.js"></script><script defer src="presets.js"></script><script defer src="tokens.js"></script><script defer src="recipes.js"></script><script defer src="forma.js"></script><script defer src="components.js"></script><script defer src="gltf.js"></script><script defer src="spec.js"></script><script defer src="brandkit.js"></script><script defer src="licence.js"></script><script defer src="tiers-data.js"></script><script defer src="credit.js"></script><script defer src="pro.js"></script><script defer src="licence-panel.js"></script><script defer src="app.js"></script><script defer src="platforms.js"></script><script defer src="social.js"></script><script defer src="gif.js"></script><script defer src="tools.js"></script>
 <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="licence-panel.css">
 <link rel="canonical" href="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/library.html">
 <meta name="description" content="Browse customisable 3D and 2D motion templates. Filter by mood, use and colour, then share your mix or export it for your website.">
 <meta property="og:type" content="website">
@@ -111,7 +112,7 @@
     <ul id="logoSwatches" aria-label="Brand kit colours"></ul>
     <p id="logoContrast" aria-live="polite"></p>
     <p id="logoNotes" aria-live="polite"></p>
-    <button id="logoDownload" type="button" class="primary">Download brand kit</button>
+    <button id="logoDownload" type="button" class="primary">Download brand kit <span class="proBadge" id="brandProBadge">Pro</span></button>
    </div>
   </div>
   <div class="brandActions"><button id="storeBrand" class="primary">Save brand</button><button id="recallBrand" disabled>Apply saved</button></div>
@@ -123,6 +124,17 @@
 <div class="row"><h2><span id="collection">3D objects</span> <span class="count">6</span></h2><button id="browse" data-i="search" aria-label="Search and filter 154 templates"><span>Search &amp; filter</span></button><div class="keep"><label for="keep" title="Apply this look and motion to the next template">Keep style</label><button id="keep" role="switch" aria-label="Keep style" aria-checked="false"></button></div></div>
 <div id="tiles"></div>
 <nav id="resourceLinks" aria-label="Explore motion"><a href="t/liquid-knot.html" id="detailsLink">Template details</a><a href="gallery.html">Mix gallery</a><a href="brands.html">Brand templates</a><a href="essentials.html">Working components</a><details><summary>All template pages</summary><div id="pageIndex"></div></details></nav>
+<details id="licencePanel">
+<summary>Licence</summary>
+<p id="licenceStatus" role="status"></p>
+<form id="licenceForm" hidden>
+<label for="licenceKey">Licence key</label>
+<input id="licenceKey" type="password" autocomplete="off" spellcheck="false">
+<button id="licenceActivate" type="submit" class="primary">Activate licence</button>
+</form>
+<button id="licenceRemove" type="button" hidden>Remove licence</button>
+<p id="licenceFeedback" role="status"></p>
+</details>
 </section>
 </main>
 <dialog aria-labelledby="dialogtitle" id="dialog"><div class="row head"><h2 id="dialogtitle"></h2><button id="close" aria-label="Close" data-i="close"></button></div><div id="inside"></div></dialog>

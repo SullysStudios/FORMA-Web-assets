@@ -308,3 +308,5 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - Not tested: real phone, real key (no keypair yet; tests mint a throwaway pair in memory), real payment.
 
 - Astra · PR 97 now builds the current template and scene archives with static free-plan credit. The packed CLI check covers branded multi-page scaffolding, bundled stills and MCP.
+
+- 2026-12-15 · Astra · Added the Library licence panel, live Pro badges and brand-kit gating tests on `codex/licence-panel`. Production licensing is still off.

@@ -1,0 +1,11 @@
+#licencePanel{margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#licencePanel summary{width:fit-content;cursor:pointer}
+#licencePanel summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#licenceStatus,#licenceFeedback{margin:10px 0}
+#licenceFeedback:empty{margin:0}
+#licenceForm{max-width:32rem}
+#licenceKey{display:block;width:100%;min-height:44px;margin:6px 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#17171d;color:white;cursor:text}
+#licenceActivate,#licenceRemove{min-height:44px;padding:8px 14px}
+#licenceRemove{margin-top:8px}
+.proBadge{display:inline-block;padding:2px 6px;border-radius:6px;background:#33274a;color:#f0e7ff;font-size:.7rem;line-height:1.35;white-space:nowrap}
+.tile .proBadge{position:absolute;top:8px;left:8px}
