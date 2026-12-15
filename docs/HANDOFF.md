@@ -338,3 +338,5 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - The standalone checks at 320 and 1440 px now start with a blank same-origin document. The 390 px check still loads the full gallery. Navigation has a separate timeout after a local five-second page-load failure. Interaction timeouts and assertions are unchanged.
 - The combined candidate at 72f48e6 passed the offline rollback rehearsal against 33e9b2d (repository baseline, not a production backup). The local MCP build passed artifact validation. No deployment, publication, version change or production key activation.
 - CI also caught the Before and after heading extending beyond its container at the animation peak. Constrained the heading, added a peak-frame regression check, waited for the evidence disclosure to become visible and used keyboard activation for the WebKit preset import trigger.
+
+- Refreshed all 202 evidence pages from run 49502539527. The regenerated summary matches the downloaded artifact, including WebKit failures and budget outcomes.
