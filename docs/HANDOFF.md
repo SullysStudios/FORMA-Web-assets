@@ -318,3 +318,6 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - Not tested: real phone, real key (no keypair yet; tests mint a throwaway pair in memory), real payment.
 
 - Astra · PR 97 now builds the current template and scene archives with static free-plan credit. The packed CLI check covers branded multi-page scaffolding, bundled stills and MCP.
+
+### Release preparation (#99)
+- Kept candidate notes and the release checklist separate from version changes, publishing and deployment. The CLI and MCP still report 1.3.0.

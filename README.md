@@ -6,7 +6,7 @@ This repository contains the editable website and the Forma Motion MCP server. T
 
 ## Run locally
 
-Install Node.js 20 or newer with npm. From a terminal with access to the private repository, run
+Install Node.js 20 or newer with npm. From a terminal, run
 
 ```sh
 git clone https://github.com/SullysStudios/FORMA-Web-assets.git
