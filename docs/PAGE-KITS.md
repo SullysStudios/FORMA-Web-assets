@@ -20,10 +20,24 @@ A name that matches a kit gets that kit's page. Any other name still gets the pl
 | case-study | case-study.html | yes | Editorial long form, count-up results, before and after slider, quote |
 | waitlist | waitlist.html | no | Headline, email capture, queue position and share link, floating phone |
 
+## 3D hero (`--hero`)
+
+```
+forma init --pages home,coming-soon,event,case-study --hero liquid-knot --brand brand.json --dir site
+```
+
+Adds one hero template to the kits that have a hero slot: **coming-soon, event and case-study**. Other kits ignore it, and plain scaffolds stay fully offline and 3D-free.
+
+- The hero is the same self-contained embed that `forma add <template> --format embed` writes, with its still poster (`<template>.webp`, `-600.webp`) copied beside the pages. The still shows first, crossfades to the live canvas, and under reduced motion (OS setting or the site switch) the hero stays paused on the still.
+- It sits in a bounded rounded stage with the template's built-in pause button, never behind text, so headlines and forms keep their contrast.
+- The canvas keeps the template's `aria-label` and stays keyboard reachable like any Forma embed.
+- Only hero templates that ship a still are accepted (`forma list hero`). `--brand` sets its tint, and `--personality` and `--recipe` work as in `add`. Pro templates follow the usual licence rules.
+- Each page that has the hero carries its own copy of the renderer (about 35 KB), so pages stay independent files.
+
 ## How a kit is built
 
-`kits/<slug>.mjs` exports `{slug, title, blurb, chrome, inNav, dark, essentials, css, body(ctx), js?, forms?, root?}`.
-`ctx` is `{site, until, pages, base}`. `site` is already sanitised. `until` is a date 45 days out for countdowns. Text you add yourself must go through `esc()` from `kits/util.mjs`.
+`kits/<slug>.mjs` exports `{slug, title, blurb, chrome, inNav, dark, essentials, css, body(ctx), js?, forms?, root?, hero?}`. Set `hero: true` and place `ctx.hero` inside a `<div class="k-stage">` to give a kit a hero slot.
+`ctx` is `{site, until, pages, base, hero}`. `site` is already sanitised. `until` is a date 45 days out for countdowns. Text you add yourself must go through `esc()` from `kits/util.mjs`.
 
 - Colour comes only from `--fx-ink`, `--fx-paper`, `--fx-muted`, `--fx-line` and `--fx-accent`, so a brand kit themes every page. Dark kits swap ink and paper from the brand rather than hard-coding a palette.
 - `chrome: 'bare'` pages have no site nav (they are standalone destinations). `inNav: false` keeps a page out of the shared nav.

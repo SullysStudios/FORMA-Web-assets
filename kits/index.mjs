@@ -31,6 +31,8 @@ export const BASE=`:where(:root){--fx-ink:#17171c;--fx-paper:#fff;--fx-muted:col
 .k-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.2rem;padding:0 1.7rem;border:0;border-radius:999px;background:var(--fx-ink,#17171c);color:var(--fx-paper,#fff);font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:transform 300ms var(--fx-spring,cubic-bezier(.34,1.56,.64,1))}
 .k-btn:hover{transform:translateY(-3px)}
 .k-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.k-stage{position:relative;overflow:hidden;border-radius:clamp(1rem,3vw,2rem);background:var(--fx-ink);isolation:isolate}
+.k-stage>div,.k-stage>div>div{height:clamp(240px,42vh,460px)!important}
 .k-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
 .k-form{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-start}
 .k-form .fx-field{flex:1 1 15rem}
