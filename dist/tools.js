@@ -157,7 +157,7 @@ $('export').onclick=()=>{
  card.onclick=async()=>{
   try{
    const frame=await engine.poster(),href=frame?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(frame)}):''
-   const svg=socialCardSvg({title:presets[c.id][0],subtitle:c.text||'',tint:/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff',imageHref:/^data:image\/png;base64,/.test(href)?href:''})
+   const svg=socialCardSvg({title:presets[c.id][0],subtitle:c.text||'',tint:/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff',imageHref:/^data:image\/png;base64,/.test(href)?href:'',credit:FormaPro.socialCredit()})
    const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})
    const cv=document.createElement('canvas');cv.width=1200;cv.height=630;cv.getContext('2d').drawImage(img,0,0,1200,630)
    const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob)throw Error('no blob')
@@ -188,10 +188,11 @@ $('export').onclick=()=>{
    const runtime=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
    $('code').value=platformExport(format,c,runtime,presets[c.id][0],bg)
   }else $('code').value=format==='react'?reactCode(c,bg):output(c,format,bg)
+  $('code').value=FormaPro.applyCredit($('code').value,format)
   $('copy').textContent='Copy code'
   $('download').textContent=platform?'Download .'+platform[1]:['Download HTML','Download HTML','Download JS','Download JSON','Download JSX'][i]
   const help=platform?platform[2]:['Paste into a page that allows inline scripts.','Open this complete page directly in a browser.','Import mount and call mount(canvas) in a sized container. Call .destroy() on unmount.'+(c.motion===3?' Set the outer wrapper to 300vh and the inner one to sticky, top 0.':''),'Import this editable preset from Studio tools on another device.','Save as FormaMotion.jsx and render <FormaMotion />. React is the only dependency.'][i]
-  $('note').textContent=help+(format==='webflow'&&$('code').value.length>50000?' Large embed. Host the module separately if the editor rejects it.':'')+(c.paused?' This version starts paused.':'')+(c.images.some(Boolean)?' Your images are embedded.':'')
+  $('note').textContent=help+(format==='webflow'&&$('code').value.length>50000?' Large embed. Host the module separately if the editor rejects it.':'')+(c.paused?' This version starts paused.':'')+(FormaPro.creditNote(format)?' '+FormaPro.creditNote(format):'')+(c.images.some(Boolean)?' Your images are embedded.':'')
  }
  Array.from($('formats').children).forEach((b,j)=>b.onclick=()=>{format=formats[j];update()})
  $('bg').onclick=()=>{bg=!bg;update()};update()

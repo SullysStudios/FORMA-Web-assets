@@ -50,7 +50,7 @@ require('./browser.cjs').run(async({browser,url})=>{
    assert((await page.textContent('#brandNote')).length>5);n++
   }
   // Pro note once licensing is live; the download itself is never blocked in the Library
-  await page.evaluate(()=>{window.licenceEnforced=()=>true})
+  await page.evaluate(()=>{delete window.formaProUnlocked;window.licenceEnforced=()=>true}) // no Pro hook yet: nothing is blocked (dist/pro.js defines the real one, covered by scripts/pro-test.cjs)
   await upload({name:'acme.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)});await page.locator('#logoResult').waitFor()
   assert.match(await page.textContent('#logoNotes'),/Pro/)
   const [dl2]=await Promise.all([page.waitForEvent('download'),page.locator('#logoDownload').click()]);assert.equal(dl2.suggestedFilename(),'brand.json');n+=2

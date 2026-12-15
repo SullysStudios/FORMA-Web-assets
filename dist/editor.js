@@ -273,8 +273,8 @@ function exportMenu(){
  popup('Export scene','<label>Format<select id="format"><option value="html">Standalone HTML</option><option value="embed">Embed snippet</option><option value="module">JavaScript module</option><option value="json">Editable JSON</option></select></label><p id="help"></p><textarea id="source" rows="7" readonly aria-label="Export code"></textarea><p id="size"></p>'+row(btn('copy','Copy','copy','Copy')+'<button class="primary" data-c="download">Download</button>')+'<p>Check link destinations before publishing. The example links open #work.</p><a class="edge" href="Forma-Scenes.zip" download>Download all 8 starter scenes</a>')
  $('format').onchange=()=>{
  let f=$('format').value
- $('help').textContent={html:'Open directly in a browser. Includes the font and all motion code.',json:'Reopen in Forma via Assets → Import. Contains your layer settings, media and keyframes.',module:'Import { mount } from the file and call mount(element). Call destroy() on the returned player when leaving the page. For Scroll, use a sticky element in a 300vh wrapper.',embed:'Paste into HTML that allows inline scripts. Uses Inter if available, otherwise a system font.'}[f]
- $('source').value=portable(P,f);$('size').textContent=Math.ceil(new Blob([$('source').value]).size/1024)+' KB'
+ $('help').textContent={html:'Open directly in a browser. Includes the font and all motion code.',json:'Reopen in Forma via Assets → Import. Contains your layer settings, media and keyframes.',module:'Import { mount } from the file and call mount(element). Call destroy() on the returned player when leaving the page. For Scroll, use a sticky element in a 300vh wrapper.',embed:'Paste into HTML that allows inline scripts. Uses Inter if available, otherwise a system font.'}[f]+(FormaPro.creditNote(f)?' '+FormaPro.creditNote(f):'')
+ $('source').value=FormaPro.applyCredit(portable(P,f),f);$('size').textContent=Math.ceil(new Blob([$('source').value]).size/1024)+' KB'
  };$('format').onchange()
 }
 async function command(c){
