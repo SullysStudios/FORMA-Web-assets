@@ -147,7 +147,7 @@ function socialCardSvg(options={}){
  let image=''
  if(options.imageHref){
   if(!/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(options.imageHref))throw Error('The card image must be a base64 webp, png or jpeg data URI')
-  image='<image href="'+options.imageHref+'" x="300" y="0" width="'+(SOCIAL_W-300)+'" height="'+SOCIAL_H+'" preserveAspectRatio="xMidYMid slice"/>'
+  image='<image href="'+options.imageHref+'" x="220" y="0" width="'+(SOCIAL_W-220)+'" height="'+SOCIAL_H+'" preserveAspectRatio="xMidYMid slice"/>'
  }
  const TEXT_W=540,sizes=[76,64,52,44]
  let size=44,lines=wrapLines(title,44,TEXT_W,3)
@@ -159,7 +159,7 @@ function socialCardSvg(options={}){
  const foot=credit?'<text x="72" y="'+(SOCIAL_H-44)+'" font-size="20" fill="#fff" fill-opacity=".55" font-family="Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">'+xmlEscape(credit)+'</text>':''
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+SOCIAL_W+' '+SOCIAL_H+'" width="'+SOCIAL_W+'" height="'+SOCIAL_H+'" role="img" aria-label="'+xmlEscape(title+(subtitle?': '+subtitle:''))+'">'+
   '<defs><radialGradient id="w" cx=".78" cy=".45" r=".7"><stop offset="0" stop-color="'+tint+'" stop-opacity=".55"/><stop offset="1" stop-color="'+tint+'" stop-opacity="0"/></radialGradient>'+
-  '<linearGradient id="s" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0c0c10" stop-opacity=".94"/><stop offset=".48" stop-color="#0c0c10" stop-opacity=".78"/><stop offset="1" stop-color="#0c0c10" stop-opacity="0"/></linearGradient></defs>'+
+  '<linearGradient id="s" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0c0c10" stop-opacity=".95"/><stop offset=".4" stop-color="#0c0c10" stop-opacity=".62"/><stop offset="1" stop-color="#0c0c10" stop-opacity="0"/></linearGradient></defs>'+
   '<rect width="'+SOCIAL_W+'" height="'+SOCIAL_H+'" fill="#0c0c10"/><rect width="'+SOCIAL_W+'" height="'+SOCIAL_H+'" fill="url(#w)"/>'+image+
   '<rect width="'+SOCIAL_W+'" height="'+SOCIAL_H+'" fill="url(#s)"/>'+
   '<rect x="72" y="'+Math.round(top-size-22)+'" width="56" height="6" rx="3" fill="'+tint+'"/>'+

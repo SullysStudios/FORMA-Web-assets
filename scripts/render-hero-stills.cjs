@@ -6,7 +6,7 @@ require('./browser.cjs').run(async({browser,url,api})=>{
  fs.mkdirSync(out,{recursive:true})
  const only=process.argv.slice(2)
  const registry=JSON.parse(fs.readFileSync(path.join(__dirname,'../dist/registry.json'),'utf8')).templates
- const page=await browser.newPage({viewport:{width:1440,height:878}})
+ const page=await browser.newPage({viewport:{width:1440,height:878},deviceScaleFactor:2})
  for(const t of registry.filter(t=>t.use==='hero'&&!t.retired&&(!only.length||only.includes(t.slug)))){
   await page.goto(url+'/export?id='+t.id)
   await page.addStyleTag({content:'html,body{background:transparent!important}[data-forma-playback]{display:none!important}'})
@@ -21,8 +21,8 @@ from PIL import Image
 src,out=sys.argv[1],sys.argv[2]
 for f in sorted(glob.glob(src+'/*.png')):
     n=os.path.basename(f)[:-4];im=Image.open(f).convert('RGBA')
-    im.resize((1440,round(im.height*1440/im.width))).save(out+'/'+n+'.webp','WEBP',quality=78,method=6)
-    im.resize((600,round(im.height*600/im.width))).save(out+'/'+n+'-600.webp','WEBP',quality=78,method=6)
+    im.resize((1440,round(im.height*1440/im.width)),Image.LANCZOS).save(out+'/'+n+'.webp','WEBP',quality=78,method=6)
+    im.resize((600,round(im.height*600/im.width)),Image.LANCZOS).save(out+'/'+n+'-600.webp','WEBP',quality=78,method=6)
 `,tmp,out])
  fs.rmSync(tmp,{recursive:true,force:true})
 })

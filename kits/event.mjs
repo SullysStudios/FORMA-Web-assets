@@ -38,7 +38,8 @@ export default {
 .ev-venue address{font-style:normal;font-size:1.3rem;line-height:1.5}
 .ev-cal{margin-top:1.2rem}
 .kit-event .fx-acc{width:min(100%,46rem)}
-.kit-event footer{border-top:0}`,
+.kit-event footer{border-top:0}
+@media(max-width:760px){.ev-hero{grid-template-columns:minmax(0,1fr)}.ev-sched{grid-template-columns:minmax(0,1fr)}.ev-hero .fx-cd{gap:.4rem}.ev-hero .fx-cd>span{min-width:0;flex:1}}`,
  body:({site,until,hero})=>{
   const d=new Date(until+'T00:00:00Z')
   const f=x=>x.toISOString().slice(0,10).replace(/-/g,'')
