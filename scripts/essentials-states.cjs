@@ -68,6 +68,17 @@ require('./browser.cjs').run(async({browser,url,root})=>{
    await page.waitForFunction(e=>!e.querySelector('dialog[open],details[open]'),await el.elementHandle())
    await page.waitForFunction(e=>e===document.activeElement,await open.elementHandle())
   }
+  // Native close restores focus synchronously, before the queued close handler.
+  // Moving on immediately must not let that handler steal focus from the next menu.
+  assert(await block('mobile-drawer').evaluate(root=>{
+   const dialog=root.querySelector('dialog'),next=document.querySelector('[data-fx="intent-menu"] summary')
+   root.querySelector('button').click()
+   return new Promise(resolve=>{
+    dialog.addEventListener('close',()=>resolve(document.activeElement===next),{once:true})
+    dialog.close()
+    next.focus()
+   })
+  }),'drawer closure stole focus from the next menu at '+width)
   const list=block('page-morph')
   await list.locator('[aria-label="Next results"]').press('Enter')
   assert.deepEqual(await list.locator('li:visible').allTextContents(),['Ash','Oak','Beech'])
