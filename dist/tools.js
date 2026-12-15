@@ -146,6 +146,9 @@ function current(){if(recording)stopRecording();let c=engine.state();delete c.re
 $('export').onclick=()=>{
  let c=current(),format='embed',bg=true
  modal('Export '+presets[c.id][0],'<div class="tabs" id="formats"><button>Embed</button><button>HTML</button><button>Module</button><button>Preset</button><button>React</button></div><div class="row" id="bgrow"><label for="bg">Include background</label><button id="bg" role="switch" aria-label="Include background"></button></div><p id="note"></p><textarea id="code" aria-label="Exported code" spellcheck="false" readonly></textarea><div class="actions"><button class="action" id="copy">Copy code</button><button class="primary" id="download">Download HTML</button></div>')
+ const tokenSettings=document.createElement('details')
+ $('inside').append(tokenSettings)
+ mountTokenPanel(tokenSettings,motionChoice?.name)
  const still=document.createElement('button')
  still.className='action';still.textContent='Download PNG poster'
  still.onclick=async()=>{const a=document.createElement('a'),blob=await engine.poster();if(!blob){still.textContent='Try again';return}window.FormaAnalytics&&FormaAnalytics.track('export',{format:'png',action:'download',surface:'library'});a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
