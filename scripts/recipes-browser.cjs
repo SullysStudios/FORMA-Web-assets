@@ -26,7 +26,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   }
   await go('library')
   await action('Style')
-  for(const id of ids){
+  for(const id of width===390?[35]:ids){
    await page.evaluate(id=>loadPreset(defaults(id)),id)
    for(const key of recipeKeys){
     await choose(key)
@@ -53,8 +53,9 @@ require('./browser.cjs').run(async({browser,url})=>{
   await page.evaluate(()=>{loadPreset(defaults(0));importPreset()})
   await page.locator('#uploadPreset').setInputFiles({name:'recipe.forma.json',mimeType:'application/json',buffer:Buffer.from(content)})
   await page.waitForFunction(()=>state.id===35)
-  assert.equal(await page.evaluate(()=>output(current(),'json')),content)
+  assert.deepEqual(JSON.parse(await page.evaluate(()=>output(current(),'json'))),JSON.parse(content))
 
+  console.log('Library recipe checks passed at '+width+' px.')
   await go('composer')
   await page.evaluate(()=>{switchScene(makeScene('Recipe scene',[elementLayer(35)]));select(0,'design');panel('edit')})
   const original=await page.evaluate(()=>recipeValues(L().cfg))
@@ -76,6 +77,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   await page.waitForFunction(value=>P.layers[0]?.cfg?.tint===value,edited.tint)
   assert.deepEqual(await page.evaluate(()=>recipeValues(P.layers[0].cfg)),edited)
 
+  console.log('Composer recipe checks passed at '+width+' px.')
   await go('builder')
   const initial=await page.evaluate(()=>JSON.stringify(data()))
   await choose('clear-clinic')

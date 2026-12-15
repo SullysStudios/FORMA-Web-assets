@@ -89,12 +89,12 @@ function recipePicker(host,adapter,options={}){
   stopEngines();list.replaceChildren()
   root.querySelector('.rp-empty').hidden=id!=null
   list.hidden=id==null
-  if(id==null){drawn=JSON.stringify([id,applied]);update();return}
+  if(id==null){drawn=id;update();return}
   const current=adapter.config(),base=adapter.previewBase?.(baseline)??baseline
   keys.forEach((key,i)=>{
    const r=recipes[key],notes=recipeNotes(id,key),isApplied=applied===key
    const canvas=el('canvas',{'aria-hidden':'true'})
-   const name=el('b',{},r.label,...(isApplied?[el('span',{class:'rp-tag'},'Applied')]:[]))
+   const name=el('b',{},r.label,el('span',{class:'rp-tag',hidden:''},'Applied'))
    const opt=el('div',{class:'rp-opt',role:'option',id:uid+'-'+key,'aria-selected':String(isApplied),tabindex:isApplied||(!applied&&i===0)?'0':'-1','data-recipe':key},canvas,name,el('small',{},r.hint),...notes.map(n=>el('small',{class:'rp-note'},n)))
    opt.setAttribute('aria-describedby',uid+'-s')
    list.append(opt)
@@ -109,7 +109,7 @@ function recipePicker(host,adapter,options={}){
    const option=[...list.children].find(el=>el.dataset.recipe===focused)
    if(option){for(const el of list.children)el.tabIndex=el===option?0:-1;option.focus({preventScroll:true})}
   }
-  drawn=JSON.stringify([id,applied])
+  drawn=id
   update()
  }
  function update(){
@@ -117,7 +117,11 @@ function recipePicker(host,adapter,options={}){
   resetBtn.disabled=!applied||!modified
   origBtn.disabled=!applied
   if(adapter.undo){undoBtn.disabled=!adapter.canUndo();redoBtn.disabled=!adapter.canRedo()}
-  for(const opt of list.children){const on=opt.dataset.recipe===applied;opt.setAttribute('aria-selected',String(on))}
+  for(const opt of list.children){
+   const on=opt.dataset.recipe===applied
+   opt.setAttribute('aria-selected',String(on))
+   opt.querySelector('.rp-tag').hidden=!on
+  }
  }
  function choose(key){
   if(adapter.templateId()==null)return
@@ -128,9 +132,15 @@ function recipePicker(host,adapter,options={}){
   adapter.changed?.(selection())
   const notes=recipeNotes(adapter.templateId(),key)
   say(recipes[key].label+' applied.'+(notes.length?' '+notes.join('. ')+'.':'')+(adapter.undo?' Use Undo recipe to go back.':''))
-  refresh(true)
+  refresh()
  }
- list.addEventListener('click',e=>{const o=e.target.closest('.rp-opt');if(o)choose(o.dataset.recipe)})
+ list.addEventListener('click',e=>{
+  const option=e.target.closest('.rp-opt')
+  if(!option)return
+  for(const previous of list.children)previous.tabIndex=previous===option?0:-1
+  option.focus({preventScroll:true})
+  choose(option.dataset.recipe)
+ })
  list.addEventListener('keydown',e=>{
   const opts=[...list.children],i=opts.indexOf(document.activeElement)
   if(i<0)return
@@ -159,7 +169,7 @@ function recipePicker(host,adapter,options={}){
   timer=setTimeout(()=>{
    const id=adapter.templateId()
    if(id!==templateId){applied=null;baseline=null}
-   if(redraw||drawn!==JSON.stringify([id,applied]))build();else update()
+   if(redraw||drawn!==id)build();else update()
    redraw=false
   },40)
  }
