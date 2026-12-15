@@ -25,7 +25,8 @@ Usage: forma <command> [options]
                                event, menu, case-study, waitlist) for init --pages
   init --pages home,about,work Pro: multi-page plain-HTML starter sharing one nav and
                                theme (--site "Name", --brand kit.json, --dir path,
-                               --base /sub/path/ for the 404 page's links and assets)
+                               --base /sub/path/ for the 404 page's links and assets,
+                               --hero liquid-knot to add a 3D hero to the kits that have one)
   add <template|essential>     Write a ready-to-use component
                                (essentials: --format snippet or split)
       --format <f>             html (default), embed, module, react, preset,
@@ -196,7 +197,22 @@ async function brandFromLogo(a,file){
 
 // forma init --pages home,about,work: a plain-HTML multi-page starter sharing one nav, one theme and the same Essentials. Pro.
 const SCAFFOLD_PARTS=['scroll-progress','shrink-header','split-heading','reveal','motion-toggle']
-function scaffold(a,dir,brandCssText){
+// forma init --pages ... --hero liquid-knot: embed one 3D hero template, with its still poster, in every kit that has a hero slot.
+function heroFor(a,pl,dir){
+ const template=String(a.hero),t=catalogue.templates.find(x=>x.slug===template)
+ if(!t)throw Error('Unknown hero template '+template+'. Try: forma list hero')
+ if(t.use!=='hero')throw Error(template+' is not a hero template. Hero templates: '+catalogue.templates.filter(x=>x.use==='hero'&&!x.retired).map(x=>x.slug).join(', '))
+ if(proSlugs.has(template)&&pl.enforced&&!pl.pro)throw Error(upgrade(template+' is a Pro template and'))
+ const set=settings(a.set)
+ if(a.brand){const kit=JSON.parse(readFileSync(resolve(a.brand),'utf8'));if(kit.accent&&set.tint===undefined)set.tint=kit.accent}
+ mkdirSync(dir,{recursive:true})
+ const r=full({template,format:'embed',settings:set,...style(a)}),w=posterWire(template,'embed',r.source,dir,a.force)
+ if(!w.wired)throw Error(template+' has no shipped still, so it cannot be used as a kit hero')
+ const free=pl.enforced&&!pl.pro
+ const src=free?credit(w.source,'embed'):w.source
+ return {template,source:src,files:w.files,pro:proSlugs.has(template)&&pl.preview}
+}
+function scaffold(a,dir,brandCssText,hero){
  const names=String(a.pages).split(',').map(x=>x.trim().toLowerCase()).filter(Boolean)
  if(!names.length||names.length>12||new Set(names).size!==names.length||names.some(n=>!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n)||n.length>30))throw Error('--pages takes 1 to 12 distinct names like home,about,work (lowercase letters, numbers, hyphens, up to 30 characters)')
  if(names[0]!=='home')names.unshift('home')
@@ -220,12 +236,13 @@ a{color:inherit}nav a[aria-current=page]{text-decoration:underline;text-underlin
  const shell=(n,k)=>{
   const pre=k&&k.root?base:'',bare=k&&k.chrome==='bare'
   return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title(n)+' · '+site+'</title><link rel="stylesheet" href="'+pre+'site.css"></head>\n<body'+(k?' class="kit kit-'+k.slug+(k.dark?' kit-dark':'')+'"':'')+'>\n<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>\n'+(bare?'':nav(n,pre)+'\n')+
-  (k?k.body({site,until,base,pages:links.filter(x=>x!==n).map(x=>({href:file(x),title:title(x)}))}):'<main id="main">\n<h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1>\n<p>Replace this paragraph with the real copy for the '+title(n)+' page.</p>\n<ul class="fx-reveal" data-fx="reveal"><li>One</li><li>Two</li><li>Three</li></ul>\n</main>')+
+  (k?k.body({site,until,base,hero:k.hero&&hero?hero.source:'',pages:links.filter(x=>x!==n).map(x=>({href:file(x),title:title(x)}))}):'<main id="main">\n<h1 class="fx-split" data-fx="split-heading">'+title(n)+'</h1>\n<p>Replace this paragraph with the real copy for the '+title(n)+' page.</p>\n<ul class="fx-reveal" data-fx="reveal"><li>One</li><li>Two</li><li>Three</li></ul>\n</main>')+
   '\n<footer><span>'+site+'</span><button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button></footer>\n<script src="'+pre+'site.js"></script>\n</body></html>\n'
  }
  mkdirSync(dir,{recursive:true})
  save(join(dir,'site.css'),css,a.force);save(join(dir,'site.js'),js,a.force)
  for(const n of names)save(join(dir,file(n)),shell(n,kit(n)),a.force)
+ names.hero=hero?used.filter(k=>k.hero).map(k=>k.slug):[]
  return names
 }
 async function main(argv){
@@ -237,7 +254,10 @@ async function main(argv){
   const pl=await plan(a)
   if(pl.enforced&&!pl.pro)throw Error(upgrade('Multi-page scaffolding'))
   let css='';if(a.brand){if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits'));css=brandCss(a.brand)}
-  const made=scaffold(a,resolve(a.dir||'.'),css)
+  const dir=resolve(a.dir||'.'),hero=a.hero&&String(a.pages).split(',').some(n=>kits[n.trim().toLowerCase()]?.hero)?heroFor(a,pl,dir):null
+  const made=scaffold(a,dir,css,hero)
+  if(a.hero&&!hero)console.log('Note: none of these pages has a hero slot, so --hero was not used. Kits with a hero: '+kitList.filter(k=>k.hero).map(k=>k.slug).join(', '))
+  if(hero){console.log('Hero '+hero.template+' (with still poster) added to: '+made.hero.join(', '));if(hero.pro)console.log('Note: '+hero.template+' is a Pro template. It is free while licensing is in preview.')}
   if(pl.preview)console.log('Note: multi-page scaffolding is a Pro feature. It is free while licensing is in preview.')
   return console.log('Created '+made.length+' pages ('+made.join(', ')+') sharing one nav, one theme and the Essentials. Open index.html, or run: npx http-server')
  }

@@ -1,6 +1,6 @@
 import {esc} from './util.mjs'
 export default {
- slug:'case-study',title:'Case study',blurb:'A long-form portfolio case study: facts bar, count-up results, before and after slider, pull quote and next project.',
+ slug:'case-study',hero:true,title:'Case study',blurb:'A long-form portfolio case study: facts bar, count-up results, before and after slider, pull quote and next project.',
  chrome:'nav',inNav:true,essentials:['count-up','compare-slider','reveal'],
  css:`.kit-case-study main{padding-top:0}
 .cs2-hero{padding:clamp(3rem,9vw,8rem) clamp(1.25rem,5vw,4rem) clamp(2rem,5vw,4rem);max-width:80rem;margin:0 auto}
@@ -8,6 +8,7 @@ export default {
 .cs2-hero h1 em{font-style:italic;text-decoration:underline .07em var(--fx-accent);text-underline-offset:.12em}
 .cs2-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1.2rem 2rem;max-width:80rem;margin:0 auto;padding:1.6rem clamp(1.25rem,5vw,4rem);border-block:1.5px solid var(--fx-ink)}
 .cs2-meta div{display:grid;gap:.25rem}.cs2-meta dt{font:600 .72rem/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fx-muted)}.cs2-meta dd{margin:0;font-weight:650}
+.cs2-stage{max-width:80rem;margin:0 auto;padding:clamp(1.5rem,4vw,3rem) clamp(1.25rem,5vw,4rem) 0}
 .cs2-body{max-width:80rem;margin:0 auto;padding:clamp(2.5rem,6vw,6rem) clamp(1.25rem,5vw,4rem);display:grid;gap:clamp(3rem,7vw,7rem)}
 .cs2-chap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem clamp(1.5rem,5vw,5rem);align-items:start}
 .cs2-chap>h2{position:sticky;top:5.5rem;font:600 .8rem/1.2 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fx-muted)}
@@ -33,9 +34,10 @@ export default {
 .cs2-next:hover strong{translate:.6rem 0}
 .cs2-next span{font-size:3rem}
 @media (max-width:760px){.cs2-chap{grid-template-columns:1fr}.cs2-chap>h2{position:static}}`,
- body:({site})=>`<main id="main">
+ body:({site,hero})=>`<main id="main">
 <header class="cs2-hero"><p class="k-eyebrow">Case study &middot; Retail &middot; 2026</p><h1>Making Saltmarsh easy to <em>find</em> again</h1></header>
 <dl class="cs2-meta"><div><dt>Client</dt><dd>Saltmarsh Goods</dd></div><div><dt>Role</dt><dd>Strategy, design, build</dd></div><div><dt>Team</dt><dd>${site}, 4 people</dd></div><div><dt>Timeline</dt><dd>Eight weeks</dd></div></dl>
+${hero?`<div class="cs2-stage"><div class="k-stage">${hero}</div></div>`:''}
 <div class="cs2-body">
 <section class="cs2-chap" aria-labelledby="c1"><h2 id="c1"><b aria-hidden="true">01</b>The problem</h2><div><p>Customers loved the shop but couldn&rsquo;t find their way around the site.</p><p>Six overlapping menus, three product taxonomies and a checkout that asked for the same details twice. Returning visitors spent more time searching than buying.</p></div></section>
 <section class="cs2-chap" aria-labelledby="c2"><h2 id="c2"><b aria-hidden="true">02</b>The approach</h2><div><p>We started by deleting. One path, one language, one promise on every page.</p><p>Drag the handle to compare the old navigation with the new.</p>

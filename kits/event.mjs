@@ -3,7 +3,7 @@ import {field,submit} from './forms.mjs'
 const acts=[['Ines Marlow','Opening set','IM'],['The Long Table','Live supper session','LT'],['Oko & Dune','Closing sound bath','OD']]
 const days=[['Friday','18:00|Doors and welcome drinks;19:00|Ines Marlow, opening set;20:30|Supper at the long table;22:00|Late bar and records'],['Saturday','11:00|Market opens;14:00|Maker talks in the barn;18:00|The Long Table, live;21:00|Oko & Dune, closing set']]
 export default {
- slug:'event',title:'Event',blurb:'A poster-style event page: big dates, ticket-stub RSVP, tabbed schedule, line-up and calendar download.',
+ slug:'event',hero:true,title:'Event',blurb:'A poster-style event page: big dates, ticket-stub RSVP, tabbed schedule, line-up and calendar download.',
  chrome:'bare',inNav:false,forms:true,essentials:['countdown','tab-indicator','accordion','field-validate','submit-states'],
  css:`.kit-event main{background:var(--fx-paper)}
 .ev-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem clamp(1.25rem,5vw,4rem);border-bottom:1.5px solid var(--fx-ink)}
@@ -21,6 +21,7 @@ export default {
 .ev-stub .k-form{display:grid}.ev-stub .fx-field{width:100%}.ev-stub .fx-submit-btn{width:100%}
 .ev-stub select{height:3.4rem;border:1.5px solid var(--fx-line);border-radius:14px;padding:0 1rem;background:var(--fx-paper);color:var(--fx-ink);font:inherit}
 .ev-stub label.ev-sel{display:grid;gap:.3rem;font-size:.85rem;color:var(--fx-muted)}
+.ev-stage{padding:clamp(1.5rem,4vw,3rem) clamp(1.25rem,5vw,4rem) 0}
 .ev-sec{padding:clamp(2.5rem,6vw,5rem) clamp(1.25rem,5vw,4rem);border-bottom:1.5px solid var(--fx-ink)}
 .ev-sec>h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:1.6rem}
 .ev-sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:2rem}
@@ -38,7 +39,7 @@ export default {
 .ev-cal{margin-top:1.2rem}
 .kit-event .fx-acc{width:min(100%,46rem)}
 .kit-event footer{border-top:0}`,
- body:({site,until})=>{
+ body:({site,until,hero})=>{
   const d=new Date(until+'T00:00:00Z')
   const f=x=>x.toISOString().slice(0,10).replace(/-/g,'')
   const month=d.toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),day=d.getUTCDate()
@@ -53,6 +54,7 @@ export default {
 <div class="ev-stub"><h2>Save your seat</h2><p>Free entry. RSVP so we can set enough tables.</p>
 <form class="k-form" data-kit-form data-endpoint="" data-thanks="You&rsquo;re on the guest list." novalidate>${field('ev-name','Your name',{type:'text',name:'name',autocomplete:'name',error:'Please enter your name.'})}${field('ev-email','Email address')}<label class="ev-sel">Guests<select name="guests" aria-label="Number of guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>${submit('RSVP')}<p data-kit-result role="status" hidden></p></form></div>
 </section>
+${hero?`<div class="ev-stage"><div class="k-stage">${hero}</div></div>`:''}
 <section class="ev-sec" id="schedule" aria-labelledby="ev-s"><h2 id="ev-s">Schedule</h2>
 <div class="fx-tabs" data-fx="tab-indicator"><div role="tablist" aria-label="Event day">${days.map(([n],i)=>`<button role="tab" type="button" aria-selected="${i?'false':'true'}" aria-controls="ev-p${i}" id="ev-t${i}"${i?' tabindex="-1"':''}>${n}</button>`).join('')}<span class="fx-tabs-bar" aria-hidden="true"></span></div>${days.map((x,i)=>tab(i,x)).join('')}</div></section>
 <section class="ev-sec" id="lineup" aria-labelledby="ev-l"><h2 id="ev-l">Line-up</h2><ul class="ev-acts">${acts.map(([n,r,m])=>`<li><i aria-hidden="true">${m}</i><b>${esc(n)}</b><span>${esc(r)}</span></li>`).join('')}</ul></section>
