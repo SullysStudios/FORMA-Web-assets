@@ -292,3 +292,6 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ### Claude: Essentials v2, batch 4 (15 Dec 2026)
 - Audio player with waveform scrubber (generated tone, no audio file) and swipe-to-dismiss with undo (117 to 119). Wave 2 of the Essentials plan is now complete except address autocomplete shell. Covered by `essentials-forms.cjs`, `plus-test.cjs`, gallery and axe.
+
+### Claude: hold-confirm flake (15 Dec 2026)
+- Releasing outside the Hold button could still fire the click and arm it, depending on whether the move event arrived before pointerup. `hold-confirm` now cancels on pointerup outside its bounds, and `plus-test.cjs` moves in steps. The webkit `spec-roundtrip` timeout (Library import, line 38) passed on re-run and could not be reproduced locally (no WebKit here); still open.
