@@ -4,6 +4,7 @@ const esc=escapeText,all=q=>[...document.querySelectorAll(q)],clamp=(n,a,b)=>Mat
 const symbols={text:'type',button:'cursor',light:'flower',dust:'sparkle',asset:'cube',image:'mountains'}
 const demos=starters(),slot=new URLSearchParams(location.search).has('demo')?'forma.demo.draft':'forma.scene.3',past=[],future=[],dialog=$('modal')
 let P=structuredClone(demos[0]),sel=3,t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,phone=false,guides=false,tab='design',gallery='scenes',runtime,timer,saveTimer,noticeTimer
+let composerRecipe,recipeLayer
 const L=()=>P.layers[sel],box=l=>phone&&l.mobile?l.mobile:l,sort=l=>l.keys.sort((a,b)=>a.at-b.at)
 const btn=(cmd,title,s='',label='')=>'<button type="button" data-c="'+cmd+'" title="'+esc(title)+'" aria-label="'+esc(title)+'">'+(s?icon(s):'')+esc(label)+'</button>'
 all('[data-i]').forEach(e=>{e.insertAdjacentHTML('afterbegin',icon(e.dataset.i));if(e.title)e.setAttribute('aria-label',e.title)})
@@ -14,11 +15,12 @@ function storeDraft(){
  catch{$('saved').textContent='Unsaved';toast('Storage full. Export your project as JSON.')}
 }
 function save(){clearTimeout(saveTimer);saveTimer=setTimeout(storeDraft,350);$('saved').textContent='Saving…';$('undo').disabled=!past.length;$('redo').disabled=!future.length}
-function snapshot(){return JSON.stringify([P,sel,t])}
+function snapshot(){return JSON.stringify([P,sel,t,composerRecipe?.selection()])}
 function before(){past.push(snapshot());while(past.length>35||past.length>1&&past.reduce((n,e)=>n+e.length,0)>16e6)past.shift();future.length=0;save()}
 function historyStep(src,dest){
  if(!src.length)return
- dest.push(snapshot());[P,sel,t]=JSON.parse(src.pop());save();render()
+ dest.push(snapshot());const [scene,index,time,recipe]=JSON.parse(src.pop())
+ P=scene;sel=index;t=time;save();render();composerRecipe.loadSelection(recipe)
 }
 try{const demo=slot==='forma.demo.draft'&&sessionStorage.getItem('forma-demo')
 const draft=demo||localStorage.getItem(slot);if(demo)sessionStorage.removeItem('forma-demo');if(draft){P=readScene(JSON.parse(draft));sel=Math.max(0,P.layers.findIndex(l=>l.kind==='light'));if(!P.layers.length)sel=-1}}catch{toast('Could not load the local draft')}
@@ -206,8 +208,25 @@ function inspector(reset=true){
   html+=section(phone?'Phone transform':'Transform',row(number('box.x','X')+number('box.y','Y'))+row(number('box.w','W',1)+number('box.h','H',1))+range('angle','Rotation',-180,180)+range('alpha','Opacity')+choice('blend','Blend',['normal','screen','multiply','overlay','lighten','difference','plus-lighter'])+(phone?btn('inherit','Use desktop layout','','Use desktop layout'):''))+
    section('Layer',input('name','Layer name','text','maxlength="55"')+row(btn('up','Move forward','up','Front')+btn('down','Move back','down','Back')))
  }
- out.innerHTML=html;bindCurve();out.scrollTop=reset?0:pos
+ $('inspectorFields').innerHTML=html;bindCurve();out.scrollTop=reset?0:pos
+ $('recipePanel').hidden=!l?.cfg||l.locked||tab!=='design'
+ if(l!==recipeLayer){recipeLayer=l;composerRecipe.reset()}
+ else composerRecipe.refresh()
 }
+function changeLayerRecipe(values){
+ before()
+ Object.assign(L().cfg,values)
+ runtime.change(sel,values)
+ inspector(false);save()
+}
+composerRecipe=recipePicker($('recipePanel'),{
+ templateId:()=>L()?.cfg?.id??null,config:()=>L()?.cfg,
+ snapshot:()=>recipeValues(L().cfg),
+ apply:(key,base)=>changeLayerRecipe(recipePatch(L().cfg,key,base)),
+ restore:changeLayerRecipe,
+ modified:(key,base)=>recipeDiffers(L().cfg,key,base)
+})
+document.addEventListener('forma:controls',()=>composerRecipe.refresh(true))
 let editing=null,motionClip=null
 try{motionClip=JSON.parse(sessionStorage.getItem('forma-motionclip'))}catch{}
 function projects(){
@@ -241,6 +260,7 @@ $('fields').oninput=e=>{
  else if(k==='action'||k==='tag'||k==='cfg.finish'){mount();inspector(false)}
  else if(g==='scene'||g==='key')runtime.refresh()
  else runtime.change(sel,g==='cfg'?{[id]:v}:null)
+ composerRecipe.refresh()
  save()
 }
 $('fields').onchange=e=>{editing=null;const a=e.target;if(a.dataset.k&&a.type!=='checkbox')a.value=read(a.dataset.k)}

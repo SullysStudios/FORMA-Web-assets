@@ -296,3 +296,5 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ### Claude: hold-confirm flake (15 Dec 2026)
 - Releasing outside the Hold button could still fire the click and arm it, depending on whether the move event arrived before pointerup. `hold-confirm` now cancels on pointerup outside its bounds, and `plus-test.cjs` moves in steps. The webkit `spec-roundtrip` timeout (Library import, line 38) passed on re-run and could not be reproduced locally (no WebKit here); still open.
+
+- Brief 4 PR 2 wires template-compatible recipe pickers into the Library, Composer and Builder, with paused thumbnails, keyboard selection, reset and original values, and undo/redo. The exported Forma spec carries the resulting motion and brand values. The selected recipe label and baseline belong to the editing session. The recipe determinism and Chromium suites cover four recipes across six templates and desktop and phone entry points.
