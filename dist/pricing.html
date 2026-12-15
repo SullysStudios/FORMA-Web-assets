@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing · Forma</title>
+  <meta name="description" content="Compare Forma Free and the upcoming one-time Pro licence for commercial and client work.">
+  <link rel="stylesheet" href="discovery.css">
+  <link rel="stylesheet" href="access.css">
+  <style>
+    .intro { margin-bottom: clamp(2rem, 5vw, 4rem); }
+    .intro > :last-child { margin-bottom: 0; }
+    .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .plan { display: flex; flex-direction: column; padding: clamp(1.25rem, 4vw, 2.75rem); }
+    .plan-pro { border-color: #7963a3; background: #221b2e; }
+    .plan h2 { margin-bottom: .5rem; }
+    .price { display: block; color: #faf9ff; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; letter-spacing: -.055em; }
+    .plan ul { margin: 0 0 1.5rem; padding-left: 1.25rem; }
+    .plan li + li { margin-top: .4rem; }
+    .plan-action { margin-top: auto; }
+    .plan-action .cta { margin: 0; min-height: 44px; }
+    .plan-action [hidden] { display: none; }
+    .action-note { margin: .75rem 0 0; font-size: .9rem; }
+    .terms { margin-top: clamp(2.5rem, 6vw, 5rem); }
+    .terms p { max-width: 72ch; }
+    .terms a { text-decoration: underline; text-underline-offset: .25em; }
+    @media (max-width: 640px) { .plans { grid-template-columns: 1fr; } }
+  </style>
+  <script src="analytics.js" defer></script>
+  <script src="pricing.js" defer></script>
+</head>
+<body>
+  <a class="skipForma" href="#mainForma">Skip to content</a>
+  <header>
+    <a class="brand" href="./"><img src="mark.svg" alt="">Forma</a>
+    <a href="library.html">Library</a>
+  </header>
+  <main id="mainForma" tabindex="-1">
+    <div class="intro">
+      <h1>Forma pricing</h1>
+      <p>Build for personal projects with Free. Get a one-time Pro licence for commercial and client work when it launches.</p>
+    </div>
+    <div class="plans">
+      <article class="plan" aria-labelledby="free-title">
+        <h2 id="free-title">Free</h2>
+        <p><strong class="price">£0</strong>Personal and non-commercial use</p>
+        <ul>
+          <li>All Essentials and the free templates</li>
+          <li>Library, Composer, Builder, CLI and local MCP</li>
+          <li>Every export format</li>
+          <li>Forma credit in supported export formats once licensing is live</li>
+        </ul>
+        <div class="plan-action"><a class="cta" href="library.html">Open the Library</a></div>
+      </article>
+      <article class="plan plan-pro" aria-labelledby="pro-title">
+        <h2 id="pro-title">Pro</h2>
+        <p><strong class="price">£79</strong>Founding price, then £99 one-time</p>
+        <ul>
+          <li>Commercial and client use</li>
+          <li>Every template, including the Pro showcases and packs</li>
+          <li>Credit-free exports from the Library and CLI</li>
+          <li>Brand kits and multi-page CLI scaffolds</li>
+          <li>12 months of new templates</li>
+        </ul>
+        <div class="plan-action">
+          <a id="checkout" class="cta" data-fx-event="checkout_start" data-fx-plan="pro" hidden>Buy Forma Pro</a>
+          <div id="waitlist">
+            <button id="save-interest" type="button" aria-describedby="waitlist-note" data-fx-event="waitlist_join" data-fx-plan="pro" hidden>Save Pro interest on this device</button>
+            <p id="waitlist-note" class="action-note">The Pro mailing list is pending. Check this page for launch updates.</p>
+            <p id="waitlist-status" class="action-note" role="status"></p>
+          </div>
+        </div>
+      </article>
+    </div>
+    <section class="terms" aria-labelledby="terms-title">
+      <h2 id="terms-title">Draft licence terms</h2>
+      <p>[LEGAL REVIEW NEEDED]</p>
+      <p>Free covers personal and non-commercial use. A Pro licence covers one named holder for personal and client projects, with commercial use of exports. Existing exports remain usable after the licence ends. Resale of the templates or a library built from them is prohibited on both plans.</p>
+      <p>Licence checks run offline once enabled. See <a href="privacy.html">Forma’s privacy policy</a>.</p>
+    </section>
+  </main>
+</body>
+</html>

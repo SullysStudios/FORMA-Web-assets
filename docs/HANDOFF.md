@@ -308,3 +308,9 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - Not tested: real phone, real key (no keypair yet; tests mint a throwaway pair in memory), real payment.
 
 - Astra · PR 97 now builds the current template and scene archives with static free-plan credit. The packed CLI check covers branded multi-page scaffolding, bundled stills and MCP.
+
+### S2-A3 standalone pricing page
+
+- `dist/pricing.html` shows the Free and planned Pro offers and flags draft terms for legal review. `dist/pricing.js` keeps checkout pending until the owner supplies a hosted HTTPS `checkoutUrl`. With a pending mailing list, the page can save a local interest flag and tells visitors to check back for updates.
+- Follow up with a shared navigation link, a hosted waitlist or contact destination, legal review and merchant checkout.
+- Targeted browser coverage runs with `node scripts/pricing-browser.cjs`.
