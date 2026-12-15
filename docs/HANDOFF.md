@@ -343,3 +343,4 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ### Composited WebGL motion measurement
 - The evidence runner samples displayed WebGL pixels twice, 500 ms apart, with a flat backdrop and no playback control or poster. The 2D readback path remains in place. Separate fixtures check blank, static and moving content plus the document flag. Prior measurements remain unchanged.
+- Fixed a delayed drawer close handler that could pull keyboard focus back from the next menu. The new immediate-focus regression failed before the fix and passed twice at 320, 390 and 1440 px.
