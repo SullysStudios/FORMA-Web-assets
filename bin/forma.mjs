@@ -313,7 +313,7 @@ async function main(argv){
  const need=()=>{if(!rest[0])throw Error('Name a template. Try: forma list');return rest[0]}
  if(cmd==='show'){
   const r=call('get_template',{template:need()})
-  return show(a,r,r.name+' ('+r.slug+')'+(proSlugs.has(r.slug)?' · Pro':'')+'\n'+r.group+' · '+r.use+' · '+r.mood+'\n'+r.interaction+'\n\nSettings: '+Object.keys(r.controls).join(', ')+'\nPreview: '+r.preview)
+  return show(a,r,r.name+' ('+r.slug+')'+(proSlugs.has(r.slug)?' · Pro':'')+'\n'+r.group+' · '+r.use+' · '+r.mood+'\n'+r.interaction+'\n\nSettings: '+Object.keys(r.controls).join(', ')+'\nPreview: '+r.preview+(r.workingVersions?'\nWorking version (real HTML, not a picture): '+r.workingVersions.map(e=>'forma add '+e).join(', '):''))
  }
  if(cmd==='kits')return console.log(kitList.map(k=>k.slug.padEnd(14)+k.blurb).join('\n')+'\n'+kitList.length+' page kits. Scaffold them with: forma init --pages home,'+kitList.slice(0,3).map(k=>k.slug).join(',')+' --site "Your Name"')
  if(cmd==='essentials'){

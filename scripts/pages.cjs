@@ -5,7 +5,9 @@ const {templates}=JSON.parse(fs.readFileSync(path.join(root,'registry.json'),'ut
 const base=new URL('./',fs.readFileSync(path.join(root,'index.html'),'utf8').match(/property="og:url" content="([^"]+)"/)[1]).href
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const urls=['','library.html','essentials.html','builder.html','composer.html','gallery.html','privacy.html']
+urls.push('evidence/index.html',...templates.filter(t=>!t.retired).map(t=>'evidence/'+t.slug+'.html'))
 urls.push('brands.html',...fs.readdirSync(path.join(root,'brands')).filter(n=>n.endsWith('.html')).sort().map(n=>'brands/'+n))
+const names=Object.fromEntries(new Function(fs.readFileSync(path.join(root,'essentials.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'essentials-plus.js'),'utf8')+'\nreturn essentials')().map(e=>[e.slug,e.name]))
 fs.mkdirSync(out,{recursive:true})
 const made=[]
 for(const item of templates){
@@ -13,6 +15,7 @@ for(const item of templates){
  if(!/^[a-z0-9-]+$/.test(slug)||urls.includes('t/'+slug+'.html'))throw Error('Invalid or duplicate slug '+slug)
  const route='t/'+slug+'.html',url=base+route,title=esc(name+' · '+group+' | Forma'),desc=esc('Preview '+name+' in motion. Customise the '+colour+' palette and timing for your '+use+', then export the design for your website.')
  made.push(route);if(!item.retired)urls.push(route)
+ const working=item.essentials&&item.essentials.length?`<section class="working" style="margin-bottom:3rem" aria-labelledby="workingForma"><h2 id="workingForma">Need the working version?</h2><p>This template is a picture of an interface part. These Essentials are real HTML with keyboard and screen reader support:</p><div class="cards">${item.essentials.map(s=>`<a href="../essentials.html#${s}">${esc(names[s]||s)} ↗</a>`).join('')}</div></section>`:''
  const related=templates.filter(t=>t.group===group&&t.id!==id&&!t.retired).slice(0,3)
  const page=`<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
@@ -21,8 +24,8 @@ for(const item of templates){
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../discovery.css"><link rel="stylesheet" href="../access.css"></head>
 <body><a class="skipForma" href="#mainForma">Skip to content</a><header><a class="brand" href="../"><img src="../mark.svg" alt="">Forma</a><a href="../gallery.html">Mix gallery</a><a href="../library.html">Library</a></header>
 <main id="mainForma" tabindex="-1"><section class="feature"><div><p class="eyebrow">${esc(group)}</p><h1>${esc(name)}</h1><p>${desc}</p>
-<p class="tags">${esc(mood)} · ${esc(use)} · ${esc(colour)}</p><a class="cta" href="../library.html#${slug}">Customise in Library ↗</a></div>
-<div class="art" style="--tone:${defaults.tint}"><img src="../${thumbnail}" alt="${esc(name)}"><button data-preview="${id}" aria-label="Play ${esc(name)} preview">Play preview</button></div></section>
+<p class="tags">${esc(mood)} · ${esc(use)} · ${esc(colour)}</p><a class="cta" href="../library.html#${slug}">Customise in Library ↗</a>${item.retired?'':`<p><a href="../evidence/${slug}.html">View evidence report</a></p>`}</div>
+<div class="art" style="--tone:${defaults.tint}"><img src="../${thumbnail}" alt="${esc(name)}"><button data-preview="${id}" aria-label="Play ${esc(name)} preview">Play preview</button></div></section>${working}
 <h2>More from ${esc(group)}</h2><div class="cards">${related.map(t=>`<a href="${t.slug}.html"><img loading="lazy" src="../${t.thumbnail}" alt="">${esc(t.name)} ↗</a>`).join('')}</div></main>
 <script src="../discovery.js"></script><script src="../sitenav.js"></script></body></html>\n`
  fs.writeFileSync(path.join(root,route),page)

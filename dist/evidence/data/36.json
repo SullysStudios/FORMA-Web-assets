@@ -1,0 +1,138 @@
+{
+  "id": 36,
+  "slug": "gyroscope",
+  "name": "Gyroscope",
+  "group": "3D objects",
+  "kind": "3d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T13:42:20.449Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 32295,
+          "embed": 32099
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "0df1da2b1573c4f4bf36955085e37c1f2c00b1b56712282c472cca56409f86e0",
+            "4e9eb89809ac6d269bb5916f3943fc0327b32ce3e2296ccec5bf765088d48aef",
+            "ee7c4e40bd94d5d96f91033191d1402dc5fb771d6471f1aefb97dfe734039ce0"
+          ],
+          "repeat": [
+            "0df1da2b1573c4f4bf36955085e37c1f2c00b1b56712282c472cca56409f86e0",
+            "4e9eb89809ac6d269bb5916f3943fc0327b32ce3e2296ccec5bf765088d48aef",
+            "ee7c4e40bd94d5d96f91033191d1402dc5fb771d6471f1aefb97dfe734039ce0"
+          ]
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 33.299999999999955,
+            "p95": 33.40000000000009,
+            "droppedRatio": 0.75,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 33.299999999999955,
+                "p95": 33.39999999999998,
+                "droppedRatio": 0.75
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 33.299999999999955,
+                "p95": 33.40000000000009,
+                "droppedRatio": 0.8333333333333334
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 33.30000000000018,
+                "p95": 83.29999999999973,
+                "droppedRatio": 0.75
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.699999999999932,
+            "p95": 33.39999999999998,
+            "droppedRatio": 0.08333333333333333,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.650000000000006,
+                "p95": 33.39999999999998,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 33.39999999999998,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.700000000000045,
+                "p95": 50,
+                "droppedRatio": 0.16666666666666666
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

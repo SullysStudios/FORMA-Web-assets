@@ -207,7 +207,7 @@ function run(name,args){
  const t=templates.find(t=>norm(t.name)===norm(args.template))
  if(!t)throw Error('Unknown template. Call search_templates to find its slug.')
  if(name==='preview_template')return {content:[textBlock(summary(t)),{type:'image',mimeType:'image/jpeg',data:images[t.id]}]}
- if(name==='get_template')return reply({...summary(t),module:home+t.module,interaction:t.interaction,detailLabel:t.detailLabel,defaults:t.defaults,controls:supported(t),compatibility:t.controls})
+ if(name==='get_template')return reply({...summary(t),module:home+t.module,interaction:t.interaction,detailLabel:t.detailLabel,...(t.essentials&&{workingVersions:t.essentials}),defaults:t.defaults,controls:supported(t),compatibility:t.controls})
  const overrides=args.settings||{},style={personality:args.personality,recipe:args.recipe},preset=customise(t,overrides,style)
  if(name==='mix_template')return reply(preset)
  if(name==='generate_variations'){

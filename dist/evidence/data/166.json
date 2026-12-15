@@ -1,0 +1,138 @@
+{
+  "id": 166,
+  "slug": "vapor-sunset",
+  "name": "Vapor Sunset",
+  "group": "Art styles",
+  "kind": "2d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:50:15.444Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 211510,
+          "embed": 211311
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "f8293b731e77f6f526c6b6ecb0a1f3480c64dc0065cf9abfe0ab83540fe7d9f0",
+            "236c663c675b8c5dab502e4addc79ff9d9b50abc4365a998b1bbdcbf9e303468",
+            "e6cb6fa85c0f43d259147378b2d92475f9beb4a22c8eb43e05fb0d92dc4406df"
+          ],
+          "repeat": [
+            "f8293b731e77f6f526c6b6ecb0a1f3480c64dc0065cf9abfe0ab83540fe7d9f0",
+            "236c663c675b8c5dab502e4addc79ff9d9b50abc4365a998b1bbdcbf9e303468",
+            "e6cb6fa85c0f43d259147378b2d92475f9beb4a22c8eb43e05fb0d92dc4406df"
+          ]
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 16.69999999999999,
+            "p95": 33.39999999999998,
+            "droppedRatio": 0.08333333333333333,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 16.69999999999999,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.699999999999932,
+                "p95": 50.10000000000002,
+                "droppedRatio": 0.08333333333333333
+              },
+              {
+                "frames": 12,
+                "width": 780,
+                "height": 480,
+                "dpr": 3,
+                "p50": 16.69999999999999,
+                "p95": 33.39999999999998,
+                "droppedRatio": 0.08333333333333333
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999999,
+            "p95": 16.700000000000045,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000017,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 1280,
+                "height": 720,
+                "dpr": 1,
+                "p50": 16.649999999999977,
+                "p95": 16.800000000000068,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": 35,
+  "slug": "ripple-disc",
+  "name": "Ripple Disc",
+  "group": "3D objects",
+  "kind": "3d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T13:42:12.326Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 32299,
+          "embed": 32101
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "70b59ec85827aae2a7e78883c7b77a1da5b555236bb50124e1ea1d097f6a5242",
+            "e8bb2e975c8040ace1622742deb2eae801ad9928b6ea10e1d888f30f8000749a",
+            "69e87d41fe07942521ea6e4fad0ed1512e48888fa2c68e03308fe5732f49abaf"
+          ],
+          "repeat": [
+            "70b59ec85827aae2a7e78883c7b77a1da5b555236bb50124e1ea1d097f6a5242",
+            "e8bb2e975c8040ace1622742deb2eae801ad9928b6ea10e1d888f30f8000749a",
+            "69e87d41fe07942521ea6e4fad0ed1512e48888fa2c68e03308fe5732f49abaf"
+          ]
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 16.75,
+            "p95": 50,
+            "droppedRatio": 0.4166666666666667,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 25,
+                "p95": 50,
+                "droppedRatio": 0.5
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 16.75,
+                "p95": 83.39999999999986,
+                "droppedRatio": 0.4166666666666667
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 16.700000000000045,
+                "p95": 33.40000000000009,
+                "droppedRatio": 0.4166666666666667
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999999,
+            "p95": 49.89999999999998,
+            "droppedRatio": 0.16666666666666666,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 49.89999999999998,
+                "droppedRatio": 0.16666666666666666
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 66.70000000000005,
+                "droppedRatio": 0.25
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.699999999999932,
+                "p95": 16.799999999999955,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

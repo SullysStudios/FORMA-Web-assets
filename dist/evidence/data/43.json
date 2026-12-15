@@ -1,0 +1,138 @@
+{
+  "id": 43,
+  "slug": "lorenz-wings",
+  "name": "Lorenz Wings",
+  "group": "Particles",
+  "kind": "3d",
+  "engineHash": "19378e8be23fe549dc54879f6edcfb3a2b66fc9e1d60e2fff7930d1b558efb86",
+  "browsers": {
+    "chromium": {
+      "browser": "chromium",
+      "version": "138.0.7204.0",
+      "os": "linux 6.18.64 x64",
+      "webgl": {
+        "renderer": "",
+        "type": "unavailable"
+      },
+      "timestamp": "2026-12-14T17:38:00.639Z",
+      "checks": {
+        "spec": {
+          "pass": true
+        },
+        "roundTrip": {
+          "pass": true,
+          "preset": true,
+          "html": true,
+          "embed": true
+        },
+        "weight": {
+          "pass": true,
+          "html": 32300,
+          "embed": 32101
+        },
+        "axe": {
+          "pass": true,
+          "violations": []
+        },
+        "determinism": {
+          "pass": true,
+          "hashes": [
+            "b2b03e3756888cb229a93b3c76947a49ffac82ddebc3718d03ee0a46a1920b25",
+            "4b24e56baafd7655661589193d6da53bc112954284cdf05883bbe097fbc9e941",
+            "ece94ec20995dceb7f226c982ffe6531a47503ee467d35af7138867c25543341"
+          ],
+          "repeat": [
+            "b2b03e3756888cb229a93b3c76947a49ffac82ddebc3718d03ee0a46a1920b25",
+            "4b24e56baafd7655661589193d6da53bc112954284cdf05883bbe097fbc9e941",
+            "ece94ec20995dceb7f226c982ffe6531a47503ee467d35af7138867c25543341"
+          ]
+        },
+        "reducedMotion": {
+          "pass": false,
+          "preference": true,
+          "attribute": false
+        },
+        "errors": {
+          "pass": true,
+          "messages": []
+        },
+        "pause": {
+          "pass": true
+        },
+        "frameCost": {
+          "pass": true,
+          "card": {
+            "throttle": 4,
+            "p50": 50,
+            "p95": 66.60000000000036,
+            "droppedRatio": 1,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 50,
+                "p95": 50.09999999999991,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 50,
+                "p95": 83.29999999999995,
+                "droppedRatio": 1
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 50,
+                "p95": 66.60000000000036,
+                "droppedRatio": 1
+              }
+            ]
+          },
+          "desktop": {
+            "throttle": 1,
+            "p50": 16.69999999999999,
+            "p95": 16.700000000000045,
+            "droppedRatio": 0,
+            "runs": [
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.69999999999999,
+                "p95": 16.799999999999983,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.69999999999996,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 890,
+                "height": 501,
+                "dpr": 1,
+                "p50": 16.700000000000045,
+                "p95": 16.700000000000045,
+                "droppedRatio": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
