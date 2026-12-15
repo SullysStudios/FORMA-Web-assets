@@ -47,6 +47,13 @@ try{
  // --base for hosting under a sub-path, and validation.
  r=run('init','--pages','404','--dir','sub','--base','/my-site/');assert.equal(r.status,0,r.stderr);{const h=readFileSync(join(dir,'sub','404.html'),'utf8');assert(h.includes('href="/my-site/site.css"')&&h.includes('href="/my-site/index.html"'))}
  for(const bad of ['x','../x','/a b/','//evil.com/','http://x/'])assert.equal(run('init','--pages','404','--dir','badbase','--base',bad).status,1,'--base '+bad)
+ // --hero: one embedded 3D hero plus its still poster in the kits that have a slot, nowhere else.
+ r=run('init','--pages','home,coming-soon,event,case-study,404,menu','--hero','liquid-knot','--dir','hero');assert.equal(r.status,0,r.stderr)
+ for(const f of ['liquid-knot.webp','liquid-knot-600.webp'])assert(existsSync(join(dir,'hero',f)),'poster '+f)
+ for(const [f,n] of [['coming-soon',1],['event',1],['case-study',1],['404',0],['menu',0],['index',0]]){const h=readFileSync(join(dir,'hero',f+'.html'),'utf8');assert.equal((h.match(/<canvas /g)||[]).length,n,f+' canvas count');if(n){assert(h.includes('data-poster="liquid-knot.webp"')&&/<canvas [^>]*aria-label=/.test(h),f+': poster wired, canvas labelled');assert(!/https?:\/\/(?!yoursite\.com|example\.com)[^"\s)]*\.(js|css|webp|png|jpg)/.test(h),f+': offline')}}
+ assert(!existsSync(join(dir,'all','liquid-knot.webp')),'plain kits stay free of hero files')
+ assert.equal(run('init','--pages','event','--hero','nope','--dir','h1').status,1);assert.equal(run('init','--pages','event','--hero','magnetic-cta','--dir','h2').status,1)
+ r=run('init','--pages','menu','--hero','liquid-knot','--dir','h3');assert.equal(r.status,0);assert(/none of these pages has a hero slot/.test(r.stdout)&&!existsSync(join(dir,'h3','liquid-knot.webp')),'no stray files when no kit has a hero slot')
  // Overwrite protection and listing.
  r=run('init','--pages','404','--dir','all');assert.notEqual(r.status,0,'existing files need --force')
  r=run('kits');assert.equal(r.status,0);for(const s of slugs)assert(r.stdout.includes(s),'kits lists '+s)

@@ -9,9 +9,10 @@ const root=path.resolve(__dirname,'..')
 const shotsDir=process.argv.includes('--shots')?path.resolve(process.argv[process.argv.indexOf('--shots')+1]):null
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'forma-kits-'))
 const slugs=['404','coming-soon','maintenance','link-in-bio','event','menu','case-study','waitlist']
-const variants={default:null,light:{accent:'#ffd166'},gold:{accent:'#c8a46b',ink:'#2b2118',paper:'#faf6ee'},dark:{ink:'#f5f5f5',paper:'#111111',accent:'#7c5cff'}}
+const variants={default:null,light:{accent:'#ffd166'},gold:{accent:'#c8a46b',ink:'#2b2118',paper:'#faf6ee'},dark:{ink:'#f5f5f5',paper:'#111111',accent:'#7c5cff'},hero:null}
 for(const [v,brand] of Object.entries(variants)){
  const args=[path.join(root,'bin/forma.mjs'),'init','--pages','home,'+slugs.join(','),'--site','Halden Studio','--dir',path.join(dir,v),'--base','/'+v+'/']
+ if(v==='hero')args.push('--hero','liquid-knot')
  if(brand){const f=path.join(dir,v+'.brand.json');fs.writeFileSync(f,JSON.stringify(brand));args.push('--brand',f)}
  execFileSync('node',args,{stdio:'pipe'})
 }
@@ -29,11 +30,11 @@ const server=http.createServer((req,res)=>{
  const rules=['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa'],failures=[]
  let scans=0
  try{
-  for(const [variant,width,reduced] of process.argv.includes('--behaviour')?[]:[['default',1440,false],['default',1440,true],['default',768,false],['default',390,false],['default',390,true],...['light','gold','dark'].flatMap(v=>[[v,1440,false],[v,390,false]])]){
+  for(const [variant,width,reduced] of process.argv.includes('--behaviour')?[]:[['default',1440,false],['default',1440,true],['default',768,false],['default',390,false],['default',390,true],...['light','gold','dark'].flatMap(v=>[[v,1440,false],[v,390,false]]),['hero',1440,false],['hero',1440,true],['hero',390,false],['hero',390,true]]){
    for(const slug of slugs){
     const ctx=await browser.newContext({viewport:{width,height:880},reducedMotion:reduced?'reduce':'no-preference'})
     const page=await ctx.newPage(),errors=[]
-    page.on('console',m=>{if(['error','warning'].includes(m.type()))errors.push(m.text())})
+    page.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GL Driver Message/.test(m.text()))errors.push(m.text())})
     page.on('pageerror',e=>errors.push(String(e)))
     await page.goto(url+'/'+variant+'/'+slug+'.html');await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(reduced?200:1600)
     const tag=slug+' ['+variant+'] @'+width+(reduced?' reduced':'')
@@ -45,6 +46,12 @@ const server=http.createServer((req,res)=>{
     if(errors.length)failures.push(tag+' console '+errors.join(' ; '))
     const over=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
     if(over>0)failures.push(tag+' overflows by '+over+'px')
+    if(variant==='hero'&&['coming-soon','event','case-study'].includes(slug)){
+     const c=await page.evaluate(()=>[...document.querySelectorAll('canvas')].map(c=>({label:c.getAttribute('aria-label'),forma:!!c.forma,paused:c.forma?c.forma.state().paused:null,stage:!!c.closest('.k-stage')})))
+     if(c.length!==1||!c[0].stage||!c[0].label||!c[0].forma)failures.push(tag+' hero canvas missing or not mounted: '+JSON.stringify(c))
+     else if(reduced&&!c[0].paused)failures.push(tag+' hero is playing under reduced motion')
+     if(!await page.getByRole('button',{name:/pause|play/i}).first().isVisible())failures.push(tag+' hero has no visible pause control')
+    }
     if(reduced){
      const moving=await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running'&&a.effect&&a.effect.getTiming().iterations===Infinity).map(a=>a.animationName||a.constructor.name))
      if(moving.length)failures.push(tag+' infinite animations under reduced motion: '+moving.join(','))
