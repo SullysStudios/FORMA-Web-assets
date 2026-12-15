@@ -29,4 +29,4 @@ Forma (preferred new name: Swayform, pending trademark clearance) is versioned b
 
 ### Known issues
 - A WebKit `spec-roundtrip` Library-import timeout has failed once or twice in CI and passed on re-run. It has not been reproduced locally.
-- Version strings disagree (CLI and MCP report 1.3.0, the npm tarball script writes 1.1.0-rc.0). Settle before publishing.
+- Version set to 1.0.0 everywhere (CLI, MCP, npm tarball). The package was never published, so no one is stepping backwards.

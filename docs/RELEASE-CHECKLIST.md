@@ -41,7 +41,7 @@ The test serves eight core files on a temporary loopback port and switches from 
 Nothing below is done by the repository merge. Each item needs a named owner and a recorded decision before anything is published.
 
 ### Sully
-- [ ] **Version and name.** Decide the release number. CLI and MCP `info.version` say 1.3.0 (`mcp/worker/core.js`, `mcp/worker/index.js`); `scripts/pack-cli.mjs` writes 1.1.0-rc.0 for the npm tarball. Make all three agree.
+- [x] **Version** set to 1.0.0 (CLI, MCP `info.version`, npm tarball in `scripts/pack-cli.mjs`); the package was never published. Still open: **name**, see the trademark item below.
 - [ ] **Trademark search** for Swayform in classes 9 and 42 before any rename of package, CLI, domain or copy. Until then the product ships as Forma.
 - [ ] **Licence key.** On a desktop run `node scripts/licence-keygen.mjs <path outside the repo>`, keep the private key offline, and paste only the public key into `dist/licence.js` (`LICENCE_PUBLIC_KEY`, currently null so gating is OFF). Never commit the private key.
 - [ ] **Licence terms** reviewed by a professional.
