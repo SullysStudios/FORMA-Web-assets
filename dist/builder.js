@@ -181,7 +181,7 @@ function download(name,content,type){
 function pageHTML(){
  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(data().title)+'</title><style>body{margin:0;background:#09090c}</style><body>'+pages.map((p,i)=>'<section id="section-'+(i+1)+'" aria-label="'+escapeText(p.name)+'">'+portable(branded(p),'embed')+'</section>').join('\n')+'<style>'+fontCSS+'</style></body></html>'
 }
-$('htmlB').onclick=()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format:'page',action:'download',surface:'builder'});withExportFont(()=>download('forma-page.html',pageHTML(),'text/html'))}
+$('htmlB').onclick=()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format:'page',action:'download',surface:'builder'});withExportFont(()=>download('forma-page.html',FormaPro.applyCredit(pageHTML(),'html'),'text/html'))}
 $('jsonB').onclick=()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format:'json',action:'download',surface:'builder'});download((data().title.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'forma-page')+'.forma.json',serial(toSpec(data())),'application/json')}
 $('loadB').onclick=()=>$('fileB').click()
 $('fileB').onchange=async e=>{
