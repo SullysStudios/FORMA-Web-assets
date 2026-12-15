@@ -302,6 +302,23 @@ groups.push('Art styles','Physics')
  newGroups[i]=3;if(text)words[i]=text;tips.push(tip)
 })
 
+// Micro-interactions 2 (15 Dec 2026): nine more buttons and controls, listed under Buttons & micro-interactions (group 12). IDs 205 to 213.
+;[
+ ['Heart Burst','#ff6b95','Pop','Like','Press the heart'],
+ ['Magnetic Button','#a691ff','Pull','Get started','Move near the button'],
+ ['Bell Ring','#ffb46b','Swing','Notifications','Press the bell'],
+ ['Hold to Confirm','#ff7a6b','Fill','Hold to delete','Press and hold'],
+ ['Segmented Control','#61e6da','Stretch','Day|Week|Month','Choose a range'],
+ ['Add to Cart','#7fd8be','Bounce','Add to cart','Press to add'],
+ ['Copy Check','#91bdff','Snap','Copy link','Press to copy'],
+ ['Dynamic Island','#c9b7fa','Open','Now playing','Press the island'],
+ ['Star Rating','#ffd166','Pop','Rate it','Choose a star']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=12;words[i]=text;tips.push(tip)
+})
+
 // Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
 // Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
 const mergedGroups={9:0,21:0,22:18}
