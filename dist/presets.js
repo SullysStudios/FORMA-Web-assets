@@ -302,6 +302,24 @@ groups.push('Art styles','Physics')
  newGroups[i]=3;if(text)words[i]=text;tips.push(tip)
 })
 
+// Hero backgrounds 2 (Claude, 15 Dec 2026): ten surreal, unobvious scenes, listed under Hero backgrounds (group 11).
+;[
+ ['Stair Loop','#ff9c69','Light','Move to tilt the light'],
+ ['Doorways','#7fd8be','Open','Move to shift the horizon'],
+ ['Hollow City','#9fb4ff','Spin','Move to bend the sun'],
+ ['Moiré Tunnel','#ff5fa2','Drift','Move to pull the rings apart'],
+ ['Rorschach Bloom','#b28cff','Bloom','Move to stir the ink'],
+ ['Infinite Library','#e8c27a','Depth','Move to lean down the aisle'],
+ ['Shard Sky','#5ad1e6','Shards','Move to slide the shards'],
+ ['Under the Sheet','#ff885e','Creatures','Move to wake a new bump'],
+ ['Time Smear','#ffb46b','Lag','Move to drag the lag'],
+ ['Dew Lens','#78d7ff','Droplets','Move to wipe the glass']
+].forEach(([name,tint,label,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,''])
+ newGroups[i]=11;tips.push(tip)
+})
+
 // Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
 // Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
 const mergedGroups={9:0,21:0,22:18}
