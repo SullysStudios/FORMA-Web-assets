@@ -316,7 +316,7 @@ const sectionControls=(()=>{
  const size={key:'scale',label:'Size',min:40,max:160,step:1,unit:'%'},motion={key:'blend',label:'Motion amount',min:0,max:100,step:1},follow={key:'damping',label:'Pointer follow',min:0,max:100,step:1}
  const opacity={key:'opacity',label:'Opacity',min:.1,max:1,step:.05,value:1},tracking={key:'tracking',label:'Letter spacing',min:-5,max:30,step:.5,unit:'px',value:0},weight={key:'weight',label:'Weight',min:300,max:900,step:100,value:600}
  const res={key:'quality',label:'Resolution',min:.4,max:1.5,step:.05,unit:'×'}
- const mesh=[size,{key:'finish',label:'Gloss',min:0,max:40,step:1},{key:'sheen',label:'Sheen',min:0,max:100,step:1},{key:'grain',label:'Grain',min:0,max:100,step:1},{key:'angle',label:'Camera angle',min:0,max:180,step:1,unit:'°'},{key:'rig',label:'Lighting rig',min:0,max:5,step:1},{key:'travel',label:'Float',min:0,max:100,step:1}]
+ const mesh=[size,opacity,{key:'finish',label:'Gloss',min:0,max:40,step:1},{key:'sheen',label:'Sheen',min:0,max:100,step:1},{key:'grain',label:'Grain',min:0,max:100,step:1},{key:'angle',label:'Camera angle',min:0,max:180,step:1,unit:'°'},{key:'rig',label:'Lighting rig',min:0,max:5,step:1},{key:'travel',label:'Float',min:0,max:100,step:1}]
  const ui=[size,motion,follow],type=[size,weight,tracking,motion]
  return {
   '3D objects':mesh,'Products':mesh,'Particles':[{key:'density',label:'Density',min:10,max:100,step:1},size,{key:'travel',label:'Drift',min:0,max:100,step:1},opacity],

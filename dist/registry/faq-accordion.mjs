@@ -2420,15 +2420,10 @@ function mountTemplate(canvas,options){
  const hostBg=host.style.background,canvasFade=canvas.style.transition,canvasOpacity=canvas.style.opacity
  // poster: undefined paints a gradient from the template tint behind the canvas until the first frame, then fades the canvas in.
  // Pass a CSS background string to use your own, or false to skip it.
+ const fade=options.poster!==false&&!reduced()
  if(options.poster!==false){
   if(typeof options.poster==='string')host.style.background=options.poster
   else if(!host.style.background&&getComputedStyle(host).backgroundImage==='none'&&/^#[0-9a-f]{6}$/i.test(o.tint||''))host.style.background='radial-gradient(ellipse at center,'+o.tint+'32,transparent 74%),#131317'
-  if(!reduced()){
-   canvas.style.opacity='0';canvas.style.transition='opacity .5s ease'
-   // The still is only a placeholder: once the canvas has faded in, drop it so it never shows through a transparent canvas.
-   const show=()=>{canvas.style.opacity='1';setTimeout(()=>{if(still)still.remove()},600)}
-   requestAnimationFrame(()=>requestAnimationFrame(show));setTimeout(show,600)
-  }else requestAnimationFrame(()=>requestAnimationFrame(()=>{if(still)still.remove()}))
  }
  // posterTint (or data-poster-tint) names the still's colour; a different tint skips the still. posterImage and optional posterSet "a.webp 600w, b.webp 1440w" (or data-poster and data-poster-set on the canvas): a real still of the template shown under the canvas until it fades in.
  // If the file is missing it removes itself and the gradient stays.
@@ -2449,6 +2444,20 @@ function mountTemplate(canvas,options){
   else if(!isNaN(z))still.style.zIndex=String(z-1)
  }
  const effect=(usesMesh(o.id)?Forma:Studio)(canvas,o,{sample:samplePath})
+ let showTimer
+ if(fade){
+  canvas.style.transition='opacity .5s ease'
+  canvas.style.opacity='0'
+  // Remove the still after the fade so it cannot show through a translucent effect.
+  const show=()=>{
+   if(!showTimer)return
+   clearTimeout(showTimer);showTimer=null
+   canvas.style.opacity=effect.state().opacity??1
+   if(still)setTimeout(()=>still.remove(),600)
+  }
+  showTimer=setTimeout(show,600)
+  requestAnimationFrame(()=>requestAnimationFrame(show))
+ }else if(still)requestAnimationFrame(()=>requestAnimationFrame(()=>still.remove()))
  // controls: undefined keeps the built-in pause button in the corner. Pass a selector or element to place it yourself,
  // or false to supply your own and call canvas.forma.set({paused}). Style it with --forma-pause-* custom properties.
  const slot=options.controls===false?null:typeof options.controls==='string'?document.querySelector(options.controls):options.controls instanceof Element?options.controls:host
@@ -2472,6 +2481,7 @@ function mountTemplate(canvas,options){
  control.onclick=()=>effect.set({paused:!o.paused})
  label();if(slot)slot.appendChild(control)
  effect.destroy=()=>{
+  clearTimeout(showTimer);showTimer=null
   preference.removeEventListener('change',reduce)
   watch.disconnect()
   control.remove()

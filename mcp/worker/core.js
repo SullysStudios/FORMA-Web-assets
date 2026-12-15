@@ -13,7 +13,7 @@ const settings={
  tint:{type:'string',pattern:'^#[0-9A-Fa-f]{6}$'},speed:num(.1,2.5,'number'),scale:num(40,160),detail:num(0,100),
  physics:choice(physics),motion:choice(motion),blend:num(0,100),damping:num(0,100),
  interactive:{type:'boolean'},reverse:{type:'boolean'},frameCap:{type:'integer',enum:[0,15,24,30,60]},
- quality:num(.4,1.5,'number'),text:str('Editable text. Separate multiple labels with |.',250),font:{type:'string',pattern:'^[- A-Za-z0-9_]{1,56}$'},
+ quality:num(.4,1.5,'number'),opacity:num(.1,1,'number'),text:str('Editable text. Separate multiple labels with |.',250),font:{type:'string',pattern:'^[- A-Za-z0-9_]{1,56}$'},
  finish:choice(finishNames),angle:num(0,180),grain:num(0,100),sheen:num(0,100),camera:choice(rigs),travel:num(0,100),
  shape:choice(['Template','Sphere','Cube','Torus','Cylinder','Cone']),density:num(10,100),radius:num(0,100),material:choice(['Chrome','Satin','Wireframe','Bright','Soft','Fine','Luminous','Outline'])
 }
