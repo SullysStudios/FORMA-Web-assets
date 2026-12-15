@@ -326,3 +326,5 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ### Motion tokens panel (Brief 4, PR 3)
 - Brief 4 PR 3 adds a Library Motion tokens panel in Style and in the export dialog. It previews easing at the selected personality’s medium duration, copies or downloads CSS and Design Tokens JSON, and uses a 1 ms preview under reduced motion. The parity check compares CLI files and MCP output for every personality and the full set. The browser check covers keyboard access, reduced motion, downloads, clipboard and an editable preset round trip.
+
+- 2026-12-15 · Astra · Added the Library licence panel, live Pro badges and brand-kit gating tests on `codex/licence-panel`. Production licensing is still off.

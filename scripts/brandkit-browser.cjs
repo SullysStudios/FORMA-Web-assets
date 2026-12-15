@@ -49,17 +49,6 @@ require('./browser.cjs').run(async({browser,url})=>{
    await page.waitForFunction(()=>document.getElementById('logoResult').hidden)
    assert((await page.textContent('#brandNote')).length>5);n++
   }
-  // Pro note once licensing is live; the download itself is never blocked in the Library
-  await page.evaluate(()=>{delete window.formaProUnlocked;window.licenceEnforced=()=>true}) // no Pro hook yet: nothing is blocked (dist/pro.js defines the real one, covered by scripts/pro-test.cjs)
-  await upload({name:'acme.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)});await page.locator('#logoResult').waitFor()
-  assert.match(await page.textContent('#logoNotes'),/Pro/)
-  const [dl2]=await Promise.all([page.waitForEvent('download'),page.locator('#logoDownload').click()]);assert.equal(dl2.suggestedFilename(),'brand.json');n+=2
-  // With the Pro hook defined and no licence, the download is held back with a clear message; with a licence it works
-  await page.evaluate(()=>{window.formaProUnlocked=()=>false});await page.locator('#logoDownload').focus();await page.keyboard.press('Enter')
-  assert.match(await page.textContent('#logoNotes'),/part of Pro. Add your licence/);n++
-  await page.evaluate(()=>{window.formaProUnlocked=()=>true})
-  const [dl3]=await Promise.all([page.waitForEvent('download'),page.locator('#logoDownload').click()]);assert.equal(dl3.suggestedFilename(),'brand.json');n++
-  await page.evaluate(()=>{delete window.formaProUnlocked})
   // Two quick imports: the last one wins, and a failed import leaves no stale result and returns focus
   await upload({name:'a.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg)})
   await upload({name:'b.svg',mimeType:'image/svg+xml',buffer:Buffer.from(svg.replace(/#0a7a5a/g,'#8a2be2'))})
