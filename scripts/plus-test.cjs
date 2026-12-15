@@ -51,7 +51,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   const rect=await hold.boundingBox()
   const start=async()=>{await page.mouse.move(rect.x+10,rect.y+10);await page.mouse.down()}
   await start()
-  await page.mouse.move(rect.x-10,rect.y+10)
+  await page.mouse.move(rect.x-10,rect.y+10,{steps:4})
   await page.mouse.up()
   assert.equal(await hold.innerText(),'Hold to archive')
   assert.equal(await page.locator('#hold-confirm output').first().textContent(),'Cancelled')

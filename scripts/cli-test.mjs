@@ -106,6 +106,10 @@ try{
   assert.equal(sh('add','silk-canopy','--format','module','--out','heromod').status,0);assert.match(readFileSync(dir+'/heromod/silk-canopy.mjs','utf8'),/posterImage:new URL\("silk-canopy.webp",import.meta.url\).href,posterTint:"#[0-9a-f]{6}"/)
   assert.equal(sh('add','silk-canopy','--format','preset','--out','herojson').status,0);assert(!existsSync(dir+'/herojson/silk-canopy.webp'),'no stray stills for formats that cannot use them')
   const plain=sh('add','echo-press','--out','plain');assert(!/Hero layout/.test(plain.stdout)&&!existsSync(dir+'/plain/echo-press.webp'))}
+ // UI pictures point at their working Essentials; ordinary templates stay silent about it
+ {const faq=sh('show','faq-accordion');assert.equal(faq.status,0,faq.stderr);assert.match(faq.stdout,/Working version.*forma add accordion, forma add faq-filter/)
+  assert(!/Working version/.test(sh('show','echo-press').stdout))
+  assert.equal(sh('add','accordion','--out','pairs').status,0)}
  // forma poster: renders with Playwright when it is installed, otherwise explains how to get it
  {const r=sh('poster','silk-canopy','--set','tint=#c8a46b','--out','posters');const has=!/needs Playwright/.test(r.stderr)
   if(has&&r.status===0){assert(existsSync(dir+'/posters/silk-canopy.jpg')&&existsSync(dir+'/posters/silk-canopy-600.jpg'));assert.match(r.stdout,/data-poster-tint="#c8a46b"/)}

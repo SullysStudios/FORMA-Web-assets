@@ -2,13 +2,16 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 process.chdir(new URL('../dist', import.meta.url).pathname)
+const essentialSlugs=new Set(new Function(fs.readFileSync('essentials.js','utf8')+'\n'+fs.readFileSync('essentials-plus.js','utf8')+'\nreturn essentials')().map(e=>e.slug))
 const catalog=JSON.parse(fs.readFileSync('registry.json'))
 assert.equal(new Set(catalog.templates.map(t=>t.slug)).size,catalog.templates.length)
+for(const slug of Object.keys(JSON.parse(fs.readFileSync('pairs.json','utf8'))))assert.ok(catalog.templates.some(t=>t.slug===slug),'pairs.json names unknown template '+slug)
 for(const entry of catalog.templates){
  const mod=await import(pathToFileURL(entry.module))
  assert.deepEqual(mod.preset,entry.defaults)
  assert.equal(typeof mod.mount,'function')
  assert.ok(fs.existsSync(entry.thumbnail))
+ for(const e of entry.essentials||[])assert.ok(essentialSlugs.has(e),entry.slug+' pairs with unknown essential '+e)
 }
 const code=['presets','forma','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
 const {pose,starters,portable,readScene,fromSpec,elementLayer}=new Function(code+'\nreturn {pose,starters,portable,readScene,fromSpec,elementLayer}')()

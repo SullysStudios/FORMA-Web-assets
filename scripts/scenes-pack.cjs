@@ -1,8 +1,10 @@
 process.chdir(require('path').join(__dirname,'..','dist'))
 const fs=require('fs'),assert=require('node:assert/strict')
-// Prebuilt packs are one static build for everyone: free by default, so they carry the credit once licensing is live (a public key is set in licence.js). Pro users use the CLI or the Library.
-const packCredit=(()=>{const lic=require(require('node:path').resolve('licence.js')),cr=require(require('node:path').resolve('credit.js')),t=JSON.parse(fs.readFileSync('tiers.json','utf8')),b=JSON.parse(fs.readFileSync('brand.json','utf8'))
- return (s,f)=>lic.licenceEnforced()?cr.creditSource(s,f,{name:b.name,site:b.site,creditFormats:t.creditFormats,commentFormats:t.commentFormats}):s})()
+// Static downloads carry the free-plan credit regardless of licence enforcement.
+const {creditSource}=require('../dist/credit.js')
+const {creditFormats,commentFormats}=require('../dist/tiers.json')
+const {name,site}=require('../dist/brand.json')
+const packCredit=(source,format)=>creditSource(source,format,{name,site,creditFormats,commentFormats})
 let source=['presets','forma','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
 let {starters,portable,readScene,fromSpec,elementLayer,pose,presets}=new Function(source+'\nreturn {starters,portable,readScene,fromSpec,elementLayer,pose,presets}')()
 const dir=fs.mkdtempSync('/tmp/scenes-')
