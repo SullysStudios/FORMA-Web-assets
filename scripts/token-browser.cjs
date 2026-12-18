@@ -21,6 +21,12 @@ require('./browser.cjs').run(async({browser,url})=>{
   const css=await source.inputValue()
   assert.match(css,/prefers-reduced-motion: reduce/)
   assert.match(css,/--forma-playful-duration-medium: 320ms/)
+  // Help under the tokens: a copyable use, the reduced-motion behaviour and the matching CLI command.
+  const snippet=await style.locator('[data-token-snippet]').innerText()
+  assert.match(snippet,/var\(--forma-playful-duration-medium\)/)
+  for(const name of snippet.match(/--forma-[a-z-]+/g))assert(css.includes(name+':'),'snippet variable exists in the CSS: '+name)
+  assert.equal(await style.locator('[data-token-cli]').innerText(),'npx forma tokens --format css --personality playful')
+  assert.match(await style.locator('.token-help').innerText(),/drops to 1 ms when the visitor prefers reduced motion/)
   await style.locator('[data-token-play]').click()
   const duration=await style.locator('.token-preview div').evaluate(el=>el.getAnimations()[0].effect.getTiming().duration)
   assert.equal(duration,reduced?1:320)
@@ -46,6 +52,27 @@ require('./browser.cjs').run(async({browser,url})=>{
   assert.equal(tokens.suggestedFilename(),'forma-motion-playful.tokens.json')
   assert.equal(await readFile(await tokens.path(),'utf8'),json)
   assert(await exportPanel.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+  // Exports can carry the chosen tokens. Off by default; on adds only a :root rule (pages) or comments (module) around an untouched settings block.
+  const settingsOf=text=>JSON.parse(text.match(/const formaSettings = (\{[\s\S]*?\});\n\/\/ End Forma settings/)[1])
+  for(const [tab,kind] of [['Embed','page'],['HTML','page'],['Module','module']]){
+   await page.getByRole('button',{name:tab,exact:true}).click()
+   const toggle=page.locator('#tokenInclude'),code=page.locator('#code')
+   assert.equal(await toggle.getAttribute('aria-checked'),'false',tab+' tokens off by default')
+   const plain=await code.inputValue()
+   assert(!plain.includes('--forma-playful'),tab+' export is unchanged when tokens are off')
+   await toggle.focus();await page.keyboard.press('Enter')
+   assert.equal(await toggle.getAttribute('aria-checked'),'true')
+   const withTokens=await code.inputValue()
+   assert(withTokens.includes('--forma-playful-duration-medium: 320ms'),tab+' carries the playful tokens')
+   assert(!withTokens.includes('--forma-calm-'),tab+' carries only the chosen personality')
+   assert(withTokens.includes('prefers-reduced-motion: reduce'),tab+' keeps the reduced-motion rule')
+   if(kind==='page'){assert(/<style>\n\/\* Forma motion tokens \*\/\n:root \{/.test(withTokens),tab+' has a :root rule');if(tab==='HTML')assert(/<\/title><style>[\s\S]*<\/style>\n<\/head>/.test(withTokens),'HTML puts the rule in the head')}
+   else assert(withTokens.startsWith('// Motion tokens')&&withTokens.split('\n').slice(0,3).every(l=>l.startsWith('//')),'module tokens are comments')
+   assert.deepEqual(settingsOf(withTokens),settingsOf(plain),tab+' settings block is identical, so it re-imports identically')
+   await page.locator('#tokenInclude').click()
+   assert.equal(await code.inputValue(),plain,tab+' turning tokens off restores the exact export')
+  }
+  for(const tab of ['Preset','React']){await page.getByRole('button',{name:tab,exact:true}).click();assert(await page.locator('#tokenInclude').isHidden(),tab+' has no token option')}
   await page.getByRole('button',{name:'Preset',exact:true}).click()
   const preset=await page.locator('#code').inputValue()
   await page.keyboard.press('Escape')
