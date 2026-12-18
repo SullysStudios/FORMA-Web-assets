@@ -1,0 +1,41 @@
+name: Release bundle
+
+# Builds and checks the static site (dist/) and archives it with checksums.
+# It does NOT deploy or publish anything: a human downloads the artifact and
+# approves the target (see docs/RELEASE-CHECKLIST.md). Run it from the Actions
+# tab on the commit that passed CI, or by pushing a tag like v1.0.0.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Secret scan (no private keys, tokens or env files)
+        run: |
+          if git ls-files | grep -Ei '(\.pem|\.env|id_rsa|\.p12)$|private[-_]?key'; then echo "Sensitive file name tracked"; exit 1; fi
+          if git grep -nE -- '-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{30,}'; then echo "Secret-like content found"; exit 1; fi
+      - name: Check the candidate
+        run: npm test
+      - name: Archive dist with checksums
+        run: |
+          mkdir -p out
+          tar -czf "out/forma-site-${GITHUB_SHA::12}.tar.gz" dist
+          (cd out && sha256sum *.tar.gz > SHA256SUMS)
+          echo "Commit ${GITHUB_SHA}" > out/COMMIT.txt
+          cat out/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forma-site-bundle
+          path: out/
+          retention-days: 90

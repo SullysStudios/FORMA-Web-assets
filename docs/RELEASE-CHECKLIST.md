@@ -14,7 +14,7 @@ npm test
 (cd mcp && bash scripts/build.sh && node scripts/validate-artifact.mjs)
 ```
 
-- [ ] Archive the complete dist directory and the separate MCP build with their commit IDs and SHA-256 checksums. Keep the last good production artifacts available independently. Never include the worker, private configuration, credentials, local uploads or personal drafts in the public bundle.
+- [ ] Run the **Release bundle** workflow (Actions tab, or push a `v*` tag). It scans for secrets, runs `npm test` and uploads `dist/` with SHA-256 checksums as an artifact. It deploys nothing. Then archive the complete dist directory and the separate MCP build with their commit IDs and SHA-256 checksums. Keep the last good production artifacts available independently. Never include the worker, private configuration, credentials, local uploads or personal drafts in the public bundle.
 - [ ] Confirm the target origin in canonical links, share cards, sitemap and robots matches the approved site. Test 404 routing, nested template routes, module MIME types, fonts, image loading and both current ZIP downloads.
 - [ ] Check desktop and 390 px previews in Chromium, Firefox and WebKit. Exercise Tab, Enter, arrows, reduced motion, pointer and scroll. Test a saved preset from the previous build, a scene, a page, a shared mix, model import, a GIF and an offline HTML export. Confirm that a private upload never appears in a share URL. Record browser and device gaps.
 - [ ] Review the licence, privacy and accessibility release gates with the owner. Record the release decision and rollback contact.
