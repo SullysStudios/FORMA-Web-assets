@@ -1,10 +1,11 @@
 # Changelog
 
-Forma (preferred new name: Swayform, pending trademark clearance) is versioned by release candidate. Nothing here has been published; Sully approves each release.
+Forma (preferred new name: Swayform, pending trademark clearance). Nothing here has been published; Sully approves each release. The version is 1.0.0 everywhere (package, CLI, MCP).
 
-## 1.0 (release candidate, unpublished)
+## 1.0.0 (unreleased, pending Sully's go/no-go)
 
 ### Library
+- Pro lock: Pro templates show locked states in Library, Composer and Builder once a licence public key is set.
 - 240 templates (228 live), stable IDs and slugs. 22 hero templates have poster stills (`dist/posters/`), wired into the CLI.
 - 31 Pro templates. Gating is OFF until a licence public key is set in `dist/licence.js`.
 - Adaptive quality: the engine lowers detail on slow devices and respects reduced motion.
@@ -30,4 +31,4 @@ Forma (preferred new name: Swayform, pending trademark clearance) is versioned b
 
 ### Known issues
 - A WebKit `spec-roundtrip` Library-import timeout has failed once or twice in CI and passed on re-run. It has not been reproduced locally.
-- The candidate name is provisional. CLI and MCP report 1.3.0 and the unpublished package is 1.1.0-rc.0.
+- The candidate name is provisional until the trademark search clears.
