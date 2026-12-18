@@ -28,4 +28,4 @@ article a{display:inline-block;color:#d5bfff;padding:9px 0}
 article button.copy{float:right;background:none;color:white;padding:9px 4px}
 :focus-visible{outline:3px solid #fce290;outline-offset:3px}
 @media(max-width:880px){.feature{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){header{gap:13px;font-size:.85rem}.cards{grid-template-columns:1fr}.brand{font-size:1.15rem}.brand img{width:26px}.art button{bottom:7px;right:7px;padding:9px 12px}}
+@media(max-width:580px){header{gap:13px;font-size:.85rem}.cards{grid-template-columns:1fr}.brand{font-size:1.15rem}.brand img{width:26px}section>.art{aspect-ratio:auto;display:flex;flex-direction:column}section>.art img,section>.art canvas{height:auto;aspect-ratio:1000/610}section>.art button{position:static;margin:0 10px 10px;justify-content:center;padding:9px 12px}.art button{bottom:7px;right:7px;padding:9px 12px}}
