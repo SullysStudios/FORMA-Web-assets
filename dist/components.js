@@ -2685,7 +2685,7 @@ function Studio(canvas,config,signal={}){
      const rem=max(0,real?(when-Date.now())/1000:(4+floor(f*40))*86400+20550-abs(t)%86400)
      const s=floor(rem),parts=[floor(s/86400),floor(s/3600)%24,floor(s/60)%60,s%60]
      box(-434,-207,868,414,208,'#311525',k+'88')
-     arc(0,0,130,-PI/2,-PI/2+T*((60-parts[3])/60),k+'55',2)
+     for(let d=0;d<60;d++){const on=d<=parts[3];disc((d-29.5)*9.5,76,on?2.4:1.5,on?k:'#ffffff2e')}
      type(real&&rem<=0?'Live now':items[0],0,-132,48,pale,720,800)
      parts.forEach((v,j)=>{
       const x=(j-1.5)*159
