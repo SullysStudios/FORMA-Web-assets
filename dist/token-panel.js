@@ -19,7 +19,13 @@ function mountTokenPanel(host,initialName){
   <button type="button" data-token-play></button>
   <textarea rows="6" readonly spellcheck="false" aria-label="Motion token source"></textarea>
   <div class="token-actions"><button type="button" data-token-copy>Copy tokens</button><button type="button" data-token-download>Download tokens</button></div>
-  <div data-token-status role="status"></div>`
+  <div data-token-status role="status"></div>
+  <div class="token-help">
+   <h4>Use in your own CSS</h4>
+   <pre tabindex="0" aria-label="CSS example"><code data-token-snippet></code></pre>
+   <p>In the CSS file every duration drops to 1 ms when the visitor prefers reduced motion. The JSON keeps the full durations, so add your own reduced-motion rule when you use it.</p>
+   <p>From a terminal: <code data-token-cli></code></p>
+  </div>`
  const select=host.querySelector('[data-token-personality]')
  const format=host.querySelector('[data-token-format]')
  const source=host.querySelector('textarea')
@@ -37,6 +43,9 @@ function mountTokenPanel(host,initialName){
   play.textContent='Preview '+personalities[name].label+' easing'
   animation?.cancel()
   status.textContent=''
+  const scope=select.value||name
+  host.querySelector('[data-token-snippet]').textContent='.card {\n  transition: transform\n    var(--forma-'+scope+'-duration-medium)\n    var(--forma-'+scope+'-easing);\n}'
+  host.querySelector('[data-token-cli]').textContent='npx forma tokens --format '+(format.value==='css'?'css':'dtcg')+(select.value?' --personality '+select.value:'')
  }
  function updatePersonality(name){
   if(!followPersonality)return
