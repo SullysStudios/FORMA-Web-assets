@@ -23,7 +23,7 @@
 - The site (Library, Composer, Builder) applies the same credit through `dist/pro.js` and `dist/credit.js` (S2-A3 PR 1).
 - Not enforced in the hosted MCP yet. The site's Pro unlock is S2-A3 (Astra) and should read `dist/tiers.json` and `verifyLicence()`.
 
-## Draft terms (needs a professional review before sale)
+## Draft terms (needs a professional review before sale; the full draft is the LICENSE file at the repo root)
 Pro: one named holder, any number of personal and client projects, commercial use of exports, 12 months of new templates, exports usable after the licence ends. Free: personal and non-commercial use only. Resale of the templates themselves, or of a library built from them, is not allowed on either plan. UK VAT and consumer rights need advice (STRATEGY section 5).
 
 ## Why this split

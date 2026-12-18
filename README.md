@@ -47,7 +47,7 @@ The server waits for newline-delimited JSON-RPC. It uses the checked-in catalogu
 | npm run sync:mcp | Refresh the MCP snapshot from trusted local dist files using ImageMagick convert and Node |
 | cd mcp && bash scripts/build.sh && node scripts/validate-artifact.mjs | Assemble and validate the hosted Worker using Bash |
 
-For rebuilding, use Linux, macOS or WSL with a writable temporary directory. Optional poster scripts also need @napi-rs/canvas, fontconfig and matching fonts. See [architecture](ARCHITECTURE.md) for rendering and packaging details. The included Inter font has its [own licence](dist/Inter-LICENSE.txt).
+For rebuilding, use Linux, macOS or WSL with a writable temporary directory. Optional poster scripts also need @napi-rs/canvas, fontconfig and matching fonts. See [architecture](ARCHITECTURE.md) for rendering and packaging details. The included Inter font has its [own licence](dist/Inter-LICENSE.txt). Forma's own terms are in [LICENSE](LICENSE), a draft pending legal review.
 
 The public website and private server are independently deployed. Pushing to this repository alone does not publish them. Hosting project identifiers are retained for reference. No deployment credentials are included.
 
