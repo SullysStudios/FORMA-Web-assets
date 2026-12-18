@@ -227,7 +227,10 @@ function Studio(canvas,config,signal={}){
   const hex=s=>[1,3,5].map(z=>parseInt(s.slice(z,z+2),16)),mix=(a,b,q)=>'#'+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*q).toString(16).padStart(2,'0')).join('')
   const muted=pale+'a6',grid='#ffffff14',track='#ffffff14',UP='#5be3a1',DOWN='#ff7d7d'
   const readout=(value,suffix='')=>statsNumber.format(value)+suffix
-  const lt=(s,x,y,size,ink,limit,wt=700,al='left')=>{c.font=font(size,wt);c.fillStyle=ink;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y,limit)}
+  // Phone legibility: on a small canvas the 830 px card shrinks until captions are under 8 CSS px, so small text is raised toward 11 CSS px (never more than 1.5x). Offscreen renders (posters, evidence) have no client width and are unchanged.
+  const cssPerUnit=canvas.clientWidth&&canvas.width?min(canvas.width/1000,canvas.height/610)*canvas.clientWidth/canvas.width:1
+  const legible=size=>size<30&&cssPerUnit<.5?min(size*1.5,max(size,11/cssPerUnit)):size
+  const lt=(s,x,y,size,ink,limit,wt=700,al='left')=>{size=legible(size);c.font=font(size,wt);c.fillStyle=ink;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y,limit)}
   const halo=(x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');disc(x,y,r,g)}
   const arc=(x,y,r,s0,e,col,wd,cap='round')=>{c.beginPath();c.arc(x,y,r,s0,e);c.strokeStyle=col;c.lineWidth=wd;c.lineCap=cap;c.stroke()}
   // Tabular figures: every digit takes the same width, so counting numbers never jitter.
@@ -235,7 +238,7 @@ function Studio(canvas,config,signal={}){
    let ws=wd(s),tot=ws.reduce((a,b)=>a+b,0);if(tot>limit){size*=limit/tot;c.font=font(size,wt);ws=wd(s);tot=limit}
    let X=al==='center'?x-tot/2:al==='right'?x-tot:x;c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';[...s].forEach((ch,i)=>{c.fillText(ch,X+ws[i]/2,y);X+=ws[i]});return tot}
   const chip=(s,x,y,col)=>{c.font=font(21,700);const cw=c.measureText(s).width+56,X=x-cw,up=!/^[-−]/.test(s)
-   box(X,y-22,cw,44,22,col+'26',col+'55');path(up?[[X+16,y+5],[X+25,y+5],[X+20.5,y-5]]:[[X+16,y-5],[X+25,y-5],[X+20.5,y+5]],col,1,true);lt(s.replace(/^[+\-−]/,''),X+34,y,21,col,cw,700)}
+   box(X,y-22,cw,44,22,col+'26',col+'55');path(up?[[X+16,y+5],[X+25,y+5],[X+20.5,y-5]]:[[X+16,y-5],[X+25,y-5],[X+20.5,y+5]],col,1,true);c.font=font(21,700);c.fillStyle=col;c.textAlign='left';c.textBaseline='middle';c.fillText(s.replace(/^[+\-−]/,''),X+34,y,cw)}
   const smooth=P=>{c.beginPath();c.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length-1;i++)c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);c.lineTo(P[P.length-1][0],P[P.length-1][1])}
   const area=(P,r,x0,x1,yb,col,lw=5)=>{c.save();c.beginPath();c.rect(x0-20,-2000,(x1-x0)*r+20+(r>=1?30:0),4000)
    c.clip();smooth(P);c.lineTo(P[P.length-1][0],yb);c.lineTo(P[0][0],yb);c.closePath();c.fillStyle=gradient(0,min(...P.map(p=>p[1])),0,yb,[col+'66',col+'00']);c.fill()
