@@ -150,16 +150,23 @@ function mountTemplate(canvas,options){
  canvas.forma=effect
  return effect
 }
-function output(c,format='embed',bg=true){
+// Optional motion tokens in an export: a :root rule for pages, a comment for modules. `tokens` is a personality name, or '' for all four.
+// The Forma settings block is never touched, so the file re-imports exactly as before.
+function tokenBlock(tokens,format){
+ const css=motionCSS(tokens||undefined)
+ if(format==='module')return '// Motion tokens as CSS custom properties. Paste into your stylesheet.\n'+css.trimEnd().split('\n').map(line=>'// '+line).join('\n')+'\n'
+ return '<style>\n'+css+'</style>\n'
+}
+function output(c,format='embed',bg=true,tokens){
  let title=presets[c.id][0],back=bg?'radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317':'transparent',full=format==='html',story=c.motion===3
  if(format==='json')return JSON.stringify(toSpec(c),null,2)
  const settings='// Forma settings — edit the JSON below or copy it into Forma.\nconst formaSettings = '+serial({spec:'forma/1',kind:'template',template:c})+';\n// End Forma settings\n'
  let bundle=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
- if(format==='module')return settings+'// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\n// Poster: a tint gradient shows until the first frame (poster:\"css background\" to change, poster:false to skip).\n// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).\n// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.\nexport const preset=formaSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
+ if(format==='module')return (tokens===undefined?'':tokenBlock(tokens,format))+settings+'// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\n// Poster: a tint gradient shows until the first frame (poster:\"css background\" to change, poster:false to skip).\n// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).\n// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.\nexport const preset=formaSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
  let block='<div style="width:100%;position:relative;'+(story?'height:300vh;':'')+'"><div style="width:100%;height:'+(full||story?'100dvh':'clamp(320px,60vh,840px)')+';'+(story?'position:sticky;top:0;':'')+'background:'+back+'">'+
  '<canvas aria-label="'+escapeText(c.text||title)+'"></canvas>\n<script>\n(()=>{\n'+settings+bundle+'\nmountTemplate(document.currentScript.previousElementSibling,formaSettings.template);\n})();\n<\/script>\n</div></div>'
- if(!full)return block
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title></head><body style="margin:0;'+(bg?'background:#131317':'')+'">'+block+'</body></html>'
+ if(!full)return (tokens===undefined?'':tokenBlock(tokens,format))+block
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title>'+(tokens===undefined?'':tokenBlock(tokens,format))+'</head><body style="margin:0;'+(bg?'background:#131317':'')+'">'+block+'</body></html>'
 }
 function current(){if(recording)stopRecording();let c=engine.state();delete c.restart;return c}
 $('export').onclick=()=>{
@@ -168,6 +175,12 @@ $('export').onclick=()=>{
  const tokenSettings=document.createElement('details')
  $('inside').append(tokenSettings)
  mountTokenPanel(tokenSettings,motionChoice?.name)
+ const tokenRow=document.createElement('div');tokenRow.className='row'
+ tokenRow.innerHTML='<label for="tokenInclude">Include motion tokens in this export</label><button id="tokenInclude" role="switch" aria-checked="false" aria-label="Include motion tokens in this export"></button>'
+ $('inside').append(tokenRow)
+ const tokenOn=()=>$('tokenInclude').getAttribute('aria-checked')==='true',tokenName=()=>tokenSettings.querySelector('[data-token-personality]').value
+ $('tokenInclude').onclick=()=>{$('tokenInclude').setAttribute('aria-checked',!tokenOn());update()}
+ tokenSettings.addEventListener('change',()=>{if(tokenOn())update()})
  async function poster(){
   const blob=await engine.poster()
   if(!blob||c.opacity==null||c.opacity===1)return blob
@@ -220,7 +233,8 @@ $('export').onclick=()=>{
   if(platform){
    const runtime=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
    $('code').value=platformExport(format,c,runtime,presets[c.id][0],bg)
-  }else $('code').value=format==='react'?reactCode(c,bg):output(c,format,bg)
+  }else $('code').value=format==='react'?reactCode(c,bg):output(c,format,bg,tokenOn()&&['embed','html','module'].includes(format)?tokenName():undefined)
+  tokenRow.hidden=!['embed','html','module'].includes(format)
   $('code').value=FormaPro.applyCredit($('code').value,format)
   // A Pro template previews freely; its code needs a licence once licensing is live. The preset JSON is a save file and stays open.
   const held=format!=='json'&&FormaPro.locked()&&FormaPro.tierOfId(c.id)==='pro'

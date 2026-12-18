@@ -4,7 +4,7 @@
   "name": "Spiral Galaxy",
   "group": "Particles",
   "kind": "3d",
-  "engineHash": "9605dc9c4c6831eb74bbd57df887d538519aa1027a48f7873e8d5021d3e318bb",
+  "engineHash": "19573b2ce1362ce1e731c29faf3f22798d44077032cea73a7a99a62d6eb1ccb5",
   "browsers": {
     "chromium": {
       "browser": "chromium",
@@ -14,7 +14,7 @@
         "renderer": "",
         "type": "unavailable"
       },
-      "timestamp": "2026-12-15T08:58:11.233Z",
+      "timestamp": "2026-12-18T08:15:17.585Z",
       "checks": {
         "spec": {
           "pass": true
@@ -27,8 +27,8 @@
         },
         "weight": {
           "pass": true,
-          "html": 37442,
-          "embed": 37242
+          "html": 37602,
+          "embed": 37402
         },
         "axe": {
           "pass": true,
@@ -63,27 +63,18 @@
           "pass": true,
           "card": {
             "throttle": 4,
-            "p50": 25,
+            "p50": 16.700000000000045,
             "p95": 33.400000000000034,
-            "droppedRatio": 0.5,
+            "droppedRatio": 0.4166666666666667,
             "runs": [
               {
                 "frames": 12,
                 "width": 488,
                 "height": 300,
                 "dpr": 3,
-                "p50": 25,
+                "p50": 16.700000000000017,
                 "p95": 33.400000000000034,
-                "droppedRatio": 0.5
-              },
-              {
-                "frames": 12,
-                "width": 488,
-                "height": 300,
-                "dpr": 3,
-                "p50": 25,
-                "p95": 33.39999999999998,
-                "droppedRatio": 0.5
+                "droppedRatio": 0.4166666666666667
               },
               {
                 "frames": 12,
@@ -91,6 +82,15 @@
                 "height": 300,
                 "dpr": 3,
                 "p50": 16.700000000000045,
+                "p95": 33.39999999999998,
+                "droppedRatio": 0.4166666666666667
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 16.800000000000068,
                 "p95": 33.40000000000009,
                 "droppedRatio": 0.4166666666666667
               }
@@ -98,8 +98,8 @@
           },
           "desktop": {
             "throttle": 1,
-            "p50": 16.69999999999999,
-            "p95": 16.700000000000045,
+            "p50": 16.650000000000006,
+            "p95": 16.799999999999983,
             "droppedRatio": 0,
             "runs": [
               {
@@ -107,8 +107,8 @@
                 "width": 890,
                 "height": 501,
                 "dpr": 1,
-                "p50": 16.69999999999999,
-                "p95": 16.700000000000045,
+                "p50": 16.650000000000006,
+                "p95": 16.799999999999983,
                 "droppedRatio": 0
               },
               {
@@ -116,8 +116,8 @@
                 "width": 890,
                 "height": 501,
                 "dpr": 1,
-                "p50": 16.69999999999999,
-                "p95": 16.800000000000068,
+                "p50": 16.649999999999977,
+                "p95": 16.80000000000001,
                 "droppedRatio": 0
               },
               {
@@ -142,7 +142,7 @@
         "renderer": "",
         "type": "unavailable"
       },
-      "timestamp": "2026-12-15T09:00:49.565Z",
+      "timestamp": "2026-12-18T08:15:35.825Z",
       "checks": {
         "spec": {
           "pass": true
@@ -155,8 +155,8 @@
         },
         "weight": {
           "pass": true,
-          "html": 37442,
-          "embed": 37242
+          "html": 37602,
+          "embed": 37402
         },
         "axe": {
           "pass": true,
@@ -191,7 +191,7 @@
           "pass": true,
           "card": {
             "throttle": 1,
-            "p50": 17.069999999999993,
+            "p50": 17.060000000000002,
             "p95": 17.100000000000023,
             "droppedRatio": 0,
             "runs": [
@@ -200,16 +200,7 @@
                 "width": 488,
                 "height": 300,
                 "dpr": 3,
-                "p50": 17.069999999999993,
-                "p95": 17.120000000000005,
-                "droppedRatio": 0
-              },
-              {
-                "frames": 12,
-                "width": 488,
-                "height": 300,
-                "dpr": 3,
-                "p50": 17.079999999999927,
+                "p50": 17.089999999999975,
                 "p95": 17.100000000000023,
                 "droppedRatio": 0
               },
@@ -218,16 +209,25 @@
                 "width": 488,
                 "height": 300,
                 "dpr": 3,
-                "p50": 17.05000000000001,
-                "p95": 17.08000000000004,
+                "p50": 16.590000000000032,
+                "p95": 17.100000000000023,
+                "droppedRatio": 0
+              },
+              {
+                "frames": 12,
+                "width": 488,
+                "height": 300,
+                "dpr": 3,
+                "p50": 17.060000000000002,
+                "p95": 17.100000000000023,
                 "droppedRatio": 0
               }
             ]
           },
           "desktop": {
             "throttle": 1,
-            "p50": 17.059999999999945,
-            "p95": 17.100000000000023,
+            "p50": 17.069999999999936,
+            "p95": 17.120000000000005,
             "droppedRatio": 0,
             "runs": [
               {
@@ -235,7 +235,7 @@
                 "width": 890,
                 "height": 501,
                 "dpr": 1,
-                "p50": 17.069999999999993,
+                "p50": 17.059999999999988,
                 "p95": 17.120000000000005,
                 "droppedRatio": 0
               },
@@ -244,8 +244,8 @@
                 "width": 890,
                 "height": 501,
                 "dpr": 1,
-                "p50": 17.00000000000003,
-                "p95": 17.100000000000023,
+                "p50": 17.079999999999984,
+                "p95": 17.120000000000005,
                 "droppedRatio": 0
               },
               {
@@ -253,7 +253,7 @@
                 "width": 890,
                 "height": 501,
                 "dpr": 1,
-                "p50": 17.059999999999945,
+                "p50": 17.069999999999936,
                 "p95": 17.100000000000023,
                 "droppedRatio": 0
               }
@@ -265,12 +265,12 @@
     "webkit": {
       "browser": "webkit",
       "version": "26.0",
-      "os": "linux 7.0.0-1018-aws x64",
+      "os": "linux 7.0.0-1020-azure x64",
       "webgl": {
         "renderer": "Apple GPU",
         "type": "unknown"
       },
-      "timestamp": "2026-12-15T09:01:41.844Z",
+      "timestamp": "2026-12-18T08:15:42.046Z",
       "checks": {
         "spec": {
           "pass": true
@@ -283,8 +283,8 @@
         },
         "weight": {
           "pass": true,
-          "html": 37442,
-          "embed": 37242
+          "html": 37602,
+          "embed": 37402
         },
         "axe": {
           "pass": true,
@@ -304,9 +304,9 @@
           ]
         },
         "reducedMotion": {
-          "pass": false,
-          "preference": false,
-          "attribute": false
+          "pass": true,
+          "preference": true,
+          "attribute": true
         },
         "errors": {
           "pass": true,
@@ -373,7 +373,7 @@
                 "height": 720,
                 "dpr": 1,
                 "p50": 16,
-                "p95": 16,
+                "p95": 17,
                 "droppedRatio": 0
               },
               {

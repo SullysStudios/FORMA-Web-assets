@@ -9,6 +9,7 @@ Forma (preferred new name: Swayform, pending trademark clearance) is versioned b
 - 31 Pro templates. Gating is OFF until a licence public key is set in `dist/licence.js`.
 - Adaptive quality: the engine lowers detail on slow devices and respects reduced motion.
 - Spec v1 (`forma/1`) writers for saved scenes and presets.
+- Data & stats: all 12 stat templates redrawn (glass dashboard cards, isometric columns, dotted globe, funnel, donut, heatmap, waterfall, goal tracker, stepped ladder). Posters and reduced motion show the finished figures; charts idle gently and follow the pointer. Same IDs and the same `Title|values|labels` content format.
 
 ### Essentials (working components)
 - 124 real HTML/CSS/JS components in 14 groups, each under 9 KB, with automated keyboard and accessibility checks.

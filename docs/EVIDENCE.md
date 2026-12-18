@@ -53,6 +53,19 @@ Essentials are separate DOM snippets with no template IDs. Run `node scripts/evi
 
 To propose new limits for review, run `node scripts/evidence-summary.cjs dist/evidence/data --essentials reports/essentials-cost.json --calibrate reports/candidate.json`. The optional Essentials file must match both current source files. The template results must cover every live ID in each supplied browser with successful frame measurements. Calibration rejects mixed browser versions, OS values and WebGL types. The command creates a new candidate file and prints the summary using the existing limits. Review measured changes before updating `scripts/evidence-budgets.json` and this table in a PR. No nightly job changes limits.
 
+## 18 December 2026 run
+
+[Run 50254942160](https://github.com/SullysStudios/FORMA-Web-assets/actions/runs/50254942160) (the nightly sweep) measured all 228 live templates in each of three browser engines at commit `d721f3b`. Its engine hash is `19573b2c`, and the checked-in JSON and pages come from its evidence-report artifact. These Linux runs used simulated viewports. They do not establish hardware phone performance. This run replaces the earlier ones as the published evidence. The sections below are dated history.
+
+| Check | Chromium | Firefox | WebKit |
+| --- | ---: | ---: | ---: |
+| Two-load pixel repeatability | 228/228 | 228/228 | 227/228 |
+| Both reduced-motion modes | 228/228 | 228/228 | 226/228 |
+| Keyboard playback, spec, runtime errors, automated axe rules and import round trip, each | 228/228 | 228/228 | 228/228 |
+| Timing and export sizes recorded, each | 228/228 | 228/228 | 228/228 |
+
+Both reduced-motion modes now pass for every Chromium export. That includes the document `data-motion="reduce"` setting, which standalone templates ignored until `mountTemplate` learned to honour it (PR 95). WebKit still fails the reduced-motion check for IDs 5 and 6 and the pixel repeatability check for ID 172. The report retains those failures. Chromium exceeded the configured budgets for 32 templates. Firefox and WebKit have no calibrated limits for this run. Capturing timings does not imply a budget pass.
+
 ## 15 December 2026 run
 
 [Run 49502539527](https://github.com/SullysStudios/FORMA-Web-assets/actions/runs/49502539527) measured all 202 live templates in each of three browser engines at commit `33e9b2d`. The checked-in JSON comes from its evidence-report artifact. These Linux runs used simulated viewports. They do not establish hardware phone performance.
@@ -87,6 +100,8 @@ Chromium 138.0.7204.0 on Linux, WebGL unavailable. Of 205 registry positions, 20
 Firefox and WebKit columns are only the [CI probes](https://github.com/SullysStudios/FORMA-Web-assets/actions/runs/49350532434) on IDs 0, 5 and 20. The local download proxy returned HTTP 403 for both engines. CI job annotations confirmed counts. The artifact host also returned 403 here, so no per-template Firefox or WebKit records have been transcribed or inferred. These probes do not establish performance budgets.
 
 ### Finding for Claude
+
+_Resolved in PR 95: standalone templates now honour `data-motion="reduce"`. The 18 December run shows every Chromium export passing both modes._
 
 All 202 Chromium exports stayed still under the system preference. With the page setting alone, only IDs 17, 18, 19, 58, 59, 60, 65, 99, 119, 122, 126, 129, 141 and 180 stayed still. **Every other live ID failed**, including Liquid Knot (0), Liquid Type (5) and Aurora Drift (20). A naturally static frame can pass this observation. It does not establish support for the setting. In `dist/tools.js`, `mountTemplate` listens to the media query and has no equivalent for the document's `data-motion` setting. Please review this in the renderer/export lane. The sample stays red on these failures.
 
