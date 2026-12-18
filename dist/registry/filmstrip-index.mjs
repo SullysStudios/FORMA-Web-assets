@@ -2379,30 +2379,46 @@ function Studio(canvas,config,signal={}){
       }
      }
      if(id===207){
-      const radius=min(w,h)*.225,cx=PX*.12,cy=PY*.13
-      c.fillStyle=gradient(0,-h/2,w/2,h/2,['#0b1230','#282655','#4b4174']);c.fillRect(-w/2,-h/2,w,h)
-      gl2(cx,cy,radius*2.65,k,'65')
-      const eclipse=c.createRadialGradient(cx,cy,radius*.1,cx,cy,radius*1.02)
-      eclipse.addColorStop(0,'#151830');eclipse.addColorStop(.78,'#17162c');eclipse.addColorStop(.96,rot(k,-18,1,.09));eclipse.addColorStop(1,'#fff1dc')
-      disc(cx,cy,radius,eclipse)
-      for(let n=0;n<70;n++)disc((rnd(n*13)-.5)*w,(rnd(n*41)-.5)*h,.55+1.4*rnd(n*7),'#fff1dd77')
-      c.save();c.translate(cx,cy);c.rotate(t*.12+PX*.0006)
-      const buildings=42+floor(f*34)
-      for(let j=0;j<buildings;j++){
-       const a=j*T/buildings,base=radius*(1.52+rnd(j*22)*.54),bh=radius*(.26+.53*rnd(j*13)),bw=radius*(.063+.073*rnd(j*38))
-       c.save();c.rotate(a)
-       const x0=-bw/2,y0=base-bh
-       c.fillStyle=gradient(x0,y0,bw,base,[rot(k,9,.75,-.32),'#101b38','#0b102a']);c.fillRect(x0,y0,bw,base-y0)
-       path([[x0,y0],[x0-bw*.46,y0+bw*.31],[x0-bw*.46,base+bw*.36],[x0,base]],'#11132b',1,true)
-       path([[x0,y0],[bw/2,y0]],'#d8ccff90',1.5)
-       if(j%5===0)path([[0,y0],[0,y0-bw*.82]],'#d8ccff85',1.2)
-       for(let i=0;i<6;i++){
-        c.fillStyle=rnd(j*79+i)>.28?'#f8d1a0a8':'#9baeff58'
-        c.fillRect(x0+bw*.22,y0+7+i*bh*.14,bw*.19,2);c.fillRect(bw*.11,y0+7+i*bh*.14,bw*.17,2)
-       }
-       c.restore()
-      }
+      // Hollow City: a city built on the inside of a ring, every tower pointing at one small sun. The ring turns slowly, windows blink in dashed columns, and rails of light cross the void.
+      const R=min(h*.56,w*.47),N=floor(54+26*f),rot0=t*.045,sx=PX*.06,sy=PY*.06,warm=mx2(k,'#fff1d6',.72)
+      const sky=c.createRadialGradient(sx,sy,0,0,0,hypot(w,h)*.6);sky.addColorStop(0,mx2('#1a1230',k,.5));sky.addColorStop(.35,mx2('#0c0918',k,.2));sky.addColorStop(1,'#04030a');c.fillStyle=sky;c.fillRect(-w/2,-h/2,w,h)
+      // crepuscular rays through the gaps
+      c.save();c.globalCompositeOperation='lighter';c.translate(sx,sy)
+      for(let i=0;i<N;i++){const a=(i+.5)/N*T+rot0,wd=T/N*.16;c.fillStyle=warm+'0e';c.beginPath();c.moveTo(0,0);c.lineTo(C(a-wd)*R*1.05,S(a-wd)*R*1.05);c.lineTo(C(a+wd)*R*1.05,S(a+wd)*R*1.05);c.fill()}
       c.restore()
+      // ground ring
+      c.save();c.lineWidth=70;c.strokeStyle='#07060e';c.beginPath();c.arc(0,0,R+35,0,T);c.stroke()
+      c.lineWidth=1.2;for(let q=0;q<5;q++){c.strokeStyle=warm+(q%2?'30':'18');c.beginPath();c.arc(0,0,R+8+q*12,0,T);c.stroke()}
+      c.restore()
+      // towers, drawn far side first so near ones overlap
+      for(let i=0;i<N;i++){
+       const a=(i+.5)/N*T+rot0,hh2=70+150*(.3+.7*rnd(i*3.1))*(.55+.45*S(a*3+i)*S(a*3+i)),wa=T/N*(.3+.18*rnd(i*7)),top=R-hh2,notch=.5+.5*rnd(i*11)
+       const lit=hx(warm),face=.5+.5*C(a-Math.atan2(sy,sx||1))
+       const g=c.createLinearGradient(C(a)*R,S(a)*R,C(a)*top,S(a)*top);g.addColorStop(0,'#0b0a16');g.addColorStop(1,mx2('#14102a',k,.28*(.4+.6*rnd(i))))
+       c.fillStyle=g;c.beginPath()
+       c.moveTo(C(a-wa)*R,S(a-wa)*R);c.lineTo(C(a-wa*.8)*top,S(a-wa*.8)*top)
+       if(notch>.62){const m=top+hh2*.12;c.lineTo(C(a-wa*.4)*m,S(a-wa*.4)*m);c.lineTo(C(a-wa*.4)*top+C(a)*0,S(a-wa*.4)*(top-10));c.lineTo(C(a+wa*.4)*(top-10),S(a+wa*.4)*(top-10));c.lineTo(C(a+wa*.4)*m,S(a+wa*.4)*m)}
+       c.lineTo(C(a+wa*.8)*top,S(a+wa*.8)*top);c.lineTo(C(a+wa)*R,S(a+wa)*R);c.closePath();c.fill()
+       // sun-facing rim
+       c.strokeStyle=warm+'55';c.lineWidth=1.2;c.beginPath();c.moveTo(C(a-wa*.8)*top,S(a-wa*.8)*top);c.lineTo(C(a-wa)*R,S(a-wa)*R);c.stroke()
+       // windows: dashed radial columns
+       const cols=2+(rnd(i*13)*3|0),on=rnd(i*17)>.12
+       if(on){c.setLineDash([2.2,6.5]);c.lineWidth=2.4
+        for(let q=0;q<cols;q++){const aa=a+wa*(-.55+1.1*(q+.5)/cols),flick=.5+.5*S(t*(.3+rnd(i*5+q))+i*3+q),warmer=(i+q)%5===0
+         c.strokeStyle=(warmer?'#ffd9a0':warm)+(flick>.35?'cc':'44');c.lineDashOffset=-rnd(i*3+q)*9;c.beginPath();c.moveTo(C(aa)*(R-8),S(aa)*(R-8));c.lineTo(C(aa)*(top+10),S(aa)*(top+10));c.stroke()}
+        c.setLineDash([])}
+       // aerials
+       if(notch>.82){c.strokeStyle=warm+'88';c.lineWidth=1.2;c.beginPath();c.moveTo(C(a)*top,S(a)*top);c.lineTo(C(a)*(top-26),S(a)*(top-26));c.stroke()}
+      }
+      // rails of light crossing the void with a car running on each
+      c.save();c.lineWidth=1.2
+      for(let i=0;i<5;i++){const a1=rnd(i*3)*T+rot0,a2=a1+1.2+rnd(i*5)*1.6,r1=R-90-rnd(i)*70,r2=R-90-rnd(i*9)*70,x1=C(a1)*r1,y1=S(a1)*r1,x2=C(a2)*r2,y2=S(a2)*r2,cxp=(x1+x2)*.28,cyp=(y1+y2)*.28
+       c.strokeStyle=warm+'30';c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo(cxp,cyp,x2,y2);c.stroke()
+       const u=fract(t*.07*(1+rnd(i))+rnd(i*7)),px=(1-u)*(1-u)*x1+2*(1-u)*u*cxp+u*u*x2,py=(1-u)*(1-u)*y1+2*(1-u)*u*cyp+u*u*y2;gl2(px,py,14,warm,'88');disc(px,py,2.2,'#fff')}
+      c.restore()
+      // the sun
+      c.save();c.translate(sx,sy);gl2(0,0,R*.62,warm,'33');gl2(0,0,R*.22,warm,'88');disc(0,0,13+3*S(t*.7),'#fff7e8');c.restore()
+      c.fillStyle=gradient(0,-h/2,0,h/2,['#04030a55','#0000','#04030a55']);c.fillRect(-w/2,-h/2,w,h)
      }
      if(id===210){
       const vx=PX*.17+34*S(t*.32),vy=PY*.12-18,range=hypot(w,h),step=1.39+f*.28
@@ -2505,33 +2521,31 @@ function Studio(canvas,config,signal={}){
       c.fillStyle=gradient(0,-h/2,0,h/2,['#05040a55','#0000','#05040a88']);c.fillRect(-w/2,-h/2,w,h)
      }
      if(id===212){
-      // Under the Sheet: a cloth is thrown over things that are not there. Each tent is a soft maximum of humps with radial wrinkles, lit from a low angle, and the hidden shapes crawl.
-      const BW=bufferSide(65*sqrt(w/h)),BH=bufferSide(65*sqrt(h/w));let b=canvas._sheet
-      if(!b||b.width!==BW||b.height!==BH){b=canvas._sheet=create();b.width=BW;b.height=BH;canvas._sheetD=b.getContext('2d').createImageData(BW,BH);canvas._sheetH=new Float32Array((BW+2)*(BH+2))}
-      const d=canvas._sheetD.data,H2=canvas._sheetH,asp=w/h,nb=5+floor(3*f),ob=[],qk=floor(t*30)+'|'+BW+'|'+BH+'|'+nb+'|'+k+'|'+f+'|'+(active?floor(PX/20)+','+floor(PY/20):'')
-      if(canvas._sheetK!==qk){canvas._sheetK=qk
-      for(let i=0;i<nb;i++){const sp=.1+.05*rnd(i*7),a=t*sp*(i%2?1:-1)+i*2.4,R=.17+.11*rnd(i*3+1)
-       ob.push([asp*(.34*S(a*1.3+i)+.26*S(a*.7+i*3)),(.3*C(a+i*1.7)+.12*S(a*1.9)),R,.55+.45*rnd(i*5),5+(rnd(i*11)*5|0),(i%2?1:-1)])}
-      if(active)ob.push([clamp(PX/w*asp,-asp*.5,asp*.5),clamp(PY/h,-.5,.5),.15,1,7,1])
-      const base=hx(mx2('#f3ece1',k,.2)),sh=hx(mx2('#241626',k,.22)),hi=hx(mx2('#fffaf2',k,.08)),L=[-.5,-.62,.6],ln=hypot(L[0],L[1],L[2]),BW2=BW+2
-      const no=ob.length,ox=new Float64Array(no),oy=new Float64Array(no),oR=new Float64Array(no),oA=new Float64Array(no),ok=new Float64Array(no),os=new Float64Array(no)
-      ob.forEach((v,n)=>{ox[n]=v[0];oy[n]=v[1];oR[n]=1/(v[2]*v[2]);oA[n]=v[3]*.5;ok[n]=v[4]-2;os[n]=v[5]*t*.22+v[0]*7})
-      for(let j=-1;j<=BH;j++){const y0=j/BH-.5,row=(j+1)*BW2+1
-       for(let i=-1;i<=BW;i++){const x0=(i/BW-.5)*asp;let sm=0,hs=0
-        for(let n=0;n<no;n++){const dx=x0-ox[n],dy=y0-oy[n],u=(dx*dx+dy*dy)*oR[n];if(u>6){sm+=1;continue}
-         const v=oA[n]*exp(-u*1.3)*(1+.07*S(Math.atan2(dy,dx)*ok[n]+u*2.5+os[n])*u/(1+u*u)*1.45),e=exp(v*11);sm+=e;hs+=e*v}
-        H2[row+i]=hs/sm+.012*S(x0*7+y0*5+t*.1)}}
-      for(let j=0,q=0;j<BH;j++)for(let i=0;i<BW;i++,q+=4){
-       const o2=(j+1)*BW2+i+1,gx=(H2[o2+1]-H2[o2-1])*BW*.5,gy=(H2[o2+BW2]-H2[o2-BW2])*BW*.5
-       const nx=-gx*.5,ny=-gy*.5,nl=sqrt(nx*nx+ny*ny+1),dot=clamp((nx*L[0]+ny*L[1]+L[2])/(nl*ln))
-       const lit=clamp(dot*1.25-.12),sp=Math.pow(dot,9)*.22
-       const s1=lit*lit*(3-2*lit)
-       d[q]=sh[0]+(base[0]-sh[0])*s1+(hi[0]-base[0])*sp;d[q+1]=sh[1]+(base[1]-sh[1])*s1+(hi[1]-base[1])*sp;d[q+2]=sh[2]+(base[2]-sh[2])*s1+(hi[2]-base[2])*sp;d[q+3]=255}
-      b.getContext('2d').putImageData(canvas._sheetD,0,0)}
-      c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(b,-w/2,-h/2,w,h)
-      if(!canvas._weave){const wv=canvas._weave=create();wv.width=wv.height=4;const wx=wv.getContext('2d');wx.fillStyle='#000';wx.fillRect(0,0,4,1);wx.fillRect(0,2,4,1);wx.globalAlpha=.5;wx.fillRect(1,0,1,4);wx.fillRect(3,0,1,4)}
-      c.save();c.globalAlpha=.07;c.fillStyle=c.createPattern(canvas._weave,'repeat');c.fillRect(-w/2,-h/2,w,h);c.restore()
-      const vg=c.createRadialGradient(0,0,min(w,h)*.3,0,0,hypot(w,h)*.58);vg.addColorStop(0,'#0000');vg.addColorStop(1,'#140c18aa');c.fillStyle=vg;c.fillRect(-w/2,-h/2,w,h)
+      // Three Suns: three coloured lights circle a field of pillars. Each pillar casts three shadows, and wherever shadows overlap the floor shows the colour of the light that is still reaching it.
+      const lw=Math.ceil(W*.5),lh=Math.ceil(H*.5);let L=canvas._suns
+      if(!L||L.width!==lw||L.height!==lh){L=canvas._suns=create();L.width=lw;L.height=lh}
+      const lx=L.getContext('2d'),np=7+floor(3*f),K3=hx(k),H3=Math.atan2(1.7320508*(K3[1]-K3[2]),2*K3[0]-K3[1]-K3[2])*180/PI,lights=[0,120,240].map(o3=>'hsl('+(H3+o3)+',100%,50%)'),RR=min(w,h)*.5
+      const pil=[];for(let i=0;i<np;i++){const a=i/np*T+t*.05*(i%2?1:-1)+rnd(i)*.8,rr=(.18+.5*rnd(i*3+2))*min(w*.5,h*.9),px=C(a)*rr*(w/h>1.2?1.5:1),py=S(a)*rr*.8;pil.push([px,py,15+12*rnd(i*5),.7+.9*rnd(i*7)])}
+      if(active)pil.push([clamp(PX,-w/2,w/2),clamp(PY,-h/2,h/2),20,1.1])
+      c.fillStyle='#07060b';c.fillRect(-w/2,-h/2,w,h)
+      // sundial floor: concentric rings and ticks
+      c.strokeStyle='#ffffff';c.lineWidth=1.2;c.globalAlpha=.1
+      for(let i=1;i<7;i++){c.beginPath();c.arc(0,0,RR*i*.2,0,T);c.stroke()}
+      for(let i=0;i<48;i++){const a=i/48*T,r1=RR*.96,r2=RR*(i%4?1.02:1.08);c.beginPath();c.moveTo(C(a)*r1,S(a)*r1);c.lineTo(C(a)*r2,S(a)*r2);c.stroke()}
+      c.globalAlpha=.05;c.fillStyle='#fff';c.fillRect(-w/2,-1,w,2);c.fillRect(-1,-h/2,2,h);c.globalAlpha=1
+      c.save();c.globalCompositeOperation='lighter'
+      const suns=[]
+      for(let li=0;li<3;li++){
+       const a=t*(.1+.035*li)*(li===1?-1:1)+li*2.094+PX*.0008,ca=C(a),sa=S(a),len=1.1+.5*S(t*.2+li*2)
+       lx.setTransform(1,0,0,1,0,0);lx.globalCompositeOperation='source-over';lx.clearRect(0,0,lw,lh);lx.fillStyle=lights[li];lx.fillRect(0,0,lw,lh)
+       lx.setTransform(.5*unit,0,0,.5*unit,lw/2,lh/2);lx.globalCompositeOperation='destination-out';lx.strokeStyle='#000';lx.lineCap='round';lx.lineJoin='round'
+       lx.fillStyle='#000';for(const [px,py,rad,ht] of pil){const L2=ht*len*190,ns=40;lx.beginPath();for(let q=0;q<=ns;q++){const u2=q/ns,r2=rad*(1-.5*u2);lx.moveTo(px+ca*L2*u2+r2,py+sa*L2*u2);lx.arc(px+ca*L2*u2,py+sa*L2*u2,r2,0,T)};lx.fill()}
+       c.globalAlpha=.4;c.drawImage(L,-w/2,-h/2,w,h);suns.push([-ca*RR*1.05,-sa*RR*1.05,lights[li]])}
+      c.restore()
+      // pillar tops and the suns that cast the shadows
+      for(const [px,py,rad,ht] of pil){c.fillStyle='#00000060';c.beginPath();c.arc(px,py,rad+3,0,T);c.fill();const g=c.createRadialGradient(px-rad*.3,py-rad*.3,1,px,py,rad);g.addColorStop(0,'#fffaf0');g.addColorStop(1,mx2('#c9bcc9',k,.3));c.fillStyle=g;c.beginPath();c.arc(px,py,rad,0,T);c.fill()}
+      for(const [sx2,sy2,col] of suns){const cx2=clamp(sx2,-w/2+24,w/2-24),cy2=clamp(sy2,-h/2+24,h/2-24);{const gg=c.createRadialGradient(cx2,cy2,0,cx2,cy2,110),hc=col.replace('hsl(','hsla(');gg.addColorStop(0,hc.replace(')',',.75)'));gg.addColorStop(1,hc.replace(')',',0)'));c.fillStyle=gg;c.fillRect(cx2-110,cy2-110,220,220)};disc(cx2,cy2,10,'#ffffff')}
+      const vg=c.createRadialGradient(0,0,min(w,h)*.25,0,0,hypot(w,h)*.55);vg.addColorStop(0,'#0000');vg.addColorStop(1,'#07060bf0');c.fillStyle=vg;c.fillRect(-w/2,-h/2,w,h)
      }
      if(id===213){
       // Time Smear: every vertical slice of one sunset is drawn at a different moment, so the sun, moon and a comet are pulled into braided ribbons of time.
