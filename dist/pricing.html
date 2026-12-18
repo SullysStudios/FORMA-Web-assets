@@ -21,13 +21,19 @@
     .plan-action .cta { margin: 0; min-height: 44px; }
     .plan-action [hidden] { display: none; }
     .action-note { margin: .75rem 0 0; font-size: .9rem; }
+    .faq { margin-top: clamp(2.5rem, 6vw, 5rem); }
+    .faq details { border-top: 1px solid #3a3446; padding: .9rem 0; }
+    .faq details:last-of-type { border-bottom: 1px solid #3a3446; }
+    .faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+    .faq p { max-width: 72ch; margin: .25rem 0 .5rem; }
+    .faq a { text-decoration: underline; text-underline-offset: .25em; }
     .terms { margin-top: clamp(2.5rem, 6vw, 5rem); }
     .terms p { max-width: 72ch; }
     .terms a { text-decoration: underline; text-underline-offset: .25em; }
     @media (max-width: 640px) { .plans { grid-template-columns: 1fr; } }
   </style>
   <script src="analytics.js" defer></script>
-  <script src="pricing.js" defer></script>
+  <script src="tiers-data.js" defer></script><script src="pricing.js" defer></script><script src="sitenav.js" defer></script>
 </head>
 <body>
   <a class="skipForma" href="#mainForma">Skip to content</a>
@@ -57,10 +63,11 @@
         <p><strong class="price">£79</strong>Founding price, then £99 one-time</p>
         <ul>
           <li>Commercial and client use</li>
-          <li>Every template, including the Pro showcases and packs</li>
+          <li><span id="pro-count">The showcase</span> templates: 3D products, brand sites, heavy physics and art styles</li>
           <li>Credit-free exports from the Library and CLI</li>
           <li>Brand kits and multi-page CLI scaffolds</li>
           <li>12 months of new templates</li>
+          <li>Code you have exported keeps working after any licence ends</li>
         </ul>
         <div class="plan-action">
           <a id="checkout" class="cta" data-fx-event="checkout_start" data-fx-plan="pro" hidden>Buy Forma Pro</a>
@@ -72,6 +79,15 @@
         </div>
       </article>
     </div>
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details><summary>Is Pro on sale today?</summary><p>No. Checkout is not open yet, so nothing can be bought, and everything in Forma is open while licensing is off. This page will change when sales start.</p></details>
+      <details><summary>Do I need Pro for client work?</summary><p>Yes. Free is for personal and non-commercial use. A Pro licence covers one named holder for any number of personal and client projects, including commercial use of exports.</p></details>
+      <details><summary>What does the Free credit look like?</summary><p>Once licensing is live, HTML, embed and Webflow exports carry a small “Made with Forma” label in the corner of the page, hidden when printed. JavaScript module and React files start with a one-line comment. Every other format is untouched.</p></details>
+      <details><summary>What if my licence ends, or I am offline?</summary><p>Code you have already exported keeps working, with or without a licence. The licence is checked on your own device with no account and nothing sent anywhere, so it works offline. Without a valid licence, new exports carry the credit again.</p></details>
+      <details><summary>How will I get and use my key?</summary><p>The plan is to email you a key when you buy. Paste it into the <a href="library.html#licence">Library’s Licence panel</a>, or pass it to the command line with <code>--licence</code> or <code>FORMA_LICENCE</code>. It is stored in this browser only.</p></details>
+      <details><summary>What about updates?</summary><p>Pro includes 12 months of new templates from the day you buy.</p></details>
+    </section>
     <section class="terms" aria-labelledby="terms-title">
       <h2 id="terms-title">Draft licence terms</h2>
       <p>[LEGAL REVIEW NEEDED]</p>

@@ -36,7 +36,7 @@ jobs:
       - run: node scripts/evidence-pages-browser.cjs
       - run: node scripts/axe.cjs
       - run: node scripts/kits-browser.cjs
-      - run: node scripts/pro-test.cjs
+      - run: node scripts/pro-test.cjs && node scripts/pro-lock-test.cjs
       - run: node scripts/pricing-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()

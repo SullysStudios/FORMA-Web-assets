@@ -52,4 +52,9 @@ function updateProBadge(badge,state=FormaPro.proState()){
   if(!checking)feedback.textContent=''
   render(state)
  })
+ // A link to #licence (the header icon, or a locked export in any tool) opens this panel and moves focus into it.
+ const open=()=>{const d=document.getElementById('dialog');if(d&&d.open)d.close();panel.open=true;panel.scrollIntoView({block:'center'});(form.hidden?panel.querySelector('summary'):input).focus()}
+ const fromHash=()=>{if(location.hash==='#licence')open()}
+ addEventListener('hashchange',fromHash);fromHash()
+ document.getElementById('licenceBtn').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#licence');open()})
 }

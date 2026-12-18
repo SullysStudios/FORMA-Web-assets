@@ -5,7 +5,7 @@ const note=s=>$('saved').textContent=s
 groups.forEach((group,i)=>{
  if(typeof liveGroup==='function'&&!liveGroup(i))return
  const options=document.createElement('optgroup');options.label=group
- presets.forEach(([name],id)=>{if(category(id)===i&&!retired.has(id))options.append(new Option(name,id))})
+ presets.forEach(([name],id)=>{if(category(id)===i&&!retired.has(id))options.append(new Option(name+(FormaPro.tierOfId(id)==='pro'?' · Pro':''),id))})
  $('pick').append(options)
 })
 kits.forEach(([id],i)=>$('kit').add(new Option(['Restaurant','Fitness','Education','SaaS','Creative studio','Travel'][i]+' · '+presets[id][0],i)))
@@ -190,7 +190,8 @@ function download(name,content,type){
 function pageHTML(){
  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeText(data().title)+'</title><style>body{margin:0;background:#09090c}</style><body>'+pages.map((p,i)=>'<section id="section-'+(i+1)+'" aria-label="'+escapeText(p.name)+'">'+portable(branded(p),'embed')+'</section>').join('\n')+'<style>'+fontCSS+'</style></body></html>'
 }
-$('htmlB').onclick=()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format:'page',action:'download',surface:'builder'});withExportFont(()=>download('forma-page.html',FormaPro.applyCredit(pageHTML(),'html'),'text/html'))}
+$('htmlB').onclick=()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format:'page',action:'download',surface:'builder'});const held=proHold();if(held.length)return note('Needs a Pro licence: '+held.join(', ')+'. Remove them, or add a licence in the Library.')
+ withExportFont(()=>download('forma-page.html',FormaPro.applyCredit(pageHTML(),'html'),'text/html'))}
 $('jsonB').onclick=()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format:'json',action:'download',surface:'builder'});download((data().title.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'forma-page')+'.forma.json',serial(toSpec(data())),'application/json')}
 $('loadB').onclick=()=>$('fileB').click()
 $('fileB').onchange=async e=>{
@@ -228,8 +229,16 @@ builderRecipe=recipePicker($('recipePanel'),{
 document.addEventListener('forma:controls',()=>{builderRecipe.refresh(true);render()})
 $('titleB').oninput=save
 for(const k of ['accent','baseB','sync'])$(k).onchange=()=>{if(k!=='sync')$('sync').checked=true;render()}
-$('add').onclick=()=>{pages.push(scene(+$('pick').value));render(pages.length-1)}
-$('bundle').onclick=()=>{pages.push(...bundle(+$('kit').value,pages.length));render(pages.length-3)}
+const proHold=()=>FormaPro.locked()?[...new Set(pages.flatMap(p=>FormaPro.proNamesIn(p)))]:[]
+$('add').onclick=()=>{
+ const id=+$('pick').value
+ if(FormaPro.locked()&&FormaPro.tierOfId(id)==='pro')return note(presets[id][0]+' is part of Pro. You can preview it in the Library, or add a licence there.')
+ pages.push(scene(id));render(pages.length-1)
+}
+$('bundle').onclick=()=>{
+ const proIds=kits[+$('kit').value].filter(id=>FormaPro.tierOfId(id)==='pro')
+ if(FormaPro.locked()&&proIds.length)return note(proIds.map(id=>presets[id][0]).join(', ')+' '+(proIds.length>1?'are':'is')+' part of Pro. You can preview them in the Library, or add a licence there.')
+ pages.push(...bundle(+$('kit').value,pages.length));render(pages.length-3)}
 let focus
 try{
  const draft=localStorage.getItem(storageKey),incoming=sessionStorage.getItem('forma-page-add')

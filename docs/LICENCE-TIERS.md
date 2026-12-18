@@ -30,3 +30,9 @@ Pro: one named holder, any number of personal and client projects, commercial us
 - Rights and the credit are what agencies and companies pay for; they cost hobbyists nothing.
 - Brand kits are a time-saver that matters at client scale, not a feature a first project needs.
 - Pro templates are showcase pieces, not basics, so a free user can build a complete site (the Atelier Nine case study uses none).
+
+## Selling Pro: how the pieces connect (owner steps)
+1. **Keypair.** On a trusted desktop run `node scripts/licence-keygen.mjs <path outside the repo>`, back the private key up offline, paste the printed public key into `LICENCE_PUBLIC_KEY` in `dist/licence.js`. That switches licensing on: free exports gain the credit, Pro templates and brand kit files lock until a key is added. Then run `npm run build` (the prebuilt packs gain the credit) and `npm test`.
+2. **Checkout.** Choose a merchant of record. Nothing is wired. The only switch is `checkoutUrl` at the top of `dist/pricing.js` (empty today, so the page shows "not on sale"). Set it to a hosted `https` checkout link: the page then shows the Buy button (`data-fx-event="checkout_start"`) instead. No provider SDK is needed.
+3. **Keys.** After a purchase, mint a key with `node scripts/licence-issue.mjs <private-key-file> --holder "Buyer name or email"` and email it. The buyer pastes it into the Library's Licence panel (`library.html#licence`) or passes it to the CLI (`--licence`, or `FORMA_LICENCE`). Nothing is stored on a server.
+4. **Before sale.** The draft terms on the pricing page are marked `[LEGAL REVIEW NEEDED]`: get them reviewed, and get UK VAT and consumer-rights advice. Update the FAQ line "Is Pro on sale today?".
