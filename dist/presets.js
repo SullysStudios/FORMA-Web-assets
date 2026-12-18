@@ -311,7 +311,7 @@ groups.push('Art styles','Physics')
  ['Rorschach Bloom','#b28cff','Bloom','Move to stir the ink'],
  ['Infinite Library','#e8c27a','Depth','Move to lean down the aisle'],
  ['Shard Sky','#5ad1e6','Shards','Move to slide the shards'],
- ['Under the Sheet','#ff885e','Creatures','Move to wake a new bump'],
+ ['Three Suns','#ff8a5c','Height','Move to plant a pillar'],
  ['Time Smear','#ffb46b','Lag','Move to drag the lag'],
  ['Dew Lens','#78d7ff','Droplets','Move to wipe the glass']
 ].forEach(([name,tint,label,tip])=>{
