@@ -118,7 +118,7 @@ const packs=[
  ['Supper Club','Training Studio','Course Finder','Cloud Desk','Design Practice','Travel Journal']
 ]
 const newLabels=['Aperture','Tension','Amplitude','Spacing','Lift','Rotation','Distance','Zoom','Depth','Flow','Frequency','Ripple','Engraving','Offset','Radius','Height','Mist','Perspective','Spread','Layers','Height','Blur','Folds','Radius','Lift','Bounce','Tension','Radius','Duration','Travel','Length','Pull','Radius','Curl','Size','Orbit','Tilt','Opening','Spread','Tilt','Lift','Spacing','Tiles','Depth','Scatter','Feather','Copies','Spin','Target','Depth','Arc','Rise','Progress','Fill','Height','Roughness','Flow','Height','Pulse','Depth','Rotation','Speed','Lift','Rise','Spacing','Depth']
-const words={55:'Terra Editions',56:'Field Notes|Cedar & wild fig',57:'AURA|Rose|Amber|Rain|Moss',58:'Gather|Build|Launch',59:'Beyond',60:'Layers',64:'Gallery|About|Privacy',65:'Studio|Projects|Journal',66:'North|East|South|West',69:'OPEN|NOODLES|HOTEL|24H|ARCADE|RECORDS',76:'Continue',77:'Confirm',78:'Notifications',79:'Loading',80:'Upload',81:'Slide to confirm',84:'Reveal',88:'Forma',89:'Workspace',90:'Twin',91:'Portfolio',92:'Studio',93:'Gallery',100:'Monthly visits|5842',101:'Monthly revenue|24,31,27,48,45,64,82|Jan,Feb,Mar,Apr,May,Jun,Jul',102:'Global network|6|Active routes',103:'Product adoption|12,19,16,33,38,32,53,55,74|Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep',104:'Launch checklist|78|Tasks completed',105:'Workshop capacity|68|Seats reserved',112:'Supper Club',113:'Ironwell',114:'Kestrel Academy',115:'Cloud Desk',116:'Atelier Nine',117:'Roam'}
+const words={55:'Terra Editions',56:'Field Notes|Cedar & wild fig',57:'AURA|Rose|Amber|Rain|Moss',58:'Gather|Build|Launch',59:'Beyond',60:'Layers',64:'Gallery|About|Privacy',65:'Studio|Projects|Journal',66:'North|East|South|West',69:'OPEN|NOODLES|HOTEL|24H|ARCADE|RECORDS',76:'Continue',77:'Confirm',78:'Notifications',79:'Loading',80:'Upload',81:'Slide to confirm',84:'Reveal',88:'Forma',89:'Workspace',90:'Twin',91:'Portfolio',92:'Studio',93:'Gallery',100:'Monthly visits|5842|+12.4%',101:'Monthly revenue|24,31,27,48,45,64,82|Jan,Feb,Mar,Apr,May,Jun,Jul',102:'Global network|6|Active routes',103:'Product adoption|12,19,16,33,38,32,53,55,74|Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep',104:'Launch checklist|78|Tasks completed',105:'Workshop capacity|68|Seats reserved',112:'Supper Club',113:'Ironwell',114:'Kestrel Academy',115:'Cloud Desk',116:'Atelier Nine',117:'Roam'}
 const newGroups=[]
 packs.forEach((names,g)=>names.forEach((name,j)=>{
  const i=presets.length
@@ -137,7 +137,7 @@ function metadata(id){
 }
 
 // Refreshed data templates retain their original IDs and accept legacy title-only content.
-;['Field height','Column width','Route height','Line weight','Ring width','Cell size'].forEach((label,i)=>{
+;['Trend strength','Column depth','Arc height','Line weight','Ring width','Cell size'].forEach((label,i)=>{
  presets[100+i][5]=label
  tips[100+i]=i===1||i===3?'Move across the chart to inspect values':i===2?'Move to rotate the network':'Watch the value reveal'
 })
@@ -364,7 +364,7 @@ groups.push('Art styles','Physics')
 
 // Data & stats additions. IDs 228–233 follow the earlier category expansions.
 ;[
- ['Funnel Steps','#99db83','Bar thickness','Trial conversion|100,78,48,36,23|Visit,Sign-up,Trial,Active,Paid'],
+ ['Funnel Steps','#99db83','Stage gap','Trial conversion|100,78,48,36,23|Visit,Sign-up,Trial,Active,Paid'],
  ['Share Breakdown','#aeb4ff','Ring width','Traffic sources|52,31,17|Organic,Direct,Referral'],
  ['Activity Heatmap','#8ce8c5','Color intensity','Weekly activity|22,48,36,86,65,99,75|Mon,Tue,Wed,Thu,Fri,Sat,Sun'],
  ['Revenue Bridge','#fac386','Bar width','Net revenue|52,14,-8,25,-5|Opening,New,Churn,Expansion,Fees'],

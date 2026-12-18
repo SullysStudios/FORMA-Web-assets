@@ -214,6 +214,9 @@ function Studio(canvas,config,signal={}){
  }
  // Stats data lives in Studio so exported embeds also accept the same editable content.
  let statsText,statsFields,statsNumber,statsValues,statsLabels
+ // Stats are dashboard figures drawn from the scene text: "Title|values|labels" (comma lists), or "Title|number|caption" for single figures.
+ // The same text is the canvas label, so screen readers get the numbers. A paused scene at time 0 (posters, reduced motion) is fully built;
+ // otherwise figures build in once, then idle with gentle motion. Pointer or touch picks a value on charts.
  function drawStats(index,t,k,f,pointX,pointY,pointActive,pale){
   if(statsText!==o.text){
    statsText=o.text
@@ -223,166 +226,185 @@ function Studio(canvas,config,signal={}){
    statsLabels=(statsFields[2]||'').split(',').map(s=>s.trim())
   }
   const [title,input,captions]=statsFields
-  const muted='#b7bac8',grid='#ffffff20',track='#ffffff14'
-  const progress=o.motion===3?ease(clamp(t/6*(o.reverse?-1:1))):o.paused&&t===0?1:ease(clamp(abs(t)/1.65))
-  const values=statsValues,labels=statsLabels
+  const settled=o.motion!==3&&o.paused&&t===0,tt=settled?99:o.motion===3?clamp(abs(t)/6)*3.6:abs(t),clock=abs(t)
+  const build=(d=0,len=1.4)=>ease(clamp((tt-d)/len)),spring=(d=0,len=1.1)=>{const q=clamp((tt-d)/len);return q>=1?1:1-exp(-7*q)*C(11*q)}
+  const hex=s=>[1,3,5].map(z=>parseInt(s.slice(z,z+2),16)),mix=(a,b,q)=>'#'+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*q).toString(16).padStart(2,'0')).join('')
+  const muted=pale+'a6',grid='#ffffff14',track='#ffffff14',UP='#5be3a1',DOWN='#ff7d7d'
   const readout=(value,suffix='')=>statsNumber.format(value)+suffix
-  const label=(s,X,Y,colour=muted,width=220)=>type(s,X,Y,24,colour,width,600)
-  const heading=(s,X,Y,width=710)=>type(s,X,Y,35,pale,width,700)
-  const barInk=gradient(0,-170,0,190,[pale,k,k+'80'])
-  const shell=gradient(-400,-220,400,220,['#161923','#0e1119','#11141d'])
-  box(-415,-227,830,454,31,shell,k+'55')
-  box(-414,-226,828,452,30,k+'0c')
+  const lt=(s,x,y,size,ink,limit,wt=700,al='left')=>{c.font=font(size,wt);c.fillStyle=ink;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y,limit)}
+  const halo=(x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');disc(x,y,r,g)}
+  const arc=(x,y,r,s0,e,col,wd,cap='round')=>{c.beginPath();c.arc(x,y,r,s0,e);c.strokeStyle=col;c.lineWidth=wd;c.lineCap=cap;c.stroke()}
+  // Tabular figures: every digit takes the same width, so counting numbers never jitter.
+  const tab=(s,x,y,size,ink,wt=800,al='left',limit=9999)=>{c.font=font(size,wt);const wd=cs=>{const dw=c.measureText('0').width;return [...cs].map(ch=>/\d/.test(ch)?dw:c.measureText(ch).width)}
+   let ws=wd(s),tot=ws.reduce((a,b)=>a+b,0);if(tot>limit){size*=limit/tot;c.font=font(size,wt);ws=wd(s);tot=limit}
+   let X=al==='center'?x-tot/2:al==='right'?x-tot:x;c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';[...s].forEach((ch,i)=>{c.fillText(ch,X+ws[i]/2,y);X+=ws[i]});return tot}
+  const chip=(s,x,y,col)=>{c.font=font(21,700);const cw=c.measureText(s).width+56,X=x-cw,up=!/^[-−]/.test(s)
+   box(X,y-22,cw,44,22,col+'26',col+'55');path(up?[[X+16,y+5],[X+25,y+5],[X+20.5,y-5]]:[[X+16,y-5],[X+25,y-5],[X+20.5,y+5]],col,1,true);lt(s.replace(/^[+\-−]/,''),X+34,y,21,col,cw,700)}
+  const smooth=P=>{c.beginPath();c.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length-1;i++)c.quadraticCurveTo(P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2);c.lineTo(P[P.length-1][0],P[P.length-1][1])}
+  const area=(P,r,x0,x1,yb,col,lw=5)=>{c.save();c.beginPath();c.rect(x0-20,-2000,(x1-x0)*r+20+(r>=1?30:0),4000)
+   c.clip();smooth(P);c.lineTo(P[P.length-1][0],yb);c.lineTo(P[0][0],yb);c.closePath();c.fillStyle=gradient(0,min(...P.map(p=>p[1])),0,yb,[col+'66',col+'00']);c.fill()
+   smooth(P);c.strokeStyle=col;c.lineWidth=lw;c.lineJoin='round';c.lineCap='round';c.stroke();c.restore()}
+  const yAt=(P,x)=>{for(let i=1;i<P.length;i++)if(x<=P[i][0]||i===P.length-1){const a=P[i-1],b=P[i],q=clamp((x-a[0])/(b[0]-a[0]||1));return a[1]+(b[1]-a[1])*q}return P[0][1]}
+  const palette=[k,'#ffd166','#5ad1e6','#b28cff','#7fd8be','#ff9c59','#9fb4ff','#ff5fa2']
+  // Card frame, kicker title.
+  box(-415,-217+10,830,444,34,'#00000038');box(-415,-217,830,444,34,gradient(-415,-217,-150,227,['#ffffff1c','#ffffff08']),k+'55');box(-414,-216,828,442,33,k+'0c');path([[-380,-216],[380,-216]],'#ffffff30',1)
+  const L=-371,RR=371
+  lt((title||'').toUpperCase(),L,-172,21,muted,RR*2-260,700)
+  const sample=[[24,31,27,48,45,64,82],[12,19,16,33,38,32,53,55,74],[100,78,48,36,23],[52,31,17],[22,48,36,86,65,99,75],[52,14,-8,25,-5],[79,54,88,65],[20,48,65,76,82,98]][[1,3,6,7,8,9,10,11].indexOf(index)]
+  const data=statsValues.length>1?statsValues:sample||[],labels=statsLabels
+  const n=data.length,peak=max(1,...data.map(abs)),pct=(a,b=100)=>clamp(a/b)
+  const caption=(i,fallback)=>labels[i]||fallback
+  // Selected value: pointer or touch while interacting; otherwise the peak, then a slow auto-tour once built.
+  const horizontalList=index===6||index===7||index===10,coordinate=horizontalList?(pointY+120)/300:(pointX+RR)/(RR*2)
+  const peakIndex=data.indexOf(max(...data)),tour=!settled&&tt>3.2?floor((tt-3.2)/1.2+1)%Math.max(1,n):peakIndex
+  const selected=pointActive?clamp(floor(coordinate*n),0,n-1):n?tour:0
+  const tone=i=>i===selected?k:k+'88'
+  c.save()
   if(index===0){
-   const target=input&&values.length?values[0]:Math.round(100+9900*f)
-   label(title||'Visits',0,-136,muted,700)
-   type(readout(target*progress),0,-12,132,pale,736)
-   const n=32
-   for(let i=0;i<n;i++){const X=-340+i*22,height=12+(25+52*f)*(i/n)**2+14*S(i*.76)**2
-    box(X,145-height,12,height,5,i/n<progress?k:track)
-   }
-   path([[-344,164],[344,164]],grid)
-   return
+   // KPI: count-up figure, optional delta chip, sparkline with a pulsing head.
+   const target=input&&statsValues.length?statsValues[0]:Math.round(100+9900*f),N=34,x0=L,x1=RR,yb=186,hh=100
+   const sq=Array.from({length:N},(_,i)=>i/(N-1)*(.5+.8*f)+.12*S(i*1.3+3)+.07*S(i*3.1+6)),lo=min(...sq),hi=max(...sq),P=sq.map((v,i)=>[x0+(x1-x0)*i/(N-1),yb-8-(hh-8)*(v-lo)/(hi-lo||1)])
+   if(captions)chip(captions,RR,-172,/^[-−]/.test(captions)?DOWN:UP)
+   tab(readout(target*build(.1,1.7)),L,-52,138,pale,800,'left',RR*2)
+   for(let g=0;g<3;g++)path([[x0,yb-g*hh/2],[x1,yb-g*hh/2]],grid,1)
+   const r=build(.5,1.7);area(P,r,x0,x1,yb,k,5)
+   const hx=x0+(x1-x0)*r,hy=yAt(P,hx);halo(hx,hy,34,k+'88');disc(hx,hy,9,pale)
+   if(r>.98){const q=fract(clock*.7);c.globalAlpha=1-q;c.beginPath();c.arc(hx,hy,9+q*26,0,T);c.strokeStyle=k;c.lineWidth=3;c.stroke();c.globalAlpha=1}
+   if(!settled&&tt>2.7&&tt<4){c.save();c.beginPath();c.roundRect(-415,-217,830,444,34);c.clip();const sx=-615+(tt-2.7)/1.3*1030;c.fillStyle=gradient(sx-90,-217,sx+90,-100,['#ffffff00','#ffffff26','#ffffff00']);c.fillRect(-415,-217,830,444);c.restore()}
+  }
+  if(index===1){
+   // Isometric columns, springing up in turn; the selected column glows.
+   const N2=Math.max(1,n),bw=min(78,600/N2),gap=bw*.45,tw=N2*bw+(N2-1)*gap,dx=18+26*f,dy=dx*.7,yb=146,H=225
+   c.save();c.translate(0,yb+dy+18);c.scale(1,.1);halo(0,0,tw*.62,'#000000aa');c.restore()
+   path([[-tw/2-30,yb],[tw/2+30,yb]],'#ffffff22',1)
+   data.forEach((v,i)=>{const x=-tw/2+i*(bw+gap)-dx/2,sp=spring(.15+i*.14,1.1),hh=Math.max(4,H*max(0,v)/peak*sp*(1+(tt>2.6&&!settled?.03*S(clock*1.3+i*1.7):0))),col=i===selected?k:mix(k,'#7d7a92',.62),y=yb-hh
+    if(i===selected)halo(x+bw/2+dx/2,y-dy,bw*1.2,k+'44')
+    path([[x+bw,y],[x+bw+dx,y-dy],[x+bw+dx,yb-dy],[x+bw,yb]],mix(col,'#000000',.45),1,true)
+    box(x,y,bw,hh,0,gradient(0,y,0,yb,[col,mix(col,'#000000',.38)]))
+    path([[x,y],[x+dx,y-dy],[x+bw+dx,y-dy],[x+bw,y]],mix(col,'#ffffff',.5),1,true)
+    tab(readout(v*max(0,sp)),x+bw/2+dx/2,y-dy-26,i===selected?30:25,i===selected?pale:pale+'cc',800,'center',bw+30)
+    lt(caption(i,String(i+1)),x+bw/2+dx/2,yb+34,21,pale+'99',bw+gap,600,'center')})
   }
   if(index===2){
-   heading(title||'Network',-207,-112,355)
-   const total=clamp(input&&values.length?Math.round(values[0]):Math.round(3+5*f),1,12)
-   type(readout(total*progress),-207,-16,95,pale,355)
-   label(captions||'Active routes',-207,62)
-   const X=150,Y=6,R=168,angle=pointActive?pointX*.003:abs(t)*.16
-   disc(X,Y,R,k+'19')
-   c.lineWidth=1;c.strokeStyle=k+'66';c.stroke()
-   for(let row=-6;row<=6;row++){
-    const lat=row*PI/14,rr=C(lat)
-    for(let col=0;col<24;col++){
-     const az=col*T/24+angle+(row%2)*.065
-     if(C(az)>0)disc(X+R*rr*S(az),Y+R*S(lat),1.9,k+(col%2?'aa':'66'))
-    }
-   }
-   const shown=max(1,Math.ceil(total*progress))
-   for(let i=0;i<shown;i++){
-    const phase=i*2.4+angle,ex=X+R*.78*S(phase),ey=Y+R*.73*C(phase),sx=X-96,sy=Y+47
-    const cx=(ex+sx)/2,cy=min(ey,sy)-25-50*f
-    c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo(cx,cy,ex,ey);c.strokeStyle=k+'a8';c.lineWidth=1.5;c.stroke()
-    const q=fract(abs(t)*.49+i*.29),q1=1-q
-    disc(q1*q1*sx+2*q*q1*cx+q*q*ex,q1*q1*sy+2*q*q1*cy+q*q*ey,3.25,pale)
-   }
-   disc(X-96,Y+47,6,pale)
-   return
+   // Globe: lit dot-sphere of land, route arcs with travelling pulses. The figure is the route count.
+   const total=clamp(input&&statsValues.length?Math.round(statsValues[0]):Math.round(3+5*f),1,12),GX=190,GY=8,R=172,ry=(pointActive?pointX*.004:0)+clock*.28+.5,rx=.38
+   const cities=[[51.5,-.1],[40.7,-74],[35.7,139.7],[-33.9,151.2],[25.2,55.3],[-23.5,-46.6],[1.35,103.8],[37.8,-122.4],[-26.2,28],[19.4,-99.1],[55.7,37.6],[28.6,77.2]]
+   const rot=(lat,lon,r=1)=>{const a=lat*PI/180,b=lon*PI/180+ry;let X=r*C(a)*S(b),Y=-r*S(a),Z=r*C(a)*C(b);const Y2=Y*C(rx)-Z*S(rx),Z2=Y*S(rx)+Z*C(rx);return [GX+X*R,GY+Y2*R,Z2]}
+   tab(readout(total*build(.2,1.2)),L,-50,132,pale,800,'left',330)
+   lt(captions||'Active routes',L,50,28,muted,330,600)
+   const sph=c.createRadialGradient(GX-R*.35,GY-R*.4,R*.1,GX,GY,R*1.05);sph.addColorStop(0,mix(k,'#101019',.72));sph.addColorStop(1,'#07060d');halo(GX,GY,R*1.35,k+'30');disc(GX,GY,R,sph)
+   const NP=1300,ga=PI*(3-sqrt(5))
+   for(let i=0;i<NP;i++){const lat=Math.asin(1-2*(i+.5)/NP)*180/PI,lon=(i*ga*180/PI)%360-180,p=rot(lat,lon);if(p[2]<=0)continue
+    const la=lat*PI/180,lo=lon*PI/180,land=.55*S(lo*2.1+1)*C(la*3+.5)+.35*S(lo*3.7+la*2.2)+.3*C(lo*1.3-la*4.1)+.2*S(lo*6+la*5)>-.02
+    c.fillStyle=land?mix(k,'#ffffff',.35)+Math.round(70+185*p[2]).toString(16).padStart(2,'0'):'#ffffff'+Math.round(10+22*p[2]).toString(16).padStart(2,'0');const s=land?3.2:1.7;c.fillRect(p[0]-s/2,p[1]-s/2,s,s)}
+   const g=build(.3,1.6),N3=Math.max(2,total+1)
+   for(let i=0;i<total;i++){const a=cities[i%12],b=cities[(i+1+i%3)%12],pts=[];if(a===b)continue
+    const arcAt=u=>rot(a[0]+(b[0]-a[0])*u,a[1]+(((b[1]-a[1]+540)%360)-180)*u,1+(.16+.2*f)*S(PI*u))
+    for(let s=0;s<=36;s++)pts.push(arcAt(s/36*g))
+    c.lineWidth=2.4;c.lineCap='round';for(let s=1;s<pts.length;s++)if(pts[s][2]>-.1&&pts[s-1][2]>-.1){c.strokeStyle=k+Math.round(60+150*clamp(pts[s][2]+.4)).toString(16).padStart(2,'0');c.beginPath();c.moveTo(pts[s-1][0],pts[s-1][1]);c.lineTo(pts[s][0],pts[s][1]);c.stroke()}
+    const q=arcAt(fract(clock*.4+i*.27));if(q[2]>0&&g>.95){halo(q[0],q[1],18,pale+'aa');disc(q[0],q[1],4,pale)}}
+   for(let i=0;i<min(total+1,12);i++){const p=rot(cities[i][0],cities[i][1]);if(p[2]<=.05)continue;const pop=spring(.4+i*.12,.7);halo(p[0],p[1],22*pop,k+'88');disc(p[0],p[1],5.5*pop,pale)}
   }
-  if(index===4||index===5){
-   const percent=clamp(input&&values.length?values[0]:Math.round(f*100),0,100),fraction=percent/100*progress
-   heading(title||(index===4?'Complete':'Capacity'),-206,-112,340)
-   type(readout(fraction*100,'%'),-206,-11,87,pale,350)
-   if(captions)label(captions,-206,61,muted,350)
-   if(index===4){
-    for(let i=0;i<48;i++){
-     const a=i*T/48-PI/2
-     path([[170+150*C(a),153*S(a)],[170+160*C(a),163*S(a)]],i/48<fraction?k:grid,2)
-    }
-    arc(170,0,125,0,T,track,12+19*f)
-    if(fraction)arc(170,0,125,-PI/2,-PI/2+fraction*T,barInk,12+19*f)
-   }else{
-    for(let i=0;i<100;i++){
-     const X=30+i%10*33,Y=-148+floor(i/10)*33,filled=clamp(fraction*100-i)
-     const size=16+12*f
-     box(X,Y,size,size,5,track)
-     if(filled)box(X,Y,size*filled,size,5,k)
-    }
-   }
-   return
+  if(index===3){
+   // Growth line: smooth area chart that draws itself, axis labels and a tooltip that follows the pointer or tours the data.
+   const N2=Math.max(2,n),x0=L+30,x1=RR,yt=-110,yb=140,lo=min(...data,0),hi=max(...data)*1.12,sc=v=>yb-(yb-yt)*(v-lo)/(hi-lo||1)
+   const P=data.map((v,i)=>[x0+(x1-x0)*i/(N2-1),sc(v)]),r=build(.2,1.8)
+   for(let g=0;g<=3;g++){const y=yb-(yb-yt)*g/3;path([[x0,y],[x1,y]],grid,1);lt(statsNumber.format(Math.round(lo+(hi-lo)*g/3)),x0-12,y,17,pale+'66',60,600,'right')}
+   data.forEach((v,i)=>{if(N2<=9||i%2===0)lt(caption(i,String(i+1)),P[i][0],yb+34,18,pale+'80',90,600,'center')})
+   area(P,r,x0,x1,yb,k,5+4*f)
+   const lerp=(a,b,q)=>a+(b-a)*q,scan=pointActive?clamp((pointX-x0)/(x1-x0)):selected/(N2-1),cur=r<1?r:lerp(1,clamp(scan,0,1),ease(clamp((tt-2.6)/.8)))
+   const cx=x0+(x1-x0)*cur,cy=yAt(P,cx),fi=cur*(N2-1),i0=Math.min(N2-2,floor(fi)),val=data[i0]+(data[i0+1]-data[i0])*(fi-i0),near=Math.round(fi)
+   path([[cx,cy],[cx,yb]],k+'66',2);halo(cx,cy,40,k+'77');disc(cx,cy,11,pale);disc(cx,cy,5,k)
+   const txt=readout(val),tw=Math.max(110,txt.length*17+40),tx=Math.max(x0+tw/2,Math.min(x1-tw/2,cx))
+   box(tx-tw/2,cy-92,tw,56,16,'#0b0a12ee','#ffffff38');lt(caption(near,String(near+1)),tx,cy-77,15,pale+'99',tw,600,'center');tab(txt,tx,cy-54,26,pale,800,'center',tw-20)
   }
-  heading(title||'Analytics',0,-169)
-  const sample=[
-   [24,31,27,48,45,64,82],[12,19,16,33,38,32,53,55,74],
-   [100,78,48,36,23],[52,31,17],[22,48,36,86,65,99,75],
-   [52,14,-8,25,-5],[79,54,88,65],[20,48,65,76,82,98]
-  ][[1,3,6,7,8,9,10,11].indexOf(index)]
-  const data=values.length>1?values:sample
-  const n=data.length,peak=max(1,...data.map(abs)),slot=690/n
-  const vertical=index===6||index===7||index===10
-  const coordinate=vertical?(pointY+108)/268:(pointX+345)/690
-  const selected=pointActive?clamp(floor(coordinate*n),0,n-1):data.indexOf(max(...data))
-  const tone=i=>i===selected?k:k+'88'
-  const caption=(i,fallback)=>labels[i]||fallback
-  const maxY=133
-  if(index===6||index===10){
-   const row=268/n,height=8+13*f
-   for(let i=0;i<n;i++){
-    const Y=-108+i*row
-    label(caption(i,String(i+1)), -258,Y+row/2,muted,153)
-    box(-166,Y+(row-height)/2,431,height,height/2,track)
-    box(-166,Y+(row-height)/2,max(0,data[i])/(index===10?max(100,peak):peak)*431*progress,height,height/2,tone(i))
-    label(readout(data[i],index===10?'%':''),321,Y+row/2,pale,89)
-   }
-   return
+  if(index===4){
+   // Goal ring: thick ring with a glowing knob and a travelling highlight, ticks that light as it fills.
+   const percent=clamp(input&&statsValues.length?statsValues[0]:Math.round(f*100),0,100),fraction=percent/100*spring(.2,1.5)
+   const GX=190,R=128,th=14+26*f,a0=-PI/2
+   tab(readout(percent*build(.2,1.5),'%'),L,-46,118,pale,800,'left',350);if(captions)lt(captions,L,48,27,muted,350,600)
+   for(let i=0;i<72;i++){const a=a0+i/72*T,lit=i/72<fraction,r0=R+th/2+14,r1=r0+(i%6===0?22:12);path([[GX+r0*C(a),r0*S(a)],[GX+r1*C(a),r1*S(a)]],lit?k:'#ffffff1c',lit?4:3)}
+   arc(GX,0,R,0,T,track,th)
+   if(fraction>.002){halo(GX,0,R*1.3,k+'18');arc(GX,0,R,a0,a0+fraction*T,k,th);c.globalAlpha=.45;arc(GX,0,R+th*.22,a0,a0+fraction*T,pale,th*.22);c.globalAlpha=1
+    const ca=a0+fraction*T*fract(clock*.32);if(!settled||clock>0){c.globalAlpha=.9;arc(GX,0,R,ca-.16,ca,pale,th*.5);c.globalAlpha=1}
+    const ea=a0+fraction*T;halo(GX+R*C(ea),R*S(ea),th*2.4,k+'aa');disc(GX+R*C(ea),R*S(ea),th*.62,pale);disc(GX+R*C(ea),R*S(ea),th*.26,k)}
+  }
+  if(index===5){
+   // Dot ledger: a 10 by 10 grid fills like a ledger being stamped; one dot is one percent.
+   const percent=clamp(input&&statsValues.length?statsValues[0]:Math.round(f*100),0,100),fill=percent*build(.2,2)
+   tab(readout(percent*build(.2,2),'%'),L,-46,118,pale,800,'left',350);if(captions)lt(captions,L,48,27,muted,350,600)
+   lt(Math.round(fill)+' of 100',L,98,22,pale+'80',300,600)
+   for(let i=0;i<100;i++){const X=40+(i%10)*37+18,Y=-140+floor(i/10)*34.5+14,on=i<fill,lead=abs(i-fill)<2.5&&fill<100
+    if(on){if(lead)halo(X,Y,28,k+'88');disc(X,Y,(lead?14:11.5+3*f)*(1+(lead&&!settled?.12*S(clock*7-i):0)),mix(k,'#ffffff',.06+.35*(i/100)*(1-f)+(lead?.4:0)))}else disc(X,Y,8.5+2*f,'#ffffff16')}
+  }
+  if(index===6){
+   // Funnel: tapering stages with the drop-off between each.
+   const N2=Math.max(1,n),top=-122,rowH=292/N2,mx2=max(...data,1),cx=40,maxW=520
+   data.forEach((v,i)=>{const nxt=data[i+1]??v*.78,g=build(.15+i*.14,.9),w0=maxW*max(0,v)/mx2*g,w1=maxW*max(0,nxt)/mx2*g,y0=top+i*rowH,y1=y0+rowH-(5+14*f),col=i===selected?k:mix(k,'#7d7a92',.6)
+    c.save();if(i===selected)halo(cx,(y0+y1)/2,maxW*.5,k+'22')
+    c.beginPath();c.moveTo(cx-w0/2,y0);c.lineTo(cx+w0/2,y0);c.lineTo(cx+w1/2,y1);c.lineTo(cx-w1/2,y1);c.closePath();c.fillStyle=gradient(cx-w0/2,0,cx+w0/2,0,[mix(col,'#000000',.28),col,mix(col,'#000000',.28)]);c.fill()
+    c.restore()
+    lt(caption(i,String(i+1)),L,(y0+y1)/2,23,i===selected?pale:pale+'bb',200,700)
+    tab(readout(v*g),RR,(y0+y1)/2-(i?10:0),i===selected?34:29,pale,800,'right',150)
+    if(i&&data[i-1])lt('−'+Math.round((1-v/data[i-1])*100)+'%',RR,(y0+y1)/2+18,17,DOWN,100,700,'right')})
   }
   if(index===7){
-   const sum=data.reduce((total,value)=>total+max(0,value),0)||1
-   let start=-PI/2
-   data.forEach((value,i)=>{
-    const span=max(0,value)/sum*T*progress
-    if(span>.045)arc(-207,26,119,start+.022,start+span-.022,tone(i),15+24*f)
-    start+=span
-   })
-   type(readout(sum),-207,27,56,pale,154)
-   const row=265/n
-   for(let i=0;i<n;i++){
-    const Y=-106+row*(i+.5)
-    disc(4,Y,5,tone(i));label(caption(i,String(i+1)),128,Y,muted,230)
-    label(readout(max(0,data[i])/sum*100,'%'),313,Y,pale,119)
-   }
-   return
-  }
-  if(index===11){
-   const nodes=data.map((value,i)=>[-345+(i+.5)*slot,105-clamp(value/peak)*progress*203])
-   path(nodes,k+'99',4)
-   nodes.forEach(([X,Y],i)=>{
-    path([[X,Y],[X,139]],grid,2)
-    disc(X,Y,6+8*f,tone(i))
-    label(caption(i,String(i+1)),X,174,muted,slot*.9)
-   })
-   label(readout(data[selected]),nodes[selected][0],nodes[selected][1]-37,pale,slot*.9)
-   return
+   // Share breakdown: donut segments sweep in; the selected one lifts out and the centre reads it back.
+   const sum=data.reduce((a,v)=>a+max(0,v),0)||1,R=138,wd=34+16*f,cx=-190,cy=14,g=build(.15,1.6)
+   let acc=-PI/2
+   data.forEach((v,i)=>{const s=max(0,v)/sum*T,a=acc,b=acc+s*g,mid=(a+acc+s)/2,lift=i===selected?14:0,col=palette[i%palette.length]
+    c.save();c.translate(lift*C(mid),lift*S(mid));if(b>a+.06)arc(cx,cy,R-wd/2+(i===selected?4:0),a+.02,b-.02,i===selected?col:col+'90',wd+(i===selected?8:0),'butt');c.restore();acc+=s})
+   tab(readout(max(0,data[selected]||0)/sum*100*g,'%'),cx,cy-10,50,pale,800,'center',130);lt(caption(selected,String(selected+1)),cx,cy+30,21,muted,130,600,'center')
+   const row=min(62,270/Math.max(1,n))
+   data.forEach((v,i)=>{const ly=-110+(i+.5)*row+(270-row*n)/2,col=palette[i%palette.length],q=spring(.4+i*.12,.8);c.save();c.globalAlpha=(i===selected?1:.62)*clamp(q)
+    box(70,ly-14,28,28,9,col);lt(caption(i,String(i+1)),114,ly,25,pale,230,700);tab(readout(max(0,v)/sum*100,'%'),RR,ly,28,pale,800,'right',130);c.restore()})
   }
   if(index===8){
-   const levels=5
-   for(let i=0;i<n;i++){
-    const X=-345+(i+.5)*slot
-    for(let row=0;row<levels;row++){
-     const ratio=clamp(data[i]/peak)*progress,threshold=(levels-row)/levels
-     const shade=ratio>=threshold?tone(i):ratio>threshold-1/levels?k+Math.round(40+80*f).toString(16):track
-     box(X-slot*.4,-112+row*52,slot*.8,38,8,shade)
-    }
-    label(caption(i,String(i+1)),X,178,muted,slot*.9)
-   }
-   label(readout(data[selected]),-345+(selected+.5)*slot,148,pale,slot*.9)
-   return
+   // Heatmap: stacked cells light up by value, with a glowing top cell on the selected day.
+   const levels=5,slot=(RR*2)/Math.max(1,n),cw=Math.min(slot*.8,86)
+   for(let i=0;i<n;i++){const X=L+(i+.5)*slot,ratio=clamp(data[i]/peak)*build(.1+i*.06,1.1)
+    for(let row=0;row<levels;row++){const th2=(levels-row)/levels,lit=ratio>=th2-.001,part=ratio>th2-1/levels&&!lit
+     const shade=lit?mix(k,'#ffffff',.12*(1-th2)+(i===selected?.2:0))+(i===selected?'':'cc'):part?k+Math.round(30+110*f).toString(16).padStart(2,'0'):'#ffffff12'
+     if(lit&&row===levels-Math.ceil(ratio*levels)&&i===selected)halo(X,-100+row*48+18,cw,k+'55')
+     box(X-cw/2,-112+row*48,cw,38,9,shade)}
+    lt(caption(i,String(i+1)),X,178,21,i===selected?pale:muted,slot*.95,600,'center')
+    tab(readout(data[i]),X,-134,i===selected?27:22,i===selected?pale:pale+'88',800,'center',slot)}
   }
-  for(let i=0;i<5;i++)path([[-345,maxY-i*59],[345,maxY-i*59]],grid)
-  const X=i=>-345+(i+.5)*slot
-  const baseline=data.some(value=>value<0)?25:maxY,amplitude=baseline===25?106:217
-  const Y=value=>baseline-value/peak*amplitude*progress
-  if(index===3){
-   const pts=data.map((value,i)=>[X(i),Y(value)])
-   path([[X(0),baseline],...pts,[X(n-1),baseline]],gradient(0,-110,0,maxY,[k+'65',k+'00']),1,true)
-   c.lineJoin='round';c.lineCap='round';path(pts,k,2+6*f)
-   path([[X(selected),-106],[X(selected),maxY]],grid)
-   disc(...pts[selected],8,pale)
-  }else{
-   let totals=[0]
-   if(index===9)for(const value of data)totals.push(totals.at(-1)+value)
-   const low=min(...totals),high=max(...totals),range=high-low||1
-   const waterfallY=value=>maxY-(value-low)/range*217*progress
-   data.forEach((value,i)=>{
-    const a=index===9?waterfallY(totals[i]):Y(0),b=index===9?waterfallY(totals[i+1]):Y(value)
-    if(i&&index===9)path([[X(i-1)+slot*.26,a],[X(i)-slot*.26,a]],k+'88',2)
-    const width=slot*(.32+.37*f)
-    box(X(i)-width/2,min(a,b),width,abs(a-b),7,i===selected?barInk:tone(i))
-   })
+  if(index===9){
+   // Waterfall: running total with green gains, red losses, and a closing bar.
+   const steps=[...data],totals=[0];for(const v of steps)totals.push(totals.at(-1)+v)
+   const all=[...steps.map((v,i)=>({v,a:totals[i],b:totals[i+1],label:caption(i,String(i+1)),kind:i===0?'start':v<0?'down':'up'})),{v:totals.at(-1),a:0,b:totals.at(-1),label:'Total',kind:'total'}]
+   const N2=all.length,slot=(RR*2)/N2,lo=min(0,...totals),hi=max(...totals),rg=(hi-lo)||1,yv=v=>150-(v-lo)/rg*250*1,cw=Math.min(slot*(.42+.4*f),92)
+   path([[L,yv(0)],[RR,yv(0)]],'#ffffff26',1)
+   all.forEach((s,i)=>{const X=L+(i+.5)*slot,g=build(.1+i*.14,.9),ya=yv(s.a),yb2=yv(s.a+(s.b-s.a)*g),col=s.kind==='down'?DOWN:s.kind==='up'?UP:k,sel=i===selected||(i===N2-1&&selected>=n)
+    if(i)path([[X-slot+cw/2,yv(all[i-1].b)],[X-cw/2,yv(s.kind==='total'?s.b:s.a)]],'#ffffff30',2)
+    if(sel)halo(X,(ya+yb2)/2,cw,col+'33')
+    box(X-cw/2,min(ya,yb2),cw,Math.max(4,abs(ya-yb2)),8,gradient(0,min(ya,yb2),0,max(ya,yb2)+1,[col,mix(col,'#000000',.4)]),sel?pale+'88':'')
+    tab((s.kind==='down'?'−':s.kind==='up'&&i?'+':'')+readout(abs(s.v)*g),X,min(ya,yb2)-24,sel?27:22,sel?pale:pale+'cc',800,'center',slot)
+    lt(s.label,X,178,20,sel?pale:muted,slot*.95,600,'center')})
   }
-  data.forEach((_,i)=>label(caption(i,String(i+1)),X(i),176,muted,slot*.88))
-  label(readout(data[selected]),X(selected),-122,pale,slot*.97)
+  if(index===10){
+   // Goal tracker: thick progress rows with a bright end cap and the percentage.
+   const N2=Math.max(1,n),row=min(80,290/N2),y0=-120+(290-row*N2)/2
+   data.forEach((v,i)=>{const Y=y0+i*row+row/2,g=build(.15+i*.14,1.2),bw=470,fillW=Math.max(0,bw*clamp(v/100)*g),col=i===selected?k:mix(k,'#7d7a92',.5),done=v>=100
+    const th2=14+16*f;lt(caption(i,String(i+1)),L,Y-24,22,i===selected?pale:pale+'bb',360,700);box(L,Y+8-th2/2,bw,th2,th2/2,track)
+    if(fillW>1){if(i===selected)halo(L+fillW,Y+8,40,k+'55');box(L,Y+8-th2/2,max(th2,fillW),th2,th2/2,gradient(L,0,L+max(th2,fillW),0,[mix(col,'#000000',.3),col]));disc(L+max(th2/2,fillW-th2/2),Y+8,th2*.22,pale+'cc')}
+    tab(readout(v*g,'%'),RR,Y+4,i===selected?42:34,pale,800,'right',200);if(done)lt('✓',L+bw+34,Y+4,26,UP,40,800)})
+  }
+  if(index===11){
+   // Milestone ladder: a stepped climb; each step lands, the selected one glows and reads back.
+   const N2=Math.max(2,n),x0=L+20,x1=RR-20,yt=-100,yb=140,step=(x1-x0)/(N2-1),yv=v=>yb-(yb-yt)*clamp(v/peak)*1
+   const nodes=data.map((v,i)=>[x0+i*step,yb-(yb-yv(v))*spring(.15+i*.14,1)])
+   const r=build(.15,1.6);c.save();c.beginPath();c.rect(x0-40,-400,(x1-x0)*r+60,800);c.clip()
+   c.beginPath();c.moveTo(x0,yb);nodes.forEach(([X,Y],i)=>{if(i){c.lineTo(X,nodes[i-1][1]);c.lineTo(X,Y)}else c.lineTo(X,Y)});c.lineTo(x1,yb);c.closePath();c.fillStyle=gradient(0,yt,0,yb,[k+'55',k+'00']);c.fill()
+   c.beginPath();nodes.forEach(([X,Y],i)=>{if(i){c.lineTo(X,nodes[i-1][1]);c.lineTo(X,Y)}else c.moveTo(X,Y)});c.strokeStyle=k;c.lineWidth=4+4*f;c.lineJoin='round';c.stroke();c.restore()
+   path([[x0,yb],[x1,yb]],'#ffffff22',1)
+   nodes.forEach(([X,Y],i)=>{const on=build(.15+i*.2,.5);path([[X,Y],[X,yb]],grid,2);if(i===selected)halo(X,Y,44,k+'88');disc(X,Y,(i===selected?9+9*f:5+6*f)*on,i===selected?pale:k);if(i===selected)disc(X,Y,5,k)
+    lt(caption(i,String(i+1)),X,yb+36,20,i===selected?pale:muted,step*.95,600,'center')})
+   const [sx,sy]=nodes[selected]||[0,0],txt=readout(data[selected]??0),tw=Math.max(96,txt.length*17+36),tx=Math.max(L+tw/2,Math.min(RR-tw/2,sx))
+   box(tx-tw/2,sy-70,tw,44,14,'#0b0a12ee','#ffffff38');tab(txt,tx,sy-48,26,pale,800,'center',tw-16)
+  }
+  c.restore()
  }
  function draw(){
   if('letterSpacing' in c)c.letterSpacing=(o.tracking||0)+'px'
