@@ -1,7 +1,7 @@
 // Shared site navigation. One link list for every standalone page; pages keep their own links as a no-JS fallback.
 (function(){
  var s=document.currentScript,base=s&&s.src?s.src.replace(/[^\/]*$/,''):'',here=location.pathname.split('/').pop()||'index.html'
- var links=[['Library','library.html'],['Essentials','essentials.html'],['Page builder','builder.html'],['Mix gallery','gallery.html'],['See it on your site','site-preview.html'],['Brands','brands.html']]
+ var links=[['Library','library.html'],['Essentials','essentials.html'],['Page builder','builder.html'],['Mix gallery','gallery.html'],['See it on your site','site-preview.html'],['Brands','brands.html'],['Pricing','pricing.html']]
  var h=document.querySelector('header');if(!h)return
  Array.prototype.slice.call(h.querySelectorAll(':scope>a, :scope>nav')).forEach(function(n){if(!/\b(brand|word)\b/.test(n.className)&&!n.querySelector('img'))n.remove()})
  var nav=document.createElement('nav');nav.className='sitenav';nav.setAttribute('aria-label','Site')

@@ -81,6 +81,16 @@ const FormaPro=(()=>{
   },
   socialCredit(){const s=snapshot();return !s.enforced||s.active?'':creditText(formaTiers.brand)},
   tierOf(slug){return formaTiers.pro.includes(slug)?'pro':'free'},
+  slugOf(name){return String(name).toLowerCase().replaceAll(' ','-')},
+  // Templates are numbered in the site and named in tiers.json; this is the one bridge. Needs the global `presets` (presets.js).
+  tierOfId(id){return typeof presets!=='undefined'&&presets[id]?api.tierOf(api.slugOf(presets[id][0])):'free'},
+  // True when Pro features are held back: licensing is live and no valid licence is present. Previewing is never held back.
+  locked(){return !snapshot().unlocked},
+  // Names of the Pro templates a scene uses, so an export or a page can say exactly what needs a licence.
+  proNamesIn(scene){
+   const out=[];for(const l of (scene&&scene.layers)||[]){const id=l&&l.cfg&&l.cfg.id;if(Number.isInteger(id)&&api.tierOfId(id)==='pro'&&!out.includes(presets[id][0]))out.push(presets[id][0])}
+   return out
+  },
   get ready(){return done},
   configure(next){hooks={...next};load();return done},
   brandKeys:()=>formaTiers.brandKeys

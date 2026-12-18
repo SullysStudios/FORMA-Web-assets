@@ -5,6 +5,8 @@
   const checkoutUrl = '';
   const plan = 'pro';
   window.FormaAnalytics?.track('pricing_view', {plan});
+  // The number comes from dist/tiers.json (via the generated tiers-data.js), never typed by hand.
+  if (typeof formaTiers !== 'undefined') document.getElementById('pro-count').textContent = formaTiers.pro.length + ' showcase';
 
   let destination;
   try {

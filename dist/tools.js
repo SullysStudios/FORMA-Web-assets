@@ -211,6 +211,7 @@ $('export').onclick=()=>{
   $('formats').append(button)
  }
  $('note').setAttribute('aria-live','polite')
+ $('note').insertAdjacentHTML('afterend','<div id="proLock" aria-live="polite"></div>')
  function update(){
   let i=formats.indexOf(format)
   Array.from($('formats').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
@@ -221,6 +222,11 @@ $('export').onclick=()=>{
    $('code').value=platformExport(format,c,runtime,presets[c.id][0],bg)
   }else $('code').value=format==='react'?reactCode(c,bg):output(c,format,bg)
   $('code').value=FormaPro.applyCredit($('code').value,format)
+  // A Pro template previews freely; its code needs a licence once licensing is live. The preset JSON is a save file and stays open.
+  const held=format!=='json'&&FormaPro.locked()&&FormaPro.tierOfId(c.id)==='pro'
+  if(held)$('code').value=''
+  $('code').hidden=held;$('copy').disabled=$('download').disabled=held
+  $('proLock').innerHTML=held?FormaProLock.note(presets[c.id][0]):''
   $('copy').textContent='Copy code'
   $('download').textContent=platform?'Download .'+platform[1]:['Download HTML','Download HTML','Download JS','Download JSON','Download JSX'][i]
   const help=platform?platform[2]:['Paste into a page that allows inline scripts.','Open this complete page directly in a browser.','Import mount and call mount(canvas) in a sized container. Call .destroy() on unmount.'+(c.motion===3?' Set the outer wrapper to 300vh and the inner one to sticky, top 0.':''),'Import this editable preset from Studio tools on another device.','Save as FormaMotion.jsx and render <FormaMotion />. React is the only dependency.'][i]
