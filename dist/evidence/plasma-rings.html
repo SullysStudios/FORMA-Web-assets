@@ -11,7 +11,7 @@
  <img src="../62.webp" alt="" width="500" height="305"></div>
  <p>These are automated checks. A frame cost pass means the measurement completed. Budget status is shown separately. <a href="index.html#method">Read the methodology and limits</a>.</p>
  <section id="chromium"><h2>Chromium</h2><p>138.0.7204.0 · linux 7.0.0-1020-azure x64 · WebGL unavailable </p>
- <p>Measured <time>2026-12-15T08:58:52.674Z</time><br>Engine <code>9605dc9c4c6831eb74bbd57df887d538519aa1027a48f7873e8d5021d3e318bb</code></p>
+ <p>Measured <time>2026-12-18T08:15:24.163Z</time><br>Engine <code>19573b2ce1362ce1e731c29faf3f22798d44077032cea73a7a99a62d6eb1ccb5</code></p>
  <table class="checks"><caption>Chromium results</caption>
  <thead><tr><th scope="col">Check</th><th scope="col">Lab</th><th scope="col">Measurements</th><th scope="col">Phone</th></tr></thead>
  <tbody><tr><th scope="row">Repeatability</th><td><strong class="good">Pass</strong></td><td>3 pixel hashes<details><summary>View repeatability data</summary><pre>{
@@ -34,12 +34,12 @@
   &quot;pass&quot;: true
 }</pre></details></td><td></td></tr><tr><th scope="row">Spec validity</th><td><strong class="good">Pass</strong></td><td><details><summary>View spec validity data</summary><pre>{
   &quot;pass&quot;: true
-}</pre></details></td><td></td></tr><tr><th scope="row">Frame cost</th><td><strong class="good">Pass</strong></td><td><strong class="bad">over budget</strong><p><b>390 × 240 at 3× DPR</b> · 4× CPU throttle<br>Canvas 780 × 480 pixels<br>p50 50.00 ms · p95 50.10 ms · 100.0% late<br>Limits of 140.00 ms p95 and 25.0% late</p><p><b>1280 × 720</b> · Unthrottled<br>Canvas 1280 × 720 pixels<br>p50 16.70 ms · p95 16.80 ms · 0.0% late<br>Limits of 34.00 ms p95 and 25.0% late</p><details><summary>View frame cost data</summary><pre>{
+}</pre></details></td><td></td></tr><tr><th scope="row">Frame cost</th><td><strong class="good">Pass</strong></td><td><strong class="bad">over budget</strong><p><b>390 × 240 at 3× DPR</b> · 4× CPU throttle<br>Canvas 780 × 480 pixels<br>p50 58.35 ms · p95 66.80 ms · 100.0% late<br>Limits of 140.00 ms p95 and 25.0% late</p><p><b>1280 × 720</b> · Unthrottled<br>Canvas 1280 × 720 pixels<br>p50 16.70 ms · p95 16.70 ms · 0.0% late<br>Limits of 34.00 ms p95 and 25.0% late</p><details><summary>View frame cost data</summary><pre>{
   &quot;pass&quot;: true,
   &quot;card&quot;: {
     &quot;throttle&quot;: 4,
-    &quot;p50&quot;: 50,
-    &quot;p95&quot;: 50.09999999999991,
+    &quot;p50&quot;: 58.34999999999991,
+    &quot;p95&quot;: 66.80000000000018,
     &quot;droppedRatio&quot;: 1,
     &quot;runs&quot;: [
       {
@@ -47,8 +47,8 @@
         &quot;width&quot;: 780,
         &quot;height&quot;: 480,
         &quot;dpr&quot;: 3,
-        &quot;p50&quot;: 50,
-        &quot;p95&quot;: 166.5999999999999,
+        &quot;p50&quot;: 66.70000000000005,
+        &quot;p95&quot;: 200,
         &quot;droppedRatio&quot;: 1
       },
       {
@@ -56,8 +56,8 @@
         &quot;width&quot;: 780,
         &quot;height&quot;: 480,
         &quot;dpr&quot;: 3,
-        &quot;p50&quot;: 50,
-        &quot;p95&quot;: 50.09999999999991,
+        &quot;p50&quot;: 50.049999999999955,
+        &quot;p95&quot;: 66.80000000000018,
         &quot;droppedRatio&quot;: 1
       },
       {
@@ -65,16 +65,16 @@
         &quot;width&quot;: 780,
         &quot;height&quot;: 480,
         &quot;dpr&quot;: 3,
-        &quot;p50&quot;: 49.90000000000009,
-        &quot;p95&quot;: 50.09999999999991,
+        &quot;p50&quot;: 58.34999999999991,
+        &quot;p95&quot;: 66.70000000000027,
         &quot;droppedRatio&quot;: 1
       }
     ]
   },
   &quot;desktop&quot;: {
     &quot;throttle&quot;: 1,
-    &quot;p50&quot;: 16.699999999999932,
-    &quot;p95&quot;: 16.800000000000068,
+    &quot;p50&quot;: 16.69999999999999,
+    &quot;p95&quot;: 16.700000000000045,
     &quot;droppedRatio&quot;: 0,
     &quot;runs&quot;: [
       {
@@ -83,7 +83,7 @@
         &quot;height&quot;: 720,
         &quot;dpr&quot;: 1,
         &quot;p50&quot;: 16.69999999999999,
-        &quot;p95&quot;: 50,
+        &quot;p95&quot;: 66.6,
         &quot;droppedRatio&quot;: 0.16666666666666666
       },
       {
@@ -91,7 +91,7 @@
         &quot;width&quot;: 1280,
         &quot;height&quot;: 720,
         &quot;dpr&quot;: 1,
-        &quot;p50&quot;: 16.699999999999932,
+        &quot;p50&quot;: 16.69999999999999,
         &quot;p95&quot;: 16.700000000000045,
         &quot;droppedRatio&quot;: 0
       },
@@ -101,7 +101,7 @@
         &quot;height&quot;: 720,
         &quot;dpr&quot;: 1,
         &quot;p50&quot;: 16.699999999999932,
-        &quot;p95&quot;: 16.800000000000068,
+        &quot;p95&quot;: 16.700000000000045,
         &quot;droppedRatio&quot;: 0
       }
     ]
@@ -112,17 +112,17 @@
 }</pre></details></td><td></td></tr><tr><th scope="row">Accessibility</th><td><strong class="good">Pass</strong></td><td>0 automated violations<details><summary>View accessibility data</summary><pre>{
   &quot;pass&quot;: true,
   &quot;violations&quot;: []
-}</pre></details></td><td></td></tr><tr><th scope="row">Export size</th><td><strong class="good">Pass</strong></td><td>HTML 215521 bytes · embed 215322 bytes<details><summary>View export size data</summary><pre>{
+}</pre></details></td><td></td></tr><tr><th scope="row">Export size</th><td><strong class="good">Pass</strong></td><td>HTML 290885 bytes · embed 290686 bytes<details><summary>View export size data</summary><pre>{
   &quot;pass&quot;: true,
-  &quot;html&quot;: 215521,
-  &quot;embed&quot;: 215322
+  &quot;html&quot;: 290885,
+  &quot;embed&quot;: 290686
 }</pre></details></td><td></td></tr><tr><th scope="row">Export round trip</th><td><strong class="good">Pass</strong></td><td><details><summary>View export round trip data</summary><pre>{
   &quot;pass&quot;: true,
   &quot;preset&quot;: true,
   &quot;html&quot;: true,
   &quot;embed&quot;: true
-}</pre></details></td><td></td></tr></tbody></table></section><section id="firefox"><h2>Firefox</h2><p>141.0 · linux 7.0.0-1018-aws x64 · WebGL unavailable </p>
- <p>Measured <time>2026-12-15T08:59:12.711Z</time><br>Engine <code>9605dc9c4c6831eb74bbd57df887d538519aa1027a48f7873e8d5021d3e318bb</code></p>
+}</pre></details></td><td></td></tr></tbody></table></section><section id="firefox"><h2>Firefox</h2><p>141.0 · linux 7.0.0-1020-azure x64 · WebGL unavailable </p>
+ <p>Measured <time>2026-12-18T08:15:44.008Z</time><br>Engine <code>19573b2ce1362ce1e731c29faf3f22798d44077032cea73a7a99a62d6eb1ccb5</code></p>
  <table class="checks"><caption>Firefox results</caption>
  <thead><tr><th scope="col">Check</th><th scope="col">Lab</th><th scope="col">Measurements</th><th scope="col">Phone</th></tr></thead>
  <tbody><tr><th scope="row">Repeatability</th><td><strong class="good">Pass</strong></td><td>3 pixel hashes<details><summary>View repeatability data</summary><pre>{
@@ -145,75 +145,75 @@
   &quot;pass&quot;: true
 }</pre></details></td><td></td></tr><tr><th scope="row">Spec validity</th><td><strong class="good">Pass</strong></td><td><details><summary>View spec validity data</summary><pre>{
   &quot;pass&quot;: true
-}</pre></details></td><td></td></tr><tr><th scope="row">Frame cost</th><td><strong class="good">Pass</strong></td><td><strong class="">unrated</strong><p><b>390 × 240 at 3× DPR</b> · Unthrottled<br>Canvas 780 × 480 pixels<br>p50 33.18 ms · p95 33.46 ms · 66.7% late</p><p><b>1280 × 720</b> · Unthrottled<br>Canvas 1280 × 720 pixels<br>p50 33.23 ms · p95 34.16 ms · 66.7% late</p><details><summary>View frame cost data</summary><pre>{
+}</pre></details></td><td></td></tr><tr><th scope="row">Frame cost</th><td><strong class="good">Pass</strong></td><td><strong class="">unrated</strong><p><b>390 × 240 at 3× DPR</b> · Unthrottled<br>Canvas 780 × 480 pixels<br>p50 33.86 ms · p95 50.34 ms · 100.0% late</p><p><b>1280 × 720</b> · Unthrottled<br>Canvas 1280 × 720 pixels<br>p50 41.30 ms · p95 50.32 ms · 100.0% late</p><details><summary>View frame cost data</summary><pre>{
   &quot;pass&quot;: true,
   &quot;card&quot;: {
     &quot;throttle&quot;: 1,
-    &quot;p50&quot;: 33.17999999999995,
-    &quot;p95&quot;: 33.460000000000036,
-    &quot;droppedRatio&quot;: 0.6666666666666666,
+    &quot;p50&quot;: 33.86000000000004,
+    &quot;p95&quot;: 50.339999999999975,
+    &quot;droppedRatio&quot;: 1,
     &quot;runs&quot;: [
       {
         &quot;frames&quot;: 12,
         &quot;width&quot;: 780,
         &quot;height&quot;: 480,
         &quot;dpr&quot;: 3,
-        &quot;p50&quot;: 33.3,
-        &quot;p95&quot;: 33.460000000000036,
-        &quot;droppedRatio&quot;: 0.6666666666666666
+        &quot;p50&quot;: 33.86000000000004,
+        &quot;p95&quot;: 50.339999999999975,
+        &quot;droppedRatio&quot;: 1
       },
       {
         &quot;frames&quot;: 12,
         &quot;width&quot;: 780,
         &quot;height&quot;: 480,
         &quot;dpr&quot;: 3,
-        &quot;p50&quot;: 33.17999999999995,
-        &quot;p95&quot;: 34.120000000000005,
-        &quot;droppedRatio&quot;: 0.6666666666666666
+        &quot;p50&quot;: 33.27000000000004,
+        &quot;p95&quot;: 50.34000000000003,
+        &quot;droppedRatio&quot;: 1
       },
       {
         &quot;frames&quot;: 12,
         &quot;width&quot;: 780,
         &quot;height&quot;: 480,
         &quot;dpr&quot;: 3,
-        &quot;p50&quot;: 33.159999999999854,
-        &quot;p95&quot;: 33.179999999999836,
-        &quot;droppedRatio&quot;: 0.6666666666666666
+        &quot;p50&quot;: 34.139999999999986,
+        &quot;p95&quot;: 49.36000000000013,
+        &quot;droppedRatio&quot;: 1
       }
     ]
   },
   &quot;desktop&quot;: {
     &quot;throttle&quot;: 1,
-    &quot;p50&quot;: 33.22999999999996,
-    &quot;p95&quot;: 34.16000000000008,
-    &quot;droppedRatio&quot;: 0.6666666666666666,
+    &quot;p50&quot;: 41.299999999999955,
+    &quot;p95&quot;: 50.319999999999936,
+    &quot;droppedRatio&quot;: 1,
     &quot;runs&quot;: [
       {
         &quot;frames&quot;: 12,
         &quot;width&quot;: 1280,
         &quot;height&quot;: 720,
         &quot;dpr&quot;: 1,
-        &quot;p50&quot;: 33.24000000000002,
-        &quot;p95&quot;: 34.21999999999997,
-        &quot;droppedRatio&quot;: 0.6666666666666666
+        &quot;p50&quot;: 41.69,
+        &quot;p95&quot;: 50.54000000000002,
+        &quot;droppedRatio&quot;: 1
       },
       {
         &quot;frames&quot;: 12,
         &quot;width&quot;: 1280,
         &quot;height&quot;: 720,
         &quot;dpr&quot;: 1,
-        &quot;p50&quot;: 33.22999999999996,
-        &quot;p95&quot;: 34.16000000000008,
-        &quot;droppedRatio&quot;: 0.6666666666666666
+        &quot;p50&quot;: 33.200000000000045,
+        &quot;p95&quot;: 50.319999999999936,
+        &quot;droppedRatio&quot;: 1
       },
       {
         &quot;frames&quot;: 12,
         &quot;width&quot;: 1280,
         &quot;height&quot;: 720,
         &quot;dpr&quot;: 1,
-        &quot;p50&quot;: 33.22000000000003,
-        &quot;p95&quot;: 34.1400000000001,
-        &quot;droppedRatio&quot;: 0.8333333333333334
+        &quot;p50&quot;: 41.299999999999955,
+        &quot;p95&quot;: 50.319999999999936,
+        &quot;droppedRatio&quot;: 1
       }
     ]
   }
@@ -223,17 +223,17 @@
 }</pre></details></td><td></td></tr><tr><th scope="row">Accessibility</th><td><strong class="good">Pass</strong></td><td>0 automated violations<details><summary>View accessibility data</summary><pre>{
   &quot;pass&quot;: true,
   &quot;violations&quot;: []
-}</pre></details></td><td></td></tr><tr><th scope="row">Export size</th><td><strong class="good">Pass</strong></td><td>HTML 215521 bytes · embed 215322 bytes<details><summary>View export size data</summary><pre>{
+}</pre></details></td><td></td></tr><tr><th scope="row">Export size</th><td><strong class="good">Pass</strong></td><td>HTML 290885 bytes · embed 290686 bytes<details><summary>View export size data</summary><pre>{
   &quot;pass&quot;: true,
-  &quot;html&quot;: 215521,
-  &quot;embed&quot;: 215322
+  &quot;html&quot;: 290885,
+  &quot;embed&quot;: 290686
 }</pre></details></td><td></td></tr><tr><th scope="row">Export round trip</th><td><strong class="good">Pass</strong></td><td><details><summary>View export round trip data</summary><pre>{
   &quot;pass&quot;: true,
   &quot;preset&quot;: true,
   &quot;html&quot;: true,
   &quot;embed&quot;: true
-}</pre></details></td><td></td></tr></tbody></table></section><section id="webkit"><h2>WebKit</h2><p>26.0 · linux 7.0.0-1018-aws x64 · WebGL unknown Apple GPU</p>
- <p>Measured <time>2026-12-15T08:59:12.724Z</time><br>Engine <code>9605dc9c4c6831eb74bbd57df887d538519aa1027a48f7873e8d5021d3e318bb</code></p>
+}</pre></details></td><td></td></tr></tbody></table></section><section id="webkit"><h2>WebKit</h2><p>26.0 · linux 7.0.0-1020-azure x64 · WebGL unknown Apple GPU</p>
+ <p>Measured <time>2026-12-18T08:16:10.510Z</time><br>Engine <code>19573b2ce1362ce1e731c29faf3f22798d44077032cea73a7a99a62d6eb1ccb5</code></p>
  <table class="checks"><caption>WebKit results</caption>
  <thead><tr><th scope="col">Check</th><th scope="col">Lab</th><th scope="col">Measurements</th><th scope="col">Phone</th></tr></thead>
  <tbody><tr><th scope="row">Repeatability</th><td><strong class="good">Pass</strong></td><td>3 pixel hashes<details><summary>View repeatability data</summary><pre>{
@@ -256,12 +256,12 @@
   &quot;pass&quot;: true
 }</pre></details></td><td></td></tr><tr><th scope="row">Spec validity</th><td><strong class="good">Pass</strong></td><td><details><summary>View spec validity data</summary><pre>{
   &quot;pass&quot;: true
-}</pre></details></td><td></td></tr><tr><th scope="row">Frame cost</th><td><strong class="good">Pass</strong></td><td><strong class="">unrated</strong><p><b>390 × 240 at 3× DPR</b> · Unthrottled<br>Canvas 780 × 480 pixels<br>p50 16.00 ms · p95 16.00 ms · 0.0% late</p><p><b>1280 × 720</b> · Unthrottled<br>Canvas 1280 × 720 pixels<br>p50 16.00 ms · p95 17.00 ms · 0.0% late</p><details><summary>View frame cost data</summary><pre>{
+}</pre></details></td><td></td></tr><tr><th scope="row">Frame cost</th><td><strong class="good">Pass</strong></td><td><strong class="">unrated</strong><p><b>390 × 240 at 3× DPR</b> · Unthrottled<br>Canvas 780 × 480 pixels<br>p50 17.50 ms · p95 19.00 ms · 0.0% late</p><p><b>1280 × 720</b> · Unthrottled<br>Canvas 1280 × 720 pixels<br>p50 19.00 ms · p95 20.00 ms · 0.0% late</p><details><summary>View frame cost data</summary><pre>{
   &quot;pass&quot;: true,
   &quot;card&quot;: {
     &quot;throttle&quot;: 1,
-    &quot;p50&quot;: 16,
-    &quot;p95&quot;: 16,
+    &quot;p50&quot;: 17.5,
+    &quot;p95&quot;: 19,
     &quot;droppedRatio&quot;: 0,
     &quot;runs&quot;: [
       {
@@ -269,34 +269,34 @@
         &quot;width&quot;: 780,
         &quot;height&quot;: 480,
         &quot;dpr&quot;: 3,
-        &quot;p50&quot;: 16,
-        &quot;p95&quot;: 16,
-        &quot;droppedRatio&quot;: 0
-      },
-      {
-        &quot;frames&quot;: 12,
-        &quot;width&quot;: 780,
-        &quot;height&quot;: 480,
-        &quot;dpr&quot;: 3,
-        &quot;p50&quot;: 16,
-        &quot;p95&quot;: 16,
-        &quot;droppedRatio&quot;: 0
-      },
-      {
-        &quot;frames&quot;: 12,
-        &quot;width&quot;: 780,
-        &quot;height&quot;: 480,
-        &quot;dpr&quot;: 3,
-        &quot;p50&quot;: 16,
+        &quot;p50&quot;: 17,
         &quot;p95&quot;: 18,
         &quot;droppedRatio&quot;: 0
+      },
+      {
+        &quot;frames&quot;: 12,
+        &quot;width&quot;: 780,
+        &quot;height&quot;: 480,
+        &quot;dpr&quot;: 3,
+        &quot;p50&quot;: 17.5,
+        &quot;p95&quot;: 19,
+        &quot;droppedRatio&quot;: 0
+      },
+      {
+        &quot;frames&quot;: 12,
+        &quot;width&quot;: 780,
+        &quot;height&quot;: 480,
+        &quot;dpr&quot;: 3,
+        &quot;p50&quot;: 17.5,
+        &quot;p95&quot;: 22,
+        &quot;droppedRatio&quot;: 0.16666666666666666
       }
     ]
   },
   &quot;desktop&quot;: {
     &quot;throttle&quot;: 1,
-    &quot;p50&quot;: 16,
-    &quot;p95&quot;: 17,
+    &quot;p50&quot;: 19,
+    &quot;p95&quot;: 20,
     &quot;droppedRatio&quot;: 0,
     &quot;runs&quot;: [
       {
@@ -304,8 +304,8 @@
         &quot;width&quot;: 1280,
         &quot;height&quot;: 720,
         &quot;dpr&quot;: 1,
-        &quot;p50&quot;: 16,
-        &quot;p95&quot;: 17,
+        &quot;p50&quot;: 19.5,
+        &quot;p95&quot;: 20,
         &quot;droppedRatio&quot;: 0
       },
       {
@@ -313,8 +313,8 @@
         &quot;width&quot;: 1280,
         &quot;height&quot;: 720,
         &quot;dpr&quot;: 1,
-        &quot;p50&quot;: 16,
-        &quot;p95&quot;: 17,
+        &quot;p50&quot;: 19,
+        &quot;p95&quot;: 20,
         &quot;droppedRatio&quot;: 0
       },
       {
@@ -322,9 +322,9 @@
         &quot;width&quot;: 1280,
         &quot;height&quot;: 720,
         &quot;dpr&quot;: 1,
-        &quot;p50&quot;: 16,
-        &quot;p95&quot;: 17,
-        &quot;droppedRatio&quot;: 0
+        &quot;p50&quot;: 19,
+        &quot;p95&quot;: 25,
+        &quot;droppedRatio&quot;: 0.16666666666666666
       }
     ]
   }
@@ -334,10 +334,10 @@
 }</pre></details></td><td></td></tr><tr><th scope="row">Accessibility</th><td><strong class="good">Pass</strong></td><td>0 automated violations<details><summary>View accessibility data</summary><pre>{
   &quot;pass&quot;: true,
   &quot;violations&quot;: []
-}</pre></details></td><td></td></tr><tr><th scope="row">Export size</th><td><strong class="good">Pass</strong></td><td>HTML 215521 bytes · embed 215322 bytes<details><summary>View export size data</summary><pre>{
+}</pre></details></td><td></td></tr><tr><th scope="row">Export size</th><td><strong class="good">Pass</strong></td><td>HTML 290885 bytes · embed 290686 bytes<details><summary>View export size data</summary><pre>{
   &quot;pass&quot;: true,
-  &quot;html&quot;: 215521,
-  &quot;embed&quot;: 215322
+  &quot;html&quot;: 290885,
+  &quot;embed&quot;: 290686
 }</pre></details></td><td></td></tr><tr><th scope="row">Export round trip</th><td><strong class="good">Pass</strong></td><td><details><summary>View export round trip data</summary><pre>{
   &quot;pass&quot;: true,
   &quot;preset&quot;: true,
