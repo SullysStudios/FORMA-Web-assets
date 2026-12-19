@@ -1,5 +1,5 @@
-// Forma settings — edit the JSON below or copy it into Forma.
-const formaSettings = {
+// Lissome settings — edit the JSON below or copy it into Lissome.
+const lissomeSettings = {
   "spec": "forma/1",
   "kind": "template",
   "template": {
@@ -16,7 +16,7 @@ const formaSettings = {
     "material": 0,
     "motion": 0,
     "detail": 58,
-    "text": "Forma",
+    "text": "Lissome",
     "scale": 100,
     "speed": 1,
     "interactive": true,
@@ -33,12 +33,12 @@ const formaSettings = {
     "paused": false
   }
 };
-// End Forma settings
+// End Lissome settings
 // Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.
 // Poster: a tint gradient shows until the first frame (poster:"css background" to change, poster:false to skip).
 // Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).
 // Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.
-export const preset=formaSettings.template;
+export const preset=lissomeSettings.template;
 export function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}
 function usesMesh(id){return id===51||id<5||(id>=29&&id<=44)||(id>=130&&id<=135)}
 function samplePath(track,t){
@@ -407,7 +407,7 @@ function Studio(canvas,config,signal={}){
  }
  function draw(){
   if('letterSpacing' in c)c.letterSpacing=(o.tracking||0)+'px'
-  const {id,tint:k,material:m}=o,words=frames(),text=words[0]||'Forma',W=canvas.width,H=canvas.height,unit=min(W/1000,H/610),w=W/unit,h=H/unit,f=o.detail/100
+  const {id,tint:k,material:m}=o,words=frames(),text=words[0]||'Lissome',W=canvas.width,H=canvas.height,unit=min(W/1000,H/610),w=W/unit,h=H/unit,f=o.detail/100
   const z=o.scale/100,p=clamp(scroll),t=(o.reverse?-1:1)*(o.motion===3?p*6:time),mx=x*500,my=y*300,amt=o.blend/100
   const dark='#101019',pale='#fcfaff',soft=k+'44',mid=k+'99',chrome=gradient(-70,-150,70,165,[pale,k,'#6a6078',k,pale,k]),ink=m===0?chrome:m===1?k:pale
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);c.translate(W/2,H/2);c.scale(unit,unit);hits=[]
@@ -1259,7 +1259,7 @@ function Studio(canvas,config,signal={}){
      const spx=clamp(lx-bx,-BW/2,BW/2),spy=clamp(ly-by,-BH/2,BH/2);halo(spx,spy,150,alpha('#ffffff',.38*prox+.06))
      c.fillStyle=gradient(0,-BH/2,0,BH/2,['#ffffff30','#ffffff00','#00000030']);c.fillRect(-BW/2,-BH/2,BW,BH)
      c.restore();rim(BW,BH,R,'#ffffff55')
-     const tx2=(lx-bx)*.06,ty2=(ly-by)*.08;type(text==='Forma'?'Get started':text,tx2-16,2+ty2,34,dark,250,800)
+     const tx2=(lx-bx)*.06,ty2=(ly-by)*.08;type(text==='Lissome'?'Get started':text,tx2-16,2+ty2,34,dark,250,800)
      c.lineWidth=4.5;c.lineCap='round';c.lineJoin='round';c.strokeStyle=dark;const ax=BW/2-46+tx2*1.6+4*prox;path([[ax-8,-9+ty2],[ax,0+ty2],[ax-8,9+ty2]],dark,4.5);path([[ax-20,ty2],[ax,ty2]],dark,4.5)
      c.restore()
      if(active||!manual){c.globalAlpha=.9;c.lineWidth=2;c.strokeStyle=pale;c.beginPath();c.arc(lx,ly,lerp(16,9,down?1:0),0,T);c.stroke();disc(lx,ly,3.2,pale);c.globalAlpha=1}
@@ -1311,7 +1311,7 @@ function Studio(canvas,config,signal={}){
      if(de>=0&&de<.8){const q=de/.8;arc(0,0,RR+14+ease(q)*50,0,T,alpha(k,1-q),5*(1-q)+.5);arc(0,0,RR+14+ease(clamp(q-.12)*1.14)*80,0,T,alpha(hi,(1-q)*.6),3)}
      c.restore()
      if(de>=0)confetti(0,-RR*.4,de,18,3)
-     type(de>=0?'Deleted':p>.02?'Keep holding…':text==='Forma'?'Hold to delete':text,0,RR+52,26,pale,380,700)
+     type(de>=0?'Deleted':p>.02?'Keep holding…':text==='Lissome'?'Hold to delete':text,0,RR+52,26,pale,380,700)
      hotspot(0,0,0,RR*2,RR*2)
     }else if(id===219){
      // Segmented Control: the thumb stretches toward its target, the leading edge arriving first, and the figures below roll and regrow.
@@ -1358,7 +1358,7 @@ function Studio(canvas,config,signal={}){
      c.save();c.beginPath();c.roundRect(-FW/2,-FH/2,FW,FH,R);c.clip()
      if(copied){const sw2=ease(clamp(el/.28));box(-FW/2+22,-17,(FW-130)*sw2,34,9,alpha(k,.28))}
      c.restore();rim(FW,FH,R)
-     c.font=font(26,600);const link=words[1]||'forma.so';type(link,-FW/2+24+c.measureText(link).width*.5,2,26,on?pale:'#c9c5d8',FW-140,600);
+     c.font=font(26,600);const link=words[1]||'lissome.so';type(link,-FW/2+24+c.measureText(link).width*.5,2,26,on?pale:'#c9c5d8',FW-140,600);
      c.save();c.translate(kx3,0);c.scale(1-.1*press,1-.1*press)
      const fillq=copied?ease(clamp(el/.2)):1-ease(clamp(el/.25))
      box(-30,-30,60,60,19,mixc('#2e2d3b',k,clamp(fillq)))
@@ -1388,7 +1388,7 @@ function Studio(canvas,config,signal={}){
       const py2=oy2+112;box(ox2,py2,W2-52,6,3,'#ffffff22');box(ox2,py2,(W2-52)*(.22+.5*fract(t*.05)),6,3,k)
       c.globalAlpha=1}
      c.restore();c.restore()
-     type(on?'Now playing':text==='Forma'?'Tap the island':text,0,150,22,on?hi:'#9b98ad',260,600)
+     type(on?'Now playing':text==='Lissome'?'Tap the island':text,0,150,22,on?hi:'#9b98ad',260,600)
      hotspot(0,0,cy,W2,H2)
     }else if(id===223){
      // Star Rating: stars fill in a quick wave with a spring pop, a spark on the last one and a word that rolls to match.
@@ -3534,7 +3534,7 @@ function Studio(canvas,config,signal={}){
     if(id===78)announce(o.text+', '+(light?'on':'off'))
     if(id===221){
      light=1
-     const value=frames()[1]||'forma.so'
+     const value=frames()[1]||'lissome.so'
      const request=++copyRequest
      copyResult=null
      const report=ok=>{

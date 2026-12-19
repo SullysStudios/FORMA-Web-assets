@@ -1,5 +1,5 @@
-// Forma settings — edit the JSON below or copy it into Forma.
-const formaSettings = {
+// Lissome settings — edit the JSON below or copy it into Lissome.
+const lissomeSettings = {
   "spec": "forma/1",
   "kind": "template",
   "template": {
@@ -33,12 +33,12 @@ const formaSettings = {
     "paused": false
   }
 };
-// End Forma settings
+// End Lissome settings
 // Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.
 // Poster: a tint gradient shows until the first frame (poster:"css background" to change, poster:false to skip).
 // Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).
 // Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.
-export const preset=formaSettings.template;
+export const preset=lissomeSettings.template;
 export function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}
 function usesMesh(id){return id===51||id<5||(id>=29&&id<=44)||(id>=130&&id<=135)}
 function samplePath(track,t){
