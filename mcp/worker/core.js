@@ -1,7 +1,7 @@
-const home='https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/'
+const home='https://lissome-motion-lab-ka57.mawaiss564.chatgpt.site/'
 const {templates,finishNames,rigs,images,bundles}=catalogue
 const physics=['Drift','Spring','Wave','Twist','Orbit','Magnet','Elastic','Vortex'],motion=['Float','Spin','Pulse','Scroll']
-const info={name:'forma-motion',title:'Lissome Motion',version:'1.0.0'}
+const info={name:'lissome-motion',title:'Lissome Motion',version:'1.0.0'}
 const versions=['2026-07-28','2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 const capabilities={tools:{}}
 const str=(description,maxLength=120)=>({type:'string',description,maxLength})
@@ -126,9 +126,9 @@ const find=name=>{const t=templates.find(t=>norm(t.name)===norm(name));if(!t)thr
 function motionTokens({personality,format='dtcg'}){
  const m=catalogue.motion
  const recipes=Object.entries(m.recipes).map(([slug,r])=>({slug,...r}))
- if(format==='css')return {format,filename:'forma-motion'+(personality?'-'+personality:'')+'.css',source:personality?m.css[personality]:m.allCSS,recipes}
+ if(format==='css')return {format,filename:'lissome-motion'+(personality?'-'+personality:'')+'.css',source:personality?m.css[personality]:m.allCSS,recipes}
  const tokens=personality?{...m.tokens,motion:{[personality]:m.tokens.motion[personality]}}:m.tokens
- return {format,filename:'forma-motion'+(personality?'-'+personality:'')+'.tokens.json',source:JSON.stringify(tokens,null,2),recipes}
+ return {format,filename:'lissome-motion'+(personality?'-'+personality:'')+'.tokens.json',source:JSON.stringify(tokens,null,2),recipes}
 }
 function compose({name='Lissome scene',driver='Loop',background='#080716',items}){
  const n=items.length,cols=n<2?1:n<5?2:3,rows=Math.ceil(n/cols),round=v=>Math.round(v*100)/100

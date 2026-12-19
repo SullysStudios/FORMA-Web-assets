@@ -41,6 +41,9 @@ try{
  await pro.configure({publicKey,now:t,storage:st})
  let s=pro.proState();assert.deepEqual([s.enforced,s.active,s.preview,s.unlocked,s.tier,s.reason],[true,false,false,false,'free',''])
  assert(/Made with Lissome/.test(pro.applyCredit('<body>x</body>','html')))
+ for(const badge of ['<a class="forma-credit">Made with Forma</a>',"<span data-forma-credit>Made with Forma</span>",pro.applyCredit('<body></body>','html')]){
+  assert.equal(pro.applyCredit(badge,'html'),badge)
+ }
  const events=[];const off=pro.onProChange(x=>events.push(x.active))
  // Wrong key, tampered, malformed, empty: refused, state untouched, nothing stored.
  for(const [k,reason] of [[life.replace(/\.[^.]+$/,'.'+'A'.repeat(86)),'bad-signature'],[flip(life),'bad-signature'],['LISSOME1.x',"malformed"],['',"malformed"],['not a key','malformed']]){

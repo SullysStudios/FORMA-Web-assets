@@ -7,6 +7,8 @@ function creditSource(source,format,config){
  const name=String(config.name),text='Made with '+name,site=config.site
  const attr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')
  if((config.creditFormats||[]).includes(format)){
+  // Existing exports may carry either generation of the badge.
+  if(/<(?:a|span)\b[^>]*\s(?:data-(?:forma|lissome)-credit(?=[\s=>])|class=["'](?:[^"']*\s)?(?:forma|lissome)-credit(?=[\s"']))/i.test(source))return source
   const tag=site?'a':'span',href=site?' href="'+attr(site)+'" rel="noopener"':''
   const css='.lissome-credit{position:fixed;left:12px;bottom:12px;z-index:5;padding:4px 10px;border-radius:99px;background:rgba(20,20,24,.78);color:#fff;font:500 12px/1.4 system-ui,sans-serif;text-decoration:none}'+
    '.lissome-credit:focus-visible{outline:2px solid #fff;outline-offset:0;box-shadow:0 0 0 4px #14141a}@media print{.lissome-credit{display:none}}'

@@ -15,7 +15,7 @@ rmSync(pkgDir,{recursive:true,force:true})
 for(const f of files){mkdirSync(dirname(join(pkgDir,f)),{recursive:true});copyFileSync(join(root,f),join(pkgDir,f))}
 for(const f of readdirSync(join(root,'kits')).filter(f=>f.endsWith('.mjs'))){mkdirSync(join(pkgDir,'kits'),{recursive:true});copyFileSync(join(root,'kits',f),join(pkgDir,'kits',f))}
 for(const f of readdirSync(join(root,'dist/posters'))){mkdirSync(join(pkgDir,'dist/posters'),{recursive:true});copyFileSync(join(root,'dist/posters',f),join(pkgDir,'dist/posters',f))}
-const name=brand.npmPackage||'forma-motion'
+const name=brand.npmPackage||'lissome-motion'
 writeFileSync(join(pkgDir,'package.json'),JSON.stringify({name,version:'1.0.0',description:'Website motion from the terminal: add 3D templates and working components to any project.',license:'SEE LICENSE IN LICENSE',bin:{[brand.cliCommand||'lissome']:'bin/lissome.mjs'},files:[...files,'kits','dist/posters'],engines:{node:'>=20'}},null,2)+'\n')
 writeFileSync(join(pkgDir,'README.md'),'# '+name+'\n\nRun `npx '+name+' init`, then `npx '+name+' add liquid-knot`. Offline; nothing is sent over the network. Commands: `lissome help`.\n')
 const out=execFileSync('npm',['pack','--silent','--pack-destination',stage],{cwd:pkgDir,encoding:'utf8'}).trim().split('\n').pop()

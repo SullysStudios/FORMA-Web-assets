@@ -6,7 +6,7 @@
  "site": null,
  "mcpEndpoint": null,
  "npmPackage": null,
- "cliCommand": "forma",
+ "cliCommand": "lissome",
  "frozen": {
   "why": "Public contracts. Saved projects, exports and embeds in the wild depend on these, so a rename never touches them.",
   "specEnvelope": "forma/1",
