@@ -1,10 +1,10 @@
 # Page kits
 
-Eight complete pages for `forma init --pages`, each designed to look like its own thing and built from Essentials plus scoped CSS. Offline, no dependencies, no external requests.
+Eight complete pages for `lissome init --pages`, each designed to look like its own thing and built from Essentials plus scoped CSS. Offline, no dependencies, no external requests.
 
 ```
-forma kits
-forma init --pages home,404,coming-soon,event --site "Halden Studio" --brand brand.json --dir site
+lissome kits
+lissome init --pages home,404,coming-soon,event --site "Halden Studio" --brand brand.json --dir site
 ```
 
 A name that matches a kit gets that kit's page. Any other name still gets the plain placeholder page, so kits and ordinary pages mix freely. `home` is always added first. `--brand` and `--force` behave as before, and the licence rules are the same as multi-page scaffolding.
@@ -23,15 +23,15 @@ A name that matches a kit gets that kit's page. Any other name still gets the pl
 ## 3D hero (`--hero`)
 
 ```
-forma init --pages home,coming-soon,event,case-study --hero liquid-knot --brand brand.json --dir site
+lissome init --pages home,coming-soon,event,case-study --hero liquid-knot --brand brand.json --dir site
 ```
 
 Adds one hero template to the kits that have a hero slot: **coming-soon, event and case-study**. Other kits ignore it, and plain scaffolds stay fully offline and 3D-free.
 
-- The hero is the same self-contained embed that `forma add <template> --format embed` writes, with its still poster (`<template>.webp`, `-600.webp`) copied beside the pages. The still shows first, crossfades to the live canvas, and under reduced motion (OS setting or the site switch) the hero stays paused on the still.
+- The hero is the same self-contained embed that `lissome add <template> --format embed` writes, with its still poster (`<template>.webp`, `-600.webp`) copied beside the pages. The still shows first, crossfades to the live canvas, and under reduced motion (OS setting or the site switch) the hero stays paused on the still.
 - It sits in a bounded rounded stage with the template's built-in pause button, never behind text, so headlines and forms keep their contrast.
-- The canvas keeps the template's `aria-label` and stays keyboard reachable like any Forma embed.
-- Only hero templates that ship a still are accepted (`forma list hero`). `--brand` sets its tint, and `--personality` and `--recipe` work as in `add`. Pro templates follow the usual licence rules.
+- The canvas keeps the template's `aria-label` and stays keyboard reachable like any Lissome embed.
+- Only hero templates that ship a still are accepted (`lissome list hero`). `--brand` sets its tint, and `--personality` and `--recipe` work as in `add`. Pro templates follow the usual licence rules.
 - Each page that has the hero carries its own copy of the renderer (about 35 KB), so pages stay independent files.
 
 ## How a kit is built

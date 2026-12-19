@@ -6,7 +6,7 @@
 
 - All 154 templates are canvas drawings. Even "FAQ Accordion", "Newsletter Signup", "Success Check" and "Floating Label" are pictures of interface elements: no real text, no keyboard use, nothing a search engine can read. They look good in a demo but nobody can ship them as their FAQ.
 - About 60% of the catalogue is backgrounds, heroes, sculptures and environments. Striking, but a site needs one hero and dozens of working parts.
-- Nothing connects the pieces. A site built from Forma today would have a beautiful hero and stock buttons, forms and loaders.
+- Nothing connects the pieces. A site built from Lissome today would have a beautiful hero and stock buttons, forms and loaders.
 
 ## 2. The bar for every new item
 
@@ -32,7 +32,7 @@ An item earns its place only if it passes all five:
 ## 4. Roadmap
 
 ### Wave 1: Essentials v1 (shipped)
-32 working components in 8 groups: feedback and forms, loading, numbers and data, navigation, reveals, shop and social, pointer and attention, site-wide. Gallery page, CLI (`forma add <essential>`), MCP (`search_essentials`, `get_essential`), static checks, real-browser and axe checks in CI.
+32 working components in 8 groups: feedback and forms, loading, numbers and data, navigation, reveals, shop and social, pointer and attention, site-wide. Gallery page, CLI (`lissome add <essential>`), MCP (`search_essentials`, `get_essential`), static checks, real-browser and axe checks in CI.
 
 ### Wave 2: Essentials v2 (next 30, the unobvious ones)
 - **Forms:** one-time code input (auto-advance, paste whole code), file drop zone with per-file progress, multi-step form progress, inline edit-in-place, address autocomplete shell, undo snackbar ("Deleted. Undo").
@@ -54,6 +54,6 @@ An item earns its place only if it passes all five:
 
 ## 5. How we will know it is working
 
-- A visitor can build a complete, accessible landing page from Forma alone (vertical slice, S2-C6).
+- A visitor can build a complete, accessible landing page from Lissome alone (vertical slice, S2-C6).
 - Each Essential: under 9 KB, zero axe violations in light and dark, keyboard-complete, a browser test, and a snippet that runs on a blank page.
 - Install time from "found it" to "running on my site": under one minute (copy, CLI or MCP).

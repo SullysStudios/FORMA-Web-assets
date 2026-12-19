@@ -23,7 +23,7 @@ const controlSlug=id=>presets[id][0].toLowerCase().replaceAll(' ','-')
 
 function setControlMatrix(matrix){
  controlMatrix=matrix&&typeof matrix==='object'?matrix:null
- if(typeof document!=='undefined')document.dispatchEvent(new Event('forma:controls'))
+ if(typeof document!=='undefined')document.dispatchEvent(new Event('lissome:controls'))
 }
 function controlsFor(id){
  const list=controlMatrix&&presets[id]&&controlMatrix[controlSlug(id)]

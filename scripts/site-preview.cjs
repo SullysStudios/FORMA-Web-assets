@@ -38,7 +38,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   // Copy gives the real command.
   await page.context().grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{})
   await page.getByRole('button',{name:'Copy the command'}).click()
-  await page.waitForFunction(()=>/forma add empty-state/.test(document.getElementById('say').textContent))
+  await page.waitForFunction(()=>/lissome add empty-state/.test(document.getElementById('say').textContent))
   // Layout: nothing overflows horizontally.
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'overflow '+width)
   assert.deepEqual(errors,[]);assert.deepEqual(requests.filter(u=>/^https?:/.test(u)&&!u.startsWith(url)),[])

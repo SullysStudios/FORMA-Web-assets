@@ -4,7 +4,7 @@ import {execFileSync,spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import assert from 'node:assert/strict'
 const js=n=>readFileSync('dist/'+n+'.js','utf8')
-const E=new Function('structuredClone',['presets','forma','components','spectra','scenes','gltf','portable','spec','tokens','recipes'].map(js).join('\n')+
+const E=new Function('structuredClone',['presets','lissome','components','spectra','scenes','gltf','portable','spec','tokens','recipes'].map(js).join('\n')+
  '\nreturn {setup,presets,starters,validate,readScene,fromSpec,applyPersonality,applyRecipe,personalities,recipes}')(structuredClone)
 const core='const catalogue='+readFileSync('mcp/snapshot/catalogue.json','utf8')+'\n'+js('platforms')+'\n'+readFileSync('mcp/worker/core.js','utf8')
 const {run}=new Function(core+'\nreturn {run}')()
@@ -69,10 +69,10 @@ for(const p of Object.values(dtcg.motion)){
 }
 assert(call('get_motion_tokens',{format:'css'}).source.includes('prefers-reduced-motion: reduce'))
 // CLI end to end in a scratch folder.
-const dir=mkdtempSync(tmpdir()+'/forma-cli-'),cli=process.cwd()+'/bin/forma.mjs'
+const dir=mkdtempSync(tmpdir()+'/lissome-cli-'),cli=process.cwd()+'/bin/lissome.mjs'
 const sh=(...a)=>spawnSync(process.execPath,[cli,...a],{cwd:dir,encoding:'utf8'})
 try{
- assert.match(sh('help').stdout,/forma <command>/)
+ assert.match(sh('help').stdout,/lissome <command>/)
  for(const format of ['html','embed','module','react','preset','vue','svelte','webflow','framer','wordpress','shopify'])
   assert.equal(sh('add','echo-press','--format',format,'--set','speed=1.3','--personality','calm','--out','out/'+format).status,0,format)
  assert(existsSync(dir+'/out/react/echo-press.mjs'))
@@ -91,13 +91,13 @@ try{
  assert.equal(readFileSync(dir+'/ess/hold-confirm.html','utf8').trim(),site.essentialSource(site.essentials.find(e=>e.slug==='hold-confirm')).trim())
  assert.match(sh('essentials','password').stdout,/password-strength/)
  assert.notEqual(sh('add','no-such-template').status,0)
- // init detects the framework, add follows forma.config.json, and a bad licence stops add.
+ // init detects the framework, add follows lissome.config.json, and a bad licence stops add.
  const app=dir+'/app';mkdirSync(app,{recursive:true});writeFileSync(app+'/package.json',JSON.stringify({devDependencies:{vue:'3'}}));mkdirSync(app+'/src')
  const inApp=(...a)=>spawnSync(process.execPath,[cli,...a],{cwd:app,encoding:'utf8'})
- assert.match(inApp('init').stdout,/Detected Vue/);assert.deepEqual(JSON.parse(readFileSync(app+'/forma.config.json','utf8')),{format:'vue',dir:'src/motion'})
+ assert.match(inApp('init').stdout,/Detected Vue/);assert.deepEqual(JSON.parse(readFileSync(app+'/lissome.config.json','utf8')),{format:'vue',dir:'src/motion'})
  assert.notEqual(inApp('init').status,0,'init must not overwrite')
  assert.equal(inApp('add','echo-press').status,0);assert(readdirSync(app+'/src/motion').some(f=>f.endsWith('.vue')))
- assert.equal(inApp('add','echo-press','--out','x','--licence','FORMA1.a.b').status,0,'before licensing launches a bad key is tolerated; scripts/check-tiers.mjs covers the enforced case');assert(existsSync(app+'/x'))
+ assert.equal(inApp('add','echo-press','--out','x','--licence','LISSOME1.a.b').status,0,'before licensing launches a bad key is tolerated; scripts/check-tiers.mjs covers the enforced case');assert(existsSync(app+'/x'))
  assert.equal(inApp('init','--format','nope','--force').status,1)
  // hero templates: stills are copied beside the component and wired in; non-hero templates are untouched
  {const h=sh('add','silk-canopy','--out','hero');assert.equal(h.status,0,h.stderr);assert.match(h.stdout,/Hero layout/)
@@ -107,10 +107,10 @@ try{
   assert.equal(sh('add','silk-canopy','--format','preset','--out','herojson').status,0);assert(!existsSync(dir+'/herojson/silk-canopy.webp'),'no stray stills for formats that cannot use them')
   const plain=sh('add','echo-press','--out','plain');assert(!/Hero layout/.test(plain.stdout)&&!existsSync(dir+'/plain/echo-press.webp'))}
  // UI pictures point at their working Essentials; ordinary templates stay silent about it
- {const faq=sh('show','faq-accordion');assert.equal(faq.status,0,faq.stderr);assert.match(faq.stdout,/Working version.*forma add accordion, forma add faq-filter/)
+ {const faq=sh('show','faq-accordion');assert.equal(faq.status,0,faq.stderr);assert.match(faq.stdout,/Working version.*lissome add accordion, lissome add faq-filter/)
   assert(!/Working version/.test(sh('show','echo-press').stdout))
   assert.equal(sh('add','accordion','--out','pairs').status,0)}
- // forma poster: renders with Playwright when it is installed, otherwise explains how to get it
+ // lissome poster: renders with Playwright when it is installed, otherwise explains how to get it
  {const r=sh('poster','silk-canopy','--set','tint=#c8a46b','--out','posters');const has=!/needs Playwright/.test(r.stderr)
   if(has&&r.status===0){assert(existsSync(dir+'/posters/silk-canopy.jpg')&&existsSync(dir+'/posters/silk-canopy-600.jpg'));assert.match(r.stdout,/data-poster-tint="#c8a46b"/)}
   else if(!has){assert.notEqual(r.status,0);assert.match(r.stderr,/npx playwright install chromium/)}

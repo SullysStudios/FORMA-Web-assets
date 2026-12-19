@@ -5,7 +5,7 @@ const platformFormats={
  svelte:['Svelte','svelte','Save as a Svelte component. Import and render it on the page.'],
  framer:['Framer','tsx','Paste into a Framer code component. Use Preview for motion. The design canvas shows a still.'],
  wordpress:['WordPress','html','Paste the entire block in the WordPress code editor. Requires permission to publish scripts.'],
- shopify:['Shopify','liquid','Save under sections/ in a duplicate theme, then add Forma motion in the theme editor.']
+ shopify:['Shopify','liquid','Save under sections/ in a duplicate theme, then add Lissome motion in the theme editor.']
 }
 function platformExport(format,options,runtime,title,background=false){
  const story=options.motion===3
@@ -16,13 +16,13 @@ function platformExport(format,options,runtime,title,background=false){
  const label=literal(options.text||title)
  const settings=literal({spec:'forma/1',kind:'template',template:options})
  const mount=`function startForma(host,overrides={}){
-// Forma settings — edit the JSON below or copy it into Forma.
-const formaSettings = ${settings};
-// End Forma settings
+// Lissome settings — edit the JSON below or copy it into Lissome.
+const lissomeSettings = ${settings};
+// End Lissome settings
  const canvas=document.createElement('canvas')
  canvas.setAttribute('aria-label',${label})
  host.appendChild(canvas)
- const effect=mountTemplate(canvas,{...formaSettings.template,...overrides})
+ const effect=mountTemplate(canvas,{...lissomeSettings.template,...overrides})
  return ()=>{effect.destroy();canvas.remove()}
 }
 ${runtime}`
@@ -51,7 +51,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
  * @framerIntrinsicWidth 720
  * @framerIntrinsicHeight 440
  */
-export default function FormaMotion({style, speed=${options.speed}, paused=${options.paused}}){
+export default function LissomeMotion({style, speed=${options.speed}, paused=${options.paused}}){
  const host=React.useRef(null)
  const still=paused||RenderTarget.current()===RenderTarget.canvas
  React.useEffect(()=>startForma(host.current,{speed,paused:still}),[speed,still])
@@ -59,7 +59,7 @@ export default function FormaMotion({style, speed=${options.speed}, paused=${opt
   <div ref={host} style={{position:"${story?'sticky':'relative'}",top:0,height:"${story?'100dvh':'100%'}",background:"${background?'#131317':'transparent'}"}} />
  </div>
 }
-addPropertyControls(FormaMotion,{
+addPropertyControls(LissomeMotion,{
  speed:{type:ControlType.Number,min:0.1,max:2.5,step:0.1,defaultValue:${options.speed}},
  paused:{type:ControlType.Boolean,defaultValue:${options.paused}}
 })
@@ -80,9 +80,9 @@ ${mount}`
 })()
 </script>{% endraw %}
 {% schema %}
-{"name":"Forma motion","settings":[],"presets":[{"name":"Forma motion"}]}
+{"name":"Lissome motion","settings":[],"presets":[{"name":"Lissome motion"}]}
 {% endschema %}`
- const embed=shell+'<script>\n(()=>{\n'+mount+'\nstartForma(document.currentScript.previousElementSibling.firstElementChild)\n})()\n</script>'
+ const embed=shell+'<script>\n(()=>{\n'+mount+'\nstartLissome(document.currentScript.previousElementSibling.firstElementChild)\n})()\n</script>'
  if(format==='wordpress')return '<!-- wp:html -->\n'+embed+'\n<!-- /wp:html -->'
  if(format==='webflow')return embed
  throw Error('Unsupported platform')

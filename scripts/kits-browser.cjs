@@ -7,11 +7,11 @@ const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),
 const {execFileSync}=require('node:child_process'),assert=require('node:assert/strict')
 const root=path.resolve(__dirname,'..')
 const shotsDir=process.argv.includes('--shots')?path.resolve(process.argv[process.argv.indexOf('--shots')+1]):null
-const dir=fs.mkdtempSync(path.join(os.tmpdir(),'forma-kits-'))
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'lissome-kits-'))
 const slugs=['404','coming-soon','maintenance','link-in-bio','event','menu','case-study','waitlist']
 const variants={default:null,light:{accent:'#ffd166'},gold:{accent:'#c8a46b',ink:'#2b2118',paper:'#faf6ee'},dark:{ink:'#f5f5f5',paper:'#111111',accent:'#7c5cff'},hero:null}
 for(const [v,brand] of Object.entries(variants)){
- const args=[path.join(root,'bin/forma.mjs'),'init','--pages','home,'+slugs.join(','),'--site','Halden Studio','--dir',path.join(dir,v),'--base','/'+v+'/']
+ const args=[path.join(root,'bin/lissome.mjs'),'init','--pages','home,'+slugs.join(','),'--site','Halden Studio','--dir',path.join(dir,v),'--base','/'+v+'/']
  if(v==='hero')args.push('--hero','liquid-knot')
  if(brand){const f=path.join(dir,v+'.brand.json');fs.writeFileSync(f,JSON.stringify(brand));args.push('--brand',f)}
  execFileSync('node',args,{stdio:'pipe'})
@@ -26,7 +26,7 @@ const server=http.createServer((req,res)=>{
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
  const url='http://127.0.0.1:'+server.address().port
  const {chromium}=require('playwright'),axeSrc=require.resolve('axe-core/axe.min.js')
- const browser=await chromium.launch({executablePath:process.env.FORMA_CHROME||undefined,args:['--disable-gpu','--font-render-hinting=none']})
+ const browser=await chromium.launch({executablePath:process.env.LISSOME_CHROME||undefined,args:['--disable-gpu','--font-render-hinting=none']})
  const rules=['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa'],failures=[]
  let scans=0
  try{

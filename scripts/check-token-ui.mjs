@@ -10,7 +10,7 @@ const ui=new Function(['tokens','recipes','token-panel'].map(name=>read('dist/'+
  '\nreturn {tokenArtifact,personalities}')()
 const core='const catalogue='+read('mcp/snapshot/catalogue.json')+'\n'+read('dist/platforms.js')+'\n'+read('mcp/worker/core.js')
 const {run}=new Function(core+'\nreturn {run}')()
-const directory=mkdtempSync(join(tmpdir(),'forma-token-ui-'))
+const directory=mkdtempSync(join(tmpdir(),'lissome-token-ui-'))
 try{
  for(const personality of [undefined,...Object.keys(ui.personalities)])for(const format of ['css','dtcg']){
   const artifact=ui.tokenArtifact(format,personality)
@@ -20,7 +20,7 @@ try{
   assert.equal(artifact.filename,response.filename)
   assert.equal(artifact.source,response.source)
   const path=join(directory,artifact.filename)
-  const args=['bin/forma.mjs','tokens','--format',format,'--out',path]
+  const args=['bin/lissome.mjs','tokens','--format',format,'--out',path]
   if(personality)args.push('--personality',personality)
   execFileSync(process.execPath,args,{stdio:'inherit'})
   assert.equal(read(path),artifact.source)

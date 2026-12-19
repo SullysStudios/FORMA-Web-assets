@@ -1,6 +1,6 @@
 # 3D review · 13 December 2026
 
-Provisional review of the 1000 × 610 software renders and source. The eight scores follow FORMA-GRADE.md in order. Type gets 2 for a text-free object with no overlapping labels. Performance gets 1 pending representative GPU timings. Accessibility gets 1 pending device testing. Motion gets 1 because continuous deformations have no universal loop period. The frame checks below supplement the scores. They do not establish GPU performance.
+Provisional review of the 1000 × 610 software renders and source. The eight scores follow LISSOME-GRADE.md in order. Type gets 2 for a text-free object with no overlapping labels. Performance gets 1 pending representative GPU timings. Accessibility gets 1 pending device testing. Motion gets 1 because continuous deformations have no universal loop period. The frame checks below supplement the scores. They do not establish GPU performance.
 
 | ID | Template | Composition | Motion | Depth | Type | Editability | Performance | Accessibility | Originality | Total | Grade | Observation |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

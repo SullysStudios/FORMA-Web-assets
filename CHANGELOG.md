@@ -1,6 +1,6 @@
 # Changelog
 
-Forma (preferred new name: Swayform, pending trademark clearance). Nothing here has been published; Sully approves each release. The version is 1.0.0 everywhere (package, CLI, MCP).
+Lissome (preferred new name: Swayform, pending trademark clearance). Nothing here has been published; Sully approves each release. The version is 1.0.0 everywhere (package, CLI, MCP).
 
 ## 1.0.0 (unreleased, pending Sully's go/no-go)
 
@@ -15,7 +15,7 @@ Forma (preferred new name: Swayform, pending trademark clearance). Nothing here 
 ### Essentials (working components)
 - 124 real HTML/CSS/JS components in 14 groups, each under 9 KB, with automated keyboard and accessibility checks.
 - New groups: Forms & app states, Commerce & media.
-- 11 canvas "UI picture" templates now point to their working Essentials (`dist/pairs.json`); template pages, `forma show` and the MCP `get_template` show the working version.
+- 11 canvas "UI picture" templates now point to their working Essentials (`dist/pairs.json`); template pages, `lissome show` and the MCP `get_template` show the working version.
 
 ### Tooling
 - CLI commands: list, show, essentials, init (with `--pages` and `--hero`), kits, add (html, embed, module, react, preset, vue, svelte, webflow, framer, wordpress, shopify), brand, poster, social, favicon, variations, compose, tokens, validate, licence, mcp.

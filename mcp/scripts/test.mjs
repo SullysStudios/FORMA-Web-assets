@@ -5,16 +5,16 @@ import {tmpdir} from 'node:os'
 import worker from '../worker/index.js'
 const call=(method,params={},id=1)=>({jsonrpc:'2.0',method,params,id})
 const tool=(name,args)=>call('tools/call',{name,arguments:args})
-const base='https://forma.test'
+const base='https://lissome.test'
 const send=body=>worker.fetch(new Request(base+'/mcp',{method:'POST',body:JSON.stringify(body)}))
 const invoke=async body=>(await (await send(body)).json()).result
 const get=async(name,args)=>{const r=await invoke(tool(name,args));assert(!r.isError,r.content[0].text);return JSON.parse(r.content[0].text)}
 const root=await (await worker.fetch(new Request(base))).text()
 new Function(root.split('<script>')[1].split('</script>')[0])
-const file=await (await worker.fetch(new Request(base+'/forma-mcp.mjs'))).text()
-const dir=fs.mkdtempSync(tmpdir()+'/forma-')
+const file=await (await worker.fetch(new Request(base+'/lissome-mcp.mjs'))).text()
+const dir=fs.mkdtempSync(tmpdir()+'/lissome-')
 try{
- const local=dir+'/forma-mcp.mjs'
+ const local=dir+'/lissome-mcp.mjs'
  fs.writeFileSync(local,file)
  const requests=[call('initialize',{protocolVersion:'2025-11-25'}),{jsonrpc:'2.0',method:'notifications/initialized'},call('tools/list'),tool('search_templates',{query:'particles'}),tool('preview_template',{template:'spiral-galaxy'}),tool('get_template',{template:'liquid-knot'}),tool('mix_template',{template:'liquid-knot',settings:{finish:'Opal'}}),tool('generate_variations',{template:'ion-shell'}),tool('export_component',{template:'echo-press',format:'module'})]
  const localOut=execFileSync(process.execPath,[local],{input:requests.map(v=>JSON.stringify(v)).join('\n')+'\n',encoding:'utf8'}).trim().split('\n').map(s=>JSON.parse(s))

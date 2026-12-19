@@ -1,4 +1,4 @@
-# Forma release and rollback
+# Lissome release and rollback
 
 Keep the public website and private MCP releases separate. A repository merge does not authorise publication. Record the approved target, commit, time, owner and previous working release for each change.
 
@@ -42,7 +42,7 @@ Nothing below is done by the repository merge. Each item needs a named owner and
 
 ### Sully
 - [ ] **Version** Confirm the release number before changing CLI, MCP or package metadata. Record the selected version and target together.
-- [ ] **Trademark search** for Swayform in classes 9 and 42 before any rename of package, CLI, domain or copy. Until then the product ships as Forma.
+- [ ] **Trademark search** for Swayform in classes 9 and 42 before any rename of package, CLI, domain or copy. Until then the product ships as Lissome.
 - [ ] **Licence key.** On a desktop run `node scripts/licence-keygen.mjs <path outside the repo>`, keep the private key offline, and paste only the public key into `dist/licence.js` (`LICENCE_PUBLIC_KEY`, currently null so gating is OFF). Never commit the private key.
 - [ ] **Licence terms** reviewed by a professional.
 - [ ] **Real devices:** Safari on iPhone and Chrome on Android (S2-A2). Automated tests cover Chromium, Firefox and WebKit engines only.
@@ -52,7 +52,7 @@ Nothing below is done by the repository merge. Each item needs a named owner and
 
 ### Build
 - [ ] Main is green, then run the Prepare the candidate commands above.
-- [ ] Regenerate `dist/Forma-240.zip` and `dist/Forma-Scenes.zip` for the release and test both downloads.
+- [ ] Regenerate `dist/Lissome-240.zip` and `dist/Lissome-Scenes.zip` for the release and test both downloads.
 - [ ] Rollback rehearsal (S2-A6) with the previous production dist.
 - [ ] Secret scan of the release commit: no private keys, tokens, .env or .pem files. Last scan of main was clean; the repository is public.
 - [ ] Hosted MCP stays private. Verify an unauthorised client is denied.

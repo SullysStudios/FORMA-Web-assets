@@ -9,7 +9,7 @@ A library of 240 interactive 3D and canvas motion templates (228 live) for websi
 - **Templates:** 240, with 22 hero templates with poster stills. Adaptive quality can lower detail on slower devices.
 - **Essentials:** 124 components (forms, commerce, media, navigation, feedback), each a small copy-paste block.
 - **See it on your site:** preview a live template or supported component over your own screenshot. Nothing is uploaded.
-- **CLI:** `forma add <slug>` in 11 formats, `forma init --pages` to scaffold with page kits, brand, poster, social and favicon exports.
+- **CLI:** `lissome add <slug>` in 11 formats, `lissome init --pages` to scaffold with page kits, brand, poster, social and favicon exports.
 - **MCP:** 11 tools so an AI assistant can search, preview, mix, compose and export.
 - **Free and Pro:** the planned free tier covers personal use of standard templates and Essentials with an export credit. Pro (31 templates plus packs, brand kits, credit removal, commercial licence) is built but switched off until the licence key is set.
 

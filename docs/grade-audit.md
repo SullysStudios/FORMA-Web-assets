@@ -1,6 +1,6 @@
-# Forma Grade audit · December 2026
+# Lissome Grade audit · December 2026
 
-First pass over all 130 templates against [the standard](FORMA-GRADE.md). Grades come from a visual review of each cover frame plus `scripts/grade-audit.cjs`. Full 0–2 scoring per area happens as each template is reworked.
+First pass over all 130 templates against [the standard](LISSOME-GRADE.md). Grades come from a visual review of each cover frame plus `scripts/grade-audit.cjs`. Full 0–2 scoring per area happens as each template is reworked.
 
 **74 Keep · 48 Polish · 8 Rebuild**
 

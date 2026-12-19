@@ -10,7 +10,7 @@ const groups=['3D objects','Typography','Transitions','Interactions','Products',
 const retired=new Set([17,18,19,21,22,25,52,58,59,60,73,199]),liveCount=()=>presets.length-retired.size
 const rawCategory=i=>i>=51?newGroups[i]:i>=48?2:i>=45?1:i>=39?10:i>=29?9:i<5?0:1+Math.floor((i-5)/3)
 presets.push(
- ['Liquid Type','#b699ff',0,0,48,'Ripple','Forma'],
+ ['Liquid Type','#b699ff',0,0,48,'Ripple','Lissome'],
  ['Glyph Storm','#7bf4dd',0,0,65,'Scatter','FLUX'],
  ['Cascade','#ff986a',1,0,68,'Stagger','Motion'],
  ['Iris Portal','#7b9eff',0,0,58,'Feather','Day|Night'],
@@ -84,7 +84,7 @@ presets.push(
  ['Firefly Drift','#ffdd88',0,0,51,'Wander'],
  ['Lorenz Wings','#8be8ff',0,0,57,'Spread'],
  ['Wave Loom','#ff80bd',0,0,55,'Amplitude'],
- ['Orbit Type','#bd9dff',0,0,52,'Tilt','FORMA'],
+ ['Orbit Type','#bd9dff',0,0,52,'Tilt','LISSOME'],
  ['Echo Press','#ff8f60',1,0,67,'Echo depth','Echo'],
  ['Split Flap','#79f2ce',1,0,56,'Delay','SIGNAL'],
  ['Torn Edge','#ca98ff',0,0,53,'Roughness','Dawn|Dusk'],
@@ -118,12 +118,12 @@ const packs=[
  ['Supper Club','Training Studio','Course Finder','Cloud Desk','Design Practice','Travel Journal']
 ]
 const newLabels=['Aperture','Tension','Amplitude','Spacing','Lift','Rotation','Distance','Zoom','Depth','Flow','Frequency','Ripple','Engraving','Offset','Radius','Height','Mist','Perspective','Spread','Layers','Height','Blur','Folds','Radius','Lift','Bounce','Tension','Radius','Duration','Travel','Length','Pull','Radius','Curl','Size','Orbit','Tilt','Opening','Spread','Tilt','Lift','Spacing','Tiles','Depth','Scatter','Feather','Copies','Spin','Target','Depth','Arc','Rise','Progress','Fill','Height','Roughness','Flow','Height','Pulse','Depth','Rotation','Speed','Lift','Rise','Spacing','Depth']
-const words={55:'Terra Editions',56:'Field Notes|Cedar & wild fig',57:'AURA|Rose|Amber|Rain|Moss',58:'Gather|Build|Launch',59:'Beyond',60:'Layers',64:'Gallery|About|Privacy',65:'Studio|Projects|Journal',66:'North|East|South|West',69:'OPEN|NOODLES|HOTEL|24H|ARCADE|RECORDS',76:'Continue',77:'Confirm',78:'Notifications',79:'Loading',80:'Upload',81:'Slide to confirm',84:'Reveal',88:'Forma',89:'Workspace',90:'Twin',91:'Portfolio',92:'Studio',93:'Gallery',100:'Monthly visits|5842|+12.4%',101:'Monthly revenue|24,31,27,48,45,64,82|Jan,Feb,Mar,Apr,May,Jun,Jul',102:'Global network|6|Active routes',103:'Product adoption|12,19,16,33,38,32,53,55,74|Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep',104:'Launch checklist|78|Tasks completed',105:'Workshop capacity|68|Seats reserved',112:'Supper Club',113:'Ironwell',114:'Kestrel Academy',115:'Cloud Desk',116:'Atelier Nine',117:'Roam'}
+const words={55:'Terra Editions',56:'Field Notes|Cedar & wild fig',57:'AURA|Rose|Amber|Rain|Moss',58:'Gather|Build|Launch',59:'Beyond',60:'Layers',64:'Gallery|About|Privacy',65:'Studio|Projects|Journal',66:'North|East|South|West',69:'OPEN|NOODLES|HOTEL|24H|ARCADE|RECORDS',76:'Continue',77:'Confirm',78:'Notifications',79:'Loading',80:'Upload',81:'Slide to confirm',84:'Reveal',88:'Lissome',89:'Workspace',90:'Twin',91:'Portfolio',92:'Studio',93:'Gallery',100:'Monthly visits|5842|+12.4%',101:'Monthly revenue|24,31,27,48,45,64,82|Jan,Feb,Mar,Apr,May,Jun,Jul',102:'Global network|6|Active routes',103:'Product adoption|12,19,16,33,38,32,53,55,74|Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep',104:'Launch checklist|78|Tasks completed',105:'Workshop capacity|68|Seats reserved',112:'Supper Club',113:'Ironwell',114:'Kestrel Academy',115:'Cloud Desk',116:'Atelier Nine',117:'Roam'}
 const newGroups=[]
 packs.forEach((names,g)=>names.forEach((name,j)=>{
  const i=presets.length
  const tint=['#a691ff','#61e6da','#ff9c69','#91bdff','#ff84af','#d6ed87'][(j+2*g)%6]
- presets.push([name,tint,0,g===3?3:0,58,newLabels[i-52]||'Depth',words[i]||(i>=94&&i<=99?['Northwind','AXIS','Lumen','Forma','Echo','Orbit'][i-94]:'')])
+ presets.push([name,tint,0,g===3?3:0,58,newLabels[i-52]||'Depth',words[i]||(i>=94&&i<=99?['Northwind','AXIS','Lumen','Lissome','Echo','Orbit'][i-94]:'')])
  newGroups[i]=g===0?0:g<7?g+2:g+4
  tips.push(g===5?'Choose a link':g===8?'Press to interact':g===3?'Scroll to animate':g===0?'Drag to rotate':'Move across the preview')
 }))
@@ -173,7 +173,7 @@ groups.push('Content blocks')
 })
 
 // Studio objects: 3D product and sculpture templates requested by Astra (A4).
-// Geometry lives in forma.js as case 130–135; until then make() falls back to the default mesh.
+// Geometry lives in lissome.js as case 130–135; until then make() falls back to the default mesh.
 groups.push('Studio objects')
 ;[
  ['Product Pedestal','#c9b7fa','Step height','Drag to orbit the plinth'],
@@ -341,7 +341,7 @@ groups.push('Art styles','Physics')
  ['Hold to Confirm','#ff7a6b','Fill','Hold to delete','Press and hold'],
  ['Segmented Control','#61e6da','Stretch','Day|Week|Month','Choose a range'],
  ['Add to Cart','#7fd8be','Bounce','Add to cart','Add or adjust quantity'],
- ['Copy Check','#91bdff','Snap','Copy link|forma.so','Press to copy'],
+ ['Copy Check','#91bdff','Snap','Copy link|lissome.so','Press to copy'],
  ['Dynamic Island','#c9b7fa','Open','Now playing','Press the island'],
  ['Star Rating','#ffd166','Pop','Rate it','Choose a star']
 ].forEach(([name,tint,label,text,tip])=>{

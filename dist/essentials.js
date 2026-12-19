@@ -1,4 +1,4 @@
-// Forma Essentials: working interface components with motion.
+// Lissome Essentials: working interface components with motion.
 // Real HTML (not canvas), keyboard accessible, no dependencies, a few KB each.
 // Every component reads shared variables, so one change restyles them all:
 //   --fx-accent --fx-ink --fx-muted --fx-line --fx-paper --fx-dur --fx-ease --fx-spring --fx-success --fx-danger
@@ -56,7 +56,7 @@ const essentials=[
 {slug:'copy-confirm',name:'Copy with confirmation',group:'Feedback & forms',scope:'fx-copy',
  summary:'Copies text to the clipboard and morphs to "Copied", with a spoken confirmation.',
  api:'Set data-copy="text", or data-target="#id" to copy an element\'s text.',
- html:`<span class="fx-copy"><code class="fx-copy-code">npx forma add liquid-knot</code><button type="button" class="fx-copy-btn" data-fx="copy-confirm" data-copy="npx forma add liquid-knot"><span class="fx-copy-a">Copy</span><span class="fx-copy-b" aria-hidden="true">Copied</span></button><span class="fx-sr" role="status"></span></span>`,
+ html:`<span class="fx-copy"><code class="fx-copy-code">npx lissome add liquid-knot</code><button type="button" class="fx-copy-btn" data-fx="copy-confirm" data-copy="npx lissome add liquid-knot"><span class="fx-copy-a">Copy</span><span class="fx-copy-b" aria-hidden="true">Copied</span></button><span class="fx-sr" role="status"></span></span>`,
  css:SR+`.fx-copy{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .35rem .35rem .9rem;border:1px solid ${LINE};border-radius:12px;background:${PAPER};color:${INK}}
 .fx-copy-code{font:500 .9rem ui-monospace,SFMono-Regular,Menlo,monospace}
 .fx-copy-btn{position:relative;display:inline-grid;min-width:5.5rem;height:2.25rem;padding:0 .9rem;border:0;border-radius:9px;background:${INK};color:${PAPER};font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;overflow:hidden}
@@ -684,7 +684,7 @@ document.querySelectorAll('[data-fx="toast"]').forEach(function(b){if(b.fxReady)
 
 // ───────────── Site-wide
 {slug:'motion-toggle',name:'Reduce motion switch',group:'Site-wide',scope:'fx-motion',
- summary:'A visitor-facing switch that calms every Forma component on the site at once, remembered between visits. Starts from their system setting.',
+ summary:'A visitor-facing switch that calms every Lissome component on the site at once, remembered between visits. Starts from their system setting.',
  api:'Sets <html data-motion="reduce"> and fires a "fx:motion" event.',
  html:`<button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button>`,
  css:`.fx-motion{display:inline-flex;align-items:center;gap:.6rem;padding:0;border:0;background:none;color:${INK};font:inherit;font-weight:600;cursor:pointer}
@@ -753,5 +753,5 @@ function essentialParts(e){
 }
 function essentialSource(e){
  const p=essentialParts(e)
- return '<!-- Forma Essentials · '+e.name+' · no dependencies · respects reduced motion -->\n<style>\n'+p.css+'\n</style>\n'+p.html+'\n'+(p.js?'<script>\n'+p.js+'\n</script>\n':'')
+ return '<!-- Lissome Essentials · '+e.name+' · no dependencies · respects reduced motion -->\n<style>\n'+p.css+'\n</style>\n'+p.html+'\n'+(p.js?'<script>\n'+p.js+'\n</script>\n':'')
 }

@@ -1,14 +1,14 @@
-// Automated part of the Forma Grade audit. Needs @napi-rs/canvas (not a project dependency).
+// Automated part of the Lissome Grade audit. Needs @napi-rs/canvas (not a project dependency).
 // Usage: NODE_PATH=/path/to/node_modules node scripts/grade-audit.cjs > audit.json
 process.chdir(require('path').join(__dirname,'..','dist'))
 const fs=require('fs'),{createCanvas}=require('@napi-rs/canvas')
-const source=['presets','components','forma'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')
+const source=['presets','components','lissome'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')
 const observer=class {observe(){}disconnect(){}}
-const {Forma,Studio,setup,usesMesh,presets,groups,category}=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver',source+'\nreturn {Forma,Studio,setup,usesMesh,presets,groups,category}')({createElement:()=>createCanvas(1,1)},1,observer,observer)
+const {Lissome,Studio,setup,usesMesh,presets,groups,category}=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver',source+'\nreturn {Lissome,Studio,setup,usesMesh,presets,groups,category}')({createElement:()=>createCanvas(1,1)},1,observer,observer)
 const W=500,H=305
 function mount(id,over={}){
  const c=createCanvas(W,H),cfg={...setup(id),...over}
- // Outside a browser Forma draws one frame and returns, so each step renders afresh at that time.
+ // Outside a browser Lissome draws one frame and returns, so each step renders afresh at that time.
  if(usesMesh(id))return {c,seek:t=>{c.getContext('2d').clearRect(0,0,W,H);Forma({width:W,height:H,getContext:k=>k==='2d'?c.getContext(k):null},{...cfg,time:t*cfg.speed})}}
  Object.assign(c,{clientWidth:W,clientHeight:H,style:{},setAttribute(){},addEventListener(){}})
  const e=Studio(c,cfg,{clock:true,force:true});return {c,seek:t=>e.seek(t,(t/6)%1,1000+t*1000)}

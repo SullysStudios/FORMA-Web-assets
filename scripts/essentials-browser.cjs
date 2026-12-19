@@ -1,4 +1,4 @@
-// Real-browser checks for Forma Essentials and its gallery page. No connection to production.
+// Real-browser checks for Lissome Essentials and its gallery page. No connection to production.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const out=path.resolve(__dirname,'../reports/essentials')
 fs.mkdirSync(out,{recursive:true})

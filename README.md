@@ -1,8 +1,8 @@
-# Forma Motion Lab
+# Lissome Motion Lab
 
 [Live demo](https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/) · [Library](https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/library.html) · [Composer](https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/composer.html) · [Page builder](https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/builder.html)
 
-This repository contains the editable website and the Forma Motion MCP server. The static application lives directly in **dist/**. Keep that folder under version control. It contains the original JavaScript, HTML and CSS, as well as the generated template modules.
+This repository contains the editable website and the Lissome Motion MCP server. The static application lives directly in **dist/**. Keep that folder under version control. It contains the original JavaScript, HTML and CSS, as well as the generated template modules.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ To use the included stdio server, configure your MCP client to launch Node with 
 ```json
 {
   "mcpServers": {
-    "forma": {
+    "lissome": {
       "command": "node",
       "args": ["/absolute/path/to/FORMA-Web-assets/mcp/scripts/local.mjs"]
     }
@@ -47,13 +47,13 @@ The server waits for newline-delimited JSON-RPC. It uses the checked-in catalogu
 | npm run sync:mcp | Refresh the MCP snapshot from trusted local dist files using ImageMagick convert and Node |
 | cd mcp && bash scripts/build.sh && node scripts/validate-artifact.mjs | Assemble and validate the hosted Worker using Bash |
 
-For rebuilding, use Linux, macOS or WSL with a writable temporary directory. Optional poster scripts also need @napi-rs/canvas, fontconfig and matching fonts. See [architecture](ARCHITECTURE.md) for rendering and packaging details. The included Inter font has its [own licence](dist/Inter-LICENSE.txt). Forma's own terms are in [LICENSE](LICENSE), a draft pending legal review.
+For rebuilding, use Linux, macOS or WSL with a writable temporary directory. Optional poster scripts also need @napi-rs/canvas, fontconfig and matching fonts. See [architecture](ARCHITECTURE.md) for rendering and packaging details. The included Inter font has its [own licence](dist/Inter-LICENSE.txt). Lissome's own terms are in [LICENSE](LICENSE), a draft pending legal review.
 
 The public website and private server are independently deployed. Pushing to this repository alone does not publish them. Hosting project identifiers are retained for reference. No deployment credentials are included.
 
 ## Sharing and publishing
 
-Use Library → Export code to copy a mix URL. It preserves visual and motion settings in the URL fragment. Text, link destinations, uploads and recorded paths are excluded. Link previews use the shared Forma artwork.
+Use Library → Export code to copy a mix URL. It preserves visual and motion settings in the URL fragment. Text, link destinations, uploads and recorded paths are excluded. Link previews use the shared Lissome artwork.
 
 React export provides a standalone component that requires React. Webflow export provides inline HTML for a Code Embed. For large projects use a hosted module if the editor rejects the embed. Video recording uses browser MediaRecorder with a silent 30 fps target and MP4 where supported, otherwise WebM. Keep the tab in the foreground.
 

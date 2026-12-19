@@ -1,4 +1,4 @@
-// Page glue: mount the Forma hero scene, honour the reduce-motion switch, and drive the demo form.
+// Page glue: mount the Lissome hero scene, honour the reduce-motion switch, and drive the demo form.
 import {mount} from './silk-canopy.mjs'
 
 const canvas=document.getElementById('hero-canvas')

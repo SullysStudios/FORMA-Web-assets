@@ -1,6 +1,6 @@
 :focus-visible{outline:3px solid #ffdf86!important;outline-offset:2px;box-shadow:0 0 0 3px #17151f}
-.skipForma{position:fixed;top:8px;left:8px;z-index:9999;background:#fff;color:#191524;padding:12px 20px;border-radius:8px;transform:translateY(-150%)}
-.skipForma:focus{transform:none}
+.skipLissome{position:fixed;top:8px;left:8px;z-index:9999;background:#fff;color:#191524;padding:12px 20px;border-radius:8px;transform:translateY(-150%)}
+.skipLissome:focus{transform:none}
 main[tabindex="-1"]:focus{outline:none!important;box-shadow:none}
 #resourceLinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:12px 0 22px}
 #resourceLinks a{color:#d9c7ff;font-size:.9rem;text-decoration:underline;text-underline-offset:4px;padding:8px 0}

@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto')
 process.chdir(require('node:path').join(__dirname,'..','dist'))
-const source=['presets','forma','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
-const {Forma,setup,validate,starters,portable,readScene,fromSpec}=new Function(source+'\nreturn {Forma,setup,validate,starters,portable,readScene,fromSpec}')()
+const source=['presets','lissome','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
+const {Lissome,setup,validate,starters,portable,readScene,fromSpec}=new Function(source+'\nreturn {Lissome,setup,validate,starters,portable,readScene,fromSpec}')()
 const old=setup(0)
 for(const k of ['finish','grain','angle','sheen','rig','travel'])delete old[k]
 assert.deepEqual(validate(old),setup(0))

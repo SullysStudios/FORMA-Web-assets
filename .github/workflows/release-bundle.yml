@@ -30,12 +30,12 @@ jobs:
       - name: Archive dist with checksums
         run: |
           mkdir -p out
-          tar -czf "out/forma-site-${GITHUB_SHA::12}.tar.gz" dist
+          tar -czf "out/lissome-site-${GITHUB_SHA::12}.tar.gz" dist
           (cd out && sha256sum *.tar.gz > SHA256SUMS)
           echo "Commit ${GITHUB_SHA}" > out/COMMIT.txt
           cat out/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: forma-site-bundle
+          name: lissome-site-bundle
           path: out/
           retention-days: 90

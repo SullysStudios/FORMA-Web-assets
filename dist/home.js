@@ -119,7 +119,7 @@ function code(){
 }
 new IntersectionObserver(([e])=>{if(e.isIntersecting)code()}).observe(by('snippet'))
 by('copy').onclick=async()=>{
- window.FormaAnalytics&&FormaAnalytics.track('export',{format:'snippet',action:'copy',surface:'home'});
+ window.LissomeAnalytics&&LissomeAnalytics.track('export',{format:'snippet',action:'copy',surface:'home'});
  clearInterval(typing);by('snippet').textContent=source
  try{await navigator.clipboard.writeText(source);by('copy').textContent='Copied'}catch{getSelection().selectAllChildren(by('snippet'));by('copy').textContent='Select and copy'}
  setTimeout(()=>by('copy').textContent='Copy code',2200)

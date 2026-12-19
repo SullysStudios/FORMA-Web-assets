@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Forma CLI. Uses the same engine as the MCP server, so results match the hosted and local MCP exactly.
+// Lissome CLI. Uses the same engine as the MCP server, so results match the hosted and local MCP exactly.
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync,statSync} from 'node:fs'
 import {resolve,join,basename} from 'node:path'
 import {createRequire} from 'node:module'
@@ -12,14 +12,14 @@ const source='const catalogue='+read('mcp/snapshot/catalogue.json')+'\n'+read('d
 const social=await import('data:text/javascript;base64,'+Buffer.from(read('dist/social.js')+'\nexport {socialCardSvg,socialMeta,faviconSvg,faviconPixels,faviconHtml,encodePng,encodeIco,parseTint}').toString('base64'))
 const {run,info,catalogue}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))
 
-const help=`Forma ${info.version}: website motion from the terminal
+const help=`Lissome ${info.version}: website motion from the terminal
 
-Usage: forma <command> [options]
+Usage: lissome <command> [options]
 
   list [query]                 Search templates (--limit n, --offset n, --free, --pro)
   show <template>              Defaults and supported settings
   essentials [query]           Working UI components (--group name)
-  init                         Detect your framework and save forma.config.json
+  init                         Detect your framework and save lissome.config.json
                                (--format f, --dir path, --force)
   kits                         List the page kits (404, coming-soon, maintenance, link-in-bio,
                                event, menu, case-study, waitlist) for init --pages
@@ -47,18 +47,18 @@ Usage: forma <command> [options]
   compose <template...>        Scene file for Composer and builder
       --name <text>  --driver Loop|Once|Scroll  --background #rrggbb
   tokens                       Motion tokens (--format dtcg|css, --personality p)
-  validate <file>              Check a preset, config, scene or page against Forma spec v1
-  licence [key]                Check a licence key offline, or show your plan (--file <path>, FORMA_LICENCE)
+  validate <file>              Check a preset, config, scene or page against Lissome spec v1
+  licence [key]                Check a licence key offline, or show your plan (--file <path>, LISSOME_LICENCE)
   mcp                          Start the local MCP server on stdio
 
 Common: --out <dir or file>, --force to overwrite, --json for raw output,
---licence <key> (or FORMA_LICENCE) for Pro: commercial use, no credit, brand kits, showcase templates.\n--brand <file> applies a brand kit (colours, radius, headings) to an add. Pro.
-With forma.config.json, add uses its format and folder when you leave them out.
+--licence <key> (or LISSOME_LICENCE) for Pro: commercial use, no credit, brand kits, showcase templates.\n--brand <file> applies a brand kit (colours, radius, headings) to an add. Pro.
+With lissome.config.json, add uses its format and folder when you leave them out.
 Examples:
-  forma list particles
-  forma add submit-states --out components
-  forma add liquid-knot --format react --recipe quiet-studio --out src/motion
-  forma compose liquid-knot magnetic-cta --name "Launch" --out launch.forma.json
+  lissome list particles
+  lissome add submit-states --out components
+  lissome add liquid-knot --format react --recipe quiet-studio --out src/motion
+  lissome compose liquid-knot magnetic-cta --name "Launch" --out launch.forma.json
 `
 
 function parse(argv){
@@ -131,9 +131,9 @@ function detect(dir){
  for(const [name,format,keys] of FRAMEWORKS){const hit=keys.find(k=>deps[k]);if(hit)return {name,format,via:hit}}
  return {name:'plain HTML',format:'html',via:null}
 }
-function configFile(){return resolve('forma.config.json')}
+function configFile(){return resolve('lissome.config.json')}
 function loadConfig(){
- try{return JSON.parse(readFileSync(configFile(),'utf8'))}catch(e){if(e.code==='ENOENT')return {};throw Error('forma.config.json is not valid JSON: '+e.message)}
+ try{return JSON.parse(readFileSync(configFile(),'utf8'))}catch(e){if(e.code==='ENOENT')return {};throw Error('lissome.config.json is not valid JSON: '+e.message)}
 }
 const licenceLib=()=>createRequire(import.meta.url)(new URL('dist/licence.js',root).pathname)
 const tiers=JSON.parse(read('dist/tiers.json')),brandInfo=JSON.parse(read('dist/brand.json'))
@@ -141,7 +141,7 @@ const proSlugs=new Set(catalogue.templates.filter(t=>t.tier==='pro').map(t=>t.sl
 const publicKeyOption=a=>a['public-key']?{publicKey:JSON.parse(readFileSync(resolve(a['public-key']),'utf8'))}:{}
 // Plan for this run. Honour-based and offline. Until a public key exists nothing can be sold, so everything stays open.
 async function plan(a){
- const lib=licenceLib(),opts=publicKeyOption(a),key=a.licence||process.env.FORMA_LICENCE
+ const lib=licenceLib(),opts=publicKeyOption(a),key=a.licence||process.env.LISSOME_LICENCE
  const enforced=lib.licenceEnforced(opts)
  if(!key)return {enforced,pro:!enforced,preview:!enforced,licence:null}
  const r=await lib.verifyLicence(key,opts)
@@ -151,7 +151,7 @@ async function plan(a){
  }
  return {enforced,pro:true,preview:false,licence:r}
 }
-const upgrade=what=>what+' needs a Pro licence (one-time, includes commercial use). Get one at '+(brandInfo.site||'the project site')+' and pass it with --licence <key> or FORMA_LICENCE.\nEverything else is free: forma list --free'
+const upgrade=what=>what+' needs a Pro licence (one-time, includes commercial use). Get one at '+(brandInfo.site||'the project site')+' and pass it with --licence <key> or LISSOME_LICENCE.\nEverything else is free: lissome list --free'
 const creditLib=()=>createRequire(import.meta.url)(new URL('dist/credit.js',root).pathname)
 // Credit wording and placement live in dist/credit.js, shared with the site. The CLI only supplies the data.
 const credit=(source,format)=>creditLib().creditSource(source,format,{name:brandInfo.name,site:brandInfo.site,creditFormats:tiers.creditFormats,commentFormats:tiers.commentFormats})
@@ -161,7 +161,7 @@ function brandCss(file){
  let b;try{b=JSON.parse(readFileSync(resolve(file),'utf8'))}catch(e){throw Error('Brand kit '+file+' is not valid JSON: '+e.message)}
  return brandLib().brandKitCss(b,tiers.brandKeys)
 }
-// forma brand <logo.svg|logo.png>: palette and font hints from a logo into a brand kit file. Pro, offline, nothing is uploaded.
+// lissome brand <logo.svg|logo.png>: palette and font hints from a logo into a brand kit file. Pro, offline, nothing is uploaded.
 async function brandFromLogo(a,file){
  const pl=await plan(a)
  if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits from a logo'))
@@ -184,15 +184,15 @@ async function brandFromLogo(a,file){
  const c=report.contrast
  console.log('Palette: '+report.palette.slice(0,6).join(' ')+'\nAccent '+kit.accent+' ('+report.mode+' page '+kit.paper+')'+(kit.headingFont?', heading font '+kit.headingFont:'')+'\nContrast: ink '+c.inkOnPaper+':1, muted '+c.mutedOnPaper+':1, accent '+c.accentOnPaper+':1, text on accent '+c.textOnAccent+' '+c.textOnAccentRatio+':1')
  for(const n of report.notes)console.log('Note: '+n)
- console.log('Use it: forma add <template> --brand '+(a.out||'brand.json'))
+ console.log('Use it: lissome add <template> --brand '+(a.out||'brand.json'))
 }
 
-// forma init --pages home,about,work: a plain-HTML multi-page starter sharing one nav, one theme and the same Essentials. Pro.
+// lissome init --pages home,about,work: a plain-HTML multi-page starter sharing one nav, one theme and the same Essentials. Pro.
 const SCAFFOLD_PARTS=['scroll-progress','shrink-header','split-heading','reveal','motion-toggle']
-// forma init --pages ... --hero liquid-knot: embed one 3D hero template, with its still poster, in every kit that has a hero slot.
+// lissome init --pages ... --hero liquid-knot: embed one 3D hero template, with its still poster, in every kit that has a hero slot.
 function heroFor(a,pl,dir){
  const template=String(a.hero),t=catalogue.templates.find(x=>x.slug===template)
- if(!t)throw Error('Unknown hero template '+template+'. Try: forma list hero')
+ if(!t)throw Error('Unknown hero template '+template+'. Try: lissome list hero')
  if(t.use!=='hero')throw Error(template+' is not a hero template. Hero templates: '+catalogue.templates.filter(x=>x.use==='hero'&&!x.retired).map(x=>x.slug).join(', '))
  if(proSlugs.has(template)&&pl.enforced&&!pl.pro)throw Error(upgrade(template+' is a Pro template and'))
  const set=settings(a.set)
@@ -273,7 +273,7 @@ async function main(argv){
   if(!formats.includes(format))throw Error('Unknown format '+format+'. Use one of: '+formats.join(', '))
   const dir=a.dir||(existsSync(resolve('src'))?'src/motion':'motion')
   save(configFile(),JSON.stringify({format,dir},null,2)+'\n',a.force)
-  return console.log((found.via?'Detected '+found.name+' ('+found.via+'). ':'No framework found, using plain HTML. ')+'Next: forma add liquid-knot')
+  return console.log((found.via?'Detected '+found.name+' ('+found.via+'). ':'No framework found, using plain HTML. ')+'Next: lissome add liquid-knot')
  }
  if(cmd==='init'){
   const found=detect(process.cwd()),formats=['html','embed','module','react','preset','vue','svelte','webflow','framer','wordpress','shopify']
@@ -281,10 +281,10 @@ async function main(argv){
   if(!formats.includes(format))throw Error('Unknown format '+format+'. Use one of: '+formats.join(', '))
   const dir=a.dir||(existsSync(resolve('src'))?'src/motion':'motion')
   save(configFile(),JSON.stringify({format,dir},null,2)+'\n',a.force)
-  return console.log((found.via?'Detected '+found.name+' ('+found.via+'). ':'No framework found, using plain HTML. ')+'Next: forma add liquid-knot')
+  return console.log((found.via?'Detected '+found.name+' ('+found.via+'). ':'No framework found, using plain HTML. ')+'Next: lissome add liquid-knot')
  }
  if(cmd==='licence'||cmd==='license'){
-  const key=a.file?readFileSync(resolve(a.file),'utf8'):rest[0]||process.env.FORMA_LICENCE
+  const key=a.file?readFileSync(resolve(a.file),'utf8'):rest[0]||process.env.LISSOME_LICENCE
   const opts=publicKeyOption(a),lib=licenceLib()
   if(!key){
    const enforced=lib.licenceEnforced(opts)
@@ -302,15 +302,15 @@ async function main(argv){
   const shown=a.free?r.results.filter(t=>t.tier==='free'):a.pro?r.results.filter(t=>t.tier==='pro'):r.results
   return show(a,{...r,results:shown},shown.map(t=>t.slug.padEnd(26)+t.group.padEnd(20)+t.use.padEnd(14)+(t.tier==='pro'?'Pro':'')).join('\n')+'\n'+shown.length+' of '+r.total+(r.results.some(t=>t.tier==='pro')?'  (Pro templates are marked)':''))
  }
- const need=()=>{if(!rest[0])throw Error('Name a template. Try: forma list');return rest[0]}
+ const need=()=>{if(!rest[0])throw Error('Name a template. Try: lissome list');return rest[0]}
  if(cmd==='show'){
   const r=call('get_template',{template:need()})
-  return show(a,r,r.name+' ('+r.slug+')'+(proSlugs.has(r.slug)?' · Pro':'')+'\n'+r.group+' · '+r.use+' · '+r.mood+'\n'+r.interaction+'\n\nSettings: '+Object.keys(r.controls).join(', ')+'\nPreview: '+r.preview+(r.workingVersions?'\nWorking version (real HTML, not a picture): '+r.workingVersions.map(e=>'forma add '+e).join(', '):''))
+  return show(a,r,r.name+' ('+r.slug+')'+(proSlugs.has(r.slug)?' · Pro':'')+'\n'+r.group+' · '+r.use+' · '+r.mood+'\n'+r.interaction+'\n\nSettings: '+Object.keys(r.controls).join(', ')+'\nPreview: '+r.preview+(r.workingVersions?'\nWorking version (real HTML, not a picture): '+r.workingVersions.map(e=>'lissome add '+e).join(', '):''))
  }
- if(cmd==='kits')return console.log(kitList.map(k=>k.slug.padEnd(14)+k.blurb).join('\n')+'\n'+kitList.length+' page kits. Scaffold them with: forma init --pages home,'+kitList.slice(0,3).map(k=>k.slug).join(',')+' --site "Your Name"')
+ if(cmd==='kits')return console.log(kitList.map(k=>k.slug.padEnd(14)+k.blurb).join('\n')+'\n'+kitList.length+' page kits. Scaffold them with: lissome init --pages home,'+kitList.slice(0,3).map(k=>k.slug).join(',')+' --site "Your Name"')
  if(cmd==='essentials'){
   const r=call('search_essentials',{...(rest.length&&{query:rest.join(' ')}),...(a.group&&{group:a.group})})
-  return show(a,r,r.results.map(e=>e.slug.padEnd(20)+e.group.padEnd(22)+e.name).join('\n')+'\n'+r.total+' essentials. Add one with: forma add <slug>')
+  return show(a,r,r.results.map(e=>e.slug.padEnd(20)+e.group.padEnd(22)+e.name).join('\n')+'\n'+r.total+' essentials. Add one with: lissome add <slug>')
  }
  if(cmd==='add'&&rest[0]&&catalogue.essentials.items.some(e=>e.slug===rest[0])){
   const pl=await plan(a),format=a.format==='split'?'split':'snippet',r=call('get_essential',{name:rest[0],format}),dir=resolve(a.out||'.')
@@ -347,7 +347,7 @@ async function main(argv){
   return
  }
  if(cmd==='brand'){
-  if(!rest[0])throw Error('Name a logo. Try: forma brand logo.svg')
+  if(!rest[0])throw Error('Name a logo. Try: lissome brand logo.svg')
   return brandFromLogo(a,rest[0])
  }
  if(cmd==='poster'){
@@ -357,15 +357,15 @@ async function main(argv){
   const set=settings(a.set)
   if(a.brand){brandCss(a.brand);const kit=JSON.parse(readFileSync(resolve(a.brand),'utf8'));if(kit.accent&&set.tint===undefined)set.tint=kit.accent}
   let chromium
-  try{({chromium}=createRequire(import.meta.url)('playwright'))}catch{throw Error('forma poster needs Playwright, which is not installed here. Run: npm i -D playwright && npx playwright install chromium\nThe CLI itself stays browser-free; add and init never need this. Without it, the module shows a gradient in your tint until the first frame.')}
+  try{({chromium}=createRequire(import.meta.url)('playwright'))}catch{throw Error('lissome poster needs Playwright, which is not installed here. Run: npm i -D playwright && npx playwright install chromium\nThe CLI itself stays browser-free; add and init never need this. Without it, the module shows a gradient in your tint until the first frame.')}
   const r=full({template,format:'html',settings:set,...style(a)}),dir=resolve(a.out||'.')
   mkdirSync(dir,{recursive:true})
-  const browser=await chromium.launch(process.env.FORMA_CHROME?{executablePath:process.env.FORMA_CHROME}:{}).catch(e=>{throw Error('Could not start Chromium ('+String(e.message).split('\n')[0]+'). Run: npx playwright install chromium, or set FORMA_CHROME to a Chrome binary.')})
+  const browser=await chromium.launch(process.env.LISSOME_CHROME?{executablePath:process.env.LISSOME_CHROME}:{}).catch(e=>{throw Error('Could not start Chromium ('+String(e.message).split('\n')[0]+'). Run: npx playwright install chromium, or set LISSOME_CHROME to a Chrome binary.')})
   try{
    const page=await browser.newPage({viewport:{width:1440,height:878}})
    await page.setContent(r.source)
    await page.addStyleTag({content:'html,body{background:transparent!important}[data-forma-playback],a[href*="Made with"]{display:none!important}'})
-   await page.waitForFunction(()=>document.querySelector('canvas')?.forma,null,{timeout:10000}).catch(()=>{throw Error('The template did not start. WebGL may be unavailable in this Chromium.')})
+   await page.waitForFunction(()=>document.querySelector('canvas')?.lissome,null,{timeout:10000}).catch(()=>{throw Error('The template did not start. WebGL may be unavailable in this Chromium.')})
    await page.waitForTimeout(1500);await page.locator('canvas').evaluate(c=>c.forma.set({paused:true}))
    const big=join(dir,template+'.jpg'),small=join(dir,template+'-600.jpg')
    if(!a.force&&(existsSync(big)||existsSync(small)))throw Error(big+' exists. Use --force to overwrite.')
@@ -380,9 +380,9 @@ async function main(argv){
  }
 
  if(cmd==='social'){
-  // Offline: an SVG card with the template's real still embedded. --png is opt-in and needs a browser (no WebGL), like forma poster.
+  // Offline: an SVG card with the template's real still embedded. --png is opt-in and needs a browser (no WebGL), like lissome poster.
   const template=need(),pl=await plan(a),entry=catalogue.templates.find(t=>t.slug===template)
-  if(!entry)throw Error('Unknown template "'+template+'". Try: forma list')
+  if(!entry)throw Error('Unknown template "'+template+'". Try: lissome list')
   const set=settings(a.set)
   if(a.brand){
    if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits'))
@@ -400,7 +400,7 @@ async function main(argv){
    if(!mime)throw Error('--image must be a real webp, png or jpg file')
    imageHref='data:'+mime+';base64,'+bytes.toString('base64')
   }else if(existsSync(stillFile)&&!retinted)imageHref='data:image/webp;base64,'+readFileSync(stillFile).toString('base64')
-  else if(retinted&&existsSync(stillFile))imageNote='The shipped still is in the default colours, so this card uses a '+tint+' wash instead. Render one in your colours with forma poster, then pass it with --image.'
+  else if(retinted&&existsSync(stillFile))imageNote='The shipped still is in the default colours, so this card uses a '+tint+' wash instead. Render one in your colours with lissome poster, then pass it with --image.'
   else imageNote=entry.use==='hero'?'':'This template has no shipped still, so the card is a colour wash. Pass your own screenshot with --image.'
   const free=pl.enforced&&!pl.pro
   const meta=social.socialMeta({title:a.title||entry.name,description:a.subtitle,image:a.png?template+'-social.png':template+'-social.svg',url:a.url}) // validates --url before anything is written
@@ -411,8 +411,8 @@ async function main(argv){
   save(svgPath,svg,a.force)
   if(a.png){
    let chromium
-   try{({chromium}=createRequire(import.meta.url)('playwright'))}catch{throw Error('forma social --png needs Playwright, which is not installed here. Run: npm i -D playwright && npx playwright install chromium\nThe SVG card was written. Open it in a browser or any design tool to export a PNG, or install Playwright and run this again.')}
-   const browser=await chromium.launch(process.env.FORMA_CHROME?{executablePath:process.env.FORMA_CHROME}:{}).catch(e=>{throw Error('Could not start Chromium ('+String(e.message).split('\n')[0]+'). Run: npx playwright install chromium, or set FORMA_CHROME to a Chrome binary.')})
+   try{({chromium}=createRequire(import.meta.url)('playwright'))}catch{throw Error('lissome social --png needs Playwright, which is not installed here. Run: npm i -D playwright && npx playwright install chromium\nThe SVG card was written. Open it in a browser or any design tool to export a PNG, or install Playwright and run this again.')}
+   const browser=await chromium.launch(process.env.LISSOME_CHROME?{executablePath:process.env.LISSOME_CHROME}:{}).catch(e=>{throw Error('Could not start Chromium ('+String(e.message).split('\n')[0]+'). Run: npx playwright install chromium, or set LISSOME_CHROME to a Chrome binary.')})
    try{
     const page=await browser.newPage({viewport:{width:1200,height:630}})
     await page.setContent('<!doctype html><body style="margin:0;background:#0c0c10">'+svg)
@@ -429,7 +429,7 @@ async function main(argv){
  if(cmd==='favicon'){
   // Offline and dependency-free: the animated icon is plain SVG; the fallbacks are rasterised in JavaScript.
   const template=rest[0],pl=await plan(a),entry=template?catalogue.templates.find(t=>t.slug===template):null
-  if(template&&!entry)throw Error('Unknown template "'+template+'". Try: forma list')
+  if(template&&!entry)throw Error('Unknown template "'+template+'". Try: lissome list')
   const set=settings(a.set)
   if(a.brand){
    if(pl.enforced&&!pl.pro)throw Error(upgrade('Brand kits'))
@@ -446,7 +446,7 @@ async function main(argv){
  }
  if(cmd==='variations'){
   const r=call('generate_variations',{template:need(),settings:settings(a.set),count:Number(a.count||3),...(a.seed&&{seed:Number(a.seed)}),...style(a)})
-  return show(a,r,r.map((v,i)=>(i+1)+'. forma add '+v.template+' '+Object.entries(v.settings).map(([k,x])=>'--set '+k+'='+JSON.stringify(x).replace(/^"|"$/g,'')).join(' ')+(v.personality?' --personality '+v.personality:'')+(v.recipe?' --recipe '+v.recipe:'')).join('\n'))
+  return show(a,r,r.map((v,i)=>(i+1)+'. lissome add '+v.template+' '+Object.entries(v.settings).map(([k,x])=>'--set '+k+'='+JSON.stringify(x).replace(/^"|"$/g,'')).join(' ')+(v.personality?' --personality '+v.personality:'')+(v.recipe?' --recipe '+v.recipe:'')).join('\n'))
  }
  if(cmd==='compose'){
   if(!rest.length)throw Error('Name one to six templates')
@@ -466,7 +466,7 @@ async function main(argv){
   if(!r.valid)process.exitCode=1
   return
  }
- throw Error('Unknown command '+cmd+'. Run forma help')
+ throw Error('Unknown command '+cmd+'. Run lissome help')
 }
 
 main(process.argv.slice(2)).catch(e=>{console.error('forma: '+e.message);process.exitCode=1})

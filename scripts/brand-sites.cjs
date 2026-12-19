@@ -234,9 +234,9 @@ ${journey.body}
 </script></body></html>`
  fs.writeFileSync('brands/'+slug+'.html',document)
 }
-fs.writeFileSync('brands.html',header+`<title>Brand templates · Forma</title><meta name="description" content="Brand-style motion templates built with Forma: study a site collection, then open it in the composer or download it.">
+fs.writeFileSync('brands.html',header+`<title>Brand templates · Lissome</title><meta name="description" content="Brand-style motion templates built with Lissome: study a site collection, then open it in the composer or download it.">
 <link rel="stylesheet" href="brands/site.css"></head><body class="catalogue">
-<header><a class="word" href="library.html">Forma</a><a href="essentials.html">Essentials ↗</a></header>
+<header><a class="word" href="library.html">Lissome</a><a href="essentials.html">Essentials ↗</a></header>
 <main><small>Site collection / 02</small><h1>Brand templates</h1><p>Jump to a working feature inside each preview. Choose “Use this” to download a single editable HTML file with its animation built in. Replace the sample details before publishing.</p>
 <div class="previews">${sites.map(([slug,name,industry,template,,,ink])=>`<article style="--ink:${ink}"><small>${industry}</small><h2>${name}</h2>
 <nav aria-label="${name} preview"><a href="brands/${slug}.html#start" target="frame-${slug}">Intro</a><a href="brands/${slug}.html#${previewLinks[slug].anchor}" target="frame-${slug}">${previewLinks[slug].label} ↓</a></nav>

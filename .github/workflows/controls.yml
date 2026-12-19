@@ -4,9 +4,9 @@ name: Controls matrix
 on:
   push:
     branches: [main]
-    paths: ['dist/components.js','dist/forma.js','dist/presets.js','dist/tokens.js','dist/gltf.js','dist/tools.js','dist/controls.json','scripts/controls.cjs']
+    paths: ['dist/components.js','dist/lissome.js','dist/presets.js','dist/tokens.js','dist/gltf.js','dist/tools.js','dist/controls.json','scripts/controls.cjs']
   pull_request:
-    paths: ['dist/components.js','dist/forma.js','dist/presets.js','dist/tokens.js','dist/gltf.js','dist/tools.js','dist/controls.json','scripts/controls.cjs']
+    paths: ['dist/components.js','dist/lissome.js','dist/presets.js','dist/tokens.js','dist/gltf.js','dist/tools.js','dist/controls.json','scripts/controls.cjs']
   schedule:
     - cron: '23 3 * * *'
   workflow_dispatch:

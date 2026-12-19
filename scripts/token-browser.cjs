@@ -25,7 +25,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   const snippet=await style.locator('[data-token-snippet]').innerText()
   assert.match(snippet,/var\(--forma-playful-duration-medium\)/)
   for(const name of snippet.match(/--forma-[a-z-]+/g))assert(css.includes(name+':'),'snippet variable exists in the CSS: '+name)
-  assert.equal(await style.locator('[data-token-cli]').innerText(),'npx forma tokens --format css --personality playful')
+  assert.equal(await style.locator('[data-token-cli]').innerText(),'npx lissome tokens --format css --personality playful')
   assert.match(await style.locator('.token-help').innerText(),/drops to 1 ms when the visitor prefers reduced motion/)
   await style.locator('[data-token-play]').click()
   const duration=await style.locator('.token-preview div').evaluate(el=>el.getAnimations()[0].effect.getTiming().duration)
@@ -35,7 +35,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   await style.getByText('Copied motion tokens.').waitFor()
   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),css)
   const [download]=await Promise.all([page.waitForEvent('download'),style.locator('[data-token-download]').click()])
-  assert.equal(download.suggestedFilename(),'forma-motion-playful.css')
+  assert.equal(download.suggestedFilename(),'lissome-motion-playful.css')
   assert.equal(await readFile(await download.path(),'utf8'),css)
   await page.addStyleTag({content:css})
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--forma-playful-duration-medium').trim()),reduced?'1ms':'320ms')
@@ -49,11 +49,11 @@ require('./browser.cjs').run(async({browser,url})=>{
   const json=await exportPanel.locator('textarea').inputValue()
   assert.deepEqual(Object.keys(JSON.parse(json).motion),['playful'])
   const [tokens]=await Promise.all([page.waitForEvent('download'),exportPanel.locator('[data-token-download]').click()])
-  assert.equal(tokens.suggestedFilename(),'forma-motion-playful.tokens.json')
+  assert.equal(tokens.suggestedFilename(),'lissome-motion-playful.tokens.json')
   assert.equal(await readFile(await tokens.path(),'utf8'),json)
   assert(await exportPanel.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
   // Exports can carry the chosen tokens. Off by default; on adds only a :root rule (pages) or comments (module) around an untouched settings block.
-  const settingsOf=text=>JSON.parse(text.match(/const formaSettings = (\{[\s\S]*?\});\n\/\/ End Forma settings/)[1])
+  const settingsOf=text=>JSON.parse(text.match(/const lissomeSettings = (\{[\s\S]*?\});\n\/\/ End Lissome settings/)[1])
   for(const [tab,kind] of [['Embed','page'],['HTML','page'],['Module','module']]){
    await page.getByRole('button',{name:tab,exact:true}).click()
    const toggle=page.locator('#tokenInclude'),code=page.locator('#code')
@@ -66,7 +66,7 @@ require('./browser.cjs').run(async({browser,url})=>{
    assert(withTokens.includes('--forma-playful-duration-medium: 320ms'),tab+' carries the playful tokens')
    assert(!withTokens.includes('--forma-calm-'),tab+' carries only the chosen personality')
    assert(withTokens.includes('prefers-reduced-motion: reduce'),tab+' keeps the reduced-motion rule')
-   if(kind==='page'){assert(/<style>\n\/\* Forma motion tokens \*\/\n:root \{/.test(withTokens),tab+' has a :root rule');if(tab==='HTML')assert(/<\/title><style>[\s\S]*<\/style>\n<\/head>/.test(withTokens),'HTML puts the rule in the head')}
+   if(kind==='page'){assert(/<style>\n\/\* Lissome motion tokens \*\/\n:root \{/.test(withTokens),tab+' has a :root rule');if(tab==='HTML')assert(/<\/title><style>[\s\S]*<\/style>\n<\/head>/.test(withTokens),'HTML puts the rule in the head')}
    else assert(withTokens.startsWith('// Motion tokens')&&withTokens.split('\n').slice(0,3).every(l=>l.startsWith('//')),'module tokens are comments')
    assert.deepEqual(settingsOf(withTokens),settingsOf(plain),tab+' settings block is identical, so it re-imports identically')
    await page.locator('#tokenInclude').click()

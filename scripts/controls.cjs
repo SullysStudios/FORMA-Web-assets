@@ -19,9 +19,9 @@
 process.chdir(require('path').join(__dirname,'..','dist'))
 const fs=require('fs'),{createCanvas}=require('@napi-rs/canvas')
 const tools=fs.readFileSync('tools.js','utf8')
-const source=['presets','tokens','components','forma','gltf'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')+'\n'+tools.slice(tools.indexOf('const fileURL='),tools.indexOf('const isLink='))+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))
+const source=['presets','tokens','components','lissome','gltf'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')+'\n'+tools.slice(tools.indexOf('const fileURL='),tools.indexOf('const isLink='))+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))
 const observer=class {observe(){}disconnect(){}}
-const E=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver','cancelAnimationFrame',source+'\nreturn {Forma,Studio,setup,usesMesh,presets,applyPersonality,applyBrand,personalities,metadata,validate}')({createElement:()=>createCanvas(1,1)},1,observer,observer,()=>{})
+const E=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver','cancelAnimationFrame',source+'\nreturn {Lissome,Studio,setup,usesMesh,presets,applyPersonality,applyBrand,personalities,metadata,validate}')({createElement:()=>createCanvas(1,1)},1,observer,observer,()=>{})
 const W=300,H=183,THRESHOLD=.0002,ORDER=['speed','intensity','colour','personality','brand','shape']
 // Brand font is measured by drawing text in two named families. If this machine lacks them both fall back to one
 // face and every text template would lose `brand`, so stop instead of writing a wrong file.

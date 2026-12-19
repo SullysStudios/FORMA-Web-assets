@@ -1,6 +1,6 @@
 // The "needs Pro" message shared by the Library, Composer and Builder (S2-A3). The one licence panel lives in the Library (dist/licence-panel.js);
 // every lock links to it at library.html#licence. Previewing is never locked: only applying a Pro template, exporting its code and brand kit files are.
-const FormaProLock=(()=>{
+const LissomeProLock=(()=>{
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
  if(!document.getElementById('fx-prolock-style')){
   const st=document.createElement('style');st.id='fx-prolock-style'

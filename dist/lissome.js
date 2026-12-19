@@ -1,4 +1,4 @@
-// Forma | Self-contained parametric motion components
+// Lissome | Self-contained parametric motion components
 function Forma(canvas,config,signal={}) {
  const {sin:S,cos:C,PI,abs,sqrt,pow,max,min}=Math,T=2*PI,clamp=(x,a=0,b=1)=>max(a,min(b,x)),unit=([x,y,z])=>{let d=Math.hypot(x,y,z)||1;return [x/d,y/d,z/d]},
  cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],sub=(a,b)=>a.map((x,i)=>x-b[i]),rot=([x,y,z],a,b,d)=>{

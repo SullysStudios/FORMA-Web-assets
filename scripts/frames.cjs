@@ -2,7 +2,7 @@
 async function prepare(page,url){
  await page.goto(url+'/element.html')
  await page.setContent('<!doctype html><html lang="en"><title>Frame checks</title><body style="margin:0"></body></html>')
- for(const name of ['presets','forma','components'])await page.addScriptTag({url:url+'/'+name+'.js'})
+ for(const name of ['presets','lissome','components'])await page.addScriptTag({url:url+'/'+name+'.js'})
  await page.evaluate(async()=>{
   const font=new FontFace('Inter','url(/inter.woff2)',{weight:'100 900'})
   document.fonts.add(await font.load())

@@ -13,7 +13,7 @@ for(const entry of catalog.templates){
  assert.ok(fs.existsSync(entry.thumbnail))
  for(const e of entry.essentials||[])assert.ok(essentialSlugs.has(e),entry.slug+' pairs with unknown essential '+e)
 }
-const code=['presets','forma','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
+const code=['presets','lissome','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
 const {pose,starters,portable,readScene,fromSpec,elementLayer}=new Function(code+'\nreturn {pose,starters,portable,readScene,fromSpec,elementLayer}')()
 const scene=starters()[0],l=scene.layers[0]
 l.ease='Custom';l.curve=[.4,0,.6,1];l.keys[1].dx=100

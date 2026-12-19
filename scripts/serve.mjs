@@ -14,4 +14,4 @@ createServer(async(req,res)=>{
   res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Content-Length':body.length})
   res.end(req.method==='HEAD'?undefined:body)
  }catch{const page=await readFile(resolve(root,'404.html')).catch(()=>null);res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});res.end(page||'Not found')}
-}).listen(port,'127.0.0.1',()=>console.log('Forma at http://127.0.0.1:'+port))
+}).listen(port,'127.0.0.1',()=>console.log('Lissome at http://127.0.0.1:'+port))

@@ -1,8 +1,8 @@
-// Forma licence check (S2-C3). Offline, no accounts, no network.
-// A key is FORMA1.<payload>.<signature>: base64url JSON payload, Ed25519 signature over "FORMA1.<payload>".
+// Lissome licence check (S2-C3). Offline, no accounts, no network.
+// A key is LISSOME1.<payload>.<signature>: base64url JSON payload, Ed25519 signature over "LISSOME1.<payload>".
 // verifyLicence() is shared by the site, CLI and MCP. It never throws and never phones home.
 // Keys are issued with scripts/licence-issue.mjs. The private key stays off this repository.
-const LICENCE_PREFIX='FORMA1'
+const LICENCE_PREFIX='LISSOME1'
 // Public verification key (JWK, kty OKP, crv Ed25519). null until the owner runs scripts/licence-keygen.mjs and pastes it here.
 const LICENCE_PUBLIC_KEY=null
 const LICENCE_TIERS=['pro']

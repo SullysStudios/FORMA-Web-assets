@@ -5,7 +5,7 @@ const {creditSource}=require('../dist/credit.js')
 const {creditFormats,commentFormats}=require('../dist/tiers.json')
 const {name,site}=require('../dist/brand.json')
 const packCredit=(source,format)=>creditSource(source,format,{name,site,creditFormats,commentFormats})
-let source=['presets','forma','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
+let source=['presets','lissome','components','scenes','spectra','player','portable','spec','font'].map(id=>fs.readFileSync(id+'.js','utf8')).join('\n')
 let {starters,portable,readScene,fromSpec,elementLayer,pose,presets}=new Function(source+'\nreturn {starters,portable,readScene,fromSpec,elementLayer,pose,presets}')()
 const dir=fs.mkdtempSync('/tmp/scenes-')
 let cards=''
@@ -31,9 +31,9 @@ assert.deepEqual(fromSpec(JSON.parse(portable(p,'json'))).scene,p)
 assert.equal(portable(p,'html').split('</script>').length,2)
 }
 assert.equal(pose(p.layers[3],2).scale,100)
-fs.writeFileSync(dir+'/index.html','<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forma Scenes</title><style>body{background:#121216;color:white;font:16px system-ui;margin:5vw}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}a{color:#d6c6ff;text-decoration:none}img{display:block;width:100%;border-radius:12px;margin-bottom:10px}</style><h1>Forma · Scenes</h1><p>Open a scene to play it. Each folder includes a project, HTML page, module and embed snippet. <a href="README.txt">Integration notes</a></p><main>'+cards+'</main>')
+fs.writeFileSync(dir+'/index.html','<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lissome Scenes</title><style>body{background:#121216;color:white;font:16px system-ui;margin:5vw}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}a{color:#d6c6ff;text-decoration:none}img{display:block;width:100%;border-radius:12px;margin-bottom:10px}</style><h1>Lissome · Scenes</h1><p>Open a scene to play it. Each folder includes a project, HTML page, module and embed snippet. <a href="README.txt">Integration notes</a></p><main>'+cards+'</main>')
 fs.writeFileSync(dir+'/README.txt',`Open index.html to browse the eight scenes offline. Audio starts only when pressed.
-Import project.json via Assets → Import to keep editing in Forma.
+Import project.json via Assets → Import to keep editing in Lissome.
 Replace sample links such as #work before shipping. Set meaningful alt text for images.
 Each scene’s index.html includes the font and its licence. Other formats use Inter when available, or a system fallback.
 Paste embed.txt into an HTML page that permits inline scripts. Use a JS module on sites with tighter script policies.
@@ -44,6 +44,6 @@ const player = mount(document.querySelector('#hero'))
 The host owns its shadow root. Use unique hosts and clean up with destroy() when leaving a route.
 The mobile layout takes effect below 640px of host width. For Scroll playback give the parent height:300vh and the host position:sticky and top:0.
 Use a pause control linked to player.play(false) for prominently animated sections. A keyboard pause control and initial reduced motion check are built in.`)
-require('child_process').execFileSync('python',['-c','import sys,shutil;shutil.make_archive("Forma-Scenes","zip",sys.argv[1])',dir])
+require('child_process').execFileSync('python',['-c','import sys,shutil;shutil.make_archive("Lissome-Scenes","zip",sys.argv[1])',dir])
 console.log('8 round trips, 8 modules, 16 scripts and all '+presets.length+' assets passed',dir)
 fs.rmSync(dir,{recursive:true})

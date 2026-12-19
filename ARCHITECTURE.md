@@ -15,9 +15,9 @@ The homepage hands a demo scene to Composer through sessionStorage. Normal draft
 
 ## Rendering and portability
 
-dist/presets.js defines 154 templates across 25 groups. setup supplies defaults and usesMesh selects a rendering path. dist/forma.js contains the parametric mesh and particle renderer with WebGL and a software fallback. dist/components.js draws interactive Canvas effects, including projected device shells and rasterised logo artwork. dist/spectra.js handles scene lighting effects. dist/tokens.js holds the four motion personalities and brand tokens as pure functions over a template config; interface and content templates get capped, readable motion. remixConfig(config, seed, locks) powers the Library's Remix with a curated palette and weighted materials; the same seed always gives the same mix. dist/scenes.js builds layers and starter scenes. dist/player.js evaluates poses and mounts a shadow-root player, handling input, playback, visibility and reduced motion.
+dist/presets.js defines 154 templates across 25 groups. setup supplies defaults and usesMesh selects a rendering path. dist/lissome.js contains the parametric mesh and particle renderer with WebGL and a software fallback. dist/components.js draws interactive Canvas effects, including projected device shells and rasterised logo artwork. dist/spectra.js handles scene lighting effects. dist/tokens.js holds the four motion personalities and brand tokens as pure functions over a template config; interface and content templates get capped, readable motion. remixConfig(config, seed, locks) powers the Library's Remix with a curated palette and weighted materials; the same seed always gives the same mix. dist/scenes.js builds layers and starter scenes. dist/player.js evaluates poses and mounts a shadow-root player, handling input, playback, visibility and reduced motion.
 
-dist/tools.js packages individual assets. dist/portable.js validates scene files and serialises the required renderers into HTML, embed code or a module. dist/font.js embeds font data for portable outputs. Individual presets use Forma v2 JSON. Composer scenes use version 3. The builder wraps an ordered list of scenes plus page-level colour settings.
+dist/tools.js packages individual assets. dist/portable.js validates scene files and serialises the required renderers into HTML, embed code or a module. dist/font.js embeds font data for portable outputs. Individual presets use Lissome v2 JSON. Composer scenes use version 3. The builder wraps an ordered list of scenes plus page-level colour settings.
 
 ## Generated files
 
@@ -25,13 +25,13 @@ scripts/build-pack.cjs writes dist/registry.json, one ES module per template and
 
 ## Page kits
 
-kits/ holds eight designed pages (404, coming soon, maintenance, link-in-bio, event, menu, case study, waitlist) that `forma init --pages` writes beside the shared nav and theme. Each kit is a plain module of HTML and scoped CSS built on Essentials. See [Page kits](docs/PAGE-KITS.md).
+kits/ holds eight designed pages (404, coming soon, maintenance, link-in-bio, event, menu, case study, waitlist) that `lissome init --pages` writes beside the shared nav and theme. Each kit is a plain module of HTML and scoped CSS built on Essentials. See [Page kits](docs/PAGE-KITS.md).
 
 ## MCP
 
 mcp/scripts/sync.mjs reads the site registry and deduplicates renderer code into mcp/snapshot/catalogue.json together with thumbnail previews. mcp/worker/core.js implements search_templates, get_template, preview_template, mix_template, generate_variations and export_component. The source export can span multiple parts. Join them in numerical order without separators.
 
-The local adapter mcp/scripts/local.mjs combines the snapshot, core and worker/stdio.js. The hosted build combines the same logic with worker/http.js and worker/page.html. It serves POST /mcp and a downloadable /forma-mcp.mjs. Hosting access controls are external to the Worker. Keep it behind the private host. See [MCP notes](mcp/README.md).
+The local adapter mcp/scripts/local.mjs combines the snapshot, core and worker/stdio.js. The hosted build combines the same logic with worker/http.js and worker/page.html. It serves POST /mcp and a downloadable /lissome-mcp.mjs. Hosting access controls are external to the Worker. Keep it behind the private host. See [MCP notes](mcp/README.md).
 
 ## Source baseline
 

@@ -14,7 +14,7 @@ jobs:
       - name: Install pinned Chromium and test tools
         run: |
           npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 @sparticuz/chromium@138.0.2 pngjs@7.0.0 axe-core@4.10.3
-          node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('FORMA_CHROME='+p))" >> "$GITHUB_ENV"
+          node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('LISSOME_CHROME='+p))" >> "$GITHUB_ENV"
       - run: node scripts/pause-test.cjs && node scripts/export-buttons-test.cjs && node scripts/adaptive-test.cjs && node scripts/element-test.cjs
       - run: node scripts/gesture-test.cjs
       - run: node scripts/section-test.cjs
@@ -56,7 +56,7 @@ jobs:
       - name: Install the pinned measurement browser
         run: |
           npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 @sparticuz/chromium@138.0.2 axe-core@4.10.3
-          node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('FORMA_CHROME='+p))" >> "$GITHUB_ENV"
+          node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('LISSOME_CHROME='+p))" >> "$GITHUB_ENV"
       - run: node scripts/evidence-negative.mjs
       - run: node scripts/composited-still-test.cjs
       - name: Measure 12 live templates including the slow 2D set
@@ -78,7 +78,7 @@ jobs:
       matrix:
         engine: [firefox, webkit]
     env:
-      FORMA_BROWSER: ${{ matrix.engine }}
+      LISSOME_BROWSER: ${{ matrix.engine }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

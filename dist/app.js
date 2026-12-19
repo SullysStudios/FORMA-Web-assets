@@ -44,7 +44,7 @@ const slug=n=>n.toLowerCase().replaceAll(' ','-')
 const defaults=id=>({...setup(id),paused:reduced.matches})
 let state=defaults(Math.max(0,presets.findIndex(([n])=>location.hash==='#'+slug(n)))),keep=false,saved=[],timer,paintTimer,engine,recording=null,group=-1
 let stats={frames:0,fps:0,start:performance.now()}
-try{saved=JSON.parse(localStorage.getItem('forma.presets.1')||'[]')}catch{}
+try{saved=JSON.parse(localStorage.getItem('lissome.presets.1')||'[]')}catch{}
 function capture(x,y){
  let now=performance.now()
  stats.frames++
@@ -93,7 +93,7 @@ function apply(change){
  Object.assign(state,change);engine.set(change);delete state.restart;sync()
 }
 function loadPreset(c,personality=null){
- window.FormaAnalytics&&FormaAnalytics.track('template_view',{template:c.id,surface:'library'})
+ window.LissomeAnalytics&&LissomeAnalytics.track('template_view',{template:c.id,surface:'library'})
  libraryRecipe?.reset();recipePast.length=0;recipeFuture.length=0
  motionChoice=personality
  if(recording)stopRecording()
@@ -119,14 +119,14 @@ function tile(i){
  const [name,tint]=presets[i],el=document.createElement('button')
  el.className='tile'+([20,21,22,26,27,28].includes(i)?' fill':'');el.style.setProperty('--c',tint);el.dataset.id=i
  el.innerHTML='<span class="art"><img loading="lazy" alt="" src="'+i+'.webp"></span><span class="caption">'+name+'</span><span class="check">'+icon('check')+'</span>'
- if(FormaPro.tierOf(slug(name))==='pro'){
+ if(LissomePro.tierOf(slug(name))==='pro'){
   const badge=document.createElement('span');badge.className='proBadge'
   updateProBadge(badge);el.append(badge)
  }
  el.onclick=()=>{if($('dialog').open)$('dialog').close();choose(i);if(innerWidth<=900&&$('stage').getBoundingClientRect().top<0)$('stage').scrollIntoView({block:'start'})}
  return el
 }
-FormaPro.onProChange(state=>{
+LissomePro.onProChange(state=>{
  document.querySelectorAll('.tile .proBadge').forEach(badge=>updateProBadge(badge,state))
 })
 groups.forEach((name,i)=>{
@@ -282,7 +282,7 @@ function switchTab(m){
 }
 $('mix').onclick=()=>switchTab(true);$('customise').onclick=()=>switchTab(false)
 function notify(message){$('toast').textContent=message;$('toast').className='on';clearTimeout(timer);timer=setTimeout(()=>$('toast').className='',2400)}
-function write(a){try{localStorage.setItem('forma.presets.1',JSON.stringify(a));saved=a;return true}catch{return false}}
+function write(a){try{localStorage.setItem('lissome.presets.1',JSON.stringify(a));saved=a;return true}catch{return false}}
 const colours={'Lavender':'#a886ff','Blue':'#659dff','Mint':'#58f3d5','Amber':'#ffa253','Rose':'#ff729d','Silver':'#e1e4eb'}
 for(let [name,tint] of Object.entries(colours)){
  const b=document.createElement('button');b.className='swatch';b.style.setProperty('--sw',tint);b.title=name;b.ariaLabel=name;b.dataset.tint=tint;b.onclick=()=>apply({tint});$('palette').insertBefore(b,$('palette').lastElementChild)
@@ -394,7 +394,7 @@ $('saved').onclick=list
 let motionChoice=null,styleReady=false,libraryRecipe
 const recipePast=[],recipeFuture=[]
 mount();renderTiles();sync();centreTile()
-document.addEventListener('forma:controls',()=>sync());if(typeof controlMatrix!=='undefined'&&controlMatrix)sync()
+document.addEventListener('lissome:controls',()=>sync());if(typeof controlMatrix!=='undefined'&&controlMatrix)sync()
 {const b=$('browse');if(b){b.querySelector('span').textContent='Browse all '+liveCount();b.ariaLabel=b.title='Browse all '+liveCount()+' templates'}}
 
 // Store the motion fields before the first choice so mesh blend never compounds.
@@ -418,7 +418,7 @@ function syncStyle(){
  for(const id of ['brandHex','brandFace'])if(document.activeElement!==$(id))$(id).removeAttribute('aria-invalid')
 }
 document.addEventListener('DOMContentLoaded',()=>{
- const key='forma.library.brand.1'
+ const key='lissome.library.brand.1'
  const curves={calm:'M1 21 C13 21 22 5 39 5',luxury:'M1 21 C23 21 10 5 39 5',playful:'M1 21 Q8 -9 16 10 T28 8 T39 8',bold:'M1 21 L10 21 L17 5 L39 5'}
  for(const [name,p] of Object.entries(personalities)){
   const button=document.createElement('button')
@@ -459,7 +459,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   undo:()=>recipeHistory(recipePast,recipeFuture),redo:()=>recipeHistory(recipeFuture,recipePast),
   canUndo:()=>!!recipePast.length,canRedo:()=>!!recipeFuture.length
  })
- document.addEventListener('forma:controls',()=>libraryRecipe.refresh(true))
+ document.addEventListener('lissome:controls',()=>libraryRecipe.refresh(true))
  $('originalMotion').onclick=()=>{const {baseline}=motionChoice;motionChoice=null;apply(baseline)}
  updateTokenPersonality=mountTokenPanel($('styleTokens'),motionChoice?.name)
  $('styleTab').onclick=()=>switchTab('style')
@@ -509,14 +509,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   setBrand(b);note('Saved colour and typeface applied.')
  }
  // Import from logo: palette and typeface hints from an SVG or image, all in this browser tab. Nothing is uploaded.
- const tierKeys=FormaPro.brandKeys()
+ const tierKeys=LissomePro.brandKeys()
  let logoKit=null,logoSeq=0
- const proLocked=()=>!window.formaProUnlocked()
- function syncBrandDownload(state=FormaPro.proState()){
+ const proLocked=()=>!window.lissomeProUnlocked()
+ function syncBrandDownload(state=LissomePro.proState()){
   $('logoDownload').setAttribute('aria-disabled',!state.unlocked)
   updateProBadge($('brandProBadge'),state)
  }
- FormaPro.onProChange(syncBrandDownload)
+ LissomePro.onProChange(syncBrandDownload)
  syncBrandDownload()
  const logoNote=text=>{$('logoNotes').textContent=text}
  $('logoPick').onclick=()=>$('logoFile').click()
@@ -567,7 +567,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   a.href=URL.createObjectURL(new Blob([JSON.stringify(logoKit,null,2)+'\n'],{type:'application/json'}))
   a.download='brand.json';a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-  logoNote('Saved brand.json. Use it with: forma add <template> --brand brand.json')
+  logoNote('Saved brand.json. Use it with: lissome add <template> --brand brand.json')
  }
  styleReady=true
  syncStyle()
@@ -598,7 +598,7 @@ for(const [id,[name]] of presets.entries()){
 }
 reduced.addEventListener('change',e=>{if(e.matches)apply({paused:true})})
 // Preserve the mix hash when skipping navigation.
-document.querySelector('.skipForma').onclick=e=>{
+document.querySelector('.skipLissome').onclick=e=>{
  e.preventDefault()
- document.getElementById('mainForma').focus()
+ document.getElementById('mainLissome').focus()
 }

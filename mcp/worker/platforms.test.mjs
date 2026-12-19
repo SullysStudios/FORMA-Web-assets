@@ -8,7 +8,7 @@ const {templates,bundles}=JSON.parse(read('mcp/snapshot/catalogue.json'))
 const {platformExport,platformFormats}=new Function(read('dist/platforms.js')+';return {platformExport,platformFormats}')()
 const call=args=>({jsonrpc:'2.0',method:'tools/call',id:1,params:{name:'export_component',arguments:args}})
 async function request(args){
- const response=await worker.fetch(new Request('https://forma.test/mcp',{method:'POST',body:JSON.stringify(call(args))}))
+ const response=await worker.fetch(new Request('https://lissome.test/mcp',{method:'POST',body:JSON.stringify(call(args))}))
  const {result}=await response.json()
  assert(!result.isError,result.content[0].text.slice(0,100))
  return JSON.parse(result.content[0].text)

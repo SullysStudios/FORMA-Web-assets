@@ -1,6 +1,6 @@
-# Case study: Atelier Nine, a complete site from the Forma CLI
+# Case study: Atelier Nine, a complete site from the Lissome CLI
 
-**What this is.** A five-section studio site for an invented tailor, built so that every moving or interactive piece comes from `forma add`. Source and build script: [examples/atelier-nine](../examples/atelier-nine). Run it yourself with `bash examples/atelier-nine/build.sh`.
+**What this is.** A five-section studio site for an invented tailor, built so that every moving or interactive piece comes from `lissome add`. Source and build script: [examples/atelier-nine](../examples/atelier-nine). Run it yourself with `bash examples/atelier-nine/build.sh`.
 
 ![Atelier Nine on desktop](case-study/atelier-nine-desktop.webp)
 
@@ -33,9 +33,9 @@ What a person wrote: [page.html](../examples/atelier-nine/page.html) (105 lines:
 The first build of this site (see the git history of this file) needed four workarounds. Each was a product gap, not a site problem, so each was fixed in the product and the site was rebuilt without the workaround:
 
 1. **Components brought their own sizes and surfaces.** The split heading, tilt card and reveal list forced `!important` overrides. Essentials now read optional variables with the old values as defaults: `--fx-heading-size`, `--fx-heading-max`, `--fx-heading-font`, `--fx-card-bg`, `--fx-card-ink`, `--fx-card-pad`, `--fx-card-width`, `--fx-card-ratio`, `--fx-radius`, `--fx-reveal-width`, `--fx-reveal-gap`, `--fx-reveal-min` and `--fx-weight`. `site.css` now sets them; two `!important` remain (the translucent header and the form button, where a component sets its own colours).
-2. **No poster for the hero.** Exports now paint a tint gradient straight away, and for the 22 hero templates `forma add` copies a real rendered still next to the module (600 and 1440 px, picked by `srcset`) and wires it in. It crossfades to the live canvas and is then removed. The still is rendered in the template's default colours, so if the page asks for a different tint (as this site does, in gold) the module skips it and keeps a gradient in your colour: no wrong-coloured flash. This site therefore ships no stills; leave the default tint and you get the real image.
+2. **No poster for the hero.** Exports now paint a tint gradient straight away, and for the 22 hero templates `lissome add` copies a real rendered still next to the module (600 and 1440 px, picked by `srcset`) and wires it in. It crossfades to the live canvas and is then removed. The still is rendered in the template's default colours, so if the page asks for a different tint (as this site does, in gold) the module skips it and keeps a gradient in your colour: no wrong-coloured flash. This site therefore ships no stills; leave the default tint and you get the real image.
 3. **The pause button could not be placed or styled.** `mount(canvas,{controls:"#slot"})` places it, `controls:false` removes it, and `--forma-pause-*` variables style it. Here it sits beside the two hero links as a quiet pill.
-4. **No usage for a full-bleed hero.** `forma add` now prints a short "Hero layout" guide for hero templates: container, headline layering, poster, reduced motion and the pause button.
+4. **No usage for a full-bleed hero.** `lissome add` now prints a short "Hero layout" guide for hero templates: container, headline layering, poster, reduced motion and the pause button.
 
 Building the refreshed site also found two bugs in the first poster implementation (the still sat above a `z-index:-1` canvas, and it showed through a transparent canvas in the wrong colours). Both are fixed. Verified again after the rebuild: axe 0 violations at 1440 and 390 px, with and without reduced motion, no console errors, no external requests.
 

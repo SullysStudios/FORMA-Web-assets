@@ -1,4 +1,4 @@
-// Page kits for `forma init --pages`. Each kit is a complete, designed page built from Essentials plus
+// Page kits for `lissome init --pages`. Each kit is a complete, designed page built from Essentials plus
 // its own scoped CSS. Pure data and string functions: no network, no dependencies, nothing evaluated.
 import notFound from './404.mjs'
 import comingSoon from './coming-soon.mjs'

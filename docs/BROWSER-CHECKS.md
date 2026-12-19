@@ -1,6 +1,6 @@
 # Browser checks
 
-Run from the repository root with Node 22. The browser workflow lists the pinned npm packages and sets FORMA_CHROME to the test executable. Install the same versions locally and use the same environment setting for comparable results.
+Run from the repository root with Node 22. The browser workflow lists the pinned npm packages and sets LISSOME_CHROME to the test executable. Install the same versions locally and use the same environment setting for comparable results.
 
 - Run `node scripts/pause-test.cjs` and `node scripts/element-test.cjs` for interaction and spec imports at 1440 and 390 CSS pixels.
 - Run `node scripts/visual.cjs` to compare all default presets with the committed PNG references. A fresh instance uses a manual clock at 1.25 seconds, scroll 0.38 and 600 × 366 CSS pixels. The comparison uses 160 × 98 samples on a dark background. More than 1.2% of pixels with an RGB channel difference above 26 causes a failure.
@@ -16,7 +16,7 @@ Use Node 22, Playwright 1.55.1, axe-core 4.10.3 and @sparticuz/chromium 138.0.2.
 ```sh
 npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 @sparticuz/chromium@138.0.2 axe-core@4.10.3
 npx --no-install playwright install --with-deps firefox webkit
-export FORMA_CHROME=$(node -e "require('@sparticuz/chromium').executablePath().then(console.log)")
+export LISSOME_CHROME=$(node -e "require('@sparticuz/chromium').executablePath().then(console.log)")
 node scripts/evidence.mjs --browser all --out reports/data
 node scripts/check-evidence.mjs reports/data
 node scripts/evidence-summary.cjs reports/data

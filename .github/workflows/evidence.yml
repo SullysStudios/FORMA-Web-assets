@@ -67,7 +67,7 @@ jobs:
           node-version: 22
       - run: npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 @sparticuz/chromium@138.0.2 axe-core@4.10.3
       - if: matrix.browser == 'chromium'
-        run: node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('FORMA_CHROME='+p))" >> "$GITHUB_ENV"
+        run: node -e "require('@sparticuz/chromium').executablePath().then(p=>console.log('LISSOME_CHROME='+p))" >> "$GITHUB_ENV"
       - if: matrix.browser != 'chromium'
         run: npx --no-install playwright install --with-deps ${{ matrix.browser }}
       - name: Preserve measurements even when checks find problems

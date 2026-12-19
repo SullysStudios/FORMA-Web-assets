@@ -6,10 +6,10 @@ import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
 import {inflateSync,deflateSync} from 'node:zlib'
 import assert from 'node:assert/strict'
-const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),cli=join(root,'bin/forma.mjs')
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),cli=join(root,'bin/lissome.mjs')
 const src=readFileSync(join(root,'dist/social.js'),'utf8')
 const m=new Function(src+';return {faviconSvg,faviconPixels,encodePng,encodeIco,socialCardSvg,socialMeta,faviconHtml,parseTint}')()
-const dir=mkdtempSync(join(tmpdir(),'forma-social-'))
+const dir=mkdtempSync(join(tmpdir(),'lissome-social-'))
 const sh=(...a)=>spawnSync(process.execPath,[cli,...a],{cwd:dir,encoding:'utf8'})
 function readPng(buf){
  assert.deepEqual([...buf.subarray(0,8)],[137,80,78,71,13,10,26,10]);let o=8,idat=[],w,h
@@ -36,8 +36,8 @@ try{
  // head tags: animated for no-preference, still for reduce, raster fallback
  const html=m.faviconHtml('/i/');assert.match(html,/favicon\.svg"[^>]*no-preference/);assert.match(html,/favicon-static\.svg"[^>]*reduce/);assert.match(html,/\/i\/favicon\.ico/)
  // card: size, escaping, clipping, image validation
- const card=m.socialCardSvg({title:'A <b>&"\'</b> '+'x'.repeat(80),subtitle:'<img src=x onerror=1>',tint:'#123456',credit:'Made with Forma'})
- assert.match(card,/viewBox="0 0 1200 630" width="1200" height="630"/);assert(!/<b>|<img/.test(card));assert.match(card,/&lt;b&gt;/);assert.match(card,/…/);assert.match(card,/Made with Forma/)
+ const card=m.socialCardSvg({title:'A <b>&"\'</b> '+'x'.repeat(80),subtitle:'<img src=x onerror=1>',tint:'#123456',credit:'Made with Lissome'})
+ assert.match(card,/viewBox="0 0 1200 630" width="1200" height="630"/);assert(!/<b>|<img/.test(card));assert.match(card,/&lt;b&gt;/);assert.match(card,/…/);assert.match(card,/Made with Lissome/)
  assert(!/Made with/.test(m.socialCardSvg({title:'x'})),'no credit unless asked')
  assert.throws(()=>m.socialCardSvg({title:'x',imageHref:'https://evil.example/a.png'}),/data URI/);assert.throws(()=>m.socialCardSvg({title:'x',imageHref:'data:image/svg+xml;base64,AAAA'}),/data URI/)
  assert.throws(()=>m.socialCardSvg({title:'x',tint:'url(#x)'}),/hex/)
@@ -58,7 +58,7 @@ try{
  {const r=sh('social','liquid-knot','--subtitle','Motion for heroes','--url','https://site.test','--out','out');assert.equal(r.status,0,r.stderr)
   const svg=readFileSync(dir+'/out/liquid-knot-social.svg','utf8');assert.match(svg,/<image href="data:image\/webp;base64,/);assert.match(svg,/Liquid Knot/);assert.match(r.stdout,/og:image" content="https:\/\/site\.test\/liquid-knot-social\.svg"/);assert.match(r.stdout,/PNG or JPEG/)
   assert.notEqual(sh('social','liquid-knot','--out','out').status,0,'will not overwrite without --force');assert.equal(sh('social','liquid-knot','--out','out','--force').status,0)
-  const re=sh('social','liquid-knot','--set','tint=#c8a46b','--out','re');assert.equal(re.status,0,re.stderr);assert(!/<image/.test(readFileSync(dir+'/re/liquid-knot-social.svg','utf8')),'a retinted card does not use the wrong-coloured still');assert.match(re.stdout,/forma poster/)
+  const re=sh('social','liquid-knot','--set','tint=#c8a46b','--out','re');assert.equal(re.status,0,re.stderr);assert(!/<image/.test(readFileSync(dir+'/re/liquid-knot-social.svg','utf8')),'a retinted card does not use the wrong-coloured still');assert.match(re.stdout,/lissome poster/)
   const plain=sh('social','echo-press','--out','plain');assert.equal(plain.status,0,plain.stderr);assert(!/<image/.test(readFileSync(dir+'/plain/echo-press-social.svg','utf8')))
   assert.notEqual(sh('social','nope-template').status,0);assert.notEqual(sh('social','liquid-knot','--set','tint=red','--out','bad').status,0)
   assert.notEqual(sh('social','liquid-knot','--url','javascript:x','--out','bad2').status,0);assert(!existsSync(dir+'/bad2/liquid-knot-social.svg'),'a bad --url writes nothing')

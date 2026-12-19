@@ -17,7 +17,7 @@ async function measure(){
  return {frames:samples.length,p95:+samples.at(-1).toFixed(2),p50:+((samples[5]+samples[6])/2).toFixed(2),droppedRatio:samples.filter(t=>t>20).length/samples.length}
 }
 async function run(){
- const browser=await chromium.launch({executablePath:process.env.FORMA_CHROME,args:['--disable-gpu','--disable-webgl']})
+ const browser=await chromium.launch({executablePath:process.env.LISSOME_CHROME,args:['--disable-gpu','--disable-webgl']})
  try{
   const report={browser:'chromium',version:browser.version(),os:process.platform,hash:crypto.createHash('sha256').update(source).digest('hex'),timestamp:new Date().toISOString(),items:{}}
   fs.mkdirSync(path.dirname(file),{recursive:true})

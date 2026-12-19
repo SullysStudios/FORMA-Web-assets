@@ -3,11 +3,11 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const schema=JSON.parse(readFileSync('schema/forma-spec.v1.json','utf8'))
 const js=n=>readFileSync('dist/'+n+'.js','utf8')
-const src=['presets','forma','components','spectra','scenes','gltf','player','portable','spec'].map(js).join('\n')
-const F=new Function('structuredClone',src+'\nreturn {setup,presets,starters,validate,readScene,toSpec,fromSpec,portable,FORMA_SPEC,usesMesh}')(structuredClone)
+const src=['presets','lissome','components','spectra','scenes','gltf','player','portable','spec'].map(js).join('\n')
+const F=new Function('structuredClone',src+'\nreturn {setup,presets,starters,validate,readScene,toSpec,fromSpec,portable,LISSOME_SPEC,usesMesh}')(structuredClone)
 // The Library's own export function, evaluated the way the shipped page loads it.
 const tools=js('tools')
-const L=new Function('structuredClone',['presets','components','forma','spec'].map(js).join('\n')+'\n'+tools.slice(0,tools.indexOf('function encodeFile'))+tools.slice(tools.indexOf('function mountTemplate'),tools.indexOf('function current'))+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))+'\nreturn {output,validate,fromSpec,toSpec,setup}')(structuredClone)
+const L=new Function('structuredClone',['presets','components','lissome','spec'].map(js).join('\n')+'\n'+tools.slice(0,tools.indexOf('function encodeFile'))+tools.slice(tools.indexOf('function mountTemplate'),tools.indexOf('function current'))+tools.slice(tools.indexOf('function validate'),tools.indexOf('function importPreset'))+'\nreturn {output,validate,fromSpec,toSpec,setup}')(structuredClone)
 
 // Minimal JSON Schema subset: the keywords this schema uses.
 function check(s,v,path='$'){
@@ -33,7 +33,7 @@ const n=F.presets.length
 for(let id=0;id<n;id++){
  const c=F.setup(id),doc=F.toSpec(c)
  assert.deepEqual(ok(doc),[],'template '+id)
- assert.equal(doc.spec,F.FORMA_SPEC)
+ assert.equal(doc.spec,F.LISSOME_SPEC)
  const back=F.fromSpec(JSON.parse(JSON.stringify(doc)))
  assert.deepEqual(back.template,F.validate(structuredClone(c)),'round trip '+id)
  assert.deepEqual(F.fromSpec(structuredClone(c)).template,back.template,'legacy migration '+id)
@@ -75,7 +75,7 @@ for(const bad of ['pyramid','',3]){
 }
 assert(!runtime(()=>F.fromSpec({...structuredClone(F.setup(flatId)),shape:'cube'})),'shape on a 2D template')
 // 4. Unknown versions and junk are refused.
-assert(!runtime(()=>F.fromSpec({spec:'forma/2',kind:'template',template:base})))
+assert(!runtime(()=>F.fromSpec({spec:'lissome/2',kind:'template',template:base})))
 assert(!runtime(()=>F.fromSpec({hello:1})))
 assert(ok({spec:'forma/1',kind:'template'}).length>0)
 
@@ -83,7 +83,7 @@ assert(ok({spec:'forma/1',kind:'template'}).length>0)
 for(let id=0;id<n;id++){
  const text=L.output(L.setup(id),'json'),doc=JSON.parse(text)
  assert.deepEqual(ok(doc),[],'Library export '+id)
- assert.deepEqual([doc.spec,doc.kind,'forma' in doc,'options' in doc],[F.FORMA_SPEC,'template',false,false],'Library envelope '+id)
+ assert.deepEqual([doc.spec,doc.kind,'lissome' in doc,'options' in doc],[F.LISSOME_SPEC,'template',false,false],'Library envelope '+id)
  assert.deepEqual(L.fromSpec(doc).template,L.validate(L.setup(id)),'Library round trip '+id)
  assert.equal(L.output(L.setup(id),'json'),text,'deterministic '+id)
 }
@@ -134,5 +134,5 @@ assert.deepEqual(F.toSpec(scenes[0]),{spec:'forma/1',kind:'scene',scene:scenes[0
 assert.deepEqual(F.toSpec(page).project,page,'bare page')
 assert.equal(F.toSpec(pageDoc),pageDoc,'an envelope is not wrapped twice')
 // 8. Junk, unknown kinds and future versions are refused, never guessed at.
-for(const junk of [null,[],'forma/1',7,{spec:'forma/1',kind:'widget',widget:{}},{spec:'forma/2',kind:'scene',scene:scenes[0]},{forma:3,options:cfg},{pages:'none'},{options:{}}])assert(!runtime(()=>F.fromSpec(junk)),'accepted '+JSON.stringify(junk))
-console.log('Forma spec v1: '+n+' templates, '+scenes.length+' scenes, pages, '+Object.keys(mutations).length+' rejection cases agree with runtime; Library and Composer exports round-trip; 3 legacy shapes migrate.')
+for(const junk of [null,[],'forma/1',7,{spec:'forma/1',kind:'widget',widget:{}},{spec:'lissome/2',kind:'scene',scene:scenes[0]},{forma:3,options:cfg},{pages:'none'},{options:{}}])assert(!runtime(()=>F.fromSpec(junk)),'accepted '+JSON.stringify(junk))
+console.log('Lissome spec v1: '+n+' templates, '+scenes.length+' scenes, pages, '+Object.keys(mutations).length+' rejection cases agree with runtime; Library and Composer exports round-trip; 3 legacy shapes migrate.')

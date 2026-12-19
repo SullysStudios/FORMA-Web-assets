@@ -10,7 +10,7 @@ assert.equal(args.length,2,'Pass the previous and candidate dist directories')
 const [previous,candidate]=args.map(dir=>resolve(dir))
 assert.notEqual(previous,candidate)
 const digest=data=>createHash('sha256').update(data).digest('hex')
-const routes=['index.html','library.html','composer.html','builder.html','registry.json','forma.js','app.js','tools.js']
+const routes=['index.html','library.html','composer.html','builder.html','registry.json','lissome.js','app.js','tools.js']
 let current=previous
 const server=createServer(async(req,res)=>{
  const route=req.url.slice(1)

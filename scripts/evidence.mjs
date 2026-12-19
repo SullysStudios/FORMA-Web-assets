@@ -16,7 +16,7 @@ const browsers=args.browser==='all'?engines:[args.browser]
 if(!browsers.every(b=>engines.includes(b)))throw Error('Expected chromium, firefox, webkit or all')
 const read=p=>fs.readFileSync(p,'utf8'), js=n=>read('dist/'+n+'.js')
 const api=exportsForTest()
-const F=new Function(['presets','forma','components','spectra','scenes','gltf','portable','spec'].map(js).join('\n')+
+const F=new Function(['presets','lissome','components','spectra','scenes','gltf','portable','spec'].map(js).join('\n')+
  '\nreturn {metadata,retired,liveCount,usesMesh,fromSpec,validate}')()
 if(typeof F.validate!=='function'||typeof F.fromSpec!=='function')throw Error('Missing runtime spec validator')
 const {templates}=JSON.parse(read('dist/registry.json'))
@@ -44,7 +44,7 @@ const server=createServer((req,res)=>{
   }
   if(url.pathname==='/bench'){
    res.setHeader('Content-Type','text/html; charset=utf-8')
-   return res.end('<!doctype html><style>body{margin:0}</style><script src="/presets.js"></script><script src="/forma.js"></script><script src="/components.js"></script>')
+   return res.end('<!doctype html><style>body{margin:0}</style><script src="/presets.js"></script><script src="/lissome.js"></script><script src="/components.js"></script>')
   }
   const file=path.resolve(root,'.'+url.pathname)
   if(!file.startsWith(root+path.sep))throw Error()
@@ -155,7 +155,7 @@ async function measure(browser,name,t){
   const preset=isDeepStrictEqual(F.fromSpec(imported),original)
   const settings={}
   for(const format of ['html','embed']){
-   const match=/const formaSettings = ([\s\S]*?);\n\/\/ End Forma settings/.exec(api.output(config,format))
+   const match=/const lissomeSettings = ([\s\S]*?);\n\/\/ End Lissome settings/.exec(api.output(config,format))
    settings[format]=!!match&&isDeepStrictEqual(F.fromSpec(JSON.parse(match[1])),original)
   }
   return {pass:preset&&settings.html&&settings.embed,preset,...settings}
@@ -210,7 +210,7 @@ async function measure(browser,name,t){
  return checks
 }
 async function run(name){
- const browser=await pw[name].launch(name==='chromium'?{executablePath:process.env.FORMA_CHROME||undefined,args:['--disable-gpu','--disable-webgl','--font-render-hinting=none']}: {})
+ const browser=await pw[name].launch(name==='chromium'?{executablePath:process.env.LISSOME_CHROME||undefined,args:['--disable-gpu','--disable-webgl','--font-render-hinting=none']}: {})
  try{
   const webgl=await pageRun(browser,{},page=>page.evaluate(()=>{
    const gl=document.createElement('canvas').getContext('webgl')

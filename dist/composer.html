@@ -1,27 +1,27 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forma — Scene Composer</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="composer.css"><link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/composer.html">
+<title>Lissome — Scene Composer</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="composer.css"><link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/composer.html">
 <meta name="description" content="Layer 3D objects, text and effects. Animate with keyframes, preview responsive scenes and export standalone HTML.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Forma">
-<meta property="og:title" content="Forma — Scene Composer">
+<meta property="og:site_name" content="Lissome">
+<meta property="og:title" content="Lissome — Scene Composer">
 <meta property="og:description" content="Layer 3D objects, text and effects. Animate with keyframes, preview responsive scenes and export standalone HTML.">
 <meta property="og:url" content="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/composer.html">
 <meta property="og:image" content="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Forma motion library and Liquid Knot">
+<meta property="og:image:alt" content="Lissome motion library and Liquid Knot">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Forma — Scene Composer">
+<meta name="twitter:title" content="Lissome — Scene Composer">
 <meta name="twitter:description" content="Layer 3D objects, text and effects. Animate with keyframes, preview responsive scenes and export standalone HTML.">
 <meta name="twitter:image" content="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/social.jpg">
 <link rel="stylesheet" href="access.css"></head>
-<body data-view="scenes"><a class="skipForma" href="#mainForma">Skip to content</a>
-<header><a class="brand" href="./"><img src="mark.svg" width="30" alt="">Forma</a><i></i><button id="rename"><b id="name"></b><em data-i="edit"></em></button><small id="saved"></small><div class="grow"></div>
+<body data-view="scenes"><a class="skipLissome" href="#mainLissome">Skip to content</a>
+<header><a class="brand" href="./"><img src="mark.svg" width="30" alt="">Lissome</a><i></i><button id="rename"><b id="name"></b><em data-i="edit"></em></button><small id="saved"></small><div class="grow"></div>
 <button id="projects" data-i="bookmark" title="Saved projects"></button><button id="undo" title="Undo" data-i="undo"></button><button id="redo" title="Redo" data-i="redo"></button><i></i>
 <a href="library.html" data-i="layers" title="Motion library"><span>Library</span></a>
 <button class="edge" id="pageAdd" title="Add scene to page" data-i="plus"><span>Page</span></button><button class="edge" id="preview" title="Preview" data-i="play"><span>Preview</span></button><button class="primary" id="export" data-i="code">Export</button></header>
 <aside><div class="tabs"><button id="scenes">Scenes</button><button id="assets">Assets</button></div><div id="gallery"></div></aside>
-<main id="mainForma" tabindex="-1"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px">Scene Composer</h1><nav><button id="background" data-i="palette" title="Scene settings">Canvas</button><div class="tabs"><button id="desktop" data-i="monitor" title="Desktop"></button><button id="phone" title="Phone" data-i="phone"></button></div><div><button id="grid" title="Show guides" data-i="guides"></button><button id="expand" title="Focus mode" data-i="expand"></button></div></nav>
+<main id="mainLissome" tabindex="-1"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px">Scene Composer</h1><nav><button id="background" data-i="palette" title="Scene settings">Canvas</button><div class="tabs"><button id="desktop" data-i="monitor" title="Desktop"></button><button id="phone" title="Phone" data-i="phone"></button></div><div><button id="grid" title="Show guides" data-i="guides"></button><button id="expand" title="Focus mode" data-i="expand"></button></div></nav>
 <div id="work"><div id="host"></div></div></main>
 <section id="inspector"><div id="selected"></div><div class="tabs"><button id="design">Design</button><button id="motion">Motion</button></div><div id="fields"><div id="inspectorFields"></div><article id="recipePanel" hidden></article></div></section>
 <footer><div id="transport"><strong data-i="layers">Layers<button id="add" data-i="plus" title="Add layer"></button></strong>
@@ -30,4 +30,4 @@
 <input id="scrubTime" type="range" min="0" step=".01" aria-label="Timeline position" title="Drag or use arrow keys. Scroll on the ruler or Shift + scroll on a layer."><div id="timeline"></div></footer>
 <div id="mobile"><button data-panel="scenes" data-i="grid">Scenes</button><button data-panel="assets" data-i="plus">Assets</button><button data-panel="layers" data-i="layers">Layers</button><button data-panel="edit" data-i="mix">Edit</button></div>
 <dialog aria-label="Composer tools" id="modal"></dialog><div id="toast" role="status"></div><input type="file" hidden id="file" accept=".json"><input type="file" hidden id="photo" accept="image/jpeg,image/png,image/webp">
-<script src="analytics.js"></script><script src="presets.js"></script><script src="controls.js"></script><script src="forma.js"></script><script src="components.js"></script><script src="spectra.js"></script><script src="scenes.js"></script><script src="gestures.js"></script><script src="player.js"></script><script src="icons.js"></script><script src="gltf.js"></script><script src="portable.js"></script><script src="spec.js"></script><script src="licence.js"></script><script src="tiers-data.js"></script><script src="credit.js"></script><script src="pro.js"></script><script src="pro-lock.js"></script><script src="tokens.js"></script><script src="recipes.js"></script><script src="recipe-picker.js"></script><script src="editor.js"></script><script src="sitemenu.js"></script></body></html>
+<script src="analytics.js"></script><script src="presets.js"></script><script src="controls.js"></script><script src="lissome.js"></script><script src="components.js"></script><script src="spectra.js"></script><script src="scenes.js"></script><script src="gestures.js"></script><script src="player.js"></script><script src="icons.js"></script><script src="gltf.js"></script><script src="portable.js"></script><script src="spec.js"></script><script src="licence.js"></script><script src="tiers-data.js"></script><script src="credit.js"></script><script src="pro.js"></script><script src="pro-lock.js"></script><script src="tokens.js"></script><script src="recipes.js"></script><script src="recipe-picker.js"></script><script src="editor.js"></script><script src="sitemenu.js"></script></body></html>

@@ -1,8 +1,8 @@
 // Optional artwork refresh. Uses the same canvas package as studies.cjs.
 const {createCanvas}=require('@napi-rs/canvas'),fs=require('node:fs')
 process.chdir(__dirname+'/../dist')
-const src=['presets','forma'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')
-const {setup,Forma}=new Function(src+'\nreturn {setup,Forma}')()
+const src=['presets','lissome'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')
+const {setup,Lissome}=new Function(src+'\nreturn {setup,Lissome}')()
 const sheet=createCanvas(1500,915),ctx=sheet.getContext('2d')
 const cards=[...fs.readFileSync('gallery.html','utf8').matchAll(/data-preview="(\d+)"[\s\S]*?href="library.html#[^?]+\?([^"]+)"/g)]
 if(cards.length!==9)throw Error('Check gallery sprite dimensions')

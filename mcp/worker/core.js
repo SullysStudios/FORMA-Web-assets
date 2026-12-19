@@ -1,7 +1,7 @@
 const home='https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/'
 const {templates,finishNames,rigs,images,bundles}=catalogue
 const physics=['Drift','Spring','Wave','Twist','Orbit','Magnet','Elastic','Vortex'],motion=['Float','Spin','Pulse','Scroll']
-const info={name:'forma-motion',title:'Forma Motion',version:'1.0.0'}
+const info={name:'forma-motion',title:'Lissome Motion',version:'1.0.0'}
 const versions=['2026-07-28','2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 const capabilities={tools:{}}
 const str=(description,maxLength=120)=>({type:'string',description,maxLength})
@@ -24,17 +24,17 @@ const tools=[]
 function add(name,title,description,properties={},required=[]){
  tools.push({name,title,description,inputSchema:obj(properties,required),annotations:{title,readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}})
 }
-add('search_templates','Search Forma','Find reusable website animations by name, collection, interaction, mood, colour or use. Omit query to browse.',{query:str('Try particles, typography, scroll or sculpture'),limit:num(1,templates.length),offset:num(0,templates.length-1)})
+add('search_templates','Search Lissome','Find reusable website animations by name, collection, interaction, mood, colour or use. Omit query to browse.',{query:str('Try particles, typography, scroll or sculpture'),limit:num(1,templates.length),offset:num(0,templates.length-1)})
 add('get_template','Inspect a template','Get default values, supported settings, which public controls (speed, intensity, colour, personality, brand, shape) change this template, interaction hints and original module link.',{template},['template'])
 add('preview_template','Preview a template','Return a static image of the original template and its live gallery link. Custom settings are not rendered.',{template},['template'])
-add('mix_template','Mix a preset','Make an editable Forma JSON preset with validated overrides. No changes to saved projects.',mix,['template'])
+add('mix_template','Mix a preset','Make an editable Lissome JSON preset with validated overrides. No changes to saved projects.',mix,['template'])
 add('generate_variations','Generate variations','Generate reproducible settings for one template. Supplied settings stay locked. Pass a result to export_component.',{...mix,seed:num(1,999999999),count:num(1,8)},['template'])
-add('get_motion_tokens','Get motion tokens','Return Forma motion tokens as W3C Design Tokens JSON (dtcg) or CSS custom properties, plus the named recipes. Durations shorten to 1ms under prefers-reduced-motion in CSS.',{personality:choice(personalityNames),format:choice(['dtcg','css'])})
-add('compose_scene','Compose a scene','Combine up to six templates into one Forma scene (spec v1) that opens in Composer and builder. Layout is a responsive grid; mobile stacks vertically.',{name:str('Scene name',100),driver:choice(['Loop','Once','Scroll']),background:colour,items:{type:'array',minItems:1,maxItems:6,items:obj({template,settings:obj(settings),personality:mix.personality,recipe:mix.recipe},['template'])}},['items'])
-add('validate_file','Validate a Forma file','Check a Forma preset, template config, scene, page or spec v1 file against the Forma spec schema. Returns the detected format and any errors. Forma runs a fuller check when the file is imported.',{file:str('The file contents as text',3000000)},['file'])
-add('search_essentials','Search Forma Essentials','Find working interface components with motion: real HTML, keyboard accessible, no dependencies (forms, loading, numbers, navigation, reveals, shop, pointer, site-wide). Omit query to list all.',{query:str('Try toast, password, tabs or pricing'),group:choice(catalogue.essentials.groups)})
+add('get_motion_tokens','Get motion tokens','Return Lissome motion tokens as W3C Design Tokens JSON (dtcg) or CSS custom properties, plus the named recipes. Durations shorten to 1ms under prefers-reduced-motion in CSS.',{personality:choice(personalityNames),format:choice(['dtcg','css'])})
+add('compose_scene','Compose a scene','Combine up to six templates into one Lissome scene (spec v1) that opens in Composer and builder. Layout is a responsive grid; mobile stacks vertically.',{name:str('Scene name',100),driver:choice(['Loop','Once','Scroll']),background:colour,items:{type:'array',minItems:1,maxItems:6,items:obj({template,settings:obj(settings),personality:mix.personality,recipe:mix.recipe},['template'])}},['items'])
+add('validate_file','Validate a Lissome file','Check a Lissome preset, template config, scene, page or spec v1 file against the Lissome spec schema. Returns the detected format and any errors. Lissome runs a fuller check when the file is imported.',{file:str('The file contents as text',3000000)},['file'])
+add('search_essentials','Search Lissome Essentials','Find working interface components with motion: real HTML, keyboard accessible, no dependencies (forms, loading, numbers, navigation, reveals, shop, pointer, site-wide). Omit query to list all.',{query:str('Try toast, password, tabs or pricing'),group:choice(catalogue.essentials.groups)})
 add('get_essential','Get an essential','Return a ready-to-paste component. snippet is one self-contained block (style, markup, script); split returns html, css and js separately. All honour prefers-reduced-motion and <html data-motion="reduce">. Restyle with --fx-accent, --fx-ink, --fx-paper, --fx-line, --fx-muted, --fx-dur, --fx-ease and --fx-spring.',{name:str('Essential slug or name from search_essentials'),format:choice(['snippet','split'])},['name'])
-add('export_component','Export a component','Generate a ready-to-save website component. Use preset for Forma import, module for local JavaScript, html for a standalone page, embed for inline HTML or react for a React component with a companion module. Vue, Svelte, Framer, Webflow, WordPress and Shopify exports include their renderer. Join source parts in order without separators.',{...mix,format:choice(['preset','module','html','embed','react',...Object.keys(platformFormats)]),part:num(1,64)},['template','format'])
+add('export_component','Export a component','Generate a ready-to-save website component. Use preset for Lissome import, module for local JavaScript, html for a standalone page, embed for inline HTML or react for a React component with a companion module. Vue, Svelte, Framer, Webflow, WordPress and Shopify exports include their renderer. Join source parts in order without separators.',{...mix,format:choice(['preset','module','html','embed','react',...Object.keys(platformFormats)]),part:num(1,64)},['template','format'])
 function check(s,v,path='arguments'){
  const fail=reason=>{throw Error(path+' '+reason)}
  if(s.type==='array'){
@@ -95,21 +95,21 @@ function customise(t,overrides,style={}){
 }
 const serial=value=>JSON.stringify(value,null,2).replaceAll('<','\\u003c').replaceAll('>','\\u003e')
 function output(t,preset,format,part){
- const o=preset.template,opts='// Forma settings — edit the JSON below or copy it into Forma.\nconst formaSettings = '+serial({spec:'forma/1',kind:'template',template:o})+';\n// End Forma settings\n',runtime=bundles[t.kind],scroll=o.motion===3
+ const o=preset.template,opts='// Lissome settings — edit the JSON below or copy it into Lissome.\nconst lissomeSettings = '+serial({spec:'forma/1',kind:'template',template:o})+';\n// End Lissome settings\n',runtime=bundles[t.kind],scroll=o.motion===3
  let src,filename=t.slug,extra={}
  const style=scroll?'position:sticky;top:0;height:100dvh':'position:relative;height:clamp(320px,65vh,900px)'
- const markup='<div style="height:'+(scroll?'300vh':'auto')+'"><div style="'+style+'"><canvas aria-label="'+t.name+'"></canvas><script>(()=>{\n'+opts+runtime+'\nmountTemplate(document.currentScript.previousElementSibling,formaSettings.template)})();</script></div></div>'
+ const markup='<div style="height:'+(scroll?'300vh':'auto')+'"><div style="'+style+'"><canvas aria-label="'+t.name+'"></canvas><script>(()=>{\n'+opts+runtime+'\nmountTemplate(document.currentScript.previousElementSibling,lissomeSettings.template)})();</script></div></div>'
  if(format==='preset'){src=JSON.stringify(preset,null,2);filename+='.forma.json'}
  if(format==='html'||format==='embed'){
   src=format==='html'?'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t.name+'</title><body style="margin:0;background:#101014">'+markup+'</body></html>':markup
   filename+=format==='html'?'.html':'.embed.html'
  }
  if(format==='module'){
-  src=opts+'export const preset=formaSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+runtime
+  src=opts+'export const preset=lissomeSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+runtime
   filename+='.mjs'
  }
  if(format==='react'){
-  src='"use client";\nimport { useEffect, useRef } from "react";\nimport { mount } from "./'+t.slug+'.mjs";\n'+opts+'export default function FormaMotion(){\n const canvas=useRef(null);\n useEffect(()=>{const view=mount(canvas.current,formaSettings.template);return ()=>view.destroy()},[]);\n return <div style={{height:"'+(scroll?'300vh':'auto')+'"}}><div style={{position:"'+(scroll?'sticky':'relative')+'",top:0,height:"'+(scroll?'100dvh':'65vh')+'"}}><canvas ref={canvas} aria-label="'+t.name+'"/></div></div>\n}\n'
+  src='"use client";\nimport { useEffect, useRef } from "react";\nimport { mount } from "./'+t.slug+'.mjs";\n'+opts+'export default function LissomeMotion(){\n const canvas=useRef(null);\n useEffect(()=>{const view=mount(canvas.current,lissomeSettings.template);return ()=>view.destroy()},[]);\n return <div style={{height:"'+(scroll?'300vh':'auto')+'"}}><div style={{position:"'+(scroll?'sticky':'relative')+'",top:0,height:"'+(scroll?'100dvh':'65vh')+'"}}><canvas ref={canvas} aria-label="'+t.name+'"/></div></div>\n}\n'
   filename+='.jsx';extra.companion={file:t.slug+'.mjs',download:home+t.module}
  }
  if(Object.hasOwn(platformFormats,format)){
@@ -120,7 +120,7 @@ function output(t,preset,format,part){
  }
  const parts=Math.ceil(src.length/12000)
  if(part>parts)throw Error('There are only '+parts+' parts.')
- return {filename,part,parts,...extra,source:src.slice((part-1)*12000,part*12000),usage:extra.instructions|| (format==='module'?catalogue.usage:format==='preset'?'Import the JSON in Forma under Studio tools.':'Keep essential headings and navigation in HTML. Review links before publishing.')}
+ return {filename,part,parts,...extra,source:src.slice((part-1)*12000,part*12000),usage:extra.instructions|| (format==='module'?catalogue.usage:format==='preset'?'Import the JSON in Lissome under Studio tools.':'Keep essential headings and navigation in HTML. Review links before publishing.')}
 }
 const find=name=>{const t=templates.find(t=>norm(t.name)===norm(name));if(!t)throw Error('Unknown template '+String(name).slice(0,60)+'. Call search_templates to find its slug.');return t}
 function motionTokens({personality,format='dtcg'}){
@@ -130,7 +130,7 @@ function motionTokens({personality,format='dtcg'}){
  const tokens=personality?{...m.tokens,motion:{[personality]:m.tokens.motion[personality]}}:m.tokens
  return {format,filename:'forma-motion'+(personality?'-'+personality:'')+'.tokens.json',source:JSON.stringify(tokens,null,2),recipes}
 }
-function compose({name='Forma scene',driver='Loop',background='#080716',items}){
+function compose({name='Lissome scene',driver='Loop',background='#080716',items}){
  const n=items.length,cols=n<2?1:n<5?2:3,rows=Math.ceil(n/cols),round=v=>Math.round(v*100)/100
  const layers=items.map((item,i)=>{
   const t=find(item.template),cfg=customise(t,item.settings||{},item).template
@@ -161,24 +161,24 @@ function validateFile(text){
  try{o=JSON.parse(text)}catch{return {valid:false,errors:['Not valid JSON']}}
  let doc,format
  if(o&&typeof o==='object'&&'spec' in o){format='forma/1';doc=o}
- else if(o&&typeof o==='object'&&o.forma!==undefined&&o.forma!==2)return {valid:false,errors:['Unsupported forma marker '+String(o.forma).slice(0,20)]}
+ else if(o&&typeof o==='object'&&o.forma!==undefined&&o.forma!==2)return {valid:false,errors:['Unsupported lissome marker '+String(o.forma).slice(0,20)]}
  else if(o&&o.version===3&&Array.isArray(o.layers)){format='scene (legacy)';doc={spec:'forma/1',kind:'scene',scene:o}}
  else if(o&&Array.isArray(o.pages)){format='page (legacy)';doc={spec:'forma/1',kind:'project',project:o}}
  else if(o&&o.options&&typeof o.options==='object'){format='preset';doc={spec:'forma/1',kind:'template',template:o.options}}
  else if(o&&Number.isInteger(o.id)){format='template config (legacy)';doc={spec:'forma/1',kind:'template',template:o}}
- else return {valid:false,errors:['Not a Forma preset, template config, scene or page']}
+ else return {valid:false,errors:['Not a Lissome preset, template config, scene or page']}
  const filled=['density','radius','finish','grain','angle','sheen','rig','travel','frameCap']
  const scenes=doc.kind==='project'?(Array.isArray(doc.project?.pages)?doc.project.pages:[]):[doc.scene]
  const configs=doc.kind==='template'?[doc.template]:scenes.flatMap(s=>(Array.isArray(s?.layers)?s.layers:[]).filter(l=>l&&l.kind==='asset').map(l=>l.cfg))
  for(const c of configs)if(c&&typeof c==='object'&&templates[c.id])for(const k of filled)if(!(k in c))c[k]=templates[c.id].defaults[k]??0
  const errors=conform(catalogue.schema,doc)
  for(const c of configs)if(c&&Number.isInteger(c.id)&&!templates[c.id])errors.push('unknown template id '+c.id)
- return {valid:!errors.length,format,kind:doc.kind,errors:errors.slice(0,20),checked:'Forma spec v1 schema'}
+ return {valid:!errors.length,format,kind:doc.kind,errors:errors.slice(0,20),checked:'Lissome spec v1 schema'}
 }
 const textBlock=v=>({type:'text',text:typeof v==='string'?v:JSON.stringify(v)})
 function run(name,args){
  const tool=tools.find(t=>t.name===name)
- if(!tool)throw Error('Unknown Forma tool')
+ if(!tool)throw Error('Unknown Lissome tool')
  check(tool.inputSchema,args)
  const reply=v=>({content:[textBlock(v)]})
  if(name==='search_templates'){

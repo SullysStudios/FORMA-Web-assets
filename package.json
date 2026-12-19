@@ -1,5 +1,5 @@
 {
-  "name": "forma-motion-lab",
+  "name": "lissome-motion-lab",
   "private": true,
   "version": "1.0.0",
   "engines": {
@@ -11,9 +11,9 @@
     "build": "node scripts/build-pack.cjs && node scripts/scenes-pack.cjs && node scripts/pages.cjs && node scripts/element.cjs && node scripts/evidence-pages.cjs",
     "sync:mcp": "cd mcp && node scripts/sync.mjs ../dist && node scripts/assemble.mjs",
     "mcp": "node mcp/scripts/local.mjs",
-    "forma": "node bin/forma.mjs"
+    "lissome": "node bin/lissome.mjs"
   },
   "bin": {
-    "forma": "bin/forma.mjs"
+    "lissome": "bin/lissome.mjs"
   }
 }

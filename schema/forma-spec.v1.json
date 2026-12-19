@@ -1,8 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://forma.local/schema/forma-spec.v1.json",
- "title": "Forma spec v1",
- "description": "Versioned envelope for anything Forma saves or exports: a template, a Composer scene or a builder page. Legacy files without `spec` (a bare template config, a `forma:2` Library export, a bare scene or a bare page) are migrated by fromSpec() in dist/spec.js. The runtime validators stay the source of truth; scripts/check-spec.mjs keeps this schema in step with them.",
+ "title": "Lissome spec v1",
+ "description": "Versioned envelope for anything Lissome saves or exports: a template, a Composer scene or a builder page. Legacy files without `spec` (a bare template config, a `forma:2` Library export, a bare scene or a bare page) are migrated by fromSpec() in dist/spec.js. The runtime validators stay the source of truth; scripts/check-spec.mjs keeps this schema in step with them.",
  "type": "object",
  "required": [
   "spec",

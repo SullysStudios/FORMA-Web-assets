@@ -2,7 +2,7 @@
 if(presets.some(([n])=>location.hash==='#'+n.toLowerCase().replaceAll(' ','-')))location.replace('library.html'+location.hash)
 const esc=escapeText,all=q=>[...document.querySelectorAll(q)],clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),round=n=>+n.toFixed(2)
 const symbols={text:'type',button:'cursor',light:'flower',dust:'sparkle',asset:'cube',image:'mountains'}
-const demos=starters(),slot=new URLSearchParams(location.search).has('demo')?'forma.demo.draft':'forma.scene.3',past=[],future=[],dialog=$('modal')
+const demos=starters(),slot=new URLSearchParams(location.search).has('demo')?'forma.demo.draft':'lissome.scene.3',past=[],future=[],dialog=$('modal')
 let P=structuredClone(demos[0]),sel=3,t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,phone=false,guides=false,tab='design',gallery='scenes',runtime,timer,saveTimer,noticeTimer
 let composerRecipe,recipeLayer
 const L=()=>P.layers[sel],box=l=>phone&&l.mobile?l.mobile:l,sort=l=>l.keys.sort((a,b)=>a.at-b.at)
@@ -227,12 +227,12 @@ composerRecipe=recipePicker($('recipePanel'),{
  restore:changeLayerRecipe,
  modified:(key,base)=>recipeDiffers(L().cfg,key,base)
 })
-document.addEventListener('forma:controls',()=>composerRecipe.refresh(true))
+document.addEventListener('lissome:controls',()=>composerRecipe.refresh(true))
 let editing=null,motionClip=null
 try{motionClip=JSON.parse(sessionStorage.getItem('forma-motionclip'))}catch{}
 function projects(){
  let entries=[]
- try{entries=Object.keys(localStorage).filter(k=>/^forma\.book\.\d+$/.test(k)).sort().reverse().map(k=>[k.split('.').at(-1),JSON.parse(localStorage.getItem(k))])}catch{}
+ try{entries=Object.keys(localStorage).filter(k=>/^lissome\.book\.\d+$/.test(k)).sort().reverse().map(k=>[k.split('.').at(-1),JSON.parse(localStorage.getItem(k))])}catch{}
  popup('Saved projects','<p id="bookHint">Save a separate copy in this browser. Export JSON to move a project between devices.</p><input id="copyName" aria-label="Project name" maxlength="60" value="'+esc(P.name)+'"><button class="primary" data-c="saveCopy">Save a copy</button><article>'+entries.map(([id,p])=>'<div class="row"><button class="book" data-c="openBook:'+id+'">'+esc(p.name)+'</button><small>'+new Date(+id).toLocaleString('en-GB')+'</small><button data-c="deleteBook:'+id+'" style="flex:none" title="Remove saved copy">'+icon('trash')+'</button></div>').join('')+'</article>')
 }
 
@@ -291,16 +291,16 @@ function preview(){
  dialog.onclose=()=>{dialog.innerHTML='';if(dialog.className==='preview')play(run)}
 }
 function exportMenu(){
- popup('Export scene','<label>Format<select id="format"><option value="html">Standalone HTML</option><option value="embed">Embed snippet</option><option value="module">JavaScript module</option><option value="json">Editable JSON</option></select></label><p id="help"></p><textarea id="source" rows="7" readonly aria-label="Export code"></textarea><p id="size"></p><div id="proLock" aria-live="polite"></div>'+row(btn('copy','Copy','copy','Copy')+'<button class="primary" data-c="download">Download</button>')+'<p>Check link destinations before publishing. The example links open #work.</p><a class="edge" href="Forma-Scenes.zip" download>Download all 8 starter scenes</a>')
+ popup('Export scene','<label>Format<select id="format"><option value="html">Standalone HTML</option><option value="embed">Embed snippet</option><option value="module">JavaScript module</option><option value="json">Editable JSON</option></select></label><p id="help"></p><textarea id="source" rows="7" readonly aria-label="Export code"></textarea><p id="size"></p><div id="proLock" aria-live="polite"></div>'+row(btn('copy','Copy','copy','Copy')+'<button class="primary" data-c="download">Download</button>')+'<p>Check link destinations before publishing. The example links open #work.</p><a class="edge" href="Lissome-Scenes.zip" download>Download all 8 starter scenes</a>')
  $('format').onchange=()=>{
  let f=$('format').value
- $('help').textContent={html:'Open directly in a browser. Includes the font and all motion code.',json:'Reopen in Forma via Assets → Import. Contains your layer settings, media and keyframes.',module:'Import { mount } from the file and call mount(element). Call destroy() on the returned player when leaving the page. For Scroll, use a sticky element in a 300vh wrapper.',embed:'Paste into HTML that allows inline scripts. Uses Inter if available, otherwise a system font.'}[f]+(FormaPro.creditNote(f)?' '+FormaPro.creditNote(f):'')
- $('source').value=FormaPro.applyCredit(portable(P,f),f)
+ $('help').textContent={html:'Open directly in a browser. Includes the font and all motion code.',json:'Reopen in Lissome via Assets → Import. Contains your layer settings, media and keyframes.',module:'Import { mount } from the file and call mount(element). Call destroy() on the returned player when leaving the page. For Scroll, use a sticky element in a 300vh wrapper.',embed:'Paste into HTML that allows inline scripts. Uses Inter if available, otherwise a system font.'}[f]+(LissomePro.creditNote(f)?' '+LissomePro.creditNote(f):'')
+ $('source').value=LissomePro.applyCredit(portable(P,f),f)
  // A scene that uses Pro templates previews freely; its code needs a licence once licensing is live. Editable JSON is a save file and stays open.
- const names=f==='json'||!FormaPro.locked()?[]:FormaPro.proNamesIn(P),held=names.length>0
+ const names=f==='json'||!LissomePro.locked()?[]:LissomePro.proNamesIn(P),held=names.length>0
  if(held)$('source').value=''
  $('source').hidden=held;dialog.querySelectorAll('[data-c="copy"],[data-c="download"]').forEach(b=>b.disabled=held)
- $('proLock').innerHTML=held?FormaProLock.note(names.join(', ')):'';$('size').textContent=Math.ceil(new Blob([$('source').value]).size/1024)+' KB'
+ $('proLock').innerHTML=held?LissomeProLock.note(names.join(', ')):'';$('size').textContent=Math.ceil(new Blob([$('source').value]).size/1024)+' KB'
  };$('format').onchange()
 }
 async function command(c){
@@ -316,17 +316,17 @@ async function command(c){
   return
  }
  if(op==='deleteBook'&&arg){let b=dialog.querySelector('[data-c="deleteBook:'+i+'"]');if(b.textContent!=='Delete?'){b.textContent='Delete?';return}localStorage.removeItem('forma.book.'+i);projects();return}
- if(op==='copy'){window.FormaAnalytics&&FormaAnalytics.track('export',{format:$('format').value,action:'copy',surface:'composer'});try{await navigator.clipboard.writeText($('source').value);$('size').textContent='Copied'}catch{$('source').select();$('size').textContent='Select Copy from your browser menu'}return}
+ if(op==='copy'){window.LissomeAnalytics&&LissomeAnalytics.track('export',{format:$('format').value,action:'copy',surface:'composer'});try{await navigator.clipboard.writeText($('source').value);$('size').textContent='Copied'}catch{$('source').select();$('size').textContent='Select Copy from your browser menu'}return}
  if(op==='download'){
-  let a=document.createElement('a'),f=$('format').value;window.FormaAnalytics&&FormaAnalytics.track('export',{format:f,action:'download',surface:'composer'});
-  a.href=URL.createObjectURL(new Blob([$('source').value],{type:'application/octet-stream'}));a.download=(P.name.replace(/[^a-z0-9]+/gi,'-')||'Forma')+'.'+({html:'html',json:'forma.json',module:'mjs',embed:'txt'})[f];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);return
+  let a=document.createElement('a'),f=$('format').value;window.LissomeAnalytics&&LissomeAnalytics.track('export',{format:f,action:'download',surface:'composer'});
+  a.href=URL.createObjectURL(new Blob([$('source').value],{type:'application/octet-stream'}));a.download=(P.name.replace(/[^a-z0-9]+/gi,'-')||'Lissome')+'.'+({html:'html',json:'forma.json',module:'mjs',embed:'txt'})[f];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);return
  }
  if(op==='scene')return switchScene(structuredClone(demos[i]))
  if(op==='blank'){switchScene(makeScene('Untitled',[]));panel('assets');return}
  if(op==='load')return $('file').click()
  if(op==='image')return $('photo').click()
  if(op==='asset'){
-  if(FormaPro.locked()&&FormaPro.tierOfId(i)==='pro'){toast(presets[i][0]+' is part of Pro. You can preview it in the Library.');return}
+  if(LissomePro.locked()&&LissomePro.tierOfId(i)==='pro'){toast(presets[i][0]+' is part of Pro. You can preview it in the Library.');return}
   return add(elementLayer(i))
  }
  if(op==='text')return add(copyLayer())
@@ -391,7 +391,7 @@ $('file').onchange=async e=>{
  try{if(f.size>25000000)throw Error();const r=fromSpec(JSON.parse(await f.text()))
  if(r.kind==='project')return toast('This file is a page. Import it in the page builder.')
  if(r.kind==='template')add(elementLayer(r.template.id,r.template));else switchScene(r.scene)
- toast('Imported '+f.name)}catch{toast('Use a valid Forma JSON file under 25 MB')}
+ toast('Imported '+f.name)}catch{toast('Use a valid Lissome JSON file under 25 MB')}
 }
 $('photo').onchange=async e=>{
  let f=e.target.files[0];e.target.value='';if(!f)return
@@ -415,5 +415,5 @@ $('pageAdd').onclick=()=>{try{sessionStorage.setItem('forma-page-add',JSON.strin
 try{let transfer=sessionStorage.getItem('forma-transfer');if(transfer){sessionStorage.removeItem('forma-transfer');let cfg=validate(JSON.parse(transfer));add(elementLayer(cfg.id,cfg));toast('Added '+L().name)}}catch{toast('Could not transfer the effect')}
 
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)play(false)})
-window.FormaAnalytics&&FormaAnalytics.track('composer_open',{source:new URLSearchParams(location.search).has('demo')?'home-demo':'direct'})
-document.addEventListener('forma:controls',()=>inspector(false))
+window.LissomeAnalytics&&LissomeAnalytics.track('composer_open',{source:new URLSearchParams(location.search).has('demo')?'home-demo':'direct'})
+document.addEventListener('lissome:controls',()=>inspector(false))

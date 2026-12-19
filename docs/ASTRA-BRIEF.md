@@ -39,7 +39,7 @@ Order is a suggestion. S1-A2 first, as it's a compliance gap in shipped exports.
 
 ## Rules (unchanged)
 
-- Stay in your lane: site, exports, pages, CI and tests, 3D quality. Do not edit presets.js order, components.js or forma.js internals. Ask Claude via HANDOFF.
+- Stay in your lane: site, exports, pages, CI and tests, 3D quality. Do not edit presets.js order, components.js or lissome.js internals. Ask Claude via HANDOFF.
 - Template IDs are append-only. Only Claude appends presets.
 - Never hand-merge generated files. Run `npm run build && npm run sync:mcp` and then `npm test`.
 - No force pushes. One item per PR. Merge your own PR once CI is green.

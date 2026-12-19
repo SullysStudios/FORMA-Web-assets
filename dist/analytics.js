@@ -7,7 +7,7 @@
  // Owner edit point. provider: 'none' | 'plausible' | 'umami' | 'endpoint'. Nothing is sent while provider is 'none'.
  //  plausible: {provider:'plausible',domain:'example.com',endpoint:'https://plausible.example/api/event'}
  //  umami:     {provider:'umami',website:'<website id>',endpoint:'https://umami.example/api/send'}
- //  endpoint:  {provider:'endpoint',endpoint:'https://collect.example/forma'} (your own receiver, gets {name,url,props})
+ //  endpoint:  {provider:'endpoint',endpoint:'https://collect.example/lissome'} (your own receiver, gets {name,url,props})
  var CONFIG={provider:'none'}
 
  var FORMATS=['embed','html','module','json','preset','react','vue','svelte','webflow','framer','wordpress','shopify','png','gif','video','page','scene','snippet','tokens-json','tokens-css']
@@ -106,15 +106,15 @@
  if(doc){
   doc.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-fx-event]');if(t&&t.tagName!=='FORM')fromAttrs(t)},true)
   doc.addEventListener('submit',function(e){var t=e.target;if(t&&t.hasAttribute&&t.hasAttribute('data-fx-event'))fromAttrs(t)},true)
-  // A manual copy of an `npx forma ...` command. Only the sub-command is classified; the copied text is never sent.
+  // A manual copy of an `npx lissome ...` command. Only the sub-command is classified; the copied text is never sent.
   doc.addEventListener('copy',function(){
    try{
-    var m=/^\s*(?:npx\s+)?forma\s+([a-z]+)/.exec(String(root.getSelection())),c=m&&m[1]
+    var m=/^\s*(?:npx\s+)?lissome\s+([a-z]+)/.exec(String(root.getSelection())),c=m&&m[1]
     if(m)track('cli_copy',{command:EVENTS.cli_copy.command.indexOf(c)>-1?c:'other'})
    }catch(err){}
   })
  }
 
- root.FormaAnalytics={track:track,configure:configure,use:use,enabled:active,surface:surface,events:Object.keys(EVENTS)}
- if(typeof module==='object'&&module.exports)module.exports=root.FormaAnalytics
+ root.LissomeAnalytics={track:track,configure:configure,use:use,enabled:active,surface:surface,events:Object.keys(EVENTS)}
+ if(typeof module==='object'&&module.exports)module.exports=root.LissomeAnalytics
 })(typeof window!=='undefined'?window:globalThis)

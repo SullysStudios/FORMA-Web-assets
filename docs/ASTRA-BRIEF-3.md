@@ -20,7 +20,7 @@ Welcome back. While you were away, Mo set a much higher bar: the catalogue must 
 
 | Claude owns | You own |
 | --- | --- |
-| `dist/components.js`, `dist/forma.js`, `dist/presets.js`, `dist/essentials.js` (v1), `dist/recipes.js`, `dist/tokens.js` | New: `dist/essentials-plus.js`, `dist/brands/*`, `dist/brands.html` |
+| `dist/components.js`, `dist/lissome.js`, `dist/presets.js`, `dist/essentials.js` (v1), `dist/recipes.js`, `dist/tokens.js` | New: `dist/essentials-plus.js`, `dist/brands/*`, `dist/brands.html` |
 | Canvas templates: fix list, physics (9), art styles (9), typography (9), transitions (12, plus upgrades), interactions (12) | Library UI (`app.js`, `tools.js`, `library.html`), Composer (`editor.js`), builder (`builder.js`), essentials gallery page (`essentials.html`, `essentials-page.js`) |
 | Section merges in presets.js (3D objects; Brand Templates group) | CI, browser and axe tests for everything you add |
 | Engine parameters and the `sectionControls` map (see interfaces) | Count updates in tests (derive counts from data, never hard-code) |
@@ -54,10 +54,10 @@ If you need something in Claude's files, write it in HANDOFF and carry on with t
 - Never hand-merge generated files: run `npm run build && npm run sync:mcp`, then `npm test`.
 - No force pushes. Do not deploy the website without Mo's explicit approval.
 - Invented brands only. Keep stdio stdout free of logging in MCP code.
-- Real-browser tests: `NODE_PATH=<playwright+@sparticuz/chromium> FORMA_CHROME=<chromium path> node scripts/<test>.cjs`.
+- Real-browser tests: `NODE_PATH=<playwright+@sparticuz/chromium> LISSOME_CHROME=<chromium path> node scripts/<test>.cjs`.
 
 ---
 
 ## Start prompt (paste this into Astra)
 
-> You're Astra 6.3 on SullysStudios/FORMA-Web-assets, working in parallel with Claude. Pull main and run `npm test`. Read AGENTS.md, CLAUDE.md, docs/ASTRA-BRIEF-3.md, docs/CATALOGUE-V2.md and the latest docs/HANDOFF.md entries. Work through B1 to B5 in order: pinch to resize on phones, section-specific mixer tabs, 66 working components in dist/essentials-plus.js, Brand Templates as full animated sites, then tests. Stay in your lane (never edit components.js, forma.js, presets.js or essentials.js). One item per PR, merge your own when CI is green, and log each in HANDOFF. The bar is very high: every item needs depth, character and motion with bounce and life, must be keyboard and screen-reader complete, honour reduced motion and pass WCAG 2.2 AA at 390 px and desktop. Do not deploy.
+> You're Astra 6.3 on SullysStudios/FORMA-Web-assets, working in parallel with Claude. Pull main and run `npm test`. Read AGENTS.md, CLAUDE.md, docs/ASTRA-BRIEF-3.md, docs/CATALOGUE-V2.md and the latest docs/HANDOFF.md entries. Work through B1 to B5 in order: pinch to resize on phones, section-specific mixer tabs, 66 working components in dist/essentials-plus.js, Brand Templates as full animated sites, then tests. Stay in your lane (never edit components.js, lissome.js, presets.js or essentials.js). One item per PR, merge your own when CI is green, and log each in HANDOFF. The bar is very high: every item needs depth, character and motion with bounce and life, must be keyboard and screen-reader complete, honour reduced motion and pass WCAG 2.2 AA at 390 px and desktop. Do not deploy.

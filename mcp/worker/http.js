@@ -12,7 +12,7 @@ export default {async fetch(request){
   const response=rpc(data)
   return response?Response.json(response,{headers:{'Cache-Control':'no-store'}}):new Response(null,{status:202})
  }
- if(path==='/forma-mcp.mjs')return new Response(localSource,{headers:{'Content-Type':'application/javascript; charset=utf-8','Content-Disposition':'attachment; filename="forma-mcp.mjs"'}})
+ if(path==='/lissome-mcp.mjs')return new Response(localSource,{headers:{'Content-Type':'application/javascript; charset=utf-8','Content-Disposition':'attachment; filename="lissome-mcp.mjs"'}})
  if(path==='/')return new Response(page,{headers:{'Content-Type':'text/html;charset=utf-8','Referrer-Policy':'no-referrer'}})
  return new Response('Not found',{status:404})
 }}

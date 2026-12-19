@@ -3,7 +3,7 @@
 // interface: a listbox of recipes with live thumbnails, an "Applied" state, Reset to recipe and a restore for the
 // original values. What "applying" means on each page is supplied by an adapter, so one undo step is whatever
 // that page's own history calls one step. Needs presets.js, controls.js and recipes.js. The page also loads
-// forma.js and components.js for thumbnails; without them the options simply have no picture.
+// lissome.js and components.js for thumbnails; without them the options simply have no picture.
 //
 // adapter = {
 //   templateId()        id the picker previews and checks the matrix against, or null when nothing is selected
@@ -74,7 +74,7 @@ function recipePicker(host,adapter,options={}){
  const say=s=>{status.textContent='';requestAnimationFrame(()=>{status.textContent=s})}
  function stopEngines(){for(const e of engines)try{e.destroy&&e.destroy()}catch{}engines=[]}
  function thumb(canvas,config){
-  if(typeof Forma==='undefined'||typeof Studio==='undefined')return
+  if(typeof Lissome==='undefined'||typeof Studio==='undefined')return
   try{
    canvas.width=240;canvas.height=150
    Object.defineProperty(canvas,'clientWidth',{configurable:true,get:()=>240});Object.defineProperty(canvas,'clientHeight',{configurable:true,get:()=>150})

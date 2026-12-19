@@ -2,7 +2,7 @@
 const assetRoot=new URL('.',document.currentScript.src)
 let scripts,active
 function libraries(){
- if(!scripts)scripts=['presets','forma','components'].reduce((ready,file)=>ready.then(()=>new Promise((resolve,reject)=>{
+ if(!scripts)scripts=['presets','lissome','components'].reduce((ready,file)=>ready.then(()=>new Promise((resolve,reject)=>{
   const tag=document.createElement('script')
   tag.onload=resolve;tag.onerror=reject;tag.src=new URL(file+'.js',assetRoot);document.head.append(tag)
  })),Promise.resolve())

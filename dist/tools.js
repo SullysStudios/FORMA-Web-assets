@@ -151,7 +151,7 @@ function mountTemplate(canvas,options){
  return effect
 }
 // Optional motion tokens in an export: a :root rule for pages, a comment for modules. `tokens` is a personality name, or '' for all four.
-// The Forma settings block is never touched, so the file re-imports exactly as before.
+// The Lissome settings block is never touched, so the file re-imports exactly as before.
 function tokenBlock(tokens,format){
  const css=motionCSS(tokens||undefined)
  if(format==='module')return '// Motion tokens as CSS custom properties. Paste into your stylesheet.\n'+css.trimEnd().split('\n').map(line=>'// '+line).join('\n')+'\n'
@@ -160,11 +160,11 @@ function tokenBlock(tokens,format){
 function output(c,format='embed',bg=true,tokens){
  let title=presets[c.id][0],back=bg?'radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317':'transparent',full=format==='html',story=c.motion===3
  if(format==='json')return JSON.stringify(toSpec(c),null,2)
- const settings='// Forma settings — edit the JSON below or copy it into Forma.\nconst formaSettings = '+serial({spec:'forma/1',kind:'template',template:c})+';\n// End Forma settings\n'
+ const settings='// Lissome settings — edit the JSON below or copy it into Lissome.\nconst lissomeSettings = '+serial({spec:'forma/1',kind:'template',template:c})+';\n// End Lissome settings\n'
  let bundle=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
- if(format==='module')return (tokens===undefined?'':tokenBlock(tokens,format))+settings+'// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\n// Poster: a tint gradient shows until the first frame (poster:\"css background\" to change, poster:false to skip).\n// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).\n// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.\nexport const preset=formaSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
+ if(format==='module')return (tokens===undefined?'':tokenBlock(tokens,format))+settings+'// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\n// Poster: a tint gradient shows until the first frame (poster:\"css background\" to change, poster:false to skip).\n// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).\n// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.\nexport const preset=lissomeSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
  let block='<div style="width:100%;position:relative;'+(story?'height:300vh;':'')+'"><div style="width:100%;height:'+(full||story?'100dvh':'clamp(320px,60vh,840px)')+';'+(story?'position:sticky;top:0;':'')+'background:'+back+'">'+
- '<canvas aria-label="'+escapeText(c.text||title)+'"></canvas>\n<script>\n(()=>{\n'+settings+bundle+'\nmountTemplate(document.currentScript.previousElementSibling,formaSettings.template);\n})();\n<\/script>\n</div></div>'
+ '<canvas aria-label="'+escapeText(c.text||title)+'"></canvas>\n<script>\n(()=>{\n'+settings+bundle+'\nmountTemplate(document.currentScript.previousElementSibling,lissomeSettings.template);\n})();\n<\/script>\n</div></div>'
  if(!full)return (tokens===undefined?'':tokenBlock(tokens,format))+block
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title>'+(tokens===undefined?'':tokenBlock(tokens,format))+'</head><body style="margin:0;'+(bg?'background:#131317':'')+'">'+block+'</body></html>'
 }
@@ -193,7 +193,7 @@ $('export').onclick=()=>{
  }
  const still=document.createElement('button')
  still.className='action';still.textContent='Download PNG poster'
- still.onclick=async()=>{const a=document.createElement('a'),blob=await poster().catch(()=>null);if(!blob){still.textContent='Try again';return}window.FormaAnalytics&&FormaAnalytics.track('export',{format:'png',action:'download',surface:'library'});a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+ still.onclick=async()=>{const a=document.createElement('a'),blob=await poster().catch(()=>null);if(!blob){still.textContent='Try again';return}window.LissomeAnalytics&&LissomeAnalytics.track('export',{format:'png',action:'download',surface:'library'});a.href=URL.createObjectURL(blob);a.download=slug(presets[c.id][0])+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
  $('inside').append(still)
  // Practical exports: 1200x630 social card from the live frame, and a favicon in the template colour (see social.js).
  const saveBlob=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
@@ -202,7 +202,7 @@ $('export').onclick=()=>{
  card.onclick=async()=>{
   try{
    const frame=await poster(),href=frame?await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(frame)}):''
-   const svg=socialCardSvg({title:presets[c.id][0],subtitle:c.text||'',tint:/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff',imageHref:/^data:image\/png;base64,/.test(href)?href:'',credit:FormaPro.socialCredit()})
+   const svg=socialCardSvg({title:presets[c.id][0],subtitle:c.text||'',tint:/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff',imageHref:/^data:image\/png;base64,/.test(href)?href:'',credit:LissomePro.socialCredit()})
    const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})
    const cv=document.createElement('canvas');cv.width=1200;cv.height=630;cv.getContext('2d').drawImage(img,0,0,1200,630)
    const blob=await new Promise(ok=>cv.toBlob(ok,'image/png'));if(!blob)throw Error('no blob')
@@ -235,21 +235,21 @@ $('export').onclick=()=>{
    $('code').value=platformExport(format,c,runtime,presets[c.id][0],bg)
   }else $('code').value=format==='react'?reactCode(c,bg):output(c,format,bg,tokenOn()&&['embed','html','module'].includes(format)?tokenName():undefined)
   tokenRow.hidden=!['embed','html','module'].includes(format)
-  $('code').value=FormaPro.applyCredit($('code').value,format)
+  $('code').value=LissomePro.applyCredit($('code').value,format)
   // A Pro template previews freely; its code needs a licence once licensing is live. The preset JSON is a save file and stays open.
-  const held=format!=='json'&&FormaPro.locked()&&FormaPro.tierOfId(c.id)==='pro'
+  const held=format!=='json'&&LissomePro.locked()&&LissomePro.tierOfId(c.id)==='pro'
   if(held)$('code').value=''
   $('code').hidden=held;$('copy').disabled=$('download').disabled=held
-  $('proLock').innerHTML=held?FormaProLock.note(presets[c.id][0]):''
+  $('proLock').innerHTML=held?LissomeProLock.note(presets[c.id][0]):''
   $('copy').textContent='Copy code'
   $('download').textContent=platform?'Download .'+platform[1]:['Download HTML','Download HTML','Download JS','Download JSON','Download JSX'][i]
-  const help=platform?platform[2]:['Paste into a page that allows inline scripts.','Open this complete page directly in a browser.','Import mount and call mount(canvas) in a sized container. Call .destroy() on unmount.'+(c.motion===3?' Set the outer wrapper to 300vh and the inner one to sticky, top 0.':''),'Import this editable preset from Studio tools on another device.','Save as FormaMotion.jsx and render <FormaMotion />. React is the only dependency.'][i]
-  $('note').textContent=help+(format==='webflow'&&$('code').value.length>50000?' Large embed. Host the module separately if the editor rejects it.':'')+(c.paused?' This version starts paused.':'')+(FormaPro.creditNote(format)?' '+FormaPro.creditNote(format):'')+(c.images.some(Boolean)?' Your images are embedded.':'')
+  const help=platform?platform[2]:['Paste into a page that allows inline scripts.','Open this complete page directly in a browser.','Import mount and call mount(canvas) in a sized container. Call .destroy() on unmount.'+(c.motion===3?' Set the outer wrapper to 300vh and the inner one to sticky, top 0.':''),'Import this editable preset from Studio tools on another device.','Save as LissomeMotion.jsx and render <LissomeMotion />. React is the only dependency.'][i]
+  $('note').textContent=help+(format==='webflow'&&$('code').value.length>50000?' Large embed. Host the module separately if the editor rejects it.':'')+(c.paused?' This version starts paused.':'')+(LissomePro.creditNote(format)?' '+LissomePro.creditNote(format):'')+(c.images.some(Boolean)?' Your images are embedded.':'')
  }
  Array.from($('formats').children).forEach((b,j)=>b.onclick=()=>{format=formats[j];update()})
  $('bg').onclick=()=>{bg=!bg;update()};update()
- $('copy').onclick=async()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format,action:'copy',surface:'library'});let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
- $('download').onclick=()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format,action:'download',surface:'library'});let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Forma'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):format==='json'?slug(presets[c.id][0]):'forma-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.forma.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ $('copy').onclick=async()=>{window.LissomeAnalytics&&LissomeAnalytics.track('export',{format,action:'copy',surface:'library'});let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}}
+ $('download').onclick=()=>{window.LissomeAnalytics&&LissomeAnalytics.track('export',{format,action:'download',surface:'library'});let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Lissome'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):format==='json'?slug(presets[c.id][0]):'lissome-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.forma.json':format==='module'?'.mjs':'.html');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 }
 function validate(c){
  if(!c||!Number.isInteger(c.id)||!presets[c.id])throw Error()
@@ -273,10 +273,10 @@ function validate(c){
  return p
 }
 function importPreset(){
- modal('Import a preset','<label for="uploadPreset">Select a Forma preset file (.forma.json)</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
+ modal('Import a preset','<label for="uploadPreset">Select a Lissome preset file (.forma.json)</label><input type="file" id="uploadPreset" accept="application/json,.json"><p id="status" role="status"></p>')
  $('uploadPreset').onchange=async e=>{
   let f=e.target.files[0];if(!f)return
-  try{if(f.size>23000000)throw Error();let doc=toSpec(JSON.parse(await f.text()));if(doc.kind!=='template'){$('status').textContent='This file is a '+(doc.kind==='scene'?'scene. Import it in Composer or the page builder.':'page. Import it in the page builder.');return}let o=fromSpec(doc).template;o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Forma preset (.forma.json) under 23 MB.'}
+  try{if(f.size>23000000)throw Error();let doc=toSpec(JSON.parse(await f.text()));if(doc.kind!=='template'){$('status').textContent='This file is a '+(doc.kind==='scene'?'scene. Import it in Composer or the page builder.':'page. Import it in the page builder.');return}let o=fromSpec(doc).template;o.paused||=reduced.matches;loadPreset(o);$('dialog').close();notify('Preset imported')}catch{$('status').textContent='Choose a valid Lissome preset (.forma.json) under 23 MB.'}
  }
 }
 function webPreview(){
@@ -391,7 +391,7 @@ async function director(){
  try{ready=typeof LanguageModel!=='undefined'&&await LanguageModel.availability()==='available'}catch{}
  mode.textContent=ready?'On-device AI available. No prompt leaves your browser.':'Local keyword mode. Try a template name, hex colour, speed, finish or quoted text. On-device AI needs a browser with a ready model.'
 }
-$('guide').onclick=()=>modal('Using Forma','<p><b>Pick a collection.</b> Browse all '+presets.length+' templates or choose a category. Where available, Edit content changes text, images and links. Separate images can be set for each transition.</p><p><b>Material Lab.</b> Choose a finish for Liquid Knot, Helix Stack, Ribbon Bloom Orbital Core or any sculpture. Adjust the pattern and highlights under Surface controls in Motion mixer. The swatches use your current tint. Selecting a base style borrows its finish on compatible surfaces.</p><p><b>Remix settings.</b> Lock motion, finish or camera before remixing. Use Apply with the same seed and object to repeat the unlocked choices. Camera movements affect the 3D objects, sculptures and particle systems.</p><p><b>Motion mixer.</b> Choose a component, borrow physics, then select a finish. Switch back to Customise for colour and speed. Keep style carries the mix across template changes.</p><p><b>Direct the motion.</b> The circle beside full screen records up to 12 seconds of rotation or pointer movement. Switch components in the mixer to transfer your path. Click again to stop. It stores a reusable path, without video or clicks. Recording switches scroll scenes to timed playback.</p><p><b>Interact.</b> Drag a shape, click a transition or scroll over a story. Restart restores automatic transitions. Set destinations for menus and buttons. Arrow keys select links and Enter opens them on export.</p><p><b>Reuse.</b> Save a named preset in this browser or export JSON for another device. Embed includes a self-contained script. Module is for JavaScript projects. In scroll mode, the HTML export supplies its own sticky section.</p><p><b>Accessibility.</b> Motion starts paused for visitors who prefer reduced motion. Keep essential navigation and headings in your page HTML as well.</p>')
+$('guide').onclick=()=>modal('Using Lissome','<p><b>Pick a collection.</b> Browse all '+presets.length+' templates or choose a category. Where available, Edit content changes text, images and links. Separate images can be set for each transition.</p><p><b>Material Lab.</b> Choose a finish for Liquid Knot, Helix Stack, Ribbon Bloom Orbital Core or any sculpture. Adjust the pattern and highlights under Surface controls in Motion mixer. The swatches use your current tint. Selecting a base style borrows its finish on compatible surfaces.</p><p><b>Remix settings.</b> Lock motion, finish or camera before remixing. Use Apply with the same seed and object to repeat the unlocked choices. Camera movements affect the 3D objects, sculptures and particle systems.</p><p><b>Motion mixer.</b> Choose a component, borrow physics, then select a finish. Switch back to Customise for colour and speed. Keep style carries the mix across template changes.</p><p><b>Direct the motion.</b> The circle beside full screen records up to 12 seconds of rotation or pointer movement. Switch components in the mixer to transfer your path. Click again to stop. It stores a reusable path, without video or clicks. Recording switches scroll scenes to timed playback.</p><p><b>Interact.</b> Drag a shape, click a transition or scroll over a story. Restart restores automatic transitions. Set destinations for menus and buttons. Arrow keys select links and Enter opens them on export.</p><p><b>Reuse.</b> Save a named preset in this browser or export JSON for another device. Embed includes a self-contained script. Module is for JavaScript projects. In scroll mode, the HTML export supplies its own sticky section.</p><p><b>Accessibility.</b> Motion starts paused for visitors who prefer reduced motion. Keep essential navigation and headings in your page HTML as well.</p>')
 $('tools').onclick=()=>{
  modal('Studio tools','<div id="toolList"></div>')
  for(let [key,name,help,run] of [
@@ -403,7 +403,7 @@ $('tools').onclick=()=>{
  ['code','Developer registry','Get the current module or the full JSON catalogue.',developerRegistry],
  ['grid','Page builder','Stack scenes and sync brand colours.',()=>location.href='builder.html'],
  ['code','Download all '+presets.length,'Get every original template for offline use.',downloadPack],
- ['import','Import preset','Load a reusable Forma JSON file.',importPreset],
+ ['import','Import preset','Load a reusable Lissome JSON file.',importPreset],
  ['book','Guide','Learn the controls and export options.',$('guide').onclick]]){
   let b=document.createElement('button');b.className='tool';b.innerHTML=icon(key)+'<span><b>'+name+'</b>'+help+'</span>';b.onclick=run;$('toolList').append(b)
  }
@@ -414,7 +414,7 @@ function developerRegistry(){
  $('example').value="import { mount } from './"+file+"'\nconst scene = mount(document.querySelector('canvas'))\n// On unmount, call scene.destroy()"
 }
 function downloadPack(){
- modal('Download all templates','<p>All '+presets.length+' original templates, with an offline gallery, HTML pages, embed snippets, JavaScript modules and editable JSON presets.</p><p>Use Export code for your current mix or saved designs.</p><div class="actions"><a class="primary" style="display:flex;align-items:center;text-decoration:none" href="Forma-'+presets.length+'.zip" download>Download ZIP</a></div>')
+ modal('Download all templates','<p>All '+presets.length+' original templates, with an offline gallery, HTML pages, embed snippets, JavaScript modules and editable JSON presets.</p><p>Use Export code for your current mix or saved designs.</p><div class="actions"><a class="primary" style="display:flex;align-items:center;text-decoration:none" href="Lissome-'+presets.length+'.zip" download>Download ZIP</a></div>')
 }
 
 $('sendScene').onclick=()=>{try{sessionStorage.setItem('forma-transfer',JSON.stringify(current()));location.href='composer.html'}catch{alert('This effect is too large to transfer. Export a JSON preset and import it from the composer.')}}
@@ -426,7 +426,7 @@ function reactCode(c,bg){
  return `"use client";
 import { createElement, useEffect, useRef } from "react";
 ${output(c,'module',false)}
-export default function FormaMotion(){
+export default function LissomeMotion(){
  const host=useRef(null)
  useEffect(()=>{
   const canvas=document.createElement("canvas")
@@ -485,7 +485,7 @@ function videoMenu(config){
  const ext=mime?.includes('mp4')?'mp4':'webm'
  modal('Export motion','<label>Format<select id="outputV">'+(mime?'<option value="video">'+ext.toUpperCase()+' · 30 fps target</option>':'')+'<option value="gif">Animated GIF · 480 px · 12 fps</option></select></label><label>Playback<select id="loopV"><option value="normal">Original</option><option value="eight">Figure eight · seamless return</option></select></label><p>Keep this tab visible. GIFs use a reduced colour palette.</p><label>Canvas<select id="ratioV"><option value="1080,1920">Vertical · 9:16</option><option value="1080,1080">Square · 1:1</option><option value="1920,1080">Landscape · 16:9</option><option value="600,200">Email banner · 600×200 GIF</option></select></label><label>Length (seconds)<select id="timeV"><option>3</option><option selected>6</option><option>10</option><option>15</option><option>30</option></select></label><canvas id="videoCanvas"></canvas><div class="actions"><button class="primary" id="startV">Record '+ext.toUpperCase()+'</button><a class="action" id="saveV" hidden>Download '+ext.toUpperCase()+'</a></div><p role="status" id="statusV"></p><textarea id="emailV" aria-label="Email HTML for the banner" readonly hidden rows="4" spellcheck="false"></textarea>')
  const view=$('videoCanvas'),ctx=view.getContext('2d'),ratio=$('ratioV'),duration=$('timeV'),button=$('startV'),save=$('saveV'),status=$('statusV'),source=document.createElement('canvas')
- save.addEventListener('click',()=>{window.FormaAnalytics&&FormaAnalytics.track('export',{format:/\.gif$/.test(save.download)?'gif':'video',action:'download',surface:'library'})})
+ save.addEventListener('click',()=>{window.LissomeAnalytics&&LissomeAnalytics.track('export',{format:/\.gif$/.test(save.download)?'gif':'video',action:'download',surface:'library'})})
  const mesh=usesMesh(config.id),format=$('outputV'),loop=$('loopV'),email=()=>ratio.value==='600,200',gif=()=>format.value==='gif'||email()
  let renderer,stream,recorder,url,raf,start=0,closed=false,failed=false
  source.style.cssText='position:fixed;left:-10000px;top:0;pointer-events:none'

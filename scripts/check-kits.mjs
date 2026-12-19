@@ -15,8 +15,8 @@ for(const k of kitList){
  assert(k.slug==='404'?k.css.includes('.kit-404'):k.css.includes('kit-'+k.slug)||/\.(cs|mt|lb|ev|mn|cs2|wl)[-a-z0-9]*[{ ,.]/.test(k.css),k.slug+' css is scoped')
  assert(!/(^|[},])\s*(body|main|header|nav|footer|h1|h2|a|button)(?=[\s{,.:\[>+~])/.test(k.css.replace(/@media[^{]*\{/g,'')),k.slug+' css must not restyle bare elements')
 }
-const dir=mkdtempSync(join(tmpdir(),'forma-kits-')),cli=join(process.cwd(),'bin/forma.mjs')
-const run=(...a)=>spawnSync('node',[cli,...a],{cwd:dir,encoding:'utf8',env:{...process.env,FORMA_LICENCE:''}})
+const dir=mkdtempSync(join(tmpdir(),'lissome-kits-')),cli=join(process.cwd(),'bin/lissome.mjs')
+const run=(...a)=>spawnSync('node',[cli,...a],{cwd:dir,encoding:'utf8',env:{...process.env,LISSOME_LICENCE:''}})
 try{
  const hostile='A <img src=x onerror=alert(1)>&"\'Co'
  let r=run('init','--pages','home,'+slugs.join(','),'--site',hostile,'--dir','all');assert.equal(r.status,0,r.stderr)

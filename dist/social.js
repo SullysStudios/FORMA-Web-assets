@@ -1,5 +1,5 @@
 // Pure export helpers for practical site assets: a 1200x630 social card and an animated favicon set.
-// No DOM, no WebGL, no dependencies. Used by the CLI (forma social, forma favicon) and the library export dialog.
+// No DOM, no WebGL, no dependencies. Used by the CLI (lissome social, lissome favicon) and the library export dialog.
 // Output is deterministic: the same inputs give the same bytes.
 const SOCIAL_W=1200,SOCIAL_H=630
 const xmlEscape=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')

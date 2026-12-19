@@ -1,4 +1,4 @@
-// Static checks for Forma Essentials. Browser behaviour is covered by scripts/essentials-browser.cjs.
+// Static checks for Lissome Essentials. Browser behaviour is covered by scripts/essentials-browser.cjs.
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const X=new Function(['essentials','essentials-plus'].map(n=>readFileSync('dist/'+n+'.js','utf8')).join('\n')+'\nreturn {essentials,essentialGroups,essentialParts,essentialSource}')()

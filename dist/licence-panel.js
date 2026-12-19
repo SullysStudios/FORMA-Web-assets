@@ -1,5 +1,5 @@
 // The Library's licence controls use the same state as the export and download actions.
-function updateProBadge(badge,state=FormaPro.proState()){
+function updateProBadge(badge,state=LissomePro.proState()){
  badge.textContent=state.unlocked?'Pro':'Pro · Locked'
 }
 
@@ -9,12 +9,12 @@ function updateProBadge(badge,state=FormaPro.proState()){
   remove=document.getElementById('licenceRemove'),status=document.getElementById('licenceStatus'),
   feedback=document.getElementById('licenceFeedback')
  const reasons={
-  malformed:'Enter a valid Forma licence key.',
-  'bad-signature':'Forma could not verify this key.',
+  malformed:'Enter a valid Lissome licence key.',
+  'bad-signature':'Lissome could not verify this key.',
   expired:'This licence has expired.',
   'not-yet-valid':'This licence is not valid yet.',
   'no-public-key':'Licence activation is not available yet.',
-  unsupported:'This browser cannot verify Forma licence keys.'
+  unsupported:'This browser cannot verify Lissome licence keys.'
  }
  let checking=false
  function render(state){
@@ -31,9 +31,9 @@ function updateProBadge(badge,state=FormaPro.proState()){
   event.preventDefault()
   if(checking)return
   checking=true
-  render(FormaPro.proState())
+  render(LissomePro.proState())
   feedback.textContent='Checking licence…'
-  const result=await FormaPro.activateLicence(input.value)
+  const result=await LissomePro.activateLicence(input.value)
   checking=false
   render(result.state)
   feedback.textContent=result.ok?'Licence activated.':reasons[result.reason]||'Licence could not be activated.'
@@ -41,14 +41,14 @@ function updateProBadge(badge,state=FormaPro.proState()){
   else input.focus()
  }
  remove.onclick=()=>{
-  FormaPro.clearLicence()
+  LissomePro.clearLicence()
   input.value=''
   feedback.textContent='Licence removed.'
   if(form.hidden)panel.querySelector('summary').focus()
   else input.focus()
  }
- render(FormaPro.proState())
- FormaPro.onProChange(state=>{
+ render(LissomePro.proState())
+ LissomePro.onProChange(state=>{
   if(!checking)feedback.textContent=''
   render(state)
  })

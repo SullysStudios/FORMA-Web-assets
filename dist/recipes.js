@@ -18,7 +18,7 @@ const recipes={
 
 function motionTokens(name){
  const names=name?[name]:Object.keys(motionScale)
- const out={$description:'Forma motion tokens (W3C Design Tokens 2025.10)',motion:{}}
+ const out={$description:'Lissome motion tokens (W3C Design Tokens 2025.10)',motion:{}}
  for(const n of names){
   const s=motionScale[n],p=personalities[n]
   if(!s||!p)throw Error('Unknown personality '+n)
@@ -42,7 +42,7 @@ function motionCSS(name){
   ;['short','medium','long'].forEach((k,i)=>{vars+=' --forma-'+n+'-duration-'+k+': '+s.durations[i]+'ms;\n';quiet+=' --forma-'+n+'-duration-'+k+': 1ms;\n'})
   vars+=' --forma-'+n+'-easing: cubic-bezier('+s.easing.join(', ')+');\n --forma-'+n+'-spring: cubic-bezier('+s.spring.join(', ')+');\n'
  }
- return '/* Forma motion tokens */\n:root {\n'+vars+'}\n@media (prefers-reduced-motion: reduce) {\n :root {\n'+quiet.replace(/^ /gm,'  ')+' }\n}\n'
+ return '/* Lissome motion tokens */\n:root {\n'+vars+'}\n@media (prefers-reduced-motion: reduce) {\n :root {\n'+quiet.replace(/^ /gm,'  ')+' }\n}\n'
 }
 
 function applyRecipe(config,name){

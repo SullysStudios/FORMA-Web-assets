@@ -2,7 +2,7 @@
 ;(()=>{
  if(customElements.get('forma-motion'))return
  const base=new URL('.',document.currentScript.src)
- class FormaMotion extends HTMLElement {
+ class LissomeMotion extends HTMLElement {
   static get observedAttributes(){return ['template','config','paused']}
   #version=0
   #view
@@ -33,7 +33,7 @@
     const name=this.getAttribute('template')??slugs[0]
     const index=/^\d+$/.test(name)?Number(name):slugs.indexOf(name)
     const slug=slugs[index]
-    if(!slug)throw Error('Unknown Forma template')
+    if(!slug)throw Error('Unknown Lissome template')
     const {preset,mount}=await import(new URL('registry/'+slug+'.mjs',base))
     if(revision!==this.#version)return
     const config=resolveConfig(this.getAttribute('config'),preset)
@@ -67,5 +67,5 @@
    }
   }
  }
- customElements.define('forma-motion',FormaMotion)
+ customElements.define('forma-motion',LissomeMotion)
 })()

@@ -27,7 +27,7 @@ assert.equal(JSON.parse(out).result.tools.length,11)
 console.log('Four site entry points, ' + web.templates.length + ' catalogue entries, renderer parity and local MCP passed.')
 const js=name=>readFileSync('dist/'+name+'.js','utf8')
 const tools=js('tools')
-const source=['presets','components','forma'].map(js).join('\n')+'\n'+
+const source=['presets','components','lissome'].map(js).join('\n')+'\n'+
  tools.slice(0,tools.indexOf('function encodeFile'))+
  tools.slice(tools.indexOf('function mountTemplate'),tools.indexOf('function current'))+
  tools.slice(tools.indexOf('function reactCode'),tools.indexOf('const mixKeys'))

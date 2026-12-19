@@ -1,4 +1,4 @@
-// Forma brand kits. One home for: (1) validating a brand kit, (2) turning a logo into a kit.
+// Lissome brand kits. One home for: (1) validating a brand kit, (2) turning a logo into a kit.
 // Shared by the CLI, the Library and the tests. Pure functions, no network, no DOM. Safe to load as a script or require().
 // A kit only ever holds the keys in dist/tiers.json brandKeys; every value is checked here before it reaches CSS.
 // Colour work is done in OKLab/OKLCH so palette choices are perceptual, and every text colour is checked against WCAG 2 contrast.

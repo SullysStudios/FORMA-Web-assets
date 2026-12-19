@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import vm from 'node:vm'
 const src=readFileSync('dist/analytics.js','utf8')
-function boot({href='https://forma.example/library.html?x=secret#mix=private',nav={},extra={}}={}){
+function boot({href='https://lissome.example/library.html?x=secret#mix=private',nav={},extra={}}={}){
  const calls=[],listeners={},u=new URL(href)
  const ctx={navigator:nav,location:{href,origin:u.origin,pathname:u.pathname,protocol:u.protocol,hostname:u.hostname,search:u.search,hash:u.hash},
   document:{addEventListener:(t,f)=>listeners[t]=f,cookie:''},
@@ -11,16 +11,16 @@ function boot({href='https://forma.example/library.html?x=secret#mix=private',na
   getSelection:()=>'',URL,JSON,Object,...extra}
  ctx.window=ctx
  vm.runInNewContext(src,ctx)
- return {A:ctx.FormaAnalytics,calls,listeners,ctx}
+ return {A:ctx.LissomeAnalytics,calls,listeners,ctx}
 }
-const plaus={provider:'plausible',domain:'forma.example',endpoint:'https://plausible.example/api/event'}
+const plaus={provider:'plausible',domain:'lissome.example',endpoint:'https://plausible.example/api/event'}
 // 1. Off by default: nothing is sent and enabled() is false.
 {const {A,calls}=boot();assert.equal(A.enabled(),false);assert.equal(A.track('export',{format:'html',action:'copy',surface:'library'}),false);assert.equal(calls.length,0)}
 // 2. Configured: payload carries origin+path only, allow-listed props only, no credentials.
 {const {A,calls}=boot();A.configure(plaus)
  assert.equal(A.track('export',{format:'html',action:'copy',surface:'library',email:'a@b.c',text:'hello',scene:{layers:[]}}),true)
  const c=calls[0];assert.equal(c.url,plaus.endpoint)
- assert.deepEqual(c.body,{name:'export',url:'https://forma.example/library.html',domain:'forma.example',props:{format:'html',action:'copy',surface:'library'}})
+ assert.deepEqual(c.body,{name:'export',url:'https://lissome.example/library.html',domain:'lissome.example',props:{format:'html',action:'copy',surface:'library'}})
  assert.equal(c.opt.credentials,'omit');assert.equal(c.opt.referrerPolicy,'no-referrer');assert.equal(c.opt.method,'POST')
  assert(!/secret|private|a@b\.c|hello/.test(c.opt.body),'no query, hash or free text in the body')
  assert(!('cookie' in c.opt.headers)&&!c.opt.headers.Authorization)}
@@ -40,7 +40,7 @@ for(const endpoint of ['http://evil.example/e','https://u:p@evil.example/e','jav
 assert.throws(()=>boot().A.configure({provider:'google'}))
 // 6. Umami and generic endpoint shapes. No screen, language or referrer fields.
 {const {A,calls}=boot();A.configure({provider:'umami',website:'site-id',endpoint:'https://umami.example/api/send'});A.track('pricing_view',{plan:'pro'})
- assert.deepEqual(calls[0].body,{type:'event',payload:{website:'site-id',hostname:'forma.example',url:'https://forma.example/library.html',name:'pricing_view',data:{plan:'pro'}}})}
+ assert.deepEqual(calls[0].body,{type:'event',payload:{website:'site-id',hostname:'lissome.example',url:'https://lissome.example/library.html',name:'pricing_view',data:{plan:'pro'}}})}
 {const {A,calls}=boot();A.configure({provider:'endpoint',endpoint:'https://collect.example/f'});A.track('checkout_start',{plan:'pro'});assert.deepEqual(Object.keys(calls[0].body).sort(),['name','props','url'])}
 // 7. Custom adapter gets sanitised events; duplicate template views and floods are capped.
 {const {A}=boot(),got=[];A.use(e=>got.push(e));A.configure.length;
@@ -52,9 +52,9 @@ assert.throws(()=>boot().A.configure({provider:'google'}))
  listeners.click({target:el({'data-fx-event':'checkout_start','data-fx-plan':'pro'})});assert.deepEqual(calls.pop().body.props,{plan:'pro'})
  listeners.submit({target:el({'data-fx-event':'waitlist_join','data-fx-plan':'free','data-fx-email':'a@b.c'},'FORM')});assert.deepEqual(calls.pop().body.props,{plan:'free'})
  listeners.click({target:el({'data-fx-event':'waitlist_join'},'FORM')});assert.equal(calls.length,0,'a form fires on submit, not click')
- ctx.getSelection=()=>'npx forma add submit-states --out components';listeners.copy();assert.deepEqual(calls.pop().body.props,{command:'add'})
- ctx.getSelection=()=>'forma weird --token=abc';listeners.copy();assert.deepEqual(calls.pop().body.props,{command:'other'})
- ctx.getSelection=()=>'forma-licence-secret';listeners.copy();assert.equal(calls.length,0)
+ ctx.getSelection=()=>'npx lissome add submit-states --out components';listeners.copy();assert.deepEqual(calls.pop().body.props,{command:'add'})
+ ctx.getSelection=()=>'lissome weird --token=abc';listeners.copy();assert.deepEqual(calls.pop().body.props,{command:'other'})
+ ctx.getSelection=()=>'lissome-licence-secret';listeners.copy();assert.equal(calls.length,0)
  ctx.getSelection=()=>'some paragraph';listeners.copy();assert.equal(calls.length,0)}
 // 7b. Review fixes: prototype-named providers rejected, empty or all-invalid events dropped, missing domain is not counted as sent, window.doNotTrack honoured.
 {const {A,calls}=boot();for(const p of ['constructor','__proto__','toString'])assert.throws(()=>A.configure({provider:p}),p)
@@ -70,7 +70,7 @@ for(const bad of ['document.cookie','localStorage','sessionStorage','sendBeacon'
 assert(/^\s*var CONFIG=\{provider:'none'\}/m.test(src),'ships with provider none')
 // 9b. Exported and embedded output never carries the adapter or its attributes.
 for(const f of readdirSync('dist').filter(f=>/^(app|tools|editor|builder|portable|platforms|player|scenes|element|essentials.*)\.js$/.test(f))){
- const code=readFileSync('dist/'+f,'utf8').replace(/window\.FormaAnalytics&&FormaAnalytics\.track\([^;\n]*\)[;\n]?/g,'')
+ const code=readFileSync('dist/'+f,'utf8').replace(/window\.LissomeAnalytics&&LissomeAnalytics\.track\([^;\n]*\)[;\n]?/g,'')
  assert(!/analytics\.js|data-fx-event/.test(code),f+' must not reference analytics.js or data-fx-event outside track() calls')}
 // 10. Wiring: every page loads the adapter before its app scripts; privacy page exists; no page ships a third-party tracker.
 for(const page of ['index','library','composer','builder','essentials','gallery','brands']){

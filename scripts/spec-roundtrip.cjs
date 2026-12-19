@@ -1,4 +1,4 @@
-// Real-browser round trips for Forma spec v1 (S2-C2): Library, Composer and the page builder each
+// Real-browser round trips for Lissome spec v1 (S2-C2): Library, Composer and the page builder each
 // save a forma/1 envelope with their own buttons, and read it back, plus every older shape.
 const assert=require('node:assert/strict'),fs=require('node:fs')
 const text=f=>fs.readFileSync(f.path?f.path:f,'utf8')
@@ -48,7 +48,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   await importPreset({forma:2,template:'Ripple Disc',options:before},{ok:true,id:35,tint:'#33aa88'})                // Library export before S2-C2
   await importPreset({spec:'forma/1',kind:'scene',scene:{version:3,layers:[]}},{say:'Composer'}) // wrong kind says where to go
   await importPreset({spec:'forma/1',kind:'project',project:{pages:[]}},{say:'page builder'})
-  await importPreset({hello:1},{say:'valid Forma preset'})
+  await importPreset({hello:1},{say:'valid Lissome preset'})
 
   // ---- Composer: export the open scene, reopen it, then older shapes and other kinds.
   await page.goto(url+'/composer.html')
@@ -103,7 +103,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   await loadPage(scene0,()=>pages.length===5&&pages[4].name==='Round trip scene')                           // bare scene adds a section
   await loadPage(exported.text,()=>pages.length===6&&pages[5].layers[0].cfg.id===35&&pages[5].layers[0].cfg.tint==='#33aa88')  // a Library preset becomes a section
   await page.locator('#fileB').setInputFiles(file({hello:1}))
-  await page.waitForFunction(()=>$('saved').textContent.includes('valid Forma'),null,{timeout:20000})
+  await page.waitForFunction(()=>$('saved').textContent.includes('valid Lissome'),null,{timeout:20000})
   assert.equal(await page.evaluate(()=>pages.length),6,label('Builder keeps its sections on a bad file'))
   assert.deepEqual(errors,[],label('page errors'))
   await page.close()

@@ -1,4 +1,4 @@
-# Forma Grade
+# Lissome Grade
 
 The quality bar every template must pass before it ships. A template that misses an item is graded **Polish** (fixable in place) or **Rebuild** (the idea or construction needs replacing). IDs never change: a rebuild keeps its ID, name and saved settings.
 

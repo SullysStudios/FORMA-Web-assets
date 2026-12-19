@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import path from 'node:path'
 const dir=process.argv[2]
-if(!dir)throw Error('Provide the Forma dist directory')
+if(!dir)throw Error('Provide the Lissome dist directory')
 const read=n=>fs.readFileSync(path.join(dir,n),'utf8')
 const registry=JSON.parse(read('registry.json'))
 const source=read('presets.js')
@@ -17,7 +17,7 @@ for(const t of registry.templates){
  Object.assign(t,{kind,solid:kind==='mesh'&&!isCloud(t.id),detailLabel:presets[t.id][5],interaction:tips[t.id]})
  images.push(execFileSync('convert',[path.join(dir,t.thumbnail),'-background','#141419','-alpha','remove','-thumbnail','300x185','-quality','78','jpeg:-']).toString('base64'))
 }
-const engine=['presets','forma','components','spectra','scenes','tokens','recipes'].map(n=>read(n+'.js')).join('\n')
+const engine=['presets','lissome','components','spectra','scenes','tokens','recipes'].map(n=>read(n+'.js')).join('\n')
 const E=new Function(engine+'\nreturn {elementLayer,personalities,quietUses,motionTokens,motionCSS,recipes,motionScale}')()
 const layer=E.elementLayer(0);delete layer.cfg;delete layer.name
 const motion={tokens:E.motionTokens(),css:Object.fromEntries(Object.keys(E.motionScale).map(n=>[n,E.motionCSS(n)])),allCSS:E.motionCSS(),personalities:E.personalities,quietUses:E.quietUses,recipes:E.recipes}

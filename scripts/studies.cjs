@@ -4,9 +4,9 @@ require('@napi-rs/canvas').GlobalFonts.registerFromPath(require('child_process')
 require('@napi-rs/canvas').GlobalFonts.registerFromPath(require('path').join(__dirname,'..','dist','inter.woff2'),'Inter')
 // Pass a list such as 5,6,7 to redraw specific templates, or a start ID for everything after it.
 const only=(process.argv[2]||'').includes(',')?process.argv[2].split(',').map(Number):null
-const source=['presets','components','forma'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')
+const source=['presets','components','lissome'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')
 const observer=class {disconnect(){}}
-const {Forma,Studio,setup,usesMesh,presets}=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver',source+'\nreturn {Forma,Studio,setup,usesMesh,presets}')({createElement:()=>createCanvas(1,1)},1,observer,observer)
+const {Lissome,Studio,setup,usesMesh,presets}=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver',source+'\nreturn {Lissome,Studio,setup,usesMesh,presets}')({createElement:()=>createCanvas(1,1)},1,observer,observer)
 function render(id,time){
  const c=createCanvas(1000,610)
  const cfg={...setup(id),time}

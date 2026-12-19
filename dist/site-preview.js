@@ -1,4 +1,4 @@
-// See it on your site: place a Forma hero or Essential on a screenshot. Everything runs in the page; nothing is uploaded.
+// See it on your site: place a Lissome hero or Essential on a screenshot. Everything runs in the page; nothing is uploaded.
 ;(()=>{
  const $=id=>document.getElementById(id)
  const stage=$('stage'),layer=$('layer'),comp=$('comp'),say=$('say')
@@ -79,7 +79,7 @@
  }
  // Next step: the command that puts it on a real site.
  $('copy').onclick=async()=>{
-  const slug=kind()==='hero'?$('template').value:$('essential').value,cmd='npx forma add '+slug
+  const slug=kind()==='hero'?$('template').value:$('essential').value,cmd='npx lissome add '+slug
   try{await navigator.clipboard.writeText(cmd);tell('Copied: '+cmd)}catch(err){tell('Run: '+cmd)}
  }
  mode()

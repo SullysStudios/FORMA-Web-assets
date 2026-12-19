@@ -154,7 +154,7 @@ throws(()=>B.decodePng(new Uint8Array(png({w:8,h:8,type:3,px:()=>[0]})),inflate)
 }
 
 // 6. CLI: logo to kit, kit to add, refusals, Pro gate
-const dir=mkdtempSync(join(tmpdir(),'forma-brandkit-')),cli=(...a)=>spawnSync('node',['bin/forma.mjs',...a],{encoding:'utf8'})
+const dir=mkdtempSync(join(tmpdir(),'lissome-brandkit-')),cli=(...a)=>spawnSync('node',['bin/lissome.mjs',...a],{encoding:'utf8'})
 try{
  const logo=join(dir,'logo.svg'),out=join(dir,'brand.json')
  writeFileSync(logo,svg('<rect width="100" height="100" fill="#fff"/><circle cx="50" cy="50" r="30" fill="#0a7a5a"/><text font-family="Poppins" fill="#0a7a5a">A</text>'))

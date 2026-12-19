@@ -45,7 +45,7 @@ function mountTokenPanel(host,initialName){
   status.textContent=''
   const scope=select.value||name
   host.querySelector('[data-token-snippet]').textContent='.card {\n  transition: transform\n    var(--forma-'+scope+'-duration-medium)\n    var(--forma-'+scope+'-easing);\n}'
-  host.querySelector('[data-token-cli]').textContent='npx forma tokens --format '+(format.value==='css'?'css':'dtcg')+(select.value?' --personality '+select.value:'')
+  host.querySelector('[data-token-cli]').textContent='npx lissome tokens --format '+(format.value==='css'?'css':'dtcg')+(select.value?' --personality '+select.value:'')
  }
  function updatePersonality(name){
   if(!followPersonality)return
@@ -65,7 +65,7 @@ function mountTokenPanel(host,initialName){
  }
  select.onchange=()=>{followPersonality=false;refresh()}
  format.onchange=refresh
- const track=action=>window.FormaAnalytics?.track('export',{format:format.value==='css'?'tokens-css':'tokens-json',action,surface:'library'})
+ const track=action=>window.LissomeAnalytics?.track('export',{format:format.value==='css'?'tokens-css':'tokens-json',action,surface:'library'})
  host.querySelector('[data-token-copy]').onclick=async()=>{
   track('copy')
   try{

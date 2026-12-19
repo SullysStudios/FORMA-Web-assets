@@ -44,7 +44,7 @@ export default {
   const d=new Date(until+'T00:00:00Z')
   const f=x=>x.toISOString().slice(0,10).replace(/-/g,'')
   const month=d.toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),day=d.getUTCDate()
-  const ics=encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Forma//Event kit//EN','BEGIN:VEVENT','UID:'+f(d)+'@event-kit','DTSTAMP:'+f(d)+'T000000Z','DTSTART:'+f(d)+'T180000Z','DTEND:'+f(new Date(d.getTime()+864e5))+'T230000Z','SUMMARY:'+site+' event weekend','LOCATION:The Maltings\\, 12 Quay Road\\, Harbourside AB1 2CD','END:VEVENT','END:VCALENDAR'].join('\r\n'))
+  const ics=encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lissome//Event kit//EN','BEGIN:VEVENT','UID:'+f(d)+'@event-kit','DTSTAMP:'+f(d)+'T000000Z','DTSTART:'+f(d)+'T180000Z','DTEND:'+f(new Date(d.getTime()+864e5))+'T230000Z','SUMMARY:'+site+' event weekend','LOCATION:The Maltings\\, 12 Quay Road\\, Harbourside AB1 2CD','END:VEVENT','END:VCALENDAR'].join('\r\n'))
   const tab=(i,[name,rows])=>`<div role="tabpanel" id="ev-p${i}" aria-labelledby="ev-t${i}" tabindex="0"${i?' hidden':''}><ul class="ev-times">${rows.split(';').map(r=>{const[t,w]=r.split('|');return `<li><time>${t}</time><span>${esc(w)}</span></li>`}).join('')}</ul></div>`
   return `<main id="main">
 <header class="ev-bar"><a href="index.html">${site}</a><nav aria-label="On this page"><a href="#schedule">Schedule</a><a href="#lineup">Line-up</a><a href="#venue">Venue</a></nav></header>

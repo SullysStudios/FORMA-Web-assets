@@ -3,7 +3,7 @@
 Cookieless, privacy-first usage events. **Off by default.** Nothing is sent until the owner sets a provider in `CONFIG` (or registers `use()`) at the top of `dist/analytics.js`. No provider has been chosen or signed up for.
 
 ## What the code guarantees
-- `FormaAnalytics.track(name, props)` is the only way out. Unknown event names are dropped. Each prop must be declared for that event and carry a value from a fixed list (or an integer template id 0 to 9999). Free text, scene data, file names and form fields cannot be sent.
+- `LissomeAnalytics.track(name, props)` is the only way out. Unknown event names are dropped. Each prop must be declared for that event and carry a value from a fixed list (or an integer template id 0 to 9999). Free text, scene data, file names and form fields cannot be sent.
 - No cookies, no `localStorage` or `sessionStorage`. Screen, language, referrer, user agent, canvas and fonts are never read. `scripts/check-analytics.mjs` fails if the source mentions them.
 - The URL sent is origin plus path. Query strings and hashes (mix links, shared settings) are stripped.
 - Do Not Track (`navigator.doNotTrack`, `msDoNotTrack`) and Global Privacy Control (`navigator.globalPrivacyControl`) are checked on every call, so a change mid-session takes effect at once.
@@ -19,21 +19,21 @@ Cookieless, privacy-first usage events. **Off by default.** Nothing is sent unti
 | `template_view` | `template` (id), `surface` | Library `loadPreset` |
 | `composer_open` | `source`: direct or home-demo | Composer start |
 | `export` | `format`, `action`: download or copy, `surface` | Library export dialog, PNG, GIF and video, motion tokens; Composer export; Builder HTML and JSON; homepage snippet |
-| `cli_copy` | `command`: add, init, list, mcp, licence or other | Manual copy of an `npx forma ...` command anywhere on the site (only the sub-command is classified) |
-| `pricing_view` | `plan` | Call `FormaAnalytics.track('pricing_view',{plan:'pro'})` from the pricing page (S2-A3) |
+| `cli_copy` | `command`: add, init, list, mcp, licence or other | Manual copy of an `npx lissome ...` command anywhere on the site (only the sub-command is classified) |
+| `pricing_view` | `plan` | Call `LissomeAnalytics.track('pricing_view',{plan:'pro'})` from the pricing page (S2-A3) |
 | `checkout_start` | `plan` | `<a data-fx-event="checkout_start" data-fx-plan="pro">` |
 | `waitlist_join` | `plan` | `<button data-fx-event="waitlist_join" data-fx-plan="pro">` |
 
 The standalone pricing page emits a Pro pricing view. Its waitlist button records interest on the current device while the mailing list is pending. When checkout is configured, the checkout link uses the same markup hook. Analytics remains off by default.
 
 ## Configuring a provider (owner action)
-Edit `CONFIG`, or call `FormaAnalytics.configure({...})` from a tiny inline script.
+Edit `CONFIG`, or call `LissomeAnalytics.configure({...})` from a tiny inline script.
 ```js
 {provider:'plausible', domain:'example.com', endpoint:'https://plausible.io/api/event'}   // or your self-hosted URL
 {provider:'umami', website:'<website id>', endpoint:'https://<your umami>/api/send'}
-{provider:'endpoint', endpoint:'https://collect.example/forma'}                          // your own receiver: {name,url,props}
+{provider:'endpoint', endpoint:'https://collect.example/lissome'}                          // your own receiver: {name,url,props}
 ```
-Any other tool: `FormaAnalytics.use(e => ...)` receives the same sanitised `{name,url,props}`.
+Any other tool: `LissomeAnalytics.use(e => ...)` receives the same sanitised `{name,url,props}`.
 Then update `dist/privacy.html` ("Counting is off today") to name the provider, and confirm the provider's CORS settings accept the site origin.
 
 ## Provider options

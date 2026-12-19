@@ -17,22 +17,22 @@ for(const s of ['liquid-knot','helix-stack','spiral-galaxy','magnetic-cta','liqu
 for(const g of new Set(live.map(t=>t.group)))assert(live.some(t=>t.group===g&&!tiers.pro.includes(t.slug)),g+' must keep free templates')
 assert(!tiers.pro.some(s=>/^(retired)$/.test(s)))
 // CLI behaviour with a throwaway key pair.
-const dir=mkdtempSync(join(tmpdir(),'forma-tiers-')),priv=join(dir,'private.jwk')
+const dir=mkdtempSync(join(tmpdir(),'lissome-tiers-')),priv=join(dir,'private.jwk')
 try{
  const gen=execFileSync('node',['scripts/licence-keygen.mjs',priv],{encoding:'utf8'})
  writeFileSync(join(dir,'pub.json'),gen.trim().split('\n').pop())
  const key=execFileSync('node',['scripts/licence-issue.mjs',priv,'--holder','Test'],{encoding:'utf8'}).trim()
- const cli=join(process.cwd(),'bin/forma.mjs'),run=(args,env={})=>spawnSync('node',[cli,...args],{cwd:dir,encoding:'utf8',env:{...process.env,FORMA_LICENCE:'',...env}})
+ const cli=join(process.cwd(),'bin/lissome.mjs'),run=(args,env={})=>spawnSync('node',[cli,...args],{cwd:dir,encoding:'utf8',env:{...process.env,LISSOME_LICENCE:'',...env}})
  const pub=['--public-key',join(dir,'pub.json')],pro='silk-canopy',free='liquid-knot'
  // Preview mode (no public key anywhere): everything open, no credit, a friendly note.
  let r=run(['add',pro,'--format','html','--out','pre']);assert.equal(r.status,0,r.stderr);assert(/free while licensing is in preview/.test(r.stdout))
  assert(!/Made with/.test(readFileSync(join(dir,'pre',pro+'.html'),'utf8')),'no credit before licensing launches')
  assert.match(run(['licence']).stdout,/not launched yet/)
  // Enforced, no licence: Pro template refused with an upgrade message; free template works with a credit.
- r=run(['add',pro,...pub,'--out','a']);assert.equal(r.status,1);assert(/Pro template/.test(r.stderr)&&/forma list --free/.test(r.stderr),r.stderr);assert(!existsSync(join(dir,'a')))
+ r=run(['add',pro,...pub,'--out','a']);assert.equal(r.status,1);assert(/Pro template/.test(r.stderr)&&/lissome list --free/.test(r.stderr),r.stderr);assert(!existsSync(join(dir,'a')))
  r=run(['add',free,'--format','html',...pub,'--out','b']);assert.equal(r.status,0,r.stderr)
- const html=readFileSync(join(dir,'b',free+'.html'),'utf8');assert(/Made with Forma/.test(html)&&html.lastIndexOf('Made with')<html.lastIndexOf('</body>'),'credit sits inside the page')
- r=run(['add',free,'--format','module',...pub,'--out','c']);assert(readFileSync(join(dir,'c',free+'.mjs'),'utf8').startsWith('// Made with Forma'))
+ const html=readFileSync(join(dir,'b',free+'.html'),'utf8');assert(/Made with Lissome/.test(html)&&html.lastIndexOf('Made with')<html.lastIndexOf('</body>'),'credit sits inside the page')
+ r=run(['add',free,'--format','module',...pub,'--out','c']);assert(readFileSync(join(dir,'c',free+'.mjs'),'utf8').startsWith('// Made with Lissome'))
  r=run(['add',free,'--format','vue',...pub,'--out','v']);assert(!/Made with/.test(readFileSync(join(dir,'v','liquid-knot.vue' ),'utf8')),'other formats are left untouched')
  assert.match(run(['licence',...pub]).stdout,/Free plan/)
  // Enforced, valid licence: Pro template, no credit, brand kit.
@@ -56,25 +56,25 @@ try{
  for(const bad of ['../x','a b','Home,home','a,,a','x'.repeat(31),Array.from({length:13},(_,i)=>'p'+i).join(',')]){r=run(['init','--pages',bad,'--dir','site4']);assert.equal(r.status,1,bad)}
  assert(!existsSync(join(dir,'site4')))
  // An invalid key never silently downgrades when licensing is live.
- r=run(['add',free,...pub,'--licence','FORMA1.a.b','--out','h']);assert.equal(r.status,1);assert(/Licence not valid/.test(r.stderr))
+ r=run(['add',free,...pub,'--licence','LISSOME1.a.b','--out','h']);assert.equal(r.status,1);assert(/Licence not valid/.test(r.stderr))
  r=run(['list','--pro','--limit','200']);assert(r.stdout.includes('silk-canopy'))
  r=run(['list','--free','--limit','200']);assert(!r.stdout.includes('silk-canopy')&&r.stdout.includes('liquid-knot'))
  // Regression guard: with no public key set, everything is open. Nothing is refused, no credit appears, bad keys are ignored.
 const lib=await import('node:module').then(m=>m.createRequire(import.meta.url)('../dist/licence.js'))
 if(readFileSync('dist/licence.js','utf8').includes('const LICENCE_PUBLIC_KEY=null')){
  assert.equal(lib.licenceEnforced(),false,'no key must mean not enforced')
- const open=mkdtempSync(join(tmpdir(),'forma-open-'))
+ const open=mkdtempSync(join(tmpdir(),'lissome-open-'))
  try{
   writeFileSync(join(open,'brand.json'),JSON.stringify({accent:'#123456'}))
-  const go=(args,env={})=>spawnSync('node',[join(process.cwd(),'bin/forma.mjs'),...args],{cwd:open,encoding:'utf8',env:{...process.env,FORMA_LICENCE:'',...env}})
+  const go=(args,env={})=>spawnSync('node',[join(process.cwd(),'bin/lissome.mjs'),...args],{cwd:open,encoding:'utf8',env:{...process.env,LISSOME_LICENCE:'',...env}})
   let n=0
-  for(const slug of tiers.pro)for(const [fmt,env] of [['html',{}],['module',{FORMA_LICENCE:'garbage'}]]){
+  for(const slug of tiers.pro)for(const [fmt,env] of [['html',{}],['module',{LISSOME_LICENCE:'garbage'}]]){
    const r=go(['add',slug,'--format',fmt,'--out',join(open,slug+fmt)],env);assert.equal(r.status,0,slug+' '+fmt+': '+r.stderr)
    const out=readFileSync(join(open,slug+fmt,slug+(fmt==='html'?'.html':'.mjs')),'utf8');assert(!/Made with/.test(out),slug+' got a credit before licensing launched');n++
   }
   assert.equal(go(['add','toast','--brand','brand.json','--out','e']).status,0,'brand kits open before launch')
   assert.equal(go(['init','--pages','about','--dir','s']).status,0,'scaffold open before launch')
-  assert.equal(go(['add','liquid-knot','--format','html','--licence','FORMA1.junk.junk','--out','j']).status,0,'a bad key is ignored before launch')
+  assert.equal(go(['add','liquid-knot','--format','html','--licence','LISSOME1.junk.junk','--out','j']).status,0,'a bad key is ignored before launch')
   console.log('Open before launch: all '+n+' Pro template exports, brand kits and scaffolding work with no key, no credit.')
  }finally{rmSync(open,{recursive:true,force:true})}
 }else console.log('A licence public key is set: skipping the pre-launch openness check.')

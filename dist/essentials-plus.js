@@ -319,7 +319,7 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
    dialog.onclose=()=>{b[0].setAttribute('aria-expanded','false');if(document.activeElement===document.body||dialog.contains(document.activeElement))b[0].focus();say('Navigation closed')}
   },'& dialog{margin:0;height:100dvh;max-height:none;width:min(85vw,21rem);border-radius:0 20px 20px 0}& dialog[open]{animation:fx-slide-in var(--fx-dur,320ms) var(--fx-ease,ease)}@keyframes fx-slide-in{from{transform:translateX(-100%)}}& nav{margin-top:1.5rem;display:grid;gap:.6rem}& a{text-decoration:none}& small{display:block;font-weight:400}')
  add(2,'intent-menu','Product mega menu','Preview on hover or open with Enter. Escape returns to the summary.',
-  '<details><summary>Explore Forma</summary><nav aria-label="Product links">'+directory+destinations([['Page builder','./builder.html','Arrange and export sections'],['Composer','./composer.html','Edit a layered scene']])+'</nav></details>',({one,say})=>{
+  '<details><summary>Explore Lissome</summary><nav aria-label="Product links">'+directory+destinations([['Page builder','./builder.html','Arrange and export sections'],['Composer','./composer.html','Edit a layered scene']])+'</nav></details>',({one,say})=>{
    const d=one('details'),summary=one('summary')
    let timer,preview=false
    function close(){clearTimeout(timer);preview=false;d.open=false}
@@ -849,7 +849,7 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
    b[0].onclick=()=>{
     const timestamp=value=>value.toISOString().replace(/[-:]|\.\d+/g,'')
     const start=timestamp(when)
-    const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Forma//Launch Reminder//EN','BEGIN:VEVENT','UID:'+start+'@forma','DTSTAMP:'+timestamp(new Date()),'DTSTART:'+start,'SUMMARY:Product launch','END:VEVENT','END:VCALENDAR',''].join('\r\n')
+    const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lissome//Launch Reminder//EN','BEGIN:VEVENT','UID:'+start+'@lissome','DTSTAMP:'+timestamp(new Date()),'DTSTART:'+start,'SUMMARY:Product launch','END:VEVENT','END:VCALENDAR',''].join('\r\n')
     const url=URL.createObjectURL(new Blob([content],{type:'text/calendar'}))
     const link=document.createElement('a')
     link.href=url;link.download='launch.ics';link.click()

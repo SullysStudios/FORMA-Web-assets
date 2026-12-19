@@ -4,12 +4,12 @@ const root=path.resolve(__dirname,'../dist')
 const read=n=>fs.readFileSync(path.join(root,n+'.js'),'utf8')
 function exportsForTest(){
  const t=read('tools')
- return new Function(['presets','forma','components','spec','platforms'].map(read).join('\n')+'\n'+
+ return new Function(['presets','lissome','components','spec','platforms'].map(read).join('\n')+'\n'+
  t.slice(0,t.indexOf('function encodeFile'))+t.slice(t.indexOf('function mountTemplate'),t.indexOf('function current'))+
  t.slice(t.indexOf('function reactCode'),t.indexOf('const mixKeys'))+'\nreturn {output,setup,reactCode,platformExport,presets}')()
 }
 async function run(test){
- const engine=process.env.FORMA_BROWSER||'chromium',launcher=require('playwright')[engine]
+ const engine=process.env.LISSOME_BROWSER||'chromium',launcher=require('playwright')[engine]
  const api=exportsForTest()
  const server=http.createServer((req,res)=>{
   try{
@@ -28,7 +28,7 @@ async function run(test){
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
  let browser
  try{
-  browser=await launcher.launch(engine==='chromium'?{executablePath:process.env.FORMA_CHROME||undefined,args:['--disable-gpu','--disable-webgl','--font-render-hinting=none']}:{})
+  browser=await launcher.launch(engine==='chromium'?{executablePath:process.env.LISSOME_CHROME||undefined,args:['--disable-gpu','--disable-webgl','--font-render-hinting=none']}:{})
   const url='http://127.0.0.1:'+server.address().port
   await test({browser,url,api,root})
  }finally{await browser?.close();server.close()}

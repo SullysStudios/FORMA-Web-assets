@@ -10,16 +10,16 @@ require('./browser.cjs').run(async ({browser, url, root}) => {
     })
     const response = await page.goto(url + '/pricing.html')
     assert.equal(response.status(), 200)
-    assert.equal(await page.evaluate(() => FormaAnalytics.enabled()), false)
+    assert.equal(await page.evaluate(() => LissomeAnalytics.enabled()), false)
     await page.evaluate(() => document.fonts.ready)
     assert(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches))
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    assert.equal(await page.getByRole('heading', {name: 'Forma pricing'}).count(), 1)
+    assert.equal(await page.getByRole('heading', {name: 'Lissome pricing'}).count(), 1)
 
     await page.keyboard.press('Tab')
     assert.equal(await page.locator(':focus').innerText(), 'Skip to content')
     await page.keyboard.press('Enter')
-    assert.equal(await page.locator(':focus').getAttribute('id'), 'mainForma')
+    assert.equal(await page.locator(':focus').getAttribute('id'), 'mainLissome')
     await page.keyboard.press('Tab')
     assert.equal(await page.locator(':focus').innerText(), 'Open the Library')
     await page.keyboard.press('Tab')
@@ -38,14 +38,14 @@ require('./browser.cjs').run(async ({browser, url, root}) => {
 
   const page = await browser.newPage()
   const script = fs.readFileSync(root + '/pricing.js', 'utf8')
-  const destination = 'https://checkout.example.test/forma'
+  const destination = 'https://checkout.example.test/lissome'
   await page.route('**/analytics.js', async route => {
     const response = await route.fetch()
     const body = await response.text()
     await route.fulfill({response, body: body + `
       window.pricingEvents = [];
-      FormaAnalytics.configure({provider: 'none', allowLocal: true});
-      FormaAnalytics.use(event => pricingEvents.push(event));
+      LissomeAnalytics.configure({provider: 'none', allowLocal: true});
+      LissomeAnalytics.use(event => pricingEvents.push(event));
     `})
   })
   await page.goto(url + '/pricing.html')
@@ -63,7 +63,7 @@ require('./browser.cjs').run(async ({browser, url, root}) => {
   assert.deepEqual(await page.evaluate(() => pricingEvents.map(event => [event.name, event.props.plan])), [
     ['pricing_view', 'pro']
   ])
-  const checkout = page.getByRole('link', {name: 'Buy Forma Pro'})
+  const checkout = page.getByRole('link', {name: 'Buy Lissome Pro'})
   assert.equal(await checkout.getAttribute('href'), destination)
   assert.equal(await page.locator('#waitlist').isVisible(), false)
   await checkout.evaluate(link => link.addEventListener('click', event => event.preventDefault(), {once: true}))

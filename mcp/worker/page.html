@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Forma Motion MCP</title>
+<title>Lissome Motion MCP</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101013;color:#f7f6fb;font:16px/1.55 system-ui,sans-serif}main,header{max-width:1040px;margin:auto;padding:0 24px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-block:22px;border-bottom:1px solid #323137}header strong{font-size:22px;letter-spacing:-1px}b,small,summary,a{color:#cab5ff}header b{letter-spacing:-2px;font-size:24px;margin-right:8px}a{text-underline-offset:4px}h1,h2{letter-spacing:-.045em;line-height:1.1}h1{font-size:clamp(38px,6vw,68px);margin:15px 0 20px;max-width:14ch}h2{font-size:27px;margin:0 0 14px}p{color:#c0bec9;max-width:57ch}small{font-size:14px}section{padding:32px 0;border-bottom:1px solid #34333a}#intro{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:26px;padding-block:45px}figure{margin:0;background:#141419;border:1px solid #32323b;border-radius:22px;overflow:hidden}figure img{width:100%;display:block;aspect-ratio:1.7;object-fit:contain}figcaption{padding:15px 19px;background:#1c1c22}.button,button{background:#c2a5ff;color:#170f26;text-decoration:none;border-radius:10px;display:inline-block;padding:11px 16px;font:600 15px system-ui;border:0;cursor:pointer}button:hover,.button:hover{background:#dfceff}button:focus-visible,a:focus-visible,input:focus-visible{outline:solid 3px #fead75}input,select,pre{background:#1a1a20;color:#fcfaff;border:1px solid #42414d;border-radius:9px;font:inherit;min-width:0;padding:12px}input{flex:1}select{max-width:100%}pre{font:14px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:18px}#results{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}#results button{color:#ece8fa;background:#212129;border:1px solid #373742;font-weight:450}#results button[aria-pressed=true]{border-color:#c8aeff;background:#39314a}details{margin:20px 0}summary{cursor:pointer}footer{color:#aaa8b8;padding:28px 0 58px;font-size:14px}@media(max-width:700px){#intro{grid-template-columns:1fr;padding-block:26px}header,main{padding-inline:18px}header a{font-size:14px}nav{gap:10px}input{width:100%}section{padding:24px 0}}
 </style>
-<header><strong><b>///</b> Forma</strong><nav><a href="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/library.html">Motion library</a><a href="#setup">Setup</a></nav></header>
+<header><strong><b>///</b> Lissome</strong><nav><a href="https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/library.html">Motion library</a><a href="#setup">Setup</a></nav></header>
 <main>
-<section id="intro"><div><small id="status" role="status">Checking connection…</small><h1>Forma Motion MCP</h1><p>Give your coding assistant access to 154 animations in 25 collections. Find a component, adapt its motion and export the code for your site.</p><a class="button" href="/forma-mcp.mjs" download>Download for Claude Code</a></div>
+<section id="intro"><div><small id="status" role="status">Checking connection…</small><h1>Lissome Motion MCP</h1><p>Give your coding assistant access to 154 animations in 25 collections. Find a component, adapt its motion and export the code for your site.</p><a class="button" href="/lissome-mcp.mjs" download>Download for Claude Code</a></div>
 <figure><img alt="" id="poster"><figcaption class="row"><span id="label"></span><a id="preview" target="_blank" rel="noopener">Live preview</a></figcaption></figure></section>
 <section><h2>Try a search</h2><form id="search" class="row"><input aria-label="Search templates" id="query" maxlength="120" placeholder="Try particles, typography or scroll"><button>Search</button></form><div id="results"></div><p id="count" role="status"></p>
 <pre id="prompt"></pre><button id="copy">Copy prompt</button></section>
 <section id="setup"><h2>Connect your assistant</h2>
-<p><strong>ChatGPT and Codex</strong><br>Open Plugins, then Personal and Created by you. Install or connect Forma Motion MCP, then start a new chat.</p>
+<p><strong>ChatGPT and Codex</strong><br>Open Plugins, then Personal and Created by you. Install or connect Lissome Motion MCP, then start a new chat.</p>
 <p><strong>Claude Code on Windows</strong><br>Save the file in Downloads and open PowerShell. With Node.js 20 or newer and Claude Code installed, run the following commands.</p>
-<pre id="command">claude mcp add --transport stdio --scope user forma -- node "$HOME\Downloads\forma-mcp.mjs"
-claude mcp get forma</pre><button id="copyCommand">Copy commands</button>
-<details><summary>macOS or Linux</summary><pre>claude mcp add --transport stdio --scope user forma -- node "$HOME/Downloads/forma-mcp.mjs"
-claude mcp get forma</pre></details>
-<p>Keep the file in place. Run <code>/mcp</code> in Claude Code to check the connection. To remove it, use <code>claude mcp remove --scope user forma</code>.</p>
+<pre id="command">claude mcp add --transport stdio --scope user lissome -- node "$HOME\Downloads\lissome-mcp.mjs"
+claude mcp get lissome</pre><button id="copyCommand">Copy commands</button>
+<details><summary>macOS or Linux</summary><pre>claude mcp add --transport stdio --scope user lissome -- node "$HOME/Downloads/lissome-mcp.mjs"
+claude mcp get lissome</pre></details>
+<p>Keep the file in place. Run <code>/mcp</code> in Claude Code to check the connection. To remove it, use <code>claude mcp remove --scope user lissome</code>.</p>
 <details><summary>Available tools</summary><div id="list"></div></details></section>
-<footer>Forma MCP 1.0 · The local file contains a snapshot of the catalogue. Download a fresh copy after a catalogue update. The tools cannot edit your projects or publish a website.</footer>
+<footer>Lissome MCP 1.0 · The local file contains a snapshot of the catalogue. Download a fresh copy after a catalogue update. The tools cannot edit your projects or publish a website.</footer>
 </main>
 <script>
 const el=id=>document.getElementById(id)
@@ -36,7 +36,7 @@ async function show(t){
  selected=t.slug
  for(const b of el('results').children)b.setAttribute('aria-pressed',b.dataset.slug===selected)
  el('label').textContent=t.name;el('preview').href=t.preview
- el('prompt').textContent='Use Forma Motion MCP to inspect '+t.name+' and generate three variations with tint #a886ff. Show the differences, then export the first as a standalone HTML file. Join all source parts before saving.'
+ el('prompt').textContent='Use Lissome Motion MCP to inspect '+t.name+' and generate three variations with tint #a886ff. Show the differences, then export the first as a standalone HTML file. Join all source parts before saving.'
  const r=await call('preview_template',{template:t.slug})
  if(selected===t.slug){el('poster').src='data:image/jpeg;base64,'+r.content[1].data;el('poster').alt=t.name+' default appearance'}
 }
