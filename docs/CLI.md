@@ -22,7 +22,7 @@ From a checkout: `node bin/lissome.mjs help`, or `npm link` once and then `lisso
 | `lissome favicon [template]` | Animated SVG favicon plus `favicon-static.svg`, `favicon.ico`, `apple-touch-icon.png` and `icon-192.png` in the template colour (`--set tint=#hex`, `--brand kit.json`, `--out`). Offline, no dependencies. The SVG turns once every 12 seconds at 2 frames a second and stops under reduced motion; the SVG also stops itself under reduced motion, and the printed head tags offer a still SVG for that preference where the browser honours `media` on icons. Browsers that never animate SVG favicons show it still. The 180 px touch icon is a full-bleed square, as iOS expects. |
 | `lissome variations <template>` | Reproducible mixes, printed as ready-to-run `lissome add` commands (`--count`, `--seed`) |
 | `lissome compose <t1> <t2>…` | One to six templates as a spec v1 scene for Composer and builder (`--name`, `--driver`, `--background`) |
-| `lissome tokens` | Motion tokens as CSS variables or W3C Design Tokens JSON (`--format css|dtcg`, `--personality`) |
+| `lissome tokens` | Motion tokens as CSS variables or W3C Design Tokens JSON (`--format css|dtcg`, `--personality`). Browser and MCP downloads use `lissome-motion-<personality>.css` or `lissome-motion-<personality>.tokens.json` when a personality is selected. |
 | `lissome validate <file>` | Check a preset, template config, scene or page against Lissome spec v1. Exit code 1 if invalid |
 | `lissome mcp` | Run the local MCP server on stdio |
 
@@ -41,7 +41,7 @@ Files are never overwritten without `--force`. Nothing is sent over the network.
 
 ## Packaging
 
-`node scripts/pack-cli.mjs` stages `build/cli` and packs a tarball; `--check` installs it into a scratch project and runs list, init, add and mcp. It never publishes. The package name comes from `npmPackage` in dist/brand.json (default `forma-motion`).
+`node scripts/pack-cli.mjs` stages `build/cli` and packs a tarball; `--check` installs it into a scratch project and runs list, init, add and mcp. It never publishes. The package name comes from `npmPackage` in dist/brand.json (default `lissome-motion`).
 
 ## Email banner GIF
 
