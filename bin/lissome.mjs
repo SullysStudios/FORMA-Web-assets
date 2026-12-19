@@ -365,7 +365,7 @@ async function main(argv){
    const page=await browser.newPage({viewport:{width:1440,height:878}})
    await page.setContent(r.source)
    await page.addStyleTag({content:'html,body{background:transparent!important}[data-forma-playback],a[href*="Made with"]{display:none!important}'})
-   await page.waitForFunction(()=>document.querySelector('canvas')?.lissome,null,{timeout:10000}).catch(()=>{throw Error('The template did not start. WebGL may be unavailable in this Chromium.')})
+   await page.waitForFunction(()=>document.querySelector('canvas')?.forma,null,{timeout:10000}).catch(()=>{throw Error('The template did not start. WebGL may be unavailable in this Chromium.')})
    await page.waitForTimeout(1500);await page.locator('canvas').evaluate(c=>c.forma.set({paused:true}))
    const big=join(dir,template+'.jpg'),small=join(dir,template+'-600.jpg')
    if(!a.force&&(existsSync(big)||existsSync(small)))throw Error(big+' exists. Use --force to overwrite.')

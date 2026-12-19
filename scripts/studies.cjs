@@ -6,7 +6,7 @@ require('@napi-rs/canvas').GlobalFonts.registerFromPath(require('path').join(__d
 const only=(process.argv[2]||'').includes(',')?process.argv[2].split(',').map(Number):null
 const source=['presets','components','lissome'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')
 const observer=class {disconnect(){}}
-const {Lissome,Studio,setup,usesMesh,presets}=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver',source+'\nreturn {Lissome,Studio,setup,usesMesh,presets}')({createElement:()=>createCanvas(1,1)},1,observer,observer)
+const {Forma,Studio,setup,usesMesh,presets}=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver',source+'\nreturn {Forma,Studio,setup,usesMesh,presets}')({createElement:()=>createCanvas(1,1)},1,observer,observer)
 function render(id,time){
  const c=createCanvas(1000,610)
  const cfg={...setup(id),time}

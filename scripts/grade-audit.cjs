@@ -4,7 +4,7 @@ process.chdir(require('path').join(__dirname,'..','dist'))
 const fs=require('fs'),{createCanvas}=require('@napi-rs/canvas')
 const source=['presets','components','lissome'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')
 const observer=class {observe(){}disconnect(){}}
-const {Lissome,Studio,setup,usesMesh,presets,groups,category}=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver',source+'\nreturn {Lissome,Studio,setup,usesMesh,presets,groups,category}')({createElement:()=>createCanvas(1,1)},1,observer,observer)
+const {Forma,Studio,setup,usesMesh,presets,groups,category}=new Function('document','devicePixelRatio','ResizeObserver','IntersectionObserver',source+'\nreturn {Forma,Studio,setup,usesMesh,presets,groups,category}')({createElement:()=>createCanvas(1,1)},1,observer,observer)
 const W=500,H=305
 function mount(id,over={}){
  const c=createCanvas(W,H),cfg={...setup(id),...over}

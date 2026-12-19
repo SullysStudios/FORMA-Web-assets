@@ -82,7 +82,7 @@ ${mount}`
 {% schema %}
 {"name":"Lissome motion","settings":[],"presets":[{"name":"Lissome motion"}]}
 {% endschema %}`
- const embed=shell+'<script>\n(()=>{\n'+mount+'\nstartLissome(document.currentScript.previousElementSibling.firstElementChild)\n})()\n</script>'
+ const embed=shell+'<script>\n(()=>{\n'+mount+'\nstartForma(document.currentScript.previousElementSibling.firstElementChild)\n})()\n</script>'
  if(format==='wordpress')return '<!-- wp:html -->\n'+embed+'\n<!-- /wp:html -->'
  if(format==='webflow')return embed
  throw Error('Unsupported platform')
