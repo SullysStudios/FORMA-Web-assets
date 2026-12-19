@@ -356,3 +356,7 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - Not done: Motion tokens panel on each generated template page (t/*.html); tokens in framework and platform exports; the recipe name is still session-only (a spec `recipe` field would need the spec lane). Not tested: real phone, screen reader.
 ### Claude · 18 Dec 2026 · evidence refreshed
 - dist/evidence/data and the 228 evidence pages now come from nightly run 50254942160 (commit d721f3b, all three browsers, 228 live templates). Chromium passes both reduced-motion modes everywhere after the `data-motion` fix. WebKit still fails IDs 5 and 6 (reduced motion) and 172 (repeatability).
+
+### Claude · 19 Dec 2026 · Lissome rebrand started, hand-off to Astra
+- Rename Forma to Lissome is partly applied on branch `claude/rebrand-lissome` (commit 3179218 is WIP, untested). Full state, frozen names, and the ordered task list are in `docs/LISSOME-REBRAND-HANDOFF.md`. Start there.
+- New logo files: `dist/mark.svg`, `dist/logo.svg`, `dist/logo-on-light.svg`. Still to do: share card, brand.json and check-brand edits, rebuild, `npm test`, final audit.
