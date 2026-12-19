@@ -1,3 +1,9 @@
+Renamed Forma -> Lissome on 19 Dec 2026; entries below use the old names.
+
+## Outcome on 19 Dec 2026
+
+Sully chose Lissome (LISS-um). A preliminary screen found no live US marks in classes 9 or 42 and only unrelated UK and EU matches, including cosmetics, paint and machinery. The lissome npm name and GitHub account were taken. Official searches and legal clearance remain pending.
+
 # Name shortlist (for a trademark adviser)
 
 **Decision (13 Dec 2026): Mo prefers Swayform.** Next: adviser clearance in classes 9 and 42, then domains and handles. Code keeps the Forma name until the filing is in (S2-C4 makes the switch one PR).

@@ -1,3 +1,5 @@
+Renamed Forma -> Lissome on 19 Dec 2026; entries below use the old names.
+
 # Forma strategy v2
 
 **Status:** working strategy, 13 December 2026. Supersedes "FORMA — Product Strategy & Engineering Handoff" (same date) where they differ. Commercial figures are hypotheses to test, not offers. Process lives in docs/DELIVERY.md; file ownership in docs/PARALLEL-PLAN.md; quality in docs/FORMA-GRADE.md.

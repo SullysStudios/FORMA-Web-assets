@@ -1,3 +1,5 @@
+Renamed Forma -> Lissome on 19 Dec 2026; entries below use the old names.
+
 # Handoff log
 
 Shared log for Claude and Astra 6.3. Newest entries at the bottom. One line per event: date, agent, what happened, branch or PR. See docs/PARALLEL-PLAN.md for the rules.

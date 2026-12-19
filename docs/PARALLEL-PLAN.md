@@ -1,3 +1,5 @@
+Renamed Forma -> Lissome on 19 Dec 2026; entries below use the old names.
+
 # Parallel plan: Claude + Astra 6.3
 
 Two agents work on Forma at the same time. This file is the contract between them. Read it with AGENTS.md, ARCHITECTURE.md and docs/FORMA-GRADE.md before starting.
