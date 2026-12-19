@@ -44,7 +44,7 @@ const slug=n=>n.toLowerCase().replaceAll(' ','-')
 const defaults=id=>({...setup(id),paused:reduced.matches})
 let state=defaults(Math.max(0,presets.findIndex(([n])=>location.hash==='#'+slug(n)))),keep=false,saved=[],timer,paintTimer,engine,recording=null,group=-1
 let stats={frames:0,fps:0,start:performance.now()}
-try{saved=JSON.parse(localStorage.getItem('lissome.presets.1')||'[]')}catch{}
+try{saved=JSON.parse(localStorage.getItem('forma.presets.1')||'[]')}catch{}
 function capture(x,y){
  let now=performance.now()
  stats.frames++
@@ -282,7 +282,7 @@ function switchTab(m){
 }
 $('mix').onclick=()=>switchTab(true);$('customise').onclick=()=>switchTab(false)
 function notify(message){$('toast').textContent=message;$('toast').className='on';clearTimeout(timer);timer=setTimeout(()=>$('toast').className='',2400)}
-function write(a){try{localStorage.setItem('lissome.presets.1',JSON.stringify(a));saved=a;return true}catch{return false}}
+function write(a){try{localStorage.setItem('forma.presets.1',JSON.stringify(a));saved=a;return true}catch{return false}}
 const colours={'Lavender':'#a886ff','Blue':'#659dff','Mint':'#58f3d5','Amber':'#ffa253','Rose':'#ff729d','Silver':'#e1e4eb'}
 for(let [name,tint] of Object.entries(colours)){
  const b=document.createElement('button');b.className='swatch';b.style.setProperty('--sw',tint);b.title=name;b.ariaLabel=name;b.dataset.tint=tint;b.onclick=()=>apply({tint});$('palette').insertBefore(b,$('palette').lastElementChild)
@@ -418,7 +418,7 @@ function syncStyle(){
  for(const id of ['brandHex','brandFace'])if(document.activeElement!==$(id))$(id).removeAttribute('aria-invalid')
 }
 document.addEventListener('DOMContentLoaded',()=>{
- const key='lissome.library.brand.1'
+ const key='forma.library.brand.1'
  const curves={calm:'M1 21 C13 21 22 5 39 5',luxury:'M1 21 C23 21 10 5 39 5',playful:'M1 21 Q8 -9 16 10 T28 8 T39 8',bold:'M1 21 L10 21 L17 5 L39 5'}
  for(const [name,p] of Object.entries(personalities)){
   const button=document.createElement('button')

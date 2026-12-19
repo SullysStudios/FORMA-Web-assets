@@ -2,7 +2,7 @@
 if(presets.some(([n])=>location.hash==='#'+n.toLowerCase().replaceAll(' ','-')))location.replace('library.html'+location.hash)
 const esc=escapeText,all=q=>[...document.querySelectorAll(q)],clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),round=n=>+n.toFixed(2)
 const symbols={text:'type',button:'cursor',light:'flower',dust:'sparkle',asset:'cube',image:'mountains'}
-const demos=starters(),slot=new URLSearchParams(location.search).has('demo')?'forma.demo.draft':'lissome.scene.3',past=[],future=[],dialog=$('modal')
+const demos=starters(),slot=new URLSearchParams(location.search).has('demo')?'forma.demo.draft':'forma.scene.3',past=[],future=[],dialog=$('modal')
 let P=structuredClone(demos[0]),sel=3,t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,phone=false,guides=false,tab='design',gallery='scenes',runtime,timer,saveTimer,noticeTimer
 let composerRecipe,recipeLayer
 const L=()=>P.layers[sel],box=l=>phone&&l.mobile?l.mobile:l,sort=l=>l.keys.sort((a,b)=>a.at-b.at)
@@ -232,7 +232,7 @@ let editing=null,motionClip=null
 try{motionClip=JSON.parse(sessionStorage.getItem('forma-motionclip'))}catch{}
 function projects(){
  let entries=[]
- try{entries=Object.keys(localStorage).filter(k=>/^lissome\.book\.\d+$/.test(k)).sort().reverse().map(k=>[k.split('.').at(-1),JSON.parse(localStorage.getItem(k))])}catch{}
+ try{entries=Object.keys(localStorage).filter(k=>/^forma\.book\.\d+$/.test(k)).sort().reverse().map(k=>[k.split('.').at(-1),JSON.parse(localStorage.getItem(k))])}catch{}
  popup('Saved projects','<p id="bookHint">Save a separate copy in this browser. Export JSON to move a project between devices.</p><input id="copyName" aria-label="Project name" maxlength="60" value="'+esc(P.name)+'"><button class="primary" data-c="saveCopy">Save a copy</button><article>'+entries.map(([id,p])=>'<div class="row"><button class="book" data-c="openBook:'+id+'">'+esc(p.name)+'</button><small>'+new Date(+id).toLocaleString('en-GB')+'</small><button data-c="deleteBook:'+id+'" style="flex:none" title="Remove saved copy">'+icon('trash')+'</button></div>').join('')+'</article>')
 }
 

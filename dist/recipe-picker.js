@@ -74,7 +74,7 @@ function recipePicker(host,adapter,options={}){
  const say=s=>{status.textContent='';requestAnimationFrame(()=>{status.textContent=s})}
  function stopEngines(){for(const e of engines)try{e.destroy&&e.destroy()}catch{}engines=[]}
  function thumb(canvas,config){
-  if(typeof Lissome==='undefined'||typeof Studio==='undefined')return
+  if(typeof Forma==='undefined'||typeof Studio==='undefined')return
   try{
    canvas.width=240;canvas.height=150
    Object.defineProperty(canvas,'clientWidth',{configurable:true,get:()=>240});Object.defineProperty(canvas,'clientHeight',{configurable:true,get:()=>150})
