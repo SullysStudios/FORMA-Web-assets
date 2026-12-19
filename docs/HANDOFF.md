@@ -360,3 +360,4 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 ### Claude · 19 Dec 2026 · Lissome rebrand started, hand-off to Astra
 - Rename Forma to Lissome is partly applied on branch `claude/rebrand-lissome` (commit 3179218 is WIP, untested). Full state, frozen names, and the ordered task list are in `docs/LISSOME-REBRAND-HANDOFF.md`. Start there.
 - New logo files: `dist/mark.svg`, `dist/logo.svg`, `dist/logo-on-light.svg`. Still to do: share card, brand.json and check-brand edits, rebuild, `npm test`, final audit.
+- 2026-12-19 · Codex · Claiming Lissome rebrand verification across both lanes on `claude/rebrand-lissome` including brand, credits, token downloads, artwork, docs and generated outputs. Target today after browser and package checks. Log any blockers here for follow-up.

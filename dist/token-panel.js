@@ -3,7 +3,7 @@ function tokenArtifact(format,name){
  const css=format==='css'
  return {
   source:css?motionCSS(name):JSON.stringify(motionTokens(name),null,2),
-  filename:'forma-motion'+(name?'-'+name:'')+(css?'.css':'.tokens.json'),
+  filename:'lissome-motion'+(name?'-'+name:'')+(css?'.css':'.tokens.json'),
   type:css?'text/css':'application/json'
  }
 }

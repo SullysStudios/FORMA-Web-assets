@@ -1,3 +1,4 @@
+// Historical display-name helper. The Lissome rename is already applied. Do not rerun --apply.
 // Brand switch helper (S2-C4). Reads dist/brand.json.
 //   node scripts/rebrand.mjs            dry run: classify and count every display-name occurrence
 //   node scripts/rebrand.mjs --apply    rewrite display names in source files, then run build, sync:mcp and test

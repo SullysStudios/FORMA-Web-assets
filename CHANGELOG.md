@@ -1,6 +1,6 @@
 # Changelog
 
-Lissome (preferred new name: Swayform, pending trademark clearance). Nothing here has been published; Sully approves each release. The version is 1.0.0 everywhere (package, CLI, MCP).
+Lissome (pending trademark clearance). Nothing here has been published; Sully approves each release. The version is 1.0.0 everywhere (package, CLI, MCP).
 
 ## 1.0.0 (unreleased, pending Sully's go/no-go)
 

@@ -1,9 +1,8 @@
 {
- "_comment": "Single source for the product name. The Swayform switch is: set name, run node scripts/rebrand.mjs --apply, then build, sync and test. Gated on trademark clearance (docs/NAMING.md).",
+ "_comment": "Product name for new exports. Preserve frozen identifiers for existing projects.",
  "legacyName": "Forma",
- "name": "Forma",
- "candidateName": "Swayform",
- "status": "Forma is live. Swayform is preferred (13 Dec 2026), pending trademark clearance in classes 9 and 42.",
+ "name": "Lissome",
+ "status": "Lissome chosen 19 Dec 2026. Trade mark clearance pending.",
  "site": null,
  "mcpEndpoint": null,
  "npmPackage": null,

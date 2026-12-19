@@ -42,7 +42,7 @@ Nothing below is done by the repository merge. Each item needs a named owner and
 
 ### Sully
 - [ ] **Version** Confirm the release number before changing CLI, MCP or package metadata. Record the selected version and target together.
-- [ ] **Trademark search** for Swayform in classes 9 and 42 before any rename of package, CLI, domain or copy. Until then the product ships as Lissome.
+- [ ] **Trademark search** for Lissome in classes 9 and 42 before release.
 - [ ] **Licence key.** On a desktop run `node scripts/licence-keygen.mjs <path outside the repo>`, keep the private key offline, and paste only the public key into `dist/licence.js` (`LICENCE_PUBLIC_KEY`, currently null so gating is OFF). Never commit the private key.
 - [ ] **Licence terms** reviewed by a professional.
 - [ ] **Real devices:** Safari on iPhone and Chrome on Android (S2-A2). Automated tests cover Chromium, Firefox and WebKit engines only.
