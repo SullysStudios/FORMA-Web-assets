@@ -59,7 +59,7 @@
   }
  },{rootMargin:'180px'})
  style.textContent+=' .demo-away .stage *{animation-play-state:paused!important}'
- for(const type of ['focusin','pointerdown','click'])grid.addEventListener(type,event=>mountCard(event.target.closest('article.card')),true)
+ for(const type of ['focusin','pointerdown','click','change','input','keydown'])grid.addEventListener(type,event=>mountCard(event.target.closest('article.card')),true)
 
  for(const e of essentials){
   if(e.slug==='motion-toggle')continue
@@ -84,8 +84,8 @@
   ])
   grid.append(card);cards.push(card)
   pending.set(card,e);observe.observe(card)
-  // Contrast depends on the swatch colours even before interaction.
-  if(e.slug==="view-transition")mountCard(card)
+  // Prepare dynamic controls, colour contrast, keyboard shortcuts and external APIs before first use.
+  if(["view-transition","command-search","page-morph","file-drop","rating-burst","step-form","otp-code","mobile-drawer","story-shift","follow-morph","pin-toggle","watch-toggle"].includes(e.slug))mountCard(card)
   card.querySelector('details.code').addEventListener('toggle',function(){
    if(!this.open||this.dataset.loaded)return
    this.dataset.loaded='1';this.querySelector('code').textContent=getSource()
