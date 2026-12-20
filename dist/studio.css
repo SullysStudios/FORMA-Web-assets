@@ -214,3 +214,8 @@ nav #guide{display:none}
 .token-options select{width:100%;min-height:44px}
 .token-actions button{min-height:44px;padding:0 14px;border:1px solid #383840;border-radius:10px;background:#111115;color:inherit;font:inherit;font-size:.84rem;cursor:pointer}
 .token-actions button:hover{border-color:#807697}
+
+#categories .motionLink, #findIcons {color:#cebaff;font-size:.88rem;text-decoration:none}
+#categories .motionLink {display:flex;align-items:center;gap:7px;padding:10px;flex:none;min-height:42px}
+.motionLink small {font-size:.72rem;padding:3px 6px;background:#332748;border-radius:6px}
+#categories .motionLink:hover,#findIcons:hover {color:white;text-decoration:underline}
