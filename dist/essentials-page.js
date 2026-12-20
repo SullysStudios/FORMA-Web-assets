@@ -84,6 +84,8 @@
   ])
   grid.append(card);cards.push(card)
   pending.set(card,e);observe.observe(card)
+  // Contrast depends on the swatch colours even before interaction.
+  if(e.slug==="view-transition")mountCard(card)
   card.querySelector('details.code').addEventListener('toggle',function(){
    if(!this.open||this.dataset.loaded)return
    this.dataset.loaded='1';this.querySelector('code').textContent=getSource()

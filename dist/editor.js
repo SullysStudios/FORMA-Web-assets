@@ -269,7 +269,7 @@ function switchScene(p){before();P=p;t=0;tab='design';sel=Math.max(0,P.layers.fi
 function add(l){
  if(P.layers.length>=48)return toast('48 layers reached')
  before();l.end=P.duration;l.keys.forEach(k=>k.at=k.at/8*P.duration)
- P.layers.unshift(l);sel=0;tab='design';render();panel('edit');$('timeline').scrollTop=0
+ P.layers.unshift(l);window.lissomeCue?.('Tap');sel=0;tab='design';render();panel('edit');$('timeline').scrollTop=0
 }
 function newkey(){
  let l=L();if(!l||l.locked)return
@@ -316,7 +316,7 @@ async function command(c){
   return
  }
  if(op==='deleteBook'&&arg){let b=dialog.querySelector('[data-c="deleteBook:'+i+'"]');if(b.textContent!=='Delete?'){b.textContent='Delete?';return}localStorage.removeItem('forma.book.'+i);projects();return}
- if(op==='copy'){window.LissomeAnalytics&&LissomeAnalytics.track('export',{format:$('format').value,action:'copy',surface:'composer'});try{await navigator.clipboard.writeText($('source').value);$('size').textContent='Copied'}catch{$('source').select();$('size').textContent='Select Copy from your browser menu'}return}
+ if(op==='copy'){window.LissomeAnalytics&&LissomeAnalytics.track('export',{format:$('format').value,action:'copy',surface:'composer'});try{await navigator.clipboard.writeText($('source').value);$('size').textContent='Copied';window.lissomeCue?.('Success')}catch{$('source').select();$('size').textContent='Select Copy from your browser menu'}return}
  if(op==='download'){
   let a=document.createElement('a'),f=$('format').value;window.LissomeAnalytics&&LissomeAnalytics.track('export',{format:f,action:'download',surface:'composer'});
   a.href=URL.createObjectURL(new Blob([$('source').value],{type:'application/octet-stream'}));a.download=(P.name.replace(/[^a-z0-9]+/gi,'-')||'Lissome')+'.'+({html:'html',json:'forma.json',module:'mjs',embed:'txt'})[f];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);return
@@ -360,7 +360,7 @@ async function command(c){
  before()
  if(op==='delkey')l.keys=l.keys.filter(k=>k!==activeKey())
  if(op==='inherit')l.mobile=null
- if(op==='remove'){P.layers.splice(sel,1);sel=Math.min(sel,P.layers.length-1)}
+ if(op==='remove'){window.lissomeCue?.('Remove');P.layers.splice(sel,1);sel=Math.min(sel,P.layers.length-1)}
  if(op==='clone'){let v=structuredClone(l);v.name+=' copy';box(v).x=Math.min(200,box(v).x+3);P.layers.splice(sel,0,v)}
  if(op==='up'||op==='down'){P.layers.splice(sel,1);sel=clamp(sel+(op==='up'?-1:1),0,P.layers.length);P.layers.splice(sel,0,l)}
  render()

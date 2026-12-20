@@ -95,6 +95,18 @@ mix()
 document.addEventListener('visibilitychange',()=>{if(ctx&&!document.hidden)unlock();mix()})
 for(const type of ['click','keydown'])document.addEventListener(type,e=>{if(e.isTrusted&&e.type==='click'||e.key==='Enter'||e.key===' ')unlock()},true)
 window.lissomeCue=play
+const submit=document.querySelector('[data-fx="submit-states"]')
+if(submit)new MutationObserver(()=>{
+ if(submit.dataset.state==='done')play('Success')
+ if(submit.dataset.state==='error')play('Error')
+}).observe(submit,{attributes:true,attributeFilter:['data-state']})
+const copyStatus=document.querySelector('#copy-confirm .stage [role=status]')
+if(copyStatus)new MutationObserver(()=>{
+ if(copyStatus.textContent)play(copyStatus.textContent.includes('Copied')?'Success':'Error')
+}).observe(copyStatus,{childList:true})
+document.addEventListener('focusout',e=>{
+ if(e.target.matches('#fx-field-email')&&e.target.value)setTimeout(()=>play(e.target.getAttribute('aria-invalid')==='true'?'Error':'Success'),0)
+})
 window.lissomeAction=id=>{const c=cues[id];if(c&&!c.startsWith("*")&&c!=="Success")play(c)}
 document.addEventListener('click',e=>{
  if(!e.isTrusted||e.target===host)return
@@ -127,7 +139,7 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('fx-change',e=>{
  const id=e.target.closest('article')?.id
- if(!cues[id]||cues[id].startsWith('*'))return
+ if(!opt.on||!cues[id]||cues[id].startsWith('*')||!e.target.getClientRects().length)return
  if(/failed|invalid|incorrect|wrong|unable|try again/i.test(e.detail))play('Error')
  else if(/copied|saved|received|added|prepared|downloaded|archived|restored|complete|applied|in bag/i.test(e.detail))play('Success')
 })
