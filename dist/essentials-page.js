@@ -85,7 +85,7 @@
   grid.append(card);cards.push(card)
   pending.set(card,e);observe.observe(card)
   // Prepare dynamic controls, colour contrast, keyboard shortcuts and external APIs before first use.
-  if(["view-transition","command-search","page-morph","file-drop","rating-burst","step-form","otp-code","mobile-drawer","story-shift","follow-morph","pin-toggle","watch-toggle"].includes(e.slug))mountCard(card)
+  if(/\.fx[A-Z]/.test(e.api||"")||["view-transition","command-search","page-morph","file-drop","rating-burst","step-form","otp-code","mobile-drawer","story-shift","follow-morph","pin-toggle","watch-toggle"].includes(e.slug))mountCard(card)
   card.querySelector('details.code').addEventListener('toggle',function(){
    if(!this.open||this.dataset.loaded)return
    this.dataset.loaded='1';this.querySelector('code').textContent=getSource()
