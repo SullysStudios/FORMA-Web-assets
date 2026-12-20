@@ -158,8 +158,21 @@ function renderTiles(){
  const bar=$('categories'),b=bar.querySelector('[data-category="'+group+'"]');bar.scrollLeft=b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2
 }
 function centreTile(){let el=$('tiles').querySelector('[aria-pressed=true]');if(el)$('tiles').scrollLeft=el.offsetLeft-$('tiles').offsetLeft-($('tiles').clientWidth-el.offsetWidth)/2}
+// Controls (Essentials) and motion icons are bundled data, read without running their pages.
+let assets,assetsLoading
+function loadAssets(){
+ if(assetsLoading)return assetsLoading
+ const read=async(file,name)=>new Function((await(await fetch(file)).text())+'\nreturn '+name)()
+ return assetsLoading=Promise.all([read('essentials.js','essentials'),read('motion-icons.js','MotionIcons')]).then(([controls,icons])=>{assets={controls,icons}}).catch(()=>{assets={controls:[],icons:{items:[],svg:()=>''}}})
+}
+function assetMatches(kind,words){
+ if(!assets){loadAssets().then(()=>{if($('results'))$('query')?.dispatchEvent(new Event('input'))});return[]}
+ const hit=(...fields)=>{const text=fields.join(' ').toLowerCase();return words.every(w=>text.includes(w))}
+ if(kind==='controls')return assets.controls.filter(e=>hit(e.name,e.group,e.summary)).map(e=>({name:e.name,group:e.group,text:e.summary,href:'essentials.html#'+e.slug}))
+ return assets.icons.items.filter(i=>hit(i.name,i.group,i.why)).map(i=>({name:i.name,group:i.group,text:i.why,href:'motion-icons.html?icon='+i.slug,art:assets.icons.svg(i,{trigger:'hover'})}))
+}
 $('browse').onclick=()=>{
- modal('Browse all '+liveCount()+' templates','<div class="row"><button id="downloadAll">Download all '+presets.length+'</button><a id="findIcons" href="motion-icons.html">Search 200 motion icons ↗</a></div><input id="query" type="search" placeholder="Search by name, mood, colour or use" aria-label="Search templates"><div id="results"></div>',true)
+ modal('Browse all '+liveCount()+' templates','<div class="row"><button id="downloadAll">Download all '+presets.length+'</button></div><input id="query" type="search" placeholder="Search by name, mood, colour or use" aria-label="Search templates"><div id="results"></div>',true)
  const filters=document.createElement('div');filters.className='filters'
  $('query').after(filters)
  const meta=presets.map((_,i)=>metadata(i))
@@ -172,16 +185,30 @@ $('browse').onclick=()=>{
  })
  filters.insertAdjacentHTML('afterend','<label><input type="checkbox" id="newOnly"> New additions</label><label><input type="checkbox" id="lightOnly"> Mobile-safe only · estimated by effect complexity</label>')
  function show(){
-  $('findIcons').href='motion-icons.html?q='+encodeURIComponent($('query').value)
   const q=$('query').value.toLowerCase().trim().split(/\s+/)
   $('results').replaceChildren()
+  const heading=(text,n)=>{const h=document.createElement('h3');h.className='rgroup';h.textContent=text+' · '+n;$('results').append(h)}
+  const templates=[]
   meta.forEach((m,i)=>{
    if(m.retired||($('newOnly').checked&&i<240)||!q.every(t=>m.tags.includes(t))||($('lightOnly').checked&&!m.light)||selects.some((el,j)=>el.value&&m[fields[j]]!==el.value))return
    const item=tile(i),info=document.createElement('small')
    info.textContent=m.use+' · '+m.colour+(m.light?' · Mobile-safe':'')
-   item.title=m.reason||m.tags;item.append(info);$('results').append(item)
+   item.title=m.reason||m.tags;item.append(info);templates.push(item)
   })
-  if(!$('results').childElementCount)$('results').textContent='No matching templates.'
+  if(templates.length){heading('Templates',templates.length);$('results').append(...templates)}
+  // Working controls and motion icons are separate libraries. Filters above apply to templates only.
+  const extra=!selects.some(el=>el.value)&&!$('lightOnly').checked&&!$('newOnly').checked&&q.join('')
+  const sets=extra?[['Working controls',assetMatches('controls',q),'Essentials'],['Motion icons',assetMatches('icons',q),'Motion icon']]:[]
+  for(const [title,found,label] of sets)if(found.length){
+   heading(title,found.length)
+   for(const hit of found){
+    const a=document.createElement('a');a.className='rcard';a.href=hit.href
+    a.innerHTML=(hit.art||'').replace('role="img"','aria-hidden="true"')+'<b></b><small></small>';a.querySelector('b').textContent=hit.name;a.querySelector('small').textContent=label+' · '+hit.group+' · '+hit.text
+    $('results').append(a)
+   }
+  }
+  if(extra&&!assets)$('results').insertAdjacentHTML('beforeend','<p class="rgroup" role="status">Loading controls and icons…</p>')
+  if(!$('results').childElementCount)$('results').textContent='No matching templates, controls or icons.'
  }
  filters.onchange=$('newOnly').onchange=$('lightOnly').onchange=show
  $('downloadAll').onclick=downloadPack;$('query').oninput=show;show();$('query').focus()
