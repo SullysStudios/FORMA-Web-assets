@@ -30,6 +30,15 @@
 #sectionPanel:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
 #sectionPanel input,#sectionPanel button{grid-column:1/-1;min-height:44px;width:100%}
 #sectionPanel output{font-variant-numeric:tabular-nums;color:white}
+@media(max-width:520px){
+ header .bar{height:auto;min-height:64px;flex-wrap:wrap;padding:8px 0;gap:6px}
+ header .bar nav{max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+ header .bar nav button,header .bar nav .navLink{flex-shrink:0}
+ main.wrap>*,aside .options>*{min-width:0}
+ #logoResult,.brandActions{overflow-wrap:anywhere;max-width:100%}
+ .brandActions{flex-wrap:wrap}
+ #tiles{margin-inline:0;padding-inline:0}
+}
 </style></head>
 <body><a class="skipLissome" href="#mainLissome">Skip to content</a>
 <header><div class="wrap bar">
