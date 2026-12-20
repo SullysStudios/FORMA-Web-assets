@@ -43,17 +43,35 @@
  }
  const kb=n=>(n/1024).toFixed(1)+' KB'
  const totals=[]
+ const pending=new Map()
+ function mountCard(card){
+  const e=pending.get(card)
+  if(!e)return
+  pending.delete(card)
+  const js=essentialParts(e).js
+  if(js)try{new Function(js)()}catch(err){console.error(e.slug,err)}
+ }
+ const observe=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   const card=entry.target
+   if(entry.isIntersecting)mountCard(card)
+   card.classList.toggle('demo-away',!entry.isIntersecting)
+  }
+ },{rootMargin:'180px'})
+ style.textContent+=' .demo-away .stage *{animation-play-state:paused!important}'
+ for(const type of ['focusin','pointerdown','click'])grid.addEventListener(type,event=>mountCard(event.target.closest('article.card')),true)
+
  for(const e of essentials){
   if(e.slug==='motion-toggle')continue
-  const source=essentialSource(e)
+  let source
+  const getSource=()=>source??=essentialSource(e)
   const copy=el('button',{type:'button',class:'act primary',text:'Copy code'})
   copy.addEventListener('click',()=>{
-   const ok=()=>{copy.classList.add('is-done');copy.textContent='Copied';setTimeout(()=>{copy.classList.remove('is-done');copy.textContent='Copy code'},1600)}
-   if(navigator.clipboard)navigator.clipboard.writeText(source).then(ok,()=>{copy.textContent='Copy failed'})
+   const ok=()=>{window.lissomeCue?.('Success');copy.classList.add('is-done');copy.textContent='Copied';setTimeout(()=>{copy.classList.remove('is-done');copy.textContent='Copy code'},1600)}
+   if(navigator.clipboard)navigator.clipboard.writeText(getSource()).then(ok,()=>{copy.textContent='Copy failed'})
   })
-  const download=el('button',{type:'button',class:'act',text:'Download',onclick:()=>{const a=el('a',{href:URL.createObjectURL(new Blob([source],{type:'text/html'})),download:e.slug+'.html'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}})
-  const size=el('span',{class:'size',text:kb(source.length)})
-  sizeOf(source).then(s=>{size.textContent=s.gz?kb(s.gz)+' gzipped':kb(s.raw);totals.push(s.gz||s.raw);if(totals.length===essentials.length-1)stats()})
+  const download=el('button',{type:'button',class:'act',text:'Download',onclick:()=>{const a=el('a',{href:URL.createObjectURL(new Blob([getSource()],{type:'text/html'})),download:e.slug+'.html'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}})
+  const size=el('span',{class:'size',text:'View code for size'})
   const stage=el('div',{class:'stage'});stage.innerHTML=e.demo||e.html
   if(e.demo&&e.demo.includes('fx-demo-scroll'))stage.dataset.wide=''
   const card=el('article',{class:'card',id:e.slug,'data-group':e.group,'data-text':(e.name+' '+e.summary+' '+e.group).toLowerCase(),'aria-labelledby':e.slug+'-h'},[
@@ -62,14 +80,18 @@
    el('p',{class:'about',text:e.summary}),
    ...(e.api?[el('p',{class:'api'},[el('code',{text:e.api})])]:[]),
    el('footer',{},[size,download,copy]),
-   el('details',{class:'code'},[el('summary',{text:'View code'}),el('pre',{},[el('code',{text:source})])])
+   el('details',{class:'code'},[el('summary',{text:'View code'}),el('pre',{},[el('code',{text:''})])])
   ])
   grid.append(card);cards.push(card)
+  pending.set(card,e);observe.observe(card)
+  card.querySelector('details.code').addEventListener('toggle',function(){
+   if(!this.open||this.dataset.loaded)return
+   this.dataset.loaded='1';this.querySelector('code').textContent=getSource()
+   sizeOf(source).then(s=>{size.textContent=s.gz?kb(s.gz)+' gzipped':kb(s.raw)})
+  })
  }
 
- // Run every component script once, after all markup is in place (includes the motion switch).
- for(const e of essentials){const js=essentialParts(e).js;if(js)try{new Function(js)()}catch(err){console.error(e.slug,err)}}
-
+ pending.set(grid,motionToggle);mountCard(grid)
  // Filters.
  let group='All'
  const apply=()=>{
@@ -84,7 +106,7 @@
   const avg=totals.reduce((a,b)=>a+b,0)/totals.length
   // Sizes arrive asynchronously; the page may have been replaced by then (embeds, tests).
   if(!$('stats'))return
-  $('stats').replaceChildren(...[[essentials.length,'working components'],[essentialGroups.length,'groups'],['0','dependencies'],[kb(avg),'average size, gzipped'],['Built in','reduced motion']].map(([b,t])=>el('li',{},[el('b',{text:String(b)}),document.createTextNode(' '+t)])))
+  $('stats').replaceChildren(...[[essentials.length,'working components'],[essentialGroups.length,'groups'],['0','dependencies'],['On demand','code previews'],['Built in','reduced motion']].map(([b,t])=>el('li',{},[el('b',{text:String(b)}),document.createTextNode(' '+t)])))
  }
  stats()
  setFeel('default');setAccent('#6d4aff');setSurface('Light');apply()
