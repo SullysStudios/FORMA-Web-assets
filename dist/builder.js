@@ -128,9 +128,9 @@ function render(focus){
   wrap.className='blockB';bar.className='bar';title.textContent=(i+1)+'  /  '+p.name;frame.className=p.driver==='Scroll'?'frame scrollFrame':'frame'
   bar.append(title);frame.append(host);wrap.append(bar,frame);$('stack').append(wrap)
   function btn(label,fn,disabled=false){const b=document.createElement('button');b.textContent=label;b.setAttribute("aria-label",label+" · section "+(i+1));b.onclick=fn;b.disabled=disabled;bar.append(b)}
-  function move(to){pages.splice(to,0,...pages.splice(i,1));render(to)}
+  function move(to){window.lissomeCue?.('Select');pages.splice(to,0,...pages.splice(i,1));render(to)}
   btn('Up',()=>move(i-1),i===0);btn('Down',()=>move(i+1),i===pages.length-1)
-  btn('Duplicate',()=>{pages.splice(i,0,structuredClone(p));render(i+1)})
+  btn('Duplicate',()=>{window.lissomeCue?.('Tap');pages.splice(i,0,structuredClone(p));render(i+1)})
   btn('Edit in Composer',()=>{
    if(!save())return
    try{sessionStorage.setItem('forma-demo',JSON.stringify(p));location.href='composer.html?demo=page&section='+i}
@@ -142,7 +142,7 @@ function render(focus){
    url.oninput=e=>{const ok=fileURL(url.value);url.setCustomValidity(ok?'':'Use https:// or a section link');if(ok){lead.cfg.urls=[url.value];save(e)}else url.reportValidity()}
    bar.append(url)
   }
-  btn('Remove',()=>{pages.splice(i,1);render(Math.min(i,pages.length-1));if(!pages.length)$('add').focus()})
+  btn('Remove',()=>{window.lissomeCue?.('Remove');pages.splice(i,1);render(Math.min(i,pages.length-1));if(!pages.length)$('add').focus()})
   const view=branded(p)
   for(const l of view.layers)if(l.cfg)l.cfg.urls=[]
   const pick=document.createElement('select')
@@ -233,12 +233,12 @@ const proHold=()=>LissomePro.locked()?[...new Set(pages.flatMap(p=>LissomePro.pr
 $('add').onclick=()=>{
  const id=+$('pick').value
  if(LissomePro.locked()&&LissomePro.tierOfId(id)==='pro')return note(presets[id][0]+' is part of Pro. You can preview it in the Library, or add a licence there.')
- pages.push(scene(id));render(pages.length-1)
+ window.lissomeCue?.('Tap');pages.push(scene(id));render(pages.length-1)
 }
 $('bundle').onclick=()=>{
  const proIds=kits[+$('kit').value].filter(id=>LissomePro.tierOfId(id)==='pro')
  if(LissomePro.locked()&&proIds.length)return note(proIds.map(id=>presets[id][0]).join(', ')+' '+(proIds.length>1?'are':'is')+' part of Pro. You can preview them in the Library, or add a licence there.')
- pages.push(...bundle(+$('kit').value,pages.length));render(pages.length-3)}
+ window.lissomeCue?.('Select');pages.push(...bundle(+$('kit').value,pages.length));render(pages.length-3)}
 let focus
 try{
  const draft=localStorage.getItem(storageKey),incoming=sessionStorage.getItem('forma-page-add')

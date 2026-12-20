@@ -57,12 +57,18 @@ function capture(x,y){
   if(elapsed>=12)queueMicrotask(stopRecording)
  }
 }
-const signal={preview:true,sample:samplePath,frame:capture,activate(label,url){notify((label||'Action')+(url?' · '+url:' · Add a destination in Edit content'))}}
+const signal={preview:true,sample:samplePath,frame:capture,activate(label,url){window.lissomeAction?.(state.id);notify((label||'Action')+(url?' · '+url:' · Add a destination in Edit content'))}}
+addEventListener('lissome-quality',()=>mount())
 function mount(){
+ let mode
+ try{mode=JSON.parse(localStorage.getItem('lissome.sound.1'))?.mode}catch{}
+ const saver=mode==='Battery saver',lite=saver||mode!=='High quality'&&matchMedia('(max-width:850px), (pointer:coarse)').matches
+ const preview=lite?{...state,quality:Math.min(state.quality,saver?.45:.62),frameCap:Math.min(state.frameCap||60,saver?18:30)}:state
+
  engine?.destroy()
  let old=$('scene'),el=old.cloneNode(false);old.replaceWith(el)
  el.removeAttribute('style');el.removeAttribute('role');el.setAttribute('aria-label',(state.model?'Imported model':presets[state.id][0])+'. Drag or use arrow keys.')
- engine=(usesMesh(state.id)?Forma:Studio)(el,state,signal)
+ engine=(usesMesh(state.id)?Forma:Studio)(el,preview,signal)
  stats={frames:0,fps:0,start:performance.now()}
  el.addEventListener('wheel',e=>{if(state.motion===3&&!state.paused&&!e.ctrlKey){{let p=engine.state().scroll;if((p===1&&e.deltaY>0)||(p===0&&e.deltaY<0))return}e.preventDefault();engine.scrub(e.deltaY)}},{passive:false})
  let touch
@@ -281,7 +287,7 @@ function switchTab(m){
  syncStyle()
 }
 $('mix').onclick=()=>switchTab(true);$('customise').onclick=()=>switchTab(false)
-function notify(message){$('toast').textContent=message;$('toast').className='on';clearTimeout(timer);timer=setTimeout(()=>$('toast').className='',2400)}
+function notify(message){if(/failed|could not|unable/i.test(message))window.lissomeCue?.('Error');else if(/copied|downloaded|exported/i.test(message))window.lissomeCue?.('Success');$('toast').textContent=message;$('toast').className='on';clearTimeout(timer);timer=setTimeout(()=>$('toast').className='',2400)}
 function write(a){try{localStorage.setItem('forma.presets.1',JSON.stringify(a));saved=a;return true}catch{return false}}
 const colours={'Lavender':'#a886ff','Blue':'#659dff','Mint':'#58f3d5','Amber':'#ffa253','Rose':'#ff729d','Silver':'#e1e4eb'}
 for(let [name,tint] of Object.entries(colours)){

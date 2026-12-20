@@ -9,6 +9,14 @@ require('./browser.cjs').run(async({browser,url})=>{
   await page.goto(url+'/essentials.html');await page.evaluate(()=>document.fonts.ready)
   assert.equal(await page.locator('.card').count(),await page.evaluate(()=>essentials.filter(e=>e.slug!=='motion-toggle').length))
   const tag=width+'-'+reducedMotion
+  // Audio is silent until deliberately enabled, including on compact screens.
+  const sound=page.getByRole('button',{name:/♫ Sound off/})
+  await sound.click()
+  await page.getByRole('button',{name:'Enable sound',exact:true}).click()
+  assert.equal(await page.locator('input[name=music]').inputValue(),'6')
+  await page.getByRole('button',{name:'Mute all',exact:true}).click()
+  await sound.click()
+  assert.equal(await page.locator('[data-audition]').count(),10)
   // Feel and surface change every component through shared variables.
   await page.getByRole('button',{name:'Playful'}).click()
   assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('.fx-submit-btn')).getPropertyValue('--fx-dur').trim()),'320ms')

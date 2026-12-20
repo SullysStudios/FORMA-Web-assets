@@ -39,9 +39,10 @@ function media(el,id,fixed=null){
 let studioLoad
 const loadStudio=()=>studioLoad||(studioLoad=new Promise((ok,fail)=>{const s=create('script');s.src='components.js';s.onload=ok;s.onerror=()=>{studioLoad=null;fail()};document.head.append(s)}))
 function start(el,r){
+ if(!r.wanted||document.hidden||r.engine)return
  const a=styleFor(r.id,r.fixed??mood)
  const hero=el===by('knot')
- const opts={...a,quality:hero?1:.78,paused,frameCap:hero?60:24,interactive:r.fixed===null&&a.interactive,morph:hero?progress:0}
+ const opts={...a,quality:compact()? (hero?.60:.48):hero?1:.78,paused,frameCap:compact()?(saving()?18:hero?30:18):hero?60:24,interactive:r.fixed===null&&a.interactive,morph:hero?progress:0}
  if(r.fixed!==null)r.canvas.tabIndex=-1
  if(opts.interactive){r.canvas.setAttribute('role','img');r.canvas.setAttribute('aria-label',presets[r.id][0]+', interactive 3D preview. Drag or use the arrow keys to rotate.')}else r.canvas.setAttribute('aria-hidden','true')
  if(!usesMesh(r.id)&&typeof Studio==='undefined'){loadStudio().then(()=>{if(live.get(el)===r&&!r.engine&&r.canvas.isConnected)start(el,r)});return}
@@ -52,11 +53,31 @@ function stop(r){
  clearInterval(r.clock);r.engine?.destroy();r.engine=null
  const el=r.canvas.cloneNode(false);r.canvas.replaceWith(el);r.canvas=el
 }
-const watch=new IntersectionObserver(entries=>entries.forEach(e=>{
- const r=live.get(e.target)
- if(e.isIntersecting&&!r.engine){if(e.target===by('knot')&&!r.deferred){r.deferred=1;requestAnimationFrame(()=>setTimeout(()=>{if(!r.engine)start(e.target,r)},60))}else if(r.deferred||e.target!==by('knot'))start(e.target,r)}
- if(!e.isIntersecting&&r.engine&&e.target!==by('knot'))stop(r)
-}))
+function mode(){try{return JSON.parse(localStorage.getItem('lissome.sound.1'))?.mode||'Auto'}catch{return 'Auto'}}
+const saving=()=>mode()==='Battery saver'
+const compact=()=>saving()||mode()==='Auto'&&matchMedia('(max-width: 850px), (pointer:coarse)').matches
+let settle
+function reconcile(){
+ clearTimeout(settle)
+ settle=setTimeout(()=>{
+  const visible=[...live].filter(([,r])=>r.ratio>0&&!document.hidden)
+  visible.sort((a,b)=>b[1].ratio-a[1].ratio)
+  const chosen=new Set(visible.slice(0,compact()?(saving()?1:2):Infinity).map(([el])=>el))
+  for(const [el,r] of live){
+   r.wanted=chosen.has(el)
+   if(!r.wanted&&r.engine)stop(r)
+   if(!r.wanted&&r.ratio>0&&!r.canvas.style.backgroundImage)r.canvas.style.background='center / contain no-repeat url('+r.id+'.webp)'
+   if(r.wanted&&!r.engine){r.canvas.style.background='';start(el,r)}
+  }
+ },document.hidden?0:85)
+}
+const watch=new IntersectionObserver(entries=>{
+ for(const entry of entries)live.get(entry.target).ratio=entry.intersectionRatio
+ reconcile()
+},{threshold:[0,.01,.25,.5,.75,1]})
+document.addEventListener('visibilitychange',reconcile)
+addEventListener('lissome-quality',()=>{for(const r of live.values())if(r.engine)stop(r);reconcile()})
+addEventListener('resize',reconcile)
 media(by('knot'),0)
 function scrollHero(){
  progress=reduce.matches?0:Math.min(1,Math.max(0,scrollY/Math.max(1,document.querySelector('.track').offsetHeight-document.querySelector('.hero').offsetHeight)))
@@ -121,7 +142,7 @@ new IntersectionObserver(([e])=>{if(e.isIntersecting)code()}).observe(by('snippe
 by('copy').onclick=async()=>{
  window.LissomeAnalytics&&LissomeAnalytics.track('export',{format:'snippet',action:'copy',surface:'home'});
  clearInterval(typing);by('snippet').textContent=source
- try{await navigator.clipboard.writeText(source);by('copy').textContent='Copied'}catch{getSelection().selectAllChildren(by('snippet'));by('copy').textContent='Select and copy'}
+ try{await navigator.clipboard.writeText(source);by('copy').textContent='Copied';window.lissomeCue?.('Success')}catch{window.lissomeCue?.('Error');getSelection().selectAllChildren(by('snippet'));by('copy').textContent='Select and copy'}
  setTimeout(()=>by('copy').textContent='Copy code',2200)
 }
 ;[113,114,116].forEach((id,i)=>card('sites',id,['Ironwell','Kestrel Academy','Atelier Nine'][i]))
