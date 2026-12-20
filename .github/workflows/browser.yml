@@ -91,3 +91,4 @@ jobs:
           npx playwright install --with-deps ${{ matrix.engine }}
       - run: node scripts/spec-roundtrip.cjs
       - run: node scripts/pause-test.cjs && node scripts/element-test.cjs
+      - run: node scripts/motion-icons-browser.cjs
