@@ -146,6 +146,7 @@ groups.forEach((name,i)=>{
 // Keep keyboard order identical to the featured collection order.
 const categoryButtons=Array.from($('categories').children)
 $('categories').prepend(...[0,9,10].map(i=>categoryButtons[i]))
+categoryButtons[0].insertAdjacentHTML('afterend','<a class="motionLink" href="motion-icons.html">'+icon('wand')+'Motion icons <small>200</small></a>')
 {const bar=$('categories'),edge=()=>{bar.dataset.more=bar.scrollLeft+bar.clientWidth<bar.scrollWidth-2?'end':'';bar.dataset.less=bar.scrollLeft>2?'start':''};bar.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);requestAnimationFrame(edge)}
 function renderTiles(){
  let index=category(state.id)
@@ -153,12 +154,12 @@ function renderTiles(){
  group=index;$('tiles').replaceChildren();$('tiles').classList.toggle('three',group!==0&&group!==9)
  presets.forEach((v,i)=>{if(category(i)===group&&!retired.has(i))$('tiles').append(tile(i))})
  $('collection').textContent=groups[group];document.querySelector('.count').textContent=$('tiles').childElementCount
- Array.from($('categories').children).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.category===group))
+ categoryButtons.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.category===group))
  const bar=$('categories'),b=bar.querySelector('[data-category="'+group+'"]');bar.scrollLeft=b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2
 }
 function centreTile(){let el=$('tiles').querySelector('[aria-pressed=true]');if(el)$('tiles').scrollLeft=el.offsetLeft-$('tiles').offsetLeft-($('tiles').clientWidth-el.offsetWidth)/2}
 $('browse').onclick=()=>{
- modal('Browse all '+liveCount()+' templates','<div class="row"><button id="downloadAll">Download all '+presets.length+'</button></div><input id="query" type="search" placeholder="Search by name, mood, colour or use" aria-label="Search templates"><div id="results"></div>',true)
+ modal('Browse all '+liveCount()+' templates','<div class="row"><button id="downloadAll">Download all '+presets.length+'</button><a id="findIcons" href="motion-icons.html">Search 200 motion icons ↗</a></div><input id="query" type="search" placeholder="Search by name, mood, colour or use" aria-label="Search templates"><div id="results"></div>',true)
  const filters=document.createElement('div');filters.className='filters'
  $('query').after(filters)
  const meta=presets.map((_,i)=>metadata(i))
@@ -171,6 +172,7 @@ $('browse').onclick=()=>{
  })
  filters.insertAdjacentHTML('afterend','<label><input type="checkbox" id="lightOnly"> Mobile-safe only · estimated by effect complexity</label>')
  function show(){
+  $('findIcons').href='motion-icons.html?q='+encodeURIComponent($('query').value)
   const q=$('query').value.toLowerCase().trim().split(/\s+/)
   $('results').replaceChildren()
   meta.forEach((m,i)=>{

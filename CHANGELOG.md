@@ -5,6 +5,7 @@ Lissome (pending trademark clearance). Nothing here has been published; Sully ap
 ## 1.0.0 (unreleased, pending Sully's go/no-go)
 
 ### Library
+- Added 200 motion icons in 20 collections, with per-icon design notes, local favourites, mix links and an offline SVG editor. These use their own slugs and do not change template IDs.
 - Pro lock: Pro templates show locked states in Library, Composer and Builder once a licence public key is set.
 - 240 templates (228 live), stable IDs and slugs. 22 hero templates have poster stills (`dist/posters/`), wired into the CLI.
 - 31 Pro templates. Gating is OFF until a licence public key is set in `dist/licence.js`.

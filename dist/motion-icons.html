@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion icons · Lissome Library</title>
+<meta name="description" content="Find 200 animated SVG icons for everyday interface actions. Preview motion, edit colours and timing, then copy the SVG or download the complete set.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="motion-icons.css">
+<script defer src="analytics.js"></script>
+<script defer src="motion-icons.js"></script>
+<script defer src="icon-library.js"></script>
+</head>
+<body>
+<a class="skip" href="#search">Skip to search</a>
+<header><nav>
+<a class="brand" href="./"><img src="mark.svg" alt="" width="31" height="31"> Lissome</a>
+<a href="library.html">Library</a><span>/</span><strong>Motion icons</strong>
+<a class="pack" download href="Lissome-icons.zip">Download set ↓</a>
+</nav></header>
+<main>
+<section aria-label="Icon catalogue">
+<h1>Motion icons<span>.</span></h1>
+<p class="lead">200 animated SVGs across 20 collections. Pick one to tune and export.</p>
+<div class="filters">
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="search" placeholder="Search by name or task" aria-label="Search by name or task"></label>
+<select id="group" aria-label="Collection"><option value="">All collections</option></select>
+<button id="saved" aria-pressed="false">☆ Saved</button>
+</div>
+<div class="summary"><span id="count" role="status"></span><button id="clear" hidden>Clear filters</button></div>
+<div id="grid"></div>
+<p id="empty" hidden></p>
+</section>
+<aside id="dock" aria-label="Icon editor">
+<article id="editor" aria-labelledby="title">
+<div class="top"><span id="category"></span><button id="star" aria-pressed="false">☆ Save</button><button id="close" aria-label="Close editor">×</button></div>
+<h2 id="title" tabindex="-1"></h2>
+<div class="preview">
+<div id="art"></div>
+<span id="number"></span>
+<button id="play">↻ Replay</button>
+</div>
+<p id="why"></p>
+<div class="tones">
+<label><input type="color" id="ink" value="#f5f3ff"> Ink</label>
+<label><input type="color" id="accent" value="#b49aff"> Accent</label>
+<button id="reset">Reset</button>
+</div>
+<label class="slider">Stroke<input type="range" min="1.5" max="3.5" step=".1" id="weight" value="2.6"><output for="weight" id="stroke"></output></label>
+<label class="slider">Duration<input type="range" min="400" max="1800" step="50" id="duration" value="900"><output for="duration" id="time"></output></label>
+<label class="trigger">Export motion<select id="trigger"><option value="load">Once on load</option><option value="hover">Hover or focus</option><option value="still">Still image</option></select></label>
+<p id="hint"></p>
+<div class="actions"><button class="primary" id="copy">Copy SVG</button><button id="download">Download SVG ↓</button></div>
+<div class="bottom"><button id="share">Copy mix link</button><span id="status" role="status"></span></div>
+<textarea id="manual" hidden readonly aria-label="Copy manually"></textarea>
+</article>
+</aside>
+</main>
+<dialog id="sheet" aria-labelledby="title"></dialog>
+</body>
+</html>
