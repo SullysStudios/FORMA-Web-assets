@@ -131,6 +131,37 @@
     stage.style.backgroundColor=darkInk?'#f5f4f9':'#111115'
     stage.style.color=darkInk?'#18171f':'#e1dfe9'
     $('art').innerHTML=svg(current,{...mix,trigger:still?'still':'load'})
+    bench()
+  }
+
+  // Show the icon inside real controls at UI sizes, on a light and a dark surface.
+  let uiSize=24
+  const lum=hex=>{const c=hex.match(/\w\w/g).map(x=>{x=parseInt(x,16)/255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+  const ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)}
+  function bench() {
+    const quiet=mix.trigger==='still'
+    const make=trigger=>svg(current,{...mix,trigger:quiet?'still':trigger}).replace(' role="img"',' aria-hidden="true"')
+    // Buttons and links answer hover and focus; status rows play once.
+    const icon=make('hover'),once=make('load')
+    const html=tone=>`<div class="stage ${tone}" style="--ui:${uiSize}px">
+<button type="button" class="btn row">${icon}<span>Continue</span></button>
+<div class="toast row">${once}<span>${current.name}</span></div>
+<a href="#" class="nav row" onclick="return false">${icon}<span>${current.group}</span></a>
+<div class="tr row"><span class="row">${once}<span>${current.name}</span></span><small>Today</small></div></div>`
+    $('stages').innerHTML=html('light')+html('dark')
+    const surfaces=[['light','#f5f4f9'],['dark','#111115']]
+    const weak=[]
+    for (const [name,hex] of surfaces) for (const [part,colour] of [['ink',mix.ink],['accent',mix.accent]]) {
+      const r=ratio(colour,hex)
+      if (r<3) weak.push(part+' '+r.toFixed(1)+':1 on '+name)
+    }
+    $('contrast').textContent=weak.length?'Low contrast (under 3:1 for graphics): '+weak.join(', ')+'. Check the other surface before using this pair.'
+      :'Ink and accent keep at least 3:1 against both surfaces.'
+  }
+  for (const b of document.querySelectorAll('.sizes button')) b.onclick=()=>{
+    uiSize=Number(b.dataset.size)
+    for (const o of document.querySelectorAll('.sizes button')) o.setAttribute('aria-pressed',o===b)
+    bench()
   }
   for (const key of Object.keys(defaults)) {
     $(key).value=mix[key]
