@@ -7,7 +7,8 @@ require('./browser.cjs').run(async({browser,url})=>{
  await page.goto(url+'/composer.html')
  await page.click('#assets')
  await page.check('#assetNew')
- assert.equal(await page.locator('#gallery .tiles button:visible').count(),440)
+ const recentCount=await page.evaluate(()=>presets.filter((_,id)=>id>=240&&!retired.has(id)).length)
+ assert.equal(await page.locator('#gallery .tiles button:visible').count(),recentCount)
  await page.selectOption('#assetGroup','4')
  assert.equal(await page.locator('#gallery .tiles button:visible').count(),20)
  await page.fill('#assetQuery',await page.evaluate(()=>presets[321][0]))
@@ -27,7 +28,7 @@ require('./browser.cjs').run(async({browser,url})=>{
  await page.goto(url+'/library.html')
  await page.click('#browse')
  await page.check('#newOnly')
- assert.equal(await page.locator('#results .tile').count(),440)
+ assert.equal(await page.locator('#results .tile').count(),recentCount)
  await page.keyboard.press('Escape')
  for(let id=240;id<680;id+=20){
   await page.goto(url+'/export?id='+id)
