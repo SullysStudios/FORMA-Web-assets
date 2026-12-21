@@ -12,6 +12,8 @@ require('./browser.cjs').run(async({browser,url})=>{
   if(width===1440)await page.evaluate(()=>document.documentElement.dataset.motion='reduce')
   for(const id of ids){
    const root=page.locator('[data-fx="'+id+'"]')
+   await root.scrollIntoViewIfNeeded()
+   await page.locator('[data-fx="'+id+'"][data-ready="true"]').waitFor()
    await root.evaluate(e=>{delete e.dataset.tested})
    if(['mail-signup','opening-list','contact-panel'].includes(id)){
     await root.locator('input').fill('reader@example.invalid')
@@ -64,7 +66,8 @@ require('./browser.cjs').run(async({browser,url})=>{
   await page.mouse.up()
   assert.equal(await hold.innerText(),'Restore')
   await page.locator('#price-grid button').filter({hasText:'Annual'}).press('Enter')
-  await page.waitForFunction(prices=>Array.from(document.querySelectorAll('#price-grid td'),cell=>cell.textContent).join('|')===prices,['£90','£18','£210','£42'].join('|'))
+  const annualPrices=['£90','£18','£210','£42']
+  await page.waitForFunction(prices=>Array.from(document.querySelectorAll('#price-grid td'),cell=>cell.textContent).join('|')===prices,annualPrices.join('|'))
   assert(await page.locator('#bottom-dock [data-fx] button').evaluateAll(bs=>bs.every(b=>b.scrollWidth<=b.clientWidth+1)))
   const drawer=page.locator('[data-fx="mobile-drawer"]')
   await drawer.locator('button').first().press('Enter')
