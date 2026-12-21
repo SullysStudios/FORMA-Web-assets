@@ -419,7 +419,7 @@ function developerRegistry(){
  $('example').value="import { mount } from './"+file+"'\nconst scene = mount(document.querySelector('canvas'))\n// On unmount, call scene.destroy()"
 }
 function downloadPack(){
- modal('Download all templates','<p>All '+presets.length+' original templates, with an offline gallery, HTML pages, embed snippets, JavaScript modules and editable JSON presets.</p><p>Use Export code for your current mix or saved designs.</p><div class="actions"><a class="primary" style="display:flex;align-items:center;text-decoration:none" href="https://github.com/SullysStudios/FORMA-Web-assets/releases/latest/download/Lissome-Templates.zip" rel="noopener">Download ZIP</a></div>')
+ modal('Download all templates','<p>All '+presets.length+' original templates, with an offline gallery, HTML pages, embed snippets, JavaScript modules and editable JSON presets.</p><p>Use Export code for your current mix or saved designs.</p><div class="actions"><a class="primary" style="display:flex;align-items:center;text-decoration:none" href="https://github.com/SullysStudios/FORMA-Web-assets/releases/download/downloads/Lissome-Templates.zip" rel="noopener">Download ZIP</a></div>')
 }
 
 $('sendScene').onclick=()=>{try{sessionStorage.setItem('forma-transfer',JSON.stringify(current()));location.href='composer.html'}catch{alert('This effect is too large to transfer. Export a JSON preset and import it from the composer.')}}

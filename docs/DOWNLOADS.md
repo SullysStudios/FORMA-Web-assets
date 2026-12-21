@@ -12,7 +12,7 @@ The template pack no longer has the template count in its name, so the link on t
 
 ## Where the site links
 
-`dist/brand.json` holds `downloads`, currently `https://github.com/SullysStudios/FORMA-Web-assets/releases/latest/download/`. The homepage, Library, Composer and Icons pages link to `<downloads><file name>`. GitHub redirects `latest` to the newest published, non-draft, non-prerelease release, so a new release updates every link at once. Until a release carries the three files, those links return 404. Both `npm start` and the live site behave that way.
+`dist/brand.json` holds `downloads`, currently `https://github.com/SullysStudios/FORMA-Web-assets/releases/download/downloads/`. The homepage, Library, Composer and Icons pages link to `<downloads><file name>`. The URL points at a rolling pre-release tagged `downloads`, not at `releases/latest`, because `latest` ignores pre-releases and moves whenever a version is published. The rolling release is rebuilt on every push to main, so the links work as soon as the first run after merge finishes. Before that first run they return 404.
 
 ## Build locally
 
@@ -24,7 +24,7 @@ This writes the three ZIPs and `SHA256SUMS` to `build/downloads/` (ignored by gi
 
 ## Publish
 
-`.github/workflows/release-downloads.yml` builds and attaches the files. It runs when a `v*` tag is pushed, or by hand from the Actions tab with an existing tag. Re-running it for the same tag replaces the files. A person decides when to tag; the workflow never runs on a normal push. See `docs/RELEASE-CHECKLIST.md`.
+`.github/workflows/release-downloads.yml` builds and attaches the files. A push to main refreshes the rolling `downloads` pre-release. A pushed `v*` tag (or a manual run with an existing tag) also publishes a release for that version with the same files, so versions stay downloadable. Re-running replaces the files. Tagging a version is a release decision for a person; see `docs/RELEASE-CHECKLIST.md`.
 
 The Test workflow also builds the ZIPs on every push (a `downloads` job) and fails if the build breaks or changes a tracked file. Nothing is published.
 

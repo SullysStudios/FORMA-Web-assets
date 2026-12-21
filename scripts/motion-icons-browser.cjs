@@ -47,7 +47,7 @@ run(async({browser,url})=>{
   if(width===390)await page.keyboard.press('Escape')
   // The pack is a GitHub release asset (docs/DOWNLOADS.md), so check the link, not a local download.
   const packHref=await page.getAttribute('.pack','href')
-  assert(/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/latest\/download\/Lissome-icons\.zip$/.test(packHref),packHref)
+  assert(/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/downloads\/Lissome-icons\.zip$/.test(packHref),packHref)
   assert.equal(await page.getAttribute('.pack','rel'),'noopener')
   if(width===390){await page.close();continue}
 

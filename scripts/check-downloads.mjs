@@ -14,7 +14,7 @@ for(const f of tracked){
 }
 
 const base=JSON.parse(read('dist/brand.json')).downloads
-if(!/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/latest\/download\/$/.test(base||''))bad.push('dist/brand.json downloads must be a https://github.com/<owner>/<repo>/releases/latest/download/ URL')
+if(!/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/downloads\/$/.test(base||''))bad.push('dist/brand.json downloads must be a https://github.com/<owner>/<repo>/releases/download/downloads/ URL')
 
 const used=new Set()
 for(const f of tracked.filter(f=>/^dist\/[^/]+\.(html|js)$/.test(f))){
