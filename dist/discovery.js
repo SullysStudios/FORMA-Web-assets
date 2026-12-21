@@ -12,7 +12,7 @@ function stopPreview(){
  if(!active)return
  const {engine,button,canvas,image}=active
  engine.destroy();canvas.replaceWith(image)
- button.textContent='Play preview';button.setAttribute('aria-label','Play '+image.alt+' preview');active=null
+ button.textContent='Play preview';button.setAttribute('aria-label','Play preview of '+image.alt);active=null
 }
 for(const button of document.querySelectorAll('[data-preview]'))button.onclick=async()=>{
  if(active?.button===button)return stopPreview()
@@ -31,7 +31,7 @@ for(const button of document.querySelectorAll('[data-preview]'))button.onclick=a
   if(config.motion===3)config.motion=0
   const engine=(usesMesh(id)?Forma:Studio)(canvas,{...config,frameCap:30,interactive:false},{preview:true,sample:samplePath})
   active={button,engine,canvas,image}
-  button.textContent='Stop';button.setAttribute('aria-label','Stop '+image.alt+' preview')
+  button.textContent='Stop';button.setAttribute('aria-label','Stop preview of '+image.alt)
  }catch{button.textContent='Preview unavailable'}finally{delete button.dataset.loading;button.removeAttribute('aria-busy')}
 }
 for(const button of document.querySelectorAll('.copy'))button.onclick=async()=>{
