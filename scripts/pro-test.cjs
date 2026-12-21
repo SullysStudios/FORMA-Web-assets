@@ -114,7 +114,7 @@ require('./browser.cjs').run(async({browser,url})=>{
  await page.evaluate(k=>LissomePro.activateLicence(k),key)
  const pro=await composer()
  for(const f of ['html','embed','module'])assert(!/Made with/.test(pro[f]),f);assert.equal(pro.json,free.json,'the saved scene does not depend on the plan')
- assert.equal(free.html.replace(/\n<!-- Made with[\s\S]*?<\/span>\n/,''),pro.html,'Pro output is the free output minus the credit')
+ assert.equal(free.html.replace(/\n<!-- Made with[\s\S]*?<\/(span|a)>\n/,''),pro.html,'Pro output is the free output minus the credit')
  // Re-import the JSON exported on the free plan.
  await page.evaluate(()=>switchScene(makeScene('Elsewhere',[])))
  const file=require('node:path').join(require('node:os').tmpdir(),'pro-cycle-'+process.pid+'.forma.json');fs.writeFileSync(file,free.json)
