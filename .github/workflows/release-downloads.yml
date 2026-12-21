@@ -1,0 +1,71 @@
+name: Release downloads
+
+# Builds the template, scene and icon ZIPs and attaches them to GitHub Releases.
+# They are not committed: GitHub rejects any pushed file over 100 MB, while a release
+# asset may be up to 2 GB.
+#  - Rolling release "downloads" (pre-release): rebuilt on every push to main. The site links
+#    to releases/download/downloads/<name> (dist/brand.json), so the links never 404 and do not
+#    depend on which release is "latest".
+#  - A pushed v* tag also gets its own release with the same files (kept for that version).
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Optional existing version tag to publish as its own release, for example v1.0.0'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-downloads
+  cancel-in-progress: false
+
+jobs:
+  downloads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION_TAG: ${{ inputs.tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name) || '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: ImageMagick (template gallery thumbnails)
+        run: command -v mogrify >/dev/null || sudo apt-get install -y --no-install-recommends imagemagick webp
+      - name: Check downloads setup
+        run: node scripts/check-downloads.mjs
+      - name: Build Lissome-Templates.zip, Lissome-Scenes.zip and Lissome-icons.zip
+        run: node scripts/build-downloads.mjs
+      - name: Publish rolling release "downloads"
+        # Only the main branch (or a manual run on main) updates the rolling release.
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd build/downloads
+          NOTES="Offline downloads built from ${GITHUB_SHA::12}. Rebuilt on every push to main. Verify with SHA256SUMS."
+          if gh release view downloads >/dev/null 2>&1; then
+            gh release upload downloads Lissome-Templates.zip Lissome-Scenes.zip Lissome-icons.zip SHA256SUMS --clobber
+            gh release edit downloads --notes "$NOTES" --prerelease
+          else
+            gh release create downloads Lissome-Templates.zip Lissome-Scenes.zip Lissome-icons.zip SHA256SUMS \
+              --target "$GITHUB_SHA" --prerelease --title "Lissome downloads (rolling)" --notes "$NOTES"
+          fi
+      - name: Publish version release
+        if: env.VERSION_TAG != ''
+        run: |
+          git rev-parse --verify "refs/tags/$VERSION_TAG" >/dev/null
+          cd build/downloads
+          if gh release view "$VERSION_TAG" >/dev/null 2>&1; then
+            gh release upload "$VERSION_TAG" Lissome-Templates.zip Lissome-Scenes.zip Lissome-icons.zip SHA256SUMS --clobber
+          else
+            gh release create "$VERSION_TAG" Lissome-Templates.zip Lissome-Scenes.zip Lissome-icons.zip SHA256SUMS \
+              --title "Lissome $VERSION_TAG" --notes "Offline downloads for $VERSION_TAG. Verify with SHA256SUMS. See CHANGELOG.md." --verify-tag
+          fi

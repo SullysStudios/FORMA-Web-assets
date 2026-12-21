@@ -52,7 +52,7 @@ Nothing below is done by the repository merge. Each item needs a named owner and
 
 ### Build
 - [ ] Main is green, then run the Prepare the candidate commands above.
-- [ ] Regenerate `dist/Lissome-243.zip` and `dist/Lissome-Scenes.zip` for the release and test both downloads.
+- [ ] Downloads: confirm the Release downloads workflow ran on the release commit (and on the version tag), then download all three ZIPs from the release URL on the live site and test them. Check `SHA256SUMS`. Nothing is committed to the repo (`docs/DOWNLOADS.md`).
 - [ ] Rollback rehearsal (S2-A6) with the previous production dist.
 - [ ] Secret scan of the release commit: no private keys, tokens, .env or .pem files. Last scan of main was clean; the repository is public.
 - [ ] Hosted MCP stays private. Verify an unauthorised client is denied.

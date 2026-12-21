@@ -43,7 +43,7 @@ The server waits for newline-delimited JSON-RPC. It uses the checked-in catalogu
 | Command | Purpose |
 | --- | --- |
 | npm test | Check the registry, materials, scenes, page references, MCP catalogue and all five export formats |
-| npm run build | Rebuild template modules, registry, template ZIP and scene ZIP with Node and Python 3 available as python |
+| npm run build | Rebuild template modules and registry, and write the template, scene and icon ZIPs to build/downloads/ (not tracked, published as release assets) with Node and Python 3 available as python |
 | npm run sync:mcp | Refresh the MCP snapshot from trusted local dist files using ImageMagick convert and Node |
 | cd mcp && bash scripts/build.sh && node scripts/validate-artifact.mjs | Assemble and validate the hosted Worker using Bash |
 

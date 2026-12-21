@@ -12,3 +12,7 @@ reports/
 *.licence-private*
 private.jwk
 build/
+
+# Downloads are built in CI and published as release assets (docs/DOWNLOADS.md).
+# GitHub rejects pushes with a file over 100 MB, so zips are never committed.
+*.zip

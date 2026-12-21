@@ -25,7 +25,7 @@ Shared, small edits only, note in HANDOFF: ARCHITECTURE.md, AGENTS.md, README.md
 ## 2. Three hard rules
 
 1. **Template IDs are positions in the presets list, so only Claude appends to presets.js.** Astra requests a new 3D template in HANDOFF (name, tint, detail label, interaction tip). Claude appends it, replies with the ID, and adds it to usesMesh. Astra then builds `case <ID>` in forma.js. Never reorder, remove or renumber.
-2. **Never hand-merge generated files.** These are: dist/registry/, dist/registry.json, dist/Forma-*.zip, dist/Forma-Scenes.zip and mcp/snapshot/catalogue.json. On a conflict, take either side, then run `npm run build && npm run sync:mcp && npm test` and commit the result.
+2. **Never hand-merge generated files.** These are: dist/registry/, dist/registry.json, mcp/snapshot/catalogue.json. On a conflict, take either side, then run `npm run build && npm run sync:mcp && npm test` and commit the result.
 3. **CI must be green before merge.** Run `npm test` locally before every push. Renderer or preset changes need `npm run build` and `npm run sync:mcp` first, in that order.
 
 ## 3. Branches and merging

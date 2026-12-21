@@ -17,3 +17,18 @@ jobs:
         with:
           node-version: 20
       - run: npm test
+  downloads:
+    # Proves the release ZIPs still build and stay under the 2 GB release asset limit. Nothing is published.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: ImageMagick (template gallery thumbnails)
+        run: command -v mogrify >/dev/null || sudo apt-get install -y --no-install-recommends imagemagick webp
+      - run: node scripts/check-downloads.mjs
+      - run: node scripts/build-downloads.mjs
+      - name: Generated files must match what is committed
+        run: git diff --exit-code --stat

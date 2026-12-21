@@ -4,6 +4,9 @@ Lissome (pending trademark clearance). Nothing here has been published; Sully ap
 
 ## 1.0.0 (unreleased, pending Sully's go/no-go)
 
+### Downloads
+- The template, scene and icon ZIPs are now GitHub release assets built in CI and served from a rolling `downloads` release (`Lissome-Templates.zip`, `Lissome-Scenes.zip`, `Lissome-icons.zip`), not files in the repo. GitHub rejects pushes over 100 MB and the template pack was near that. The template pack name no longer carries the count. See `docs/DOWNLOADS.md`.
+
 ### Library
 - Added 200 motion icons in 20 collections, with per-icon design notes, local favourites, mix links and an offline SVG editor. These use their own slugs and do not change template IDs.
 - Pro lock: Pro templates show locked states in Library, Composer and Builder once a licence public key is set.

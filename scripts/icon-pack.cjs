@@ -24,15 +24,18 @@ files['index.html']=read('motion-icons.html')
   .replace('href="./"','href="index.html"')
   .replace('href="library.html"','href="catalogue.csv"')
   .replace('>Library</a>','>Catalogue CSV</a>')
-  .replace('download href="Lissome-icons.zip">Download set ↓','href="README.txt">How to use')
+  .replace(/<a class="pack"[^>]*>Download set ↓<\/a>/,'<a class="pack" href="README.txt">How to use</a>')
 for(const name of ['motion-icons.js','icon-library.js','motion-icons.css','mark.svg','Inter-LICENSE.txt']) files[name]=read(name)
+// Release download, not a tracked file. See docs/DOWNLOADS.md.
+const out='build/downloads/Lissome-icons.zip'
+fs.mkdirSync('build/downloads',{recursive:true})
 execFileSync('python',['-c',`
 import sys,json,zipfile,xml.etree.ElementTree as ET
 files=json.load(sys.stdin)
-with zipfile.ZipFile('dist/Lissome-icons.zip','w') as z:
+with zipfile.ZipFile(sys.argv[1],'w') as z:
     for name,content in files.items():
         if name.endswith('.svg'): ET.fromstring(content)
         z.writestr(zipfile.ZipInfo(name),content,compress_type=zipfile.ZIP_DEFLATED)
     z.writestr(zipfile.ZipInfo('inter-latin.woff2'),open('dist/inter-latin.woff2','rb').read())
-`],{input:JSON.stringify(files)})
+`,out],{input:JSON.stringify(files)})
 console.log(items.length+' icons packed with offline editor and catalogue.')

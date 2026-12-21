@@ -45,9 +45,10 @@ run(async({browser,url})=>{
   assert(await page.isDisabled('#play'))
   assert.equal(await page.evaluate(()=>document.getAnimations().length),0)
   if(width===390)await page.keyboard.press('Escape')
-  const [pack]=await Promise.all([page.waitForEvent('download'),page.click('.pack')])
-  assert.equal(pack.suggestedFilename(),'Lissome-icons.zip')
-  assert.equal(await pack.failure(),null)
+  // The pack is a GitHub release asset (docs/DOWNLOADS.md), so check the link, not a local download.
+  const packHref=await page.getAttribute('.pack','href')
+  assert(/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/downloads\/Lissome-icons\.zip$/.test(packHref),packHref)
+  assert.equal(await page.getAttribute('.pack','rel'),'noopener')
   if(width===390){await page.close();continue}
 
   // Freeze every animation at identical offsets, then compare individual tiles.
