@@ -21,7 +21,7 @@ dist/tools.js packages individual assets. dist/portable.js validates scene files
 
 ## Generated files
 
-scripts/build-pack.cjs writes dist/registry.json, one ES module per template and the offline template archive. scripts/scenes-pack.cjs creates the eight-scene download. Both invoke Python for ZIP creation. Rebuilt archive timestamps can vary. The earlier 29 and 51 packs are historical downloads. The 162 WebP files cover 154 templates and eight scenes. scripts/studies.cjs renders newer template thumbnails. scripts/posters.cjs draws scene posters and refers to font paths on the original build machine. Adjust font paths for other installations. Existing previews are bundled.
+scripts/build-pack.cjs writes dist/registry.json, one ES module per template and builds the offline template archive. scripts/scenes-pack.cjs builds the eight-scene download and scripts/icon-pack.cjs the icon set. The archives go to build/downloads/ (not tracked) and are published as GitHub release assets by .github/workflows/release-downloads.yml; see docs/DOWNLOADS.md. Archives are reproducible (scripts/zip-dir.py). The earlier 29 and 51 packs are historical downloads. The 162 WebP files cover 154 templates and eight scenes. scripts/studies.cjs renders newer template thumbnails. scripts/posters.cjs draws scene posters and refers to font paths on the original build machine. Adjust font paths for other installations. Existing previews are bundled.
 
 ## Page kits
 

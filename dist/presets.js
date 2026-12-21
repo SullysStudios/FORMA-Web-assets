@@ -854,6 +854,17 @@ for (const [group,name,tint,label,content,tip,reason] of expansion) {
  designNotes[id]=reason
 }
 
+// Navigation 3 (18 Dec 2026): three practical patterns, listed under Navigation (group 7). IDs 680–682.
+;[
+ ['Mega Menu','#91bdff','Reach','Products|Solutions|Resources|Company','Hover a menu to open it'],
+ ['Tab Bar','#ff9c59','Bounce','Home|Search|Saved|Bag|You','Tap a tab'],
+ ['Command Palette','#c9b7fa','Results','Open project|New scene|Export HTML|Brand kit|Switch theme|Shortcuts','Choose a command']
+].forEach(([name,tint,label,text,tip])=>{
+ const i=presets.length
+ presets.push([name,tint,0,0,58,label,text])
+ newGroups[i]=7;words[i]=text;tips[i]=tip
+})
+
 // Merged sections (Mo, 13 Dec 2026). IDs never change; only the section a template is listed under.
 // Sculptures (9) and Studio objects (21) join 3D objects (0); Brand kits (22) join Industry kits (18) as Brand Templates.
 const mergedGroups={9:0,21:0,22:18}

@@ -44,6 +44,7 @@ const player = mount(document.querySelector('#hero'))
 The host owns its shadow root. Use unique hosts and clean up with destroy() when leaving a route.
 The mobile layout takes effect below 640px of host width. For Scroll playback give the parent height:300vh and the host position:sticky and top:0.
 Use a pause control linked to player.play(false) for prominently animated sections. A keyboard pause control and initial reduced motion check are built in.`)
-require('child_process').execFileSync('python',['-c','import sys,shutil;shutil.make_archive("Lissome-Scenes","zip",sys.argv[1])',dir])
+// Release download, not a tracked file. See docs/DOWNLOADS.md.
+require('child_process').execFileSync('python',[require('path').join(__dirname,'zip-dir.py'),dir,require('path').join(__dirname,'..','build','downloads','Lissome-Scenes.zip')])
 console.log('8 round trips, 8 modules, 16 scripts and all '+presets.length+' assets passed',dir)
 fs.rmSync(dir,{recursive:true})
