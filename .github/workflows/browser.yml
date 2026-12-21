@@ -31,6 +31,7 @@ jobs:
       - run: node scripts/analytics-browser.cjs
       - run: node scripts/shape-test.cjs
       - run: node scripts/token-browser.cjs
+      - run: node scripts/token-pages-browser.cjs
       - run: node scripts/controls-browser.cjs
       - run: node scripts/recipes-browser.cjs
       - run: node scripts/catalogue-visual.cjs
