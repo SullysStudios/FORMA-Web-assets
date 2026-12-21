@@ -11,7 +11,7 @@
   ["Print Loupe","#b2caff","Magnification","DETAIL","Move over the letters","A circular magnifier enlarges the actual underlying word and its registration grid for a type foundry or print process page."],
   ["Tailor Stitch","#f7abb8","Seam width","","Draw a seam across the canvas","Parallel dashed seams follow the trace and meet a moving needle, giving a tailoring service a recognisable browsing gesture."],
   ["Vector Compass","#80f1dd","Capture radius","","Move to align the bearings","A field of tiny directional needles turns towards the pointer with a distance falloff, visualising influence across a network."],
-  ["Perforated Type","#e9f588","Hole size","FORM","Move to change the halftone","The pointer swells the dot screen within editable type so a campaign word can shift texture while retaining its shape."],
+  ["Perforated Type","#e9f588","Hole size","GRAIN","Move to change the halftone","The pointer swells the dot screen within editable type so a campaign word can shift texture while retaining its shape."],
   ["Chisel Stroke","#ffd4a1","Nib width","","Sweep to draw with the nib","A fixed nib angle produces broad downstrokes and narrow turns, making a lettering studio’s craft visible in the pointer response."],
   ["Colour Split","#ee98fc","Separation","SPECTRUM","Move to separate colour plates","Three offset impressions come back into register at the cursor, inviting visitors to explore the mechanics of colour printing."],
   ["Trail Typesetter","#94baff","Letter scale","FOLLOW ME","Move to set the words along your path","A moving baseline spaces individual letters by distance travelled, keeping a short invitation readable through changes in pointer speed."],

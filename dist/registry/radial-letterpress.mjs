@@ -16,7 +16,7 @@ const lissomeSettings = {
     "material": 0,
     "motion": 0,
     "detail": 56,
-    "text": "FORM",
+    "text": "PRESS",
     "scale": 100,
     "speed": 1,
     "interactive": true,
