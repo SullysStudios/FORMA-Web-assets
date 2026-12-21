@@ -36,6 +36,13 @@ require('./browser.cjs').run(async({browser,url})=>{
    assert(await root.evaluate(el=>getComputedStyle(el.querySelector('button,input,summary')).transitionDuration.split(',').every(d=>parseFloat(d)<=.001)),id+' reduced motion')
    assert.deepEqual(errors,[],id)
    assert(await root.evaluate(e=>e.scrollWidth<=e.clientWidth+1),id+' overflow')
+   if(id==='session-warning'){
+    const dialog=root.locator('dialog')
+    await dialog.waitFor({timeout:6000})
+    await dialog.getByRole('button',{name:'Stay signed in'}).click()
+    await dialog.waitFor({state:'hidden'})
+    assert.equal(await root.locator('output').textContent(),'Session extended')
+   }
   }
   const hold=page.locator('[data-fx="hold-confirm"] button')
   await hold.press('Enter')
@@ -47,21 +54,25 @@ require('./browser.cjs').run(async({browser,url})=>{
   assert.equal(await hold.innerText(),'Restore')
   await hold.press('Enter')
   assert.equal(await hold.innerText(),'Hold to archive')
-  await hold.scrollIntoViewIfNeeded()
-  const rect=await hold.boundingBox()
-  const start=async()=>{await page.mouse.move(rect.x+10,rect.y+10);await page.mouse.down()}
+  const start=async()=>{
+   await hold.hover()
+   await page.mouse.down()
+   await page.waitForFunction(()=>document.querySelector('[data-fx="hold-confirm"] progress').value>0)
+  }
   await start()
-  await page.mouse.move(rect.x-10,rect.y+10,{steps:4})
+  const rect=await hold.boundingBox()
+  await page.mouse.move(rect.x-10,rect.y+rect.height/2,{steps:4})
+  await page.waitForFunction(()=>document.querySelector('#hold-confirm output').textContent==='Cancelled')
   await page.mouse.up()
   assert.equal(await hold.innerText(),'Hold to archive')
-  assert.equal(await page.locator('#hold-confirm output').first().textContent(),'Cancelled')
   await start()
   await page.waitForSelector('[data-holding="ready"]')
   assert.equal(await hold.innerText(),'Hold to archive')
   await page.mouse.up()
   assert.equal(await hold.innerText(),'Restore')
-  await page.locator('#price-grid button').filter({hasText:'Annual'}).press('Enter')
-  assert.deepEqual(await page.locator('#price-grid td').allTextContents(),['£90','£18','£210','£42'])
+  await page.locator('#price-grid button').filter({hasText:'Annual'}).click()
+  const annualPrices=['£90','£18','£210','£42']
+  await page.waitForFunction(prices=>Array.from(document.querySelectorAll('#price-grid td'),cell=>cell.textContent).join('|')===prices,annualPrices.join('|'))
   assert(await page.locator('#bottom-dock [data-fx] button').evaluateAll(bs=>bs.every(b=>b.scrollWidth<=b.clientWidth+1)))
   const drawer=page.locator('[data-fx="mobile-drawer"]')
   await drawer.locator('button').first().press('Enter')
