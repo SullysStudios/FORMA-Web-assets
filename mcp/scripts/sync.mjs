@@ -11,7 +11,7 @@ const bundles={},images=[]
 for(const t of registry.templates){
  const code=read(t.module),index=code.indexOf('function usesMesh(')
  if(index<0)throw Error(t.slug)
- const kind=usesMesh(t.id)?'mesh':'studio'
+ const kind=usesMesh(t.id)?'mesh':t.id>=260?'studio-'+Math.floor(t.id/20):'studio'
  if(bundles[kind]&&bundles[kind]!==code.slice(index))throw Error('Runtime mismatch')
  bundles[kind]=code.slice(index)
  Object.assign(t,{kind,solid:kind==='mesh'&&!isCloud(t.id),detailLabel:presets[t.id][5],interaction:tips[t.id]})

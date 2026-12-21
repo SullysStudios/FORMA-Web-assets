@@ -13,7 +13,7 @@ const made=[]
 for(const item of templates){
  const {id,slug,name,group,colour,mood,use,thumbnail,defaults}=item
  if(!/^[a-z0-9-]+$/.test(slug)||urls.includes('t/'+slug+'.html'))throw Error('Invalid or duplicate slug '+slug)
- const route='t/'+slug+'.html',url=base+route,title=esc(name+' · '+group+' | Lissome'),desc=esc('Preview '+name+' in motion. Customise the '+colour+' palette and timing for your '+use+', then export the design for your website.')
+ const route='t/'+slug+'.html',url=base+route,title=esc(name+' · '+group+' | Lissome'),desc=esc(item.reason||'Preview '+name+' in motion. Customise the '+colour+' palette and timing for your '+use+', then export the design for your website.')
  made.push(route);if(!item.retired)urls.push(route)
  const working=item.essentials&&item.essentials.length?`<section class="working" style="margin-bottom:3rem" aria-labelledby="workingLissome"><h2 id="workingLissome">Need the working version?</h2><p>This template is a picture of an interface part. These Essentials are real HTML with keyboard and screen reader support:</p><div class="cards">${item.essentials.map(s=>`<a href="../essentials.html#${s}">${esc(names[s]||s)} ↗</a>`).join('')}</div></section>`:''
  const related=templates.filter(t=>t.group===group&&t.id!==id&&!t.retired).slice(0,3)

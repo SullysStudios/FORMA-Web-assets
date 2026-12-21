@@ -1,0 +1,22 @@
+[
+ ["Bookmark Fold","#ffba81","Ribbon length","Save story|Story saved","Toggle the bookmark","A textile ribbon slides through a reading tab and folds below its edge, giving a long read a visible saved state."],
+ ["Listen Switch","#aaebd8","Wave amplitude","Listen|Pause","Toggle the listening state","A play wedge yields to a moving signal trace and pause bars, pairing a podcast action with an unmistakable playback state."],
+ ["Calendar Tearoff","#f8d78f","Sheet lift","Add event|Added","Toggle the event state","A calendar leaf peels around a pinned top edge to acknowledge an event selection while preserving the original call to action."],
+ ["Palette Invert","#e4e0ff","Moon sweep","Day mode|Night mode","Toggle the theme preview","An eclipse travels across a button whose surface changes with it, previewing the two theme states directly on the control."],
+ ["Parcel Seal","#d6ae81","Tape width","Bundle items|Bundled","Toggle the bundle","Two halves of a kraft parcel draw together under a label, making the grouping action feel tangible on a shopping site."],
+ ["Shuffle Tracks","#caa4ff","Track spread","Shuffle off|Shuffle on","Cross the tracks","Parallel routes braid into crossing arrows so a playlist’s playback order is visible before any audio starts."],
+ ["Meter Boost","#f3e985","Dial sweep","Standard|Boost","Change power mode","A needle climbs from economy to boost behind an instrument bezel so a device dashboard can show both the mode and the degree of change."],
+ ["Notice Stack","#ff9ab0","Stack spacing","View updates|Close updates","Expand the alert stack","A stack of notification slips fans open around one label, making the action of revealing more updates spatially clear."],
+ ["Reveal Key","#a9c5ff","Mask spacing","Show code|Hide code|SAMPLE","Toggle visibility","A row of masking dots lifts away from an editable sample code, showing exactly which field the visibility action affects."],
+ ["Reading Focus","#e8ce9d","Peripheral fade","Focus on text|Show margins","Toggle reading focus","Marginalia retreats as the central reading line gains contrast, previewing a distraction-free reading preference."],
+ ["Sync Arcs","#78dec3","Orbit size","Sync off|Sync on","Toggle synchronisation","Two open paths draw into a continuous exchange around a shared centre, identifying synchronisation among nearby settings."],
+ ["Foldout Plus","#f6a1cc","Extension","More options|Fewer options","Expand or collapse","A circular plus extends into a labelled bar while its vertical arm folds away, coupling disclosure and the next available action."],
+ ["Route Reversal","#a8daff","Track height","Inbound|Outbound","Swap direction","Two endpoints trade places along separated tracks so transport users can see that both ends of a route have switched."],
+ ["Frame Fit","#a39cff","Frame spread","Fit to view|Actual size","Toggle the preview size","Four precision corners and a tiny print change scale together, demonstrating the difference between fitting and actual size."],
+ ["Queue Ticket","#f9cb89","Tear depth","Join queue|Leave queue","Toggle the queue state","A perforated claim stub slides out of a ticket machine to give a waitlist action an unmistakable second state."],
+ ["Side Panel Tab","#a7d9b9","Drawer width","Open panel|Close panel","Toggle the panel","A handle travels with a small sliding panel to teach the direction of a workspace drawer before users open it."],
+ ["Quality Steps","#f2b6e7","Step height","Economy|High fidelity","Switch quality level","Increasing signal bars fill from left to right to explain a media quality choice on narrow screens."],
+ ["Offline Pin","#a3e1fa","Travel","Keep offline|Remove copy","Toggle availability","A file drops into a local tray and becomes a check, identifying offline availability separately from cloud saving."],
+ ["Pin To Top","#f5aba3","List spacing","Pin item|Unpin item","Toggle pinning","One highlighted row rises through a miniature list, previewing the ordering change behind a pin action."],
+ ["Loop Toggle","#cded87","Belt speed","Play once|Repeat","Toggle repeat","A travelling bead retraces a bent path that closes when repeat is enabled, helping listeners see when playback will cycle."]
+]

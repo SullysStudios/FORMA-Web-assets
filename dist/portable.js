@@ -47,7 +47,7 @@ function portable(p,format){
  let data=serial(p)
  const settings='// Lissome settings — edit the JSON below or copy it into Lissome.\nconst lissomeSettings = '+serial({spec:'forma/1',kind:'scene',scene:p})+';\n// End Lissome settings\n'
  const has=f=>p.layers.some(f)
- let source=[usesMesh,samplePath,has(l=>l.kind==='light')&&spectra,has(l=>usesMesh(l.cfg?.id))&&Forma,has(l=>l.cfg&&!usesMesh(l.cfg.id))&&Studio,pose,playScene].filter(Boolean).map(x=>x.toString()).join('\n')
+ let source=[usesMesh,samplePath,has(l=>l.kind==='light')&&spectra,has(l=>usesMesh(l.cfg?.id))&&Forma,has(l=>l.cfg&&!usesMesh(l.cfg.id))&&studioSource(p.layers.filter(l=>l.cfg&&!usesMesh(l.cfg.id)).map(l=>l.cfg.id)),pose,playScene].filter(Boolean).map(x=>x.toString()).join('\n')
  const scroll=p.driver==='Scroll'
  if(format==='module')return settings+source+'\nexport const project=lissomeSettings.scene;\nexport function mount(host,options={}){return playScene(host,project,options)}\n'
  let embed='<div style="position:relative;'+(scroll?'height:300vh':'')+'"><div style="'+(scroll?'position:sticky;top:0;':'')+'"></div></div><script>(()=>{\n'+settings+source+'\nplayScene(document.currentScript.previousElementSibling.firstElementChild,lissomeSettings.scene);})();</script>'
