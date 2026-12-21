@@ -1,0 +1,27 @@
+/* Motion token panel: shared by the Library (Style tab, export dialog) and the template pages. */
+.token-panel{min-width:0}
+.token-panel summary{cursor:pointer;font-weight:600;min-height:44px;padding-block:10px}
+.token-options,.token-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.token-options label{display:grid;gap:4px;min-width:0}
+.token-options select{max-width:100%}
+.token-panel textarea{display:block;width:100%;height:auto;resize:vertical;box-sizing:border-box}
+.token-panel [role="status"]{font-size:.8rem}
+.token-preview{height:16px;border-bottom:1px solid currentColor;margin-bottom:8px}
+.token-preview div{width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.token-panel [data-token-play]{margin-bottom:8px}
+.token-help{margin-top:12px;font-size:.84rem;line-height:1.5;color:#c1bfcb}
+.token-help h4{margin:0 0 6px;font-size:.86rem;color:inherit}
+.token-help pre{margin:0 0 8px;padding:10px;overflow:auto;border:1px solid #383840;border-radius:10px;background:#111115;font-size:.78rem}
+.token-help pre:focus-visible{outline:2px solid var(--accent,var(--tint,#a886ff));outline-offset:2px}
+.token-help p{margin:0 0 6px}
+.token-help code{overflow-wrap:anywhere}
+.token-options label{flex:1 1 150px}
+.token-options select{width:100%;min-height:44px}
+.token-actions button{min-height:44px;padding:0 14px;border:1px solid #383840;border-radius:10px;background:#111115;color:inherit;font:inherit;font-size:.84rem;cursor:pointer}
+.token-actions button:hover{border-color:#807697}
+.token-panel select,.token-panel textarea{background:#111115;color:inherit;border:1px solid #383840;border-radius:10px;font:inherit}
+.token-panel textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;padding:10px;line-height:1.5}
+.token-panel select{padding:0 10px}
+/* On a template page the heading above already names the panel, so it stays open without its own summary. */
+.tokens .token-panel{max-width:760px}
+.tokens .token-panel>summary{display:none}

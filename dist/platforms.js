@@ -7,7 +7,22 @@ const platformFormats={
  wordpress:['WordPress','html','Paste the entire block in the WordPress code editor. Requires permission to publish scripts.'],
  shopify:['Shopify','liquid','Save under sections/ in a duplicate theme, then add Lissome motion in the theme editor.']
 }
-function platformExport(format,options,runtime,title,background=false){
+// Optional motion tokens (the CSS from motionCSS) added to an export. Pages and single-file components get a :root rule;
+// code files get comments, so runtime behaviour never changes. The settings block is never touched.
+function tokenSnippet(format,css){
+ if(format==='module'||format==='react'||format==='framer')return '// Motion tokens as CSS custom properties. Paste into your stylesheet.\n'+css.trimEnd().split('\n').map(line=>'// '+line).join('\n')+'\n'
+ if(format==='svelte')return '<style>\n'+css.replace(/:root \{/g,':global(:root) {')+'</style>'
+ return '<style>\n'+css+'</style>\n'
+}
+function platformExport(format,options,runtime,title,background=false,tokenCss){
+ const source=platformSource(format,options,runtime,title,background)
+ if(tokenCss===undefined)return source
+ const snippet=tokenSnippet(format,tokenCss)
+ if(format==='vue'||format==='svelte')return source+'\n'+snippet
+ if(format==='framer'||format==='wordpress'){const cut=source.indexOf('\n')+1;return source.slice(0,cut)+snippet+source.slice(cut)}
+ return snippet+source
+}
+function platformSource(format,options,runtime,title,background=false){
  const story=options.motion===3
  const outer=story?'position:relative;height:300vh':'position:relative'
  const inner=(story?'position:sticky;top:0;height:100dvh':'position:relative;height:clamp(320px,60vh,840px)')+
