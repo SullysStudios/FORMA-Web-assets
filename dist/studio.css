@@ -199,3 +199,9 @@ nav #guide{display:none}
 #categories .motionLink {display:flex;align-items:center;gap:7px;padding:10px;flex:none;min-height:42px}
 .motionLink small {font-size:.72rem;padding:3px 6px;background:#332748;border-radius:6px}
 #categories .motionLink:hover,#findIcons:hover {color:white;text-decoration:underline}
+
+#results .rgroup{grid-column:1/-1;margin:10px 0 0;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:#bbb9cc}
+#results .rcard{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;align-items:start;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:inherit;text-decoration:none}
+#results .rcard svg{grid-row:1/3;align-self:center;width:48px;height:48px}
+#results .rcard b{font-size:.9rem}
+#results .rcard:hover,#results .rcard:focus-visible{border-color:currentColor}

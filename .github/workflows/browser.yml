@@ -28,6 +28,7 @@ jobs:
       - run: node scripts/brands-test.cjs
       - run: node scripts/brandkit-browser.cjs
       - run: node scripts/motion-icons-browser.cjs
+      - run: node scripts/unified-search-browser.cjs
       - run: node scripts/analytics-browser.cjs
       - run: node scripts/shape-test.cjs
       - run: node scripts/token-browser.cjs
