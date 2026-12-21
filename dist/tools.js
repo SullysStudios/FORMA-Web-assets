@@ -152,11 +152,7 @@ function mountTemplate(canvas,options){
 }
 // Optional motion tokens in an export: a :root rule for pages, a comment for modules. `tokens` is a personality name, or '' for all four.
 // The Lissome settings block is never touched, so the file re-imports exactly as before.
-function tokenBlock(tokens,format){
- const css=motionCSS(tokens||undefined)
- if(format==='module')return '// Motion tokens as CSS custom properties. Paste into your stylesheet.\n'+css.trimEnd().split('\n').map(line=>'// '+line).join('\n')+'\n'
- return '<style>\n'+css+'</style>\n'
-}
+function tokenBlock(tokens,format){return tokenSnippet(format,motionCSS(tokens||undefined))}
 function output(c,format='embed',bg=true,tokens){
  let title=presets[c.id][0],back=bg?'radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317':'transparent',full=format==='html',story=c.motion===3
  if(format==='json')return JSON.stringify(toSpec(c),null,2)
@@ -230,11 +226,12 @@ $('export').onclick=()=>{
   Array.from($('formats').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
   $('bgrow').hidden=i===2||i===3;$('bg').setAttribute('aria-checked',bg)
   const platform=platformFormats[format]
+  const tokens=tokenOn()&&format!=='json'?tokenName():undefined
   if(platform){
    const runtime=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
-   $('code').value=platformExport(format,c,runtime,presets[c.id][0],bg)
-  }else $('code').value=format==='react'?reactCode(c,bg):output(c,format,bg,tokenOn()&&['embed','html','module'].includes(format)?tokenName():undefined)
-  tokenRow.hidden=!['embed','html','module'].includes(format)
+   $('code').value=platformExport(format,c,runtime,presets[c.id][0],bg,tokens===undefined?undefined:motionCSS(tokens||undefined))
+  }else $('code').value=format==='react'?reactCode(c,bg,tokens):output(c,format,bg,tokens)
+  tokenRow.hidden=format==='json'
   $('code').value=LissomePro.applyCredit($('code').value,format)
   // A Pro template previews freely; its code needs a licence once licensing is live. The preset JSON is a save file and stays open.
   const held=format!=='json'&&LissomePro.locked()&&LissomePro.tierOfId(c.id)==='pro'
@@ -419,13 +416,13 @@ function downloadPack(){
 
 $('sendScene').onclick=()=>{try{sessionStorage.setItem('forma-transfer',JSON.stringify(current()));location.href='composer.html'}catch{alert('This effect is too large to transfer. Export a JSON preset and import it from the composer.')}}
 
-function reactCode(c,bg){
+function reactCode(c,bg,tokens){
  const outer=c.motion===3?{height:'300vh',position:'relative'}:{position:'relative'}
  const inner=c.motion===3?{height:'100dvh',position:'sticky',top:0}:{height:'clamp(320px,60vh,840px)'}
  if(bg)inner.background='radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317'
  return `"use client";
 import { createElement, useEffect, useRef } from "react";
-${output(c,'module',false)}
+${output(c,'module',false,tokens)}
 export default function LissomeMotion(){
  const host=useRef(null)
  useEffect(()=>{

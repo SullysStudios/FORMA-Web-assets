@@ -54,7 +54,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   assert(await exportPanel.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
   // Exports can carry the chosen tokens. Off by default; on adds only a :root rule (pages) or comments (module) around an untouched settings block.
   const settingsOf=text=>JSON.parse(text.match(/const lissomeSettings = (\{[\s\S]*?\});\n\/\/ End Lissome settings/)[1])
-  for(const [tab,kind] of [['Embed','page'],['HTML','page'],['Module','module']]){
+  for(const [tab,kind] of [['Embed','page'],['HTML','page'],['Webflow','page'],['WordPress','page'],['Shopify','page'],['Module','comment'],['React','comment'],['Framer','comment'],['Vue','style'],['Svelte','global']]){
    await page.getByRole('button',{name:tab,exact:true}).click()
    const toggle=page.locator('#tokenInclude'),code=page.locator('#code')
    assert.equal(await toggle.getAttribute('aria-checked'),'false',tab+' tokens off by default')
@@ -66,13 +66,15 @@ require('./browser.cjs').run(async({browser,url})=>{
    assert(withTokens.includes('--forma-playful-duration-medium: 320ms'),tab+' carries the playful tokens')
    assert(!withTokens.includes('--forma-calm-'),tab+' carries only the chosen personality')
    assert(withTokens.includes('prefers-reduced-motion: reduce'),tab+' keeps the reduced-motion rule')
-   if(kind==='page'){assert(/<style>\n\/\* Lissome motion tokens \*\/\n:root \{/.test(withTokens),tab+' has a :root rule');if(tab==='HTML')assert(/<\/title><style>[\s\S]*<\/style>\n<\/head>/.test(withTokens),'HTML puts the rule in the head')}
-   else assert(withTokens.startsWith('// Motion tokens')&&withTokens.split('\n').slice(0,3).every(l=>l.startsWith('//')),'module tokens are comments')
+   if(kind==='page'){assert(/<style>\n\/\* Lissome motion tokens \*\/\n:root \{/.test(withTokens),tab+' has a :root rule');if(tab==='HTML')assert(/<\/title><style>[\s\S]*<\/style>\n<\/head>/.test(withTokens),'HTML puts the rule in the head');if(tab==='WordPress')assert(withTokens.startsWith('<!-- wp:html -->\n<style>'),'WordPress keeps its block comment first')}
+   if(kind==='comment'){assert(withTokens.includes('// Motion tokens as CSS custom properties'),tab+' tokens are comments');assert(!/^:root/m.test(withTokens),tab+' has no live rule in a code file')}
+   if(kind==='style')assert(/\n<style>\n\/\* Lissome motion tokens \*\/\n:root \{[\s\S]*<\/style>\n$/.test(withTokens),tab+' ends with a style block')
+   if(kind==='global')assert(withTokens.includes(':global(:root) {')&&!/^:root/m.test(withTokens),tab+' uses a global :root rule')
    assert.deepEqual(settingsOf(withTokens),settingsOf(plain),tab+' settings block is identical, so it re-imports identically')
    await page.locator('#tokenInclude').click()
    assert.equal(await code.inputValue(),plain,tab+' turning tokens off restores the exact export')
   }
-  for(const tab of ['Preset','React']){await page.getByRole('button',{name:tab,exact:true}).click();assert(await page.locator('#tokenInclude').isHidden(),tab+' has no token option')}
+  for(const tab of ['Preset']){await page.getByRole('button',{name:tab,exact:true}).click();assert(await page.locator('#tokenInclude').isHidden(),tab+' has no token option')}
   await page.getByRole('button',{name:'Preset',exact:true}).click()
   const preset=await page.locator('#code').inputValue()
   await page.keyboard.press('Escape')
