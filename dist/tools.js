@@ -415,7 +415,7 @@ $('tools').onclick=()=>{
 }
 function developerRegistry(){
  const name=slug(presets[state.id][0]),file=name+'.mjs'
- modal('Developer registry','<p>Download the original module for <b>'+escapeText(presets[state.id][0])+'</b>. For your custom mix use Export code and choose Module.</p><div class="row"><a class="action" href="registry/'+file+'" download>Get module</a><a class="action" href="registry.json" download>Get registry</a></div><p>Place the module beside your page and give the canvas a sized parent.</p><textarea id="example" aria-label="Module example" readonly></textarea><p>The JSON catalogue lists all 118 templates. Resolve file paths relative to the catalogue URL.</p>')
+ modal('Developer registry','<p>Download the original module for <b>'+escapeText(presets[state.id][0])+'</b>. For your custom mix use Export code and choose Module.</p><div class="row"><a class="action" href="registry/'+file+'" download>Get module</a><a class="action" href="registry.json" download>Get registry</a></div><p>Place the module beside your page and give the canvas a sized parent.</p><textarea id="example" aria-label="Module example" readonly></textarea><p>The JSON catalogue lists all '+presets.length+' templates. Resolve file paths relative to the catalogue URL.</p>')
  $('example').value="import { mount } from './"+file+"'\nconst scene = mount(document.querySelector('canvas'))\n// On unmount, call scene.destroy()"
 }
 function downloadPack(){
