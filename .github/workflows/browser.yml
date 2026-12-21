@@ -88,7 +88,8 @@ jobs:
           node-version: 22
       - name: Install Playwright and ${{ matrix.engine }}
         run: |
-          npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 axe-core@4.10.3
+          npm install --no-save --ignore-scripts --no-audit playwright@1.55.1 pngjs@7.0.0 axe-core@4.10.3
           npx playwright install --with-deps ${{ matrix.engine }}
       - run: node scripts/spec-roundtrip.cjs
       - run: node scripts/pause-test.cjs && node scripts/element-test.cjs
+      - run: node scripts/motion-icons-browser.cjs
