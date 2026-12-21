@@ -1,4 +1,4 @@
-const home='https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/'
+const home='https://lissome-sigma.vercel.app/'
 const {templates,finishNames,rigs,images,bundles}=catalogue
 const physics=['Drift','Spring','Wave','Twist','Orbit','Magnet','Elastic','Vortex'],motion=['Float','Spin','Pulse','Scroll']
 const info={name:'lissome-motion',title:'Lissome Motion',version:'1.0.0'}

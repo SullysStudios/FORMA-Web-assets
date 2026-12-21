@@ -28,9 +28,9 @@ const lissomeSettings = {
     "quality": 1,
     "frameCap": 0,
     "urls": [
-      "https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/library.html",
-      "https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/composer.html",
-      "https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/builder.html"
+      "https://lissome-sigma.vercel.app/library.html",
+      "https://lissome-sigma.vercel.app/composer.html",
+      "https://lissome-sigma.vercel.app/builder.html"
     ],
     "images": [],
     "track": [],

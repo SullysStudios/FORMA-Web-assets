@@ -46,7 +46,7 @@ function setup(id){
   235:['index.html','library.html','gallery.html','essentials.html','brands.html','pricing.html'],
   236:['gallery.html','library.html','brands.html'],
  }
- const urls=(destinationPaths[id]||[]).map(path=>'https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/'+path)
+ const urls=(destinationPaths[id]||[]).map(path=>'https://lissome-sigma.vercel.app/'+path)
  const [finish,rig,force]=id>=240&&id<260
   ? [ [3,6,10,8,17,20,12,1,24,4,5,22,31,11,15,2,32,9,36,14][id-240],0,4 ]
   : studies[id-29]||[0,0,0]

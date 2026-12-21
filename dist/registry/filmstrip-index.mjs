@@ -28,9 +28,9 @@ const lissomeSettings = {
     "quality": 1,
     "frameCap": 0,
     "urls": [
-      "https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/gallery.html",
-      "https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/library.html",
-      "https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/brands.html"
+      "https://lissome-sigma.vercel.app/gallery.html",
+      "https://lissome-sigma.vercel.app/library.html",
+      "https://lissome-sigma.vercel.app/brands.html"
     ],
     "images": [],
     "track": [],

@@ -391,3 +391,5 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - Not done: recipe name in the saved file (spec field, spec lane). Not tested: real phone, screen reader.
 
 - 2026-12-21 · Codex · Integrated navigation PR #128 with the catalogue expansion and release downloads. Moved the three unpublished navigation patterns to IDs 680–682 to preserve all published IDs and fixed reverse playback and single-chapter Index Rail.
+
+- 2026-12-21 · Codex · Integrated the canonical-domain switch in PR #129 with the release downloads and navigation. Regenerated site and MCP outputs from the combined catalogue, and kept both origin and download validation in the test suite.
