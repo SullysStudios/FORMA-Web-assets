@@ -10,7 +10,7 @@ for(const [,loc] of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g))assert(
 let pages=0
 for(const dir of ['.','t'])for(const name of fs.readdirSync(path.join(dist,dir)).filter(n=>n.endsWith('.html'))){
  const s=read(path.join(dir,name))
- for(const [,tag] of s.matchAll(/<(?:link rel="canonical"|meta property="og:url")[^>]*>/g).map(m=>[0,m[0]])){
+ for(const [tag] of s.matchAll(/<(?:link rel="canonical"|meta property="og:url")[^>]*>/g)){
   const url=tag.match(/(?:href|content)="([^"]+)"/)?.[1]
   assert(url?.startsWith(origin+'/'),name+': '+tag)
  }
