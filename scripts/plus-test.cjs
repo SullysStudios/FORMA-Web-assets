@@ -12,8 +12,6 @@ require('./browser.cjs').run(async({browser,url})=>{
   if(width===1440)await page.evaluate(()=>document.documentElement.dataset.motion='reduce')
   for(const id of ids){
    const root=page.locator('[data-fx="'+id+'"]')
-   await root.scrollIntoViewIfNeeded()
-   await page.locator('[data-fx="'+id+'"][data-ready="true"]').waitFor()
    await root.evaluate(e=>{delete e.dataset.tested})
    if(['mail-signup','opening-list','contact-panel'].includes(id)){
     await root.locator('input').fill('reader@example.invalid')
@@ -27,8 +25,8 @@ require('./browser.cjs').run(async({browser,url})=>{
    else if(id==='otp-code')await root.locator('input').first().fill('7')
    else if(id==='file-drop')await root.locator('input[type=file]').setInputFiles({name:'a.txt',mimeType:'text/plain',buffer:Buffer.from('a')})
    else if(id==='save-state')await root.locator('textarea').fill('note')
-   else if(['step-form','checkout-steps'].includes(id))await root.locator('button').nth(1).click()
-   else await root.locator('button:visible,summary:visible').nth(id==='chapter-spy'?1:0).click()
+   else if(['step-form','checkout-steps'].includes(id))await root.locator('button').nth(1).press('Enter')
+   else await root.locator('button:visible,summary:visible').nth(id==='chapter-spy'?1:0).press('Enter')
    if(['command-search','mobile-drawer','zoom-print','lightbox'].includes(id)){
     assert(await root.locator('dialog').isVisible(),id)
     await page.keyboard.press('Escape')
@@ -38,6 +36,13 @@ require('./browser.cjs').run(async({browser,url})=>{
    assert(await root.evaluate(el=>getComputedStyle(el.querySelector('button,input,summary')).transitionDuration.split(',').every(d=>parseFloat(d)<=.001)),id+' reduced motion')
    assert.deepEqual(errors,[],id)
    assert(await root.evaluate(e=>e.scrollWidth<=e.clientWidth+1),id+' overflow')
+   if(id==='session-warning'){
+    const dialog=root.locator('dialog')
+    await dialog.waitFor({timeout:6000})
+    await dialog.getByRole('button',{name:'Stay signed in'}).click()
+    await dialog.waitFor({state:'hidden'})
+    assert.equal(await root.locator('output').textContent(),'Session extended')
+   }
   }
   const hold=page.locator('[data-fx="hold-confirm"] button')
   await hold.press('Enter')
