@@ -1712,6 +1712,27 @@
    "colour",
    "personality",
    "brand"
+  ],
+  "mega-menu": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "tab-bar": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "command-palette": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
   ]
  }
 }
