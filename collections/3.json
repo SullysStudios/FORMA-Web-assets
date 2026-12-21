@@ -1,0 +1,22 @@
+[
+ ["Harmonic Plotter","#a3f2cf","Harmonic ratio","","Move in two axes to tune the drawing","Two coupled oscillators plot a live spirograph, giving a science exhibition an interactive introduction to frequency ratios."],
+ ["Kaleidoscope Bench","#ffa9ce","Facet depth","","Sweep the mirrored wedges","Repeated moving facets make the pointer a pattern design tool for a textile studio’s landing page."],
+ ["Relief Survey","#c0df9e","Slope height","","Move to raise the terrain","A moving summit lifts an isometric contour grid so mapmakers can demonstrate elevation in a single compact illustration."],
+ ["Heat Imprint","#ff8657","Thermal radius","","Move over the sensing panel","A high-resolution thermal imprint spreads from the pointer, making a sensor technology demonstration respond to proximity."],
+ ["Pricing Balance","#e2d593","Balance travel","Subscription|Ownership","Move horizontally or choose a side","A suspended balance shifts between two editable choices, offering a comparison article an interactive opening question."],
+ ["Focus Pull","#f2b667","Depth of field","Foreground|Middle|Distance","Pull focus across the scene","Three overlapping illustrated depth planes fade in and out of focus, explaining photographic focal distance with one gesture."],
+ ["Stereo Position","#a49cff","Echo reach","Left|Right","Pan a source between the speakers","An emitter crosses a stereo pair while concentric wavefronts show the relative signal at each ear for an audio product demo."],
+ ["Print Inspector","#f2bd96","Lens magnification","Edition 01","Hover to magnify the print","A travelling loupe enlarges continuous engraved linework around the pointer so printmakers can show craft detail in context."],
+ ["Architect Louvres","#becaff","Blade depth","","Move to tilt the facade","A bank of fins turns in sequence to reveal an illuminated interior, giving a shading system an interactive material study."],
+ ["Cutaway Floor","#84d6ce","Room height","Studio|Kitchen|Terrace|Hall","Choose a room to lift it from the plan","Rooms rise independently from an isometric floor plan, providing architectural portfolios with spatial navigation."],
+ ["Tidal Clock","#92dcf8","Swell size","Low tide|High tide","Scrub through the tidal cycle","A moving horizon reveals a stepped harbour wall, connecting a tide forecast to the amount of shore that remains usable."],
+ ["Night Sign","#ec96f2","Neon spread","AFTER HOURS","Move to energise letters","Individual neon tubes wake under the pointer, giving an evening venue a light-up masthead whose wording stays readable."],
+ ["Prism Splitter","#90ceff","Dispersion","","Move vertically to redirect the beam","A steerable white beam divides into a spectrum at a glass wedge, making a compact optics demonstration for education sites."],
+ ["Darkroom Bath","#f6a88f","Developer strength","FIELD NOTES","Move down to develop the print","A liquid boundary reveals a layered landscape inside a paper print, linking an archive’s browsing interaction to film development."],
+ ["Vinyl Scrub","#e79a7e","Groove depth","Side A|Side B","Move to cue the arm and tap to flip sides","A tonearm follows pointer distance from the centre of a rotating record so a label can preview side selection visually."],
+ ["Balance Mechanism","#c2b7f7","Crank throw","","Drag across the crank cycle","A slider crank converts an adjustable rotation into linear motion, letting engineering sites explain the mechanism without a movie."],
+ ["Wind Tunnel","#8aeada","Wake spread","","Steer the aerofoil through the stream","Streamlines split around a movable foil and rejoin behind it, illustrating airflow for a cycling or aviation product page."],
+ ["Silk Loom","#e9c482","Weave density","","Move both axes to bow the threads","Threads interlace around a movable shuttle, giving a materials catalogue a responsive demonstration of woven construction."],
+ ["Echo Finder","#96ee98","Scan width","","Move the sweep to illuminate a contact","A directed sonar sweep reveals contacts by bearing, turning a marine exhibition’s entry screen into a discovery interaction."],
+ ["Layer Inspection","#f6b3d6","Layer spacing","Finish|Glass|Display|Frame","Move up to separate the layers","An exploded axonometric stack peels open under the pointer so a hardware site can explain its construction one layer at a time."]
+]

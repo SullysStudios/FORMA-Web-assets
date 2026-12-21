@@ -63,10 +63,37 @@ function panel(name){
  all('[data-panel]').forEach(b=>b.classList.toggle('on',b.dataset.panel===name))
  if(['scenes','assets'].includes(name)){gallery=name;shelf();$('gallery').scrollTop=0}
 }
+const assetFilter={query:'',group:'',recent:false}
+function filterAssets(){
+ const terms=assetFilter.query.toLowerCase().trim().split(/\s+/)
+ let count=0
+ for(const list of $('gallery').querySelectorAll('.tiles')){
+  let matches=0
+  for(const card of list.children){
+   const id=Number(card.dataset.c.slice(6))
+   const match=(!assetFilter.recent||id>=240)&&(!assetFilter.group||category(id)===Number(assetFilter.group))&&terms.every(term=>metadata(id).tags.includes(term))
+   card.hidden=!match
+   if(match)matches++
+  }
+  list.hidden=list.previousElementSibling.hidden=!matches
+  count+=matches
+ }
+ $('assetCount').textContent=count?count+' templates':'No matches. Try another search.'
+}
 function shelf(){
  for(let k of ['scenes','assets'])$(k).classList.toggle('on',gallery===k)
  $('gallery').innerHTML=gallery==='scenes'?demos.map((s,i)=>'<button class="card '+(s.name===P.name?'active':'')+'" data-c="scene:'+i+'"><img src="scene'+i+'.webp" alt="">'+s.name+(s.name===P.name?icon('check'):'')+'</button>').join('')+'<button class="edge" data-c="blank">+ Blank scene</button><button class="edge" data-c="load">Import JSON</button>':
- '<div class="tools">'+[['text','Text','type'],['button','Button','cursor'],['light','Light','flower'],['dust','Stars','sparkle'],['image','Image','mountains'],['load','Import','import']].map(([id,n,s])=>btn(id,n,s,n)).join('')+'</div><a class="edge" href="library.html">'+icon('mix')+' Motion mixer</a>'+groups.map((g,k)=>!presets.some((_,i)=>category(i)===k&&!retired.has(i))?'':'<h3>'+g+'</h3><div class="tiles">'+presets.map(([n],i)=>category(i)===k&&!retired.has(i)?'<button data-c="asset:'+i+'"><img loading="lazy" src="'+i+'.webp" alt="">'+esc(n)+'</button>':'').join('')+'</div>').join('')
+ '<div class="tools">'+[['text','Text','type'],['button','Button','cursor'],['light','Light','flower'],['dust','Stars','sparkle'],['image','Image','mountains'],['load','Import','import']].map(([id,n,s])=>btn(id,n,s,n)).join('')+'</div><a class="edge" href="library.html">'+icon('mix')+' Motion mixer</a>'+'<div class="assetFilter"><input type="search" aria-label="Search templates" id="assetQuery" placeholder="Search by use or name"><select aria-label="Collection" id="assetGroup"><option value="">All collections</option>'+groups.map((name,k)=>presets.some((_,i)=>category(i)===k&&!retired.has(i))?'<option value="'+k+'">'+esc(name)+'</option>':'').join('')+'</select><label><input type="checkbox" id="assetNew"> New additions</label>'+(L()?.kind==='asset'&&!L().locked?'<label><input type="checkbox" id="assetSwap"> Replace selected layer</label>':'')+'<small role="status" id="assetCount"></small></div>'+groups.map((g,k)=>!presets.some((_,i)=>category(i)===k&&!retired.has(i))?'':'<h3>'+g+'</h3><div class="tiles">'+presets.map(([n],i)=>category(i)===k&&!retired.has(i)?'<button data-c="asset:'+i+'"><img loading="lazy" src="'+i+'.webp" alt="">'+esc(n)+'</button>':'').join('')+'</div>').join('')
+ if(gallery==='assets'){
+  const query=$('assetQuery'),group=$('assetGroup'),recent=$('assetNew')
+  query.value=assetFilter.query;group.value=assetFilter.group;recent.checked=assetFilter.recent
+  query.oninput=group.onchange=recent.onchange=()=>{
+   Object.assign(assetFilter,{query:query.value,group:group.value,recent:recent.checked})
+   filterAssets()
+   $('gallery').scrollTop=$('gallery').scrollTop>$('assetQuery').parentNode.offsetTop?0:$('gallery').scrollTop
+  }
+  filterAssets()
+ }
 }
 function timeline(){
  let pct=v=>v*100/P.duration+'%'
@@ -204,7 +231,7 @@ function inspector(reset=true){
   if(l.kind==='image')html=section('Image',input('alt','Alternative text','text','placeholder="Alternative text"')+choice('fit','Fit',['cover','contain','fill'])+range('radius','Corners',0,50))
   if(l.kind==='asset'){
    let id=l.cfg.id
-   html=section(groups[category(id)],(presets[id][6]?textField('cfg.text','Text separated by |'):'')+(supports(id,'colour')?colour('cfg.tint','Tint'):'')+(supports(id,'intensity')?range('cfg.detail',presets[id][5]):'')+(id>=39&&id<=44?range('cfg.density','Density',10,100)+range('cfg.radius','Point size'):'')+range('cfg.scale','Scale',40,160)+range('cfg.opacity','Opacity',.1,1,.05)+(supports(id,'speed')?range('cfg.speed','Speed',.1,2.5,.05):'')+check('cfg.interactive','Interactive')+check('cfg.reverse','Reverse')+'<small>'+esc(tips[id])+' in Preview</small>'+controlsNote(id,l.cfg))+section('Motion mixer',(usesMesh(id)&&!isCloud(id)?choice('cfg.finish','Material Lab',finishNames,true)+(l.cfg.finish?range('cfg.grain','Pattern scale')+range('cfg.angle','Angle',0,180)+range('cfg.sheen','Highlights'):choice('cfg.material','Material',['Chrome','Satin','Wire'],true)):choice('cfg.material','Material',['Bright','Soft','Outline'],true))+(usesMesh(id)?choice('cfg.rig','Camera',rigs,true)+range('cfg.travel','Travel'):'')+choice('cfg.physics','Physics',behaviours,true)+(supports(id,'intensity')?range('cfg.blend','Mix'):'')+range('cfg.damping','Damping')+choice('cfg.motion','Motion',['Float','Spin','Pulse','Scroll'],true))
+   html=section(groups[category(id)],(presets[id][6]?textField('cfg.text','Text separated by |'):'')+(supports(id,'colour')?colour('cfg.tint','Tint'):'')+(supports(id,'intensity')?range('cfg.detail',presets[id][5]):'')+(id>=39&&id<=44||id>=420&&id<440?range('cfg.density','Density',10,100)+range('cfg.radius','Point size'):'')+range('cfg.scale','Scale',40,160)+range('cfg.opacity','Opacity',.1,1,.05)+(supports(id,'speed')?range('cfg.speed','Speed',.1,2.5,.05):'')+check('cfg.interactive','Interactive')+check('cfg.reverse','Reverse')+'<small>'+esc(tips[id])+' in Preview</small>'+controlsNote(id,l.cfg))+section('Motion mixer',(usesMesh(id)&&!isCloud(id)?choice('cfg.finish','Material Lab',finishNames,true)+(l.cfg.finish?range('cfg.grain','Pattern scale')+range('cfg.angle','Angle',0,180)+range('cfg.sheen','Highlights'):choice('cfg.material','Material',['Chrome','Satin','Wire'],true)):choice('cfg.material','Material',['Bright','Soft','Outline'],true))+(usesMesh(id)?choice('cfg.rig','Camera',rigs,true)+range('cfg.travel','Travel'):'')+choice('cfg.physics','Physics',behaviours,true)+(supports(id,'intensity')?range('cfg.blend','Mix'):'')+range('cfg.damping','Damping')+choice('cfg.motion','Motion',['Float','Spin','Pulse','Scroll'],true))
   }
   html+=section(phone?'Phone transform':'Transform',row(number('box.x','X')+number('box.y','Y'))+row(number('box.w','W',1)+number('box.h','H',1))+range('angle','Rotation',-180,180)+range('alpha','Opacity')+choice('blend','Blend',['normal','screen','multiply','overlay','lighten','difference','plus-lighter'])+(phone?btn('inherit','Use desktop layout','','Use desktop layout'):''))+
    section('Layer',input('name','Layer name','text','maxlength="55"')+row(btn('up','Move forward','up','Front')+btn('down','Move back','down','Back')))
@@ -327,6 +354,10 @@ async function command(c){
  if(op==='image')return $('photo').click()
  if(op==='asset'){
   if(LissomePro.locked()&&LissomePro.tierOfId(i)==='pro'){toast(presets[i][0]+' is part of Pro. You can preview it in the Library.');return}
+  if(gallery==='assets'&&$('assetSwap')?.checked&&l?.kind==='asset'&&!l.locked){
+   const next=elementLayer(i)
+   before();l.cfg=next.cfg;l.name=next.name;render();panel('edit');return
+  }
   return add(elementLayer(i))
  }
  if(op==='text')return add(copyLayer())

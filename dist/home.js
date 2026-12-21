@@ -119,7 +119,7 @@ function chooseMood(i){
  code()
 }
 by('start').onclick=by('vibeOpen').onclick=()=>openScene(chosen,'',styleFor(chosen,mood<0?0:mood))
-const stars=[0,5,8,12,14,18,20,23,26,36,39]
+const stars=[240,263,285,306,321,346,367,384,408,425,441,463,484,501,527,546,565,582,605,623,643,665]
 const shown=new Set();[...stars,70,77,82,88,94,102,108,115,118,124,130,136,142,148].forEach(id=>{const g=category(id);if(shown.has(g)||retired.has(id))return;shown.add(g);card('reel',id,groups[g])})
 for(const [key,sign] of [['prev',-1],['next',1]])by(key).onclick=()=>by('reel').scrollBy({left:sign*(by('reel').firstChild.offsetWidth+18),behavior:paused?'instant':'smooth'})
 by('reel').onwheel=e=>{
