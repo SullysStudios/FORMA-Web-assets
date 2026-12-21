@@ -78,6 +78,7 @@
     else saved.add(current.slug)
     favourite()
     if (savedOnly()) filter()
+    shipState()
     try {localStorage.setItem(savedKey,JSON.stringify([...saved]))}
     catch {$('status').textContent='Saved for this tab only'}
   }
@@ -202,6 +203,90 @@
     link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),30000)
   }
+
+  // Branded shortlist: saved icons as light and dark SVG pairs in one ZIP, with a manifest and contrast notes.
+  const SURFACE={light:'#f5f4f9',dark:'#111115'}
+  const FALLBACK={light:'#18171f',dark:'#e1dfe9'}
+  const hexOk=v=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)
+  let kitName=''
+  const crcTable=new Uint32Array(256).map((_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0})
+  const crc32=bytes=>{let c=0xffffffff;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+  function zip(files) {
+    const enc=new TextEncoder(),parts=[],central=[]
+    let offset=0
+    for (const [name,text] of files) {
+      const n=enc.encode(name),d=enc.encode(text),crc=crc32(d)
+      const head=new DataView(new ArrayBuffer(30))
+      head.setUint32(0,0x04034b50,true);head.setUint16(4,20,true);head.setUint16(6,0x0800,true)
+      head.setUint32(14,crc,true);head.setUint32(18,d.length,true);head.setUint32(22,d.length,true);head.setUint16(26,n.length,true)
+      parts.push(head,n,d)
+      const rec=new DataView(new ArrayBuffer(46))
+      rec.setUint32(0,0x02014b50,true);rec.setUint16(4,20,true);rec.setUint16(6,20,true);rec.setUint16(8,0x0800,true)
+      rec.setUint32(16,crc,true);rec.setUint32(20,d.length,true);rec.setUint32(24,d.length,true);rec.setUint16(28,n.length,true);rec.setUint32(42,offset,true)
+      central.push(rec,n)
+      offset+=30+n.length+d.length
+    }
+    const size=central.reduce((t,x)=>t+x.byteLength,0)
+    const end=new DataView(new ArrayBuffer(22))
+    end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,size,true);end.setUint32(16,offset,true)
+    return new Blob([...parts,...central,end],{type:'application/zip'})
+  }
+  function shortlist() {
+    const picked=items.filter(item=>saved.has(item.slug))
+    const notes=[],manifest={generator:'Lissome motion icons',brandKit:kitName||null,settings:{weight:mix.weight,duration:mix.duration,trigger:mix.trigger},surfaces:SURFACE,icons:[]}
+    const files=[]
+    const accentSeen={}
+    for (const item of picked) {
+      const entry={slug:item.slug,name:item.name,files:{}}
+      for (const tone of ['light','dark']) {
+        const surface=SURFACE[tone]
+        let ink=hexOk(mix.ink)?mix.ink:FALLBACK[tone],adjusted=false
+        if (ratio(ink,surface)<3) {ink=FALLBACK[tone];adjusted=true}
+        if (ratio(mix.accent,surface)<3) accentSeen[tone]=ratio(mix.accent,surface)
+        const name=item.slug+'-'+tone+'.svg'
+        files.push([name,svg(item,{...mix,ink})])
+        entry.files[tone]={file:name,ink,accent:mix.accent,inkAdjusted:adjusted,inkContrast:Number(ratio(ink,surface).toFixed(2)),accentContrast:Number(ratio(mix.accent,surface).toFixed(2))}
+        if (adjusted) notes.push(item.slug+' '+tone+': brand ink was under 3:1, used '+ink)
+      }
+      manifest.icons.push(entry)
+    }
+    for (const tone of Object.keys(accentSeen)) notes.push('Accent is '+accentSeen[tone].toFixed(1)+':1 on the '+tone+' surface. Check it before shipping.')
+    manifest.warnings=[...new Set(notes)]
+    return {files:[['manifest.json',JSON.stringify(manifest,null,2)],...files],count:picked.length,warnings:manifest.warnings}
+  }
+  function shipState() {
+    $('ship').disabled=!saved.size
+    $('ship').textContent=saved.size?'Download '+saved.size+' saved as ZIP ↓':'Download shortlist ZIP ↓'
+  }
+  $('kit').onchange=async()=>{
+    const file=$('kit').files[0]
+    if (!file) return
+    try {
+      const kit=JSON.parse(await file.text())
+      if (!kit||typeof kit!=='object'||Array.isArray(kit)) throw Error('Brand kit must be a JSON object')
+      let used=[]
+      for (const key of ['ink','accent']) if (kit[key]!==undefined) {
+        if (!hexOk(kit[key])) throw Error('Brand kit '+key+' must be a #rrggbb colour')
+        mix[key]=kit[key].toLowerCase();$(key).value=mix[key];used.push(key)
+      }
+      if (!used.length) throw Error('Brand kit has no ink or accent colour')
+      kitName=file.name
+      $('shipStatus').textContent='Applied '+used.join(' and ')+' from '+file.name
+      preview()
+    } catch (e) {
+      $('shipStatus').textContent='Could not use that kit: '+e.message
+    }
+  }
+  $('ship').onclick=()=>{
+    const out=shortlist()
+    const link=document.createElement('a')
+    link.download='lissome-icon-shortlist.zip'
+    link.href=URL.createObjectURL(zip(out.files))
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+    $('shipStatus').textContent=out.count+' icons, '+(out.files.length-1)+' SVGs'+(out.warnings.length?'. '+out.warnings.join(' '):'. Contrast checks passed.')
+  }
+  shipState()
   select(current,!!linked)
   filter()
 })()

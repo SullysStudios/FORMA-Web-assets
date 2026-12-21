@@ -58,6 +58,13 @@
 <p id="contrast" role="status"></p>
 </section>
 <div class="actions"><button class="primary" id="copy">Copy SVG</button><button id="download">Download SVG ↓</button></div>
+<section class="ship" aria-labelledby="shipTitle">
+<h3 id="shipTitle">Export your shortlist</h3>
+<p id="shipHint">Save icons with ☆, then download them together as light and dark SVG pairs.</p>
+<label class="kit">Brand kit (optional JSON)<input type="file" id="kit" accept="application/json,.json"></label>
+<button id="ship" disabled>Download shortlist ZIP ↓</button>
+<p id="shipStatus" role="status"></p>
+</section>
 <div class="bottom"><button id="share">Copy mix link</button><span id="status" role="status"></span></div>
 <textarea id="manual" hidden readonly aria-label="Copy manually"></textarea>
 </article>
