@@ -21,3 +21,8 @@ header{gap:3px;padding:0 7px}header button,header a,header .edge{padding:0 6px;m
 #scrubTime{flex:none;display:block;width:calc(100% - 24px);margin:1px 12px;height:26px;accent-color:#c7aaff;cursor:ew-resize}#scrubTime:focus-visible{outline:2px solid #dabfff}#curvePreset{width:100%;margin:5px 0}
 @media(max-width:440px){header{min-width:0}header #rename{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow:hidden}header #rename #name{max-width:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header #rename em{flex:none}}
 .whyMissing{font-size:.82rem;color:#b9b4c7;margin:2px 0}.whyMissing summary{min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:#cdc7dc}.whyMissing summary:focus-visible{outline:2px solid #a886ff;outline-offset:2px}.whyMissing p{margin:0 0 6px;line-height:1.5}.unusedNote{display:block;color:#b9b4c7;line-height:1.45}
+#gallery .assetFilter{display:grid;gap:8px;padding:10px 0;background:var(--panel,#15151b);position:sticky;top:0;z-index:2;font-size:12px}
+.assetFilter :is(input[type=search],select){width:100%;min-width:0;border:1px solid var(--line);background:#1c1c24;color:#fafaff;border-radius:8px;padding:8px}
+.assetFilter label{display:flex;align-items:center;gap:6px}
+.assetFilter input[type=checkbox]{width:14px;height:14px;accent-color:#bea6ff}
+#gallery [hidden]{display:none}

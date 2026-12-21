@@ -2,7 +2,7 @@ let metricTimer
 const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const serial=c=>JSON.stringify(c,null,2).replaceAll('<','\\u003c').replaceAll('>','\\u003e')
 const fileURL=s=>!s||(/^(https?:\/\/|mailto:|tel:|#|\/(?!\/)|\.\.?\/)/i.test(s)&&!s.includes('\\'))
-const isLink=i=>[11,23,24,25,64,65,66,76,77,81,234,235,236].includes(i)||(i>=112&&i<=118)||i===122||i===123||i===125||(i>=136&&i<=141)
+const isLink=i=>(i>=580&&i<640)||(i>=380&&i<400)||(i>=460&&i<480)||[11,23,24,25,64,65,66,76,77,81,234,235,236].includes(i)||(i>=112&&i<=118)||i===122||i===123||i===125||(i>=136&&i<=141)
 function encodeFile(file,limit=1024){
  return new Promise((resolve,reject)=>{
   if(!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(file.type)||file.size>16000000){reject(Error('Choose an SVG, PNG, JPEG or WebP under 16 MB.'));return}
@@ -16,10 +16,10 @@ function encodeFile(file,limit=1024){
  })
 }
 $('edit').onclick=()=>{
- const {id}=state,links=isLink(id),fields=state.text.split('|'),many=[17,19,23,24,25,64,65,66,118,120,122,126,127,128,234,235,236].includes(id)||id===227,photos=(id>=88&&id<=99)||[55,56,57,127,226,227].includes(id)||[8,9,10,48,49,50,13,15,16,18,19,22,24].includes(id),images=[...state.images]
+ const {id}=state,links=isLink(id),fields=state.text.split('|'),many=[17,19,23,24,25,64,65,66,118,120,122,126,127,128,234,235,236].includes(id)||id===227||(id>=380&&id<400),photos=(id>=280&&id<300)||[320,335,394].includes(id)||(id>=500&&id<540)||(id>=88&&id<=99)||[55,56,57,127,226,227].includes(id)||[8,9,10,48,49,50,13,15,16,18,19,22,24].includes(id),images=[...state.images]
  const stats=category(id)===16,scalar=[100,102,104,105].includes(id)
- const statFields=['Title',id===102?'Route count':id===104||id===105?'Percentage':scalar?'Total':'Values',scalar?'Caption':'Labels']
- if(stats)while(fields.length<(id===100?2:3))fields.push('')
+ const statFields=['Title',id===102?'Route count':id===104||id===105?'Percentage':scalar?'Total':'Values',scalar?'Caption':'Labels','Suffix']
+ if(stats)while(fields.length<(id===100?2:id>=540?4:3))fields.push('')
  modal('Edit '+presets[id][0],'<form id="content"><div id="items" class="links"></div>'+(many?'<div class="actions"><button type="button" class="action" id="removeItem">Remove last</button><button type="button" class="action" id="addItem">Add item</button></div>':'')+(links?'<small>Use a full URL, #section or /path. Blank destinations emit a forma:select event in the embed.</small>':'')+(stats&&!scalar?'<small>Enter comma-separated numbers in Values and matching comma-separated names in Labels.</small>':'')+(id===122?'<small>Add a third item with a date such as 2027-03-01 to count down to it. Without a date the clock runs as a demo.</small>':'')+(id===22?'':'<div class="field"><label for="typeface">Typeface</label><input type="text" maxlength="56" id="typeface"><small>Use a font available on your website.</small></div>')+'<div id="photos"></div><p id="message" role="alert" class="statusline"></p><div class="actions"><button class="primary" id="applyContent">Apply changes</button></div></form>')
  if($('typeface'))$('typeface').value=state.font
  let pending=0
@@ -27,6 +27,11 @@ $('edit').onclick=()=>{
   let row=document.createElement('div'),i=$('items').childElementCount+1
   if(!links)row.style.gridTemplateColumns='1fr'
   row.innerHTML='<input aria-label="Text '+i+'" type="text" maxlength="'+(many?26:52)+'" required pattern="[^\\|]+" placeholder="Text '+i+'">'+(links?'<input aria-label="Destination '+i+'" type="text" maxlength="500" placeholder="/projects">':'')
+  if(id>=580&&id<640){
+   const fields=id<600?['Action','Brand','Tagline','Edition','Specimen']:['Option 1','Option 2','Option 3','Heading','Detail 1','Detail 2','Detail 3']
+   row.firstElementChild.setAttribute('aria-label',fields[i-1]||'Text '+i)
+   if(i>(id<600?1:3)){row.lastElementChild.hidden=true;row.style.gridTemplateColumns='1fr'}
+  }
   if(stats&&statFields[i-1]){
    const label=statFields[i-1]
    row.firstElementChild.setAttribute('aria-label',label)
@@ -39,7 +44,7 @@ $('edit').onclick=()=>{
  function photoFields(){
   if(!photos)return
   $('photos').replaceChildren()
-  for(let i=0;i<([8,9,10,48,49,50,16].includes(id)?2:[55,57].includes(id)?5:id===227?Math.max(0,$('items').childElementCount-1):[19,24,127].includes(id)?$('items').childElementCount:1);i++){
+  for(let i=0;i<(id===394?$("items").childElementCount:(id>=280&&id<300)||[8,9,10,48,49,50,16,500,509,513,518].includes(id)?2:[55,57].includes(id)?5:id===227?Math.max(0,$('items').childElementCount-1):[19,24,127].includes(id)?$('items').childElementCount:1);i++){
    let field=document.createElement('div')
    field.innerHTML='<div class="row"><label for="upload'+i+'">'+(id===127?'Photo ':id>=94&&id<=99?'Logo ':id>=88&&id<=93?'Screenshot ':'Image ')+''+(i+1)+'</label><button class="action" type="button">Remove</button></div><input id="upload'+i+'" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml">'
    let b=field.querySelector('button'),input=field.querySelector('input');b.hidden=!images[i]
@@ -161,7 +166,7 @@ function output(c,format='embed',bg=true,tokens){
  let title=presets[c.id][0],back=bg?'radial-gradient(ellipse at center,'+c.tint+'32,transparent 74%),#131317':'transparent',full=format==='html',story=c.motion===3
  if(format==='json')return JSON.stringify(toSpec(c),null,2)
  const settings='// Lissome settings — edit the JSON below or copy it into Lissome.\nconst lissomeSettings = '+serial({spec:'forma/1',kind:'template',template:c})+';\n// End Lissome settings\n'
- let bundle=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
+ let bundle=[usesMesh,samplePath,usesMesh(c.id)?Forma:studioSource([c.id]),mountTemplate].map(fn=>fn.toString()).join('\n')
  if(format==='module')return (tokens===undefined?'':tokenBlock(tokens,format))+settings+'// Call mount(canvas) in a sized container. Call the returned .destroy() on unmount.\n// Poster: a tint gradient shows until the first frame (poster:\"css background\" to change, poster:false to skip).\n// Pause button: mount(canvas,{controls:"#slot"}) places it, controls:false hides it (then call canvas.forma.set({paused}) yourself).\n// Style it with --forma-pause-bg, -ink, -border, -radius, -font, -focus, -right, -bottom and -z.\nexport const preset=lissomeSettings.template;\nexport function mount(canvas,overrides={}){return mountTemplate(canvas,{...preset,...overrides})}\n'+bundle
  let block='<div style="width:100%;position:relative;'+(story?'height:300vh;':'')+'"><div style="width:100%;height:'+(full||story?'100dvh':'clamp(320px,60vh,840px)')+';'+(story?'position:sticky;top:0;':'')+'background:'+back+'">'+
  '<canvas aria-label="'+escapeText(c.text||title)+'"></canvas>\n<script>\n(()=>{\n'+settings+bundle+'\nmountTemplate(document.currentScript.previousElementSibling,lissomeSettings.template);\n})();\n<\/script>\n</div></div>'
@@ -231,7 +236,7 @@ $('export').onclick=()=>{
   $('bgrow').hidden=i===2||i===3;$('bg').setAttribute('aria-checked',bg)
   const platform=platformFormats[format]
   if(platform){
-   const runtime=[usesMesh,samplePath,usesMesh(c.id)?Forma:Studio,mountTemplate].map(fn=>fn.toString()).join('\n')
+   const runtime=[usesMesh,samplePath,usesMesh(c.id)?Forma:studioSource([c.id]),mountTemplate].map(fn=>fn.toString()).join('\n')
    $('code').value=platformExport(format,c,runtime,presets[c.id][0],bg)
   }else $('code').value=format==='react'?reactCode(c,bg):output(c,format,bg,tokenOn()&&['embed','html','module'].includes(format)?tokenName():undefined)
   tokenRow.hidden=!['embed','html','module'].includes(format)
@@ -410,7 +415,7 @@ $('tools').onclick=()=>{
 }
 function developerRegistry(){
  const name=slug(presets[state.id][0]),file=name+'.mjs'
- modal('Developer registry','<p>Download the original module for <b>'+escapeText(presets[state.id][0])+'</b>. For your custom mix use Export code and choose Module.</p><div class="row"><a class="action" href="registry/'+file+'" download>Get module</a><a class="action" href="registry.json" download>Get registry</a></div><p>Place the module beside your page and give the canvas a sized parent.</p><textarea id="example" aria-label="Module example" readonly></textarea><p>The JSON catalogue lists all 118 templates. Resolve file paths relative to the catalogue URL.</p>')
+ modal('Developer registry','<p>Download the original module for <b>'+escapeText(presets[state.id][0])+'</b>. For your custom mix use Export code and choose Module.</p><div class="row"><a class="action" href="registry/'+file+'" download>Get module</a><a class="action" href="registry.json" download>Get registry</a></div><p>Place the module beside your page and give the canvas a sized parent.</p><textarea id="example" aria-label="Module example" readonly></textarea><p>The JSON catalogue lists all '+presets.length+' templates. Resolve file paths relative to the catalogue URL.</p>')
  $('example').value="import { mount } from './"+file+"'\nconst scene = mount(document.querySelector('canvas'))\n// On unmount, call scene.destroy()"
 }
 function downloadPack(){
