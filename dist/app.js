@@ -145,7 +145,7 @@ groups.forEach((name,i)=>{
 })
 // Keep keyboard order identical to the featured collection order.
 const categoryButtons=Array.from($('categories').children)
-$('categories').prepend(...[0,9,10].map(i=>categoryButtons[i]))
+$('categories').prepend(...[0,10,11].map(i=>categoryButtons.find(b=>+b.dataset.category===i)))
 categoryButtons[0].insertAdjacentHTML('afterend','<a class="motionLink" href="motion-icons.html">'+icon('wand')+'Motion icons <small>200</small></a>')
 {const bar=$('categories'),edge=()=>{bar.dataset.more=bar.scrollLeft+bar.clientWidth<bar.scrollWidth-2?'end':'';bar.dataset.less=bar.scrollLeft>2?'start':''};bar.addEventListener('scroll',edge,{passive:true});addEventListener('resize',edge);requestAnimationFrame(edge)}
 function renderTiles(){
@@ -170,20 +170,20 @@ $('browse').onclick=()=>{
   for(const value of [...new Set(meta.filter(m=>!m.retired).map(m=>m[k]))].sort())el.add(new Option(value,value))
   filters.append(el);return el
  })
- filters.insertAdjacentHTML('afterend','<label><input type="checkbox" id="lightOnly"> Mobile-safe only · estimated by effect complexity</label>')
+ filters.insertAdjacentHTML('afterend','<label><input type="checkbox" id="newOnly"> New additions</label><label><input type="checkbox" id="lightOnly"> Mobile-safe only · estimated by effect complexity</label>')
  function show(){
   $('findIcons').href='motion-icons.html?q='+encodeURIComponent($('query').value)
   const q=$('query').value.toLowerCase().trim().split(/\s+/)
   $('results').replaceChildren()
   meta.forEach((m,i)=>{
-   if(m.retired||!q.every(t=>m.tags.includes(t))||($('lightOnly').checked&&!m.light)||selects.some((el,j)=>el.value&&m[fields[j]]!==el.value))return
+   if(m.retired||($('newOnly').checked&&i<240)||!q.every(t=>m.tags.includes(t))||($('lightOnly').checked&&!m.light)||selects.some((el,j)=>el.value&&m[fields[j]]!==el.value))return
    const item=tile(i),info=document.createElement('small')
    info.textContent=m.use+' · '+m.colour+(m.light?' · Mobile-safe':'')
-   item.title=m.tags;item.append(info);$('results').append(item)
+   item.title=m.reason||m.tags;item.append(info);$('results').append(item)
   })
   if(!$('results').childElementCount)$('results').textContent='No matching templates.'
  }
- filters.onchange=$('lightOnly').onchange=show
+ filters.onchange=$('newOnly').onchange=$('lightOnly').onchange=show
  $('downloadAll').onclick=downloadPack;$('query').oninput=show;show();$('query').focus()
 }
 function fillSelect(el,values){values.forEach((v,i)=>{if(el.id==='behaviour'||!retired.has(i))el.add(new Option(v,i))})}
@@ -329,7 +329,7 @@ function sync(){
  $('modelTools').hidden=!usesMesh(id);$('shapeSource').value=state.shape||'';$('shapeSource').disabled=!!state.model
  $('removeModel').hidden=!state.model
  $('modelStatus').textContent=state.model?state.model.indices.length/3+' triangles · Stored in this preset':'Local GLB or embedded glTF · 16 MB'
- $('cloudTools').hidden=id<39||id>44||!!state.shape||!!state.model
+ $('cloudTools').hidden=!(id>=39&&id<=44||id>=420&&id<440)||!!state.shape||!!state.model
  $('shape').value=id;$('behaviour').value=state.physics
  let donor=presets.findIndex((v,i)=>!retired.has(i)&&v[1]===tint&&v[2]===material&&(!solid(id)||setup(i).finish===state.finish));$('surface').value=donor<0?'custom':donor
  $('reverse').setAttribute('aria-checked',state.reverse)

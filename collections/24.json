@@ -1,0 +1,22 @@
+[
+  ["Rolling Cycloid","#ffa17c","Tracer reach","","Move to change the rolling radius","A luminous pen rides a rolling wheel and leaves its exact curve behind, linking circular motion and linear travel for a mechanics lesson."],
+  ["Escapement Train","#efc678","Tooth length","","Move to shift the drive phase","Three meshed wheels counterrotate at tooth-count ratios, giving a precision workshop an immediately readable signature."],
+  ["Probability Pins","#69dece","Rebound height","","Move to bias the drop","Balls follow reproducible binary paths through a pin board while the catch bins trace their distribution, an intuitive introduction to sampling."],
+  ["Hanging Cable","#a5b7ff","Cable slack","","Move the right support","A chain settles into a catenary between supports at unequal heights, showing the structural role of tension on an architecture page."],
+  ["Soap Junctions","#f0aaff","Surface tension","","Move to disturb the bubbles","A rising raft of iridescent films flattens along shared boundaries, giving a skincare ingredient story a light tactile surface."],
+  ["Variable Focus","#82cdff","Lens power","","Move to tilt the light","Parallel rays converge through a polished lens at an adjustable focus, illustrating how optical power changes an image."],
+  ["Crosshead Drive","#fd9f67","Crank radius","","Move to rotate the drive","A connecting rod converts a crank orbit into a constrained piston stroke for an engineering product breakdown."],
+  ["Counterweight","#a1f7c8","Load ratio","","Move to shift the fulcrum","A weighted beam responds to leverage with hanging masses that stay vertical, making trade-offs visible on a comparison page."],
+  ["Wing Tunnel","#94ddff","Camber","","Move vertically to change incidence","Streamlines separate around a swept foil and accelerate near the leading edge, offering an interactive introduction to aerodynamic shaping."],
+  ["Vortex Street","#ff91ba","Wake width","","Move the obstacle","Counterrotating wisps stagger downstream of a cylinder to make wake formation visible for a marine engineering story."],
+  ["Diffraction Gate","#bdadff","Slit spacing","","Move to change the wavelength","Two gaps turn straight wavefronts into intersecting arcs, with a receiver showing where their phases reinforce one another."],
+  ["Chassis Travel","#b6da59","Damping","","Move to increase road roughness","Two unsprung wheels follow a moving road beneath a quieter suspended body, explaining ride isolation on an automotive page."],
+  ["Harbour Buoy","#56dcd9","Wave height","","Move to change the waterline","A striped buoy tilts with the local slope of a layered swell, creating a marine marker with a credible waterline."],
+  ["Gimbal Lock","#ebb06e","Axis tilt","","Move to turn the outer cage","Nested orthogonal rings precess around a bright rotor, giving camera stabilisation features an inspectable mechanical diagram."],
+  ["Rotating Table","#bea2fe","Spin rate","","Move to change launch direction","Straight throws appear to curve across a turning reference grid, making rotating-frame motion concrete for a science feature."],
+  ["Sand Regulator","#f6c069","Flow width","","Move to shift the falling stream","A trickle of grains transfers between glass chambers as one pile recedes and another grows, supporting a calm waiting state."],
+  ["Hinged Lattice","#79e5bc","Opening angle","","Move to open the lattice","Neighbouring squares rotate in opposite directions around common corners, demonstrating a sheet that grows in both dimensions."],
+  ["Convection Cells","#ff885d","Cell width","","Move to push warm air upwards","Trails alternate rising and falling columns between warm and cool plates, making passive ventilation understandable in a building feature."],
+  ["Resonant Plate","#a8bfff","Excitation","","Move to mix vibration modes","A wire membrane develops travelling nodes and antinodes as two modes interfere, giving a sound installation a physical visual identity."],
+  ["Ballistic Range","#fa9d87","Initial speed","","Move vertically to aim","A launcher sends projectiles along parabolas with progressively smaller rebounds, giving a sports explainer a tangible angle and range study."]
+]

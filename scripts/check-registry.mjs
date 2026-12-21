@@ -27,3 +27,19 @@ assert(page.includes('function usesMesh(')&&page.includes('function Forma(')&&pa
 assert(page.includes(pose.toString()))
 l.curve=[-4,0,1,7];assert.throws(()=>fromSpec(JSON.parse(portable(scene,'json'))))
 console.log(catalog.templates.length+' module imports and thumbnails verified. Custom curves, bounds and mixed scene exports passed.')
+
+// The expansion is append-only. A repeated image or reason should be reviewed.
+{
+ const additions=catalog.templates.slice(240,680)
+ const sections=new Map()
+ const covers=new Set()
+ for(const t of additions){
+  assert(!t.retired && t.reason?.length>34,t.slug)
+  sections.set(t.group,1+(sections.get(t.group)||0))
+  covers.add(fs.readFileSync(t.thumbnail,'base64'))
+ }
+ assert.equal(sections.size,22)
+ for(const [name,count] of sections)assert.equal(count,20,name)
+ assert.equal(covers.size,440)
+ assert.equal(new Set(additions.map(t=>t.reason)).size,440)
+}
