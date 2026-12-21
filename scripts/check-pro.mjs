@@ -112,6 +112,8 @@ try{
  }
  assert(/Made with Lissome/.test(files('free-html')[0][1])&&/lissome-credit/.test(files('free-html')[0][1]))
  for(const f of ['vue','svelte','framer','wordpress','shopify','preset'])assert(!/Made with/.test(files('free-'+f).map(x=>x[1]).join('')),f+' must stay untouched')
+ // With a site in brand.json the credit is a keyboard-reachable link to it, otherwise plain text.
+ if(brand.site){const h=files('free-html')[0][1];assert(h.includes('<a class="lissome-credit" data-lissome-credit href="'+brand.site+'" rel="noopener">'),'credit links to the brand site')}
  // The credit never breaks a page: one pill, before </body>, print-hidden, focus ring defined.
  const html=files('free-html')[0][1];assert.equal((html.match(/data-lissome-credit/g)||[]).length,1);assert(html.lastIndexOf('data-lissome-credit')<html.lastIndexOf('</body>'));assert(/@media print\{\.lissome-credit\{display:none\}\}/.test(html)&&/:focus-visible/.test(html))
  console.log('Pro (browser): state machine, expiry, tamper, wrong key, corrupt and blocked storage, preview vs enforced, and credit parity with the CLI passed ('+[...new Set(checked)].join(', ')+').')

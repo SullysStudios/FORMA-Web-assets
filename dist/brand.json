@@ -3,7 +3,7 @@
  "legacyName": "Forma",
  "name": "Lissome",
  "status": "Lissome chosen 19 Dec 2026. Trade mark clearance pending.",
- "site": null,
+ "site": "https://lissome-sigma.vercel.app",
  "mcpEndpoint": null,
  "npmPackage": null,
  "cliCommand": "lissome",
