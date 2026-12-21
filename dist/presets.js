@@ -46,7 +46,7 @@ function setup(id){
   235:['index.html','library.html','gallery.html','essentials.html','brands.html','pricing.html'],
   236:['gallery.html','library.html','brands.html'],
  }
- const urls=(destinationPaths[id]||[]).map(path=>'https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/'+path)
+ const urls=(destinationPaths[id]||[]).map(path=>'https://lissome-sigma.vercel.app/'+path)
  const [finish,rig,force]=studies[id-29]||[0,0,0]
  return {density:65,radius:55,finish,grain:50,angle:0,sheen:50,rig,travel:50,id,tint,material,motion,detail,text,scale:100,speed:1,interactive:true,physics:id<5?id:force,blend:id<5?68:usesMesh(id)?34:0,damping:48,reverse:false,font:'Inter',quality:1,frameCap:0,urls,images:[],track:[],paused:false}
 }

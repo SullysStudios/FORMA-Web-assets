@@ -1,6 +1,6 @@
 # Lissome Motion Lab
 
-[Live demo](https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/) · [Library](https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/library.html) · [Composer](https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/composer.html) · [Page builder](https://forma-motion-lab-ka57.mawaiss564.chatgpt.site/builder.html)
+[Live demo](https://lissome-sigma.vercel.app/) · [Library](https://lissome-sigma.vercel.app/library.html) · [Composer](https://lissome-sigma.vercel.app/composer.html) · [Page builder](https://lissome-sigma.vercel.app/builder.html)
 
 This repository contains the editable website and the Lissome Motion MCP server. The static application lives directly in **dist/**. Keep that folder under version control. It contains the original JavaScript, HTML and CSS, as well as the generated template modules.
 
