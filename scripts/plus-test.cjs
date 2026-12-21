@@ -27,8 +27,8 @@ require('./browser.cjs').run(async({browser,url})=>{
    else if(id==='otp-code')await root.locator('input').first().fill('7')
    else if(id==='file-drop')await root.locator('input[type=file]').setInputFiles({name:'a.txt',mimeType:'text/plain',buffer:Buffer.from('a')})
    else if(id==='save-state')await root.locator('textarea').fill('note')
-   else if(['step-form','checkout-steps'].includes(id))await root.locator('button').nth(1).press('Enter')
-   else await root.locator('button:visible,summary:visible').nth(id==='chapter-spy'?1:0).press('Enter')
+   else if(['step-form','checkout-steps'].includes(id))await root.locator('button').nth(1).click()
+   else await root.locator('button:visible,summary:visible').nth(id==='chapter-spy'?1:0).click()
    if(['command-search','mobile-drawer','zoom-print','lightbox'].includes(id)){
     assert(await root.locator('dialog').isVisible(),id)
     await page.keyboard.press('Escape')
@@ -65,7 +65,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   assert.equal(await hold.innerText(),'Hold to archive')
   await page.mouse.up()
   assert.equal(await hold.innerText(),'Restore')
-  await page.locator('#price-grid button').filter({hasText:'Annual'}).press('Enter')
+  await page.locator('#price-grid button').filter({hasText:'Annual'}).click()
   const annualPrices=['£90','£18','£210','£42']
   await page.waitForFunction(prices=>Array.from(document.querySelectorAll('#price-grid td'),cell=>cell.textContent).join('|')===prices,annualPrices.join('|'))
   assert(await page.locator('#bottom-dock [data-fx] button').evaluateAll(bs=>bs.every(b=>b.scrollWidth<=b.clientWidth+1)))
