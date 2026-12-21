@@ -1712,6 +1712,3106 @@
    "colour",
    "personality",
    "brand"
+  ],
+  "loom-torus": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "fluted-amphora": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "nautilus-chamber": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "iris-turbine": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "pillow-block": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "offset-orrery": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "cantilever-stair": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "vortex-funnel": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "lantern-fold": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "chain-coupling": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "saddle-canopy": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "lobed-resonator": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "flux-coils": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "cut-gem-halo": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "prismatic-causeway": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "catenary-mobile": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "pulse-spool": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "porcelain-bloom": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "figure-eight-track": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "accordion-bellows": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand",
+   "shape"
+  ],
+  "tidal-mirror": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "saddle-stitch": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "foil-proof": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "glass-rule": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "trail-letters": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "kiln-relief": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "suspended-type": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ink-register": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "velocity-cuts": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "star-catalogue": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pleated-poster": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "measure-type": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "contour-fill": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "index-couplets": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "swivel-spine": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "anatomy-guides": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "marble-inlay": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ticket-punch": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "equinox-type": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "typesetter-blocks": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "zip-fastener": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "orbit-transfer": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "contact-wash": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "projection-reel": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "topographic-crossing": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "scissor-wings": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "vortex-thread": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ink-roller": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "starburst-cut": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "granary": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "woven-exposure": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "tide-gate": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "folded-map": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "train-window": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "letterpress-screen": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "clockwork-lock": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "puzzle-drop": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "diamond-conveyor": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "page-curl-ribbon": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "gatefold-release": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "harmonic-plotter": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "kaleidoscope-bench": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "relief-survey": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "heat-imprint": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pricing-balance": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "focus-pull": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "stereo-position": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "print-inspector": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "architect-louvres": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "cutaway-floor": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "tidal-clock": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "night-sign": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "prism-splitter": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "darkroom-bath": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "vinyl-scrub": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "balance-mechanism": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "wind-tunnel": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "silk-loom": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "echo-finder": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "layer-inspection": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "vinyl-pull": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ceramic-pour": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pocket-flash": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "soft-beam": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "bottle-bloom": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "key-travel": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "gift-drawer": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "cycling-profile": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "coffee-ritual": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "iridescent-case": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "sun-filter": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "chronograph-dial": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "vault-sleeve": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "nib-study": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "studio-monitor": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "paper-wings": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "jewellery-orbit": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "precision-grind": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "travel-ready": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "running-sole": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "lens-teardown": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "watershed-atlas": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pattern-cutting": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "lunar-departure": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "foundry-proof": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "building-exploded": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "record-to-master": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "fibre-spinning": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "coffee-extraction": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "line-to-landmark": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "solar-daybook": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "strata-borehole": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "carbon-path": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "kinetic-binding": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "potters-wheel": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "transit-branches": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "roll-development": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "archive-index": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "seismic-dispatch": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "reentry-shield": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "polar-film": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "halo-transit": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "interference-basin": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "contour-melt": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pleated-organza": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "diamond-diffuser": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "afterglow-well": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "waterline-sun": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "reed-glass": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "magnetogram": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "neon-canyon": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "lava-suspension": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pearl-dial": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "paper-marbling": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "window-caustic": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "liquid-horizon": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "lenticular-fan": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "aurora-veil": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "stress-fracture": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "signal-vinyl": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "transfer-map": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "channel-strip": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "visa-stamps": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "block-directory": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "signal-fan": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "chapter-margins": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "flight-indicators": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "wayfinder-steps": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "record-crate": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "masonry-atlas": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "coastal-buoys": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "crossing-lines": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "library-spines": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "court-plan": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "gallery-mat": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "circular-timetable": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "cord-finder": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "park-trail": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "section-flags": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "date-ladder": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "summit-observatory": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "headland-light": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "vermilion-crossing": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "canyon-walls": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "wind-lease": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "saturn-outpost": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "highline-gondolas": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "rice-terraces": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "kelp-cathedral": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "midnight-interchange": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "caldera-watch": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "balloon-valley": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "viaduct-express": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "orchard-rows": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "spore-lanterns": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "salt-pan-mirage": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "regatta-sound": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "glacier-slope": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "night-ferry-window": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "container-quay": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "tidal-atlas": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "duplex-signal": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "glass-dandelion": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "aperture-rush": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "reef-colony": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "satin-fold": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "snow-globe-study": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "transfer-routes": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "quartz-assembly": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "signal-canopy": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "paper-jovian": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "fountain-court": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "polar-curtains": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ash-letters": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "orbital-dock": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "monsoon-window": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "sunlit-spores": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "probability-fan": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "seismic-locator": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "falling-weave": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "chroma-caul": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "cellular-atlas": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "axiom-angles": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "solar-occlusion": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "porcelain-flight": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "echo-sounder": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "auric-script": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "vaulted-hall": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "carbon-weave": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "frost-branches": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "etched-meridian": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "molten-cove": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "spectrum-spine": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "quartz-scatter": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "gossamer-loop": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "mica-mosaic": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "turbine-scrollwork": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "perforated-light": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ink-tributaries": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "architectural-noon": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "bookmark-fold": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "listen-switch": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "calendar-tearoff": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "palette-invert": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "parcel-seal": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "shuffle-tracks": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "meter-boost": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "notice-stack": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "reveal-key": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "reading-focus": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "sync-arcs": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "foldout-plus": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "route-reversal": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "frame-fit": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "queue-ticket": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "side-panel-tab": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "quality-steps": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "offline-pin": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pin-to-top": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "loop-toggle": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "drafting-crosshair": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "marquee-wheel": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "echo-locator": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "koi-guide": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "vine-scribe": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "prismatic-pennant": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ripple-finder": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "silk-suspension": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "tile-impression": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "print-loupe": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "tailor-stitch": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "vector-compass": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "perforated-type": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "chisel-stroke": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "colour-split": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "trail-typesetter": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "contour-probe": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pressure-keys": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "orbiting-frames": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "bezier-pen": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "fold-open": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "training-watch": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "reader-ink": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "car-console": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pocket-console": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "till-receipt": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "smart-mirror": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "photo-loupe": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "music-wheel": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "twin-campaign": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "stream-desk": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "desk-signage": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "tablet-canvas": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "wrist-handoff": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "camera-finder": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pocket-translator": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "portable-cinema": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "weather-station": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "code-pair": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "patent-display": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "fan-imprint": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "quarry-cut": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "signal-relay": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "botanic-press": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "crossing-tape": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "magnetic-north": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "night-transit": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "rail-stamp": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "prism-return": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "arch-riser": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "dot-foundry": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ferry-crossing": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "fold-compass": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "plotter-pass": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "parallel-paths": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "spin-inlay": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "high-tide-seal": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "silk-unwind": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "lockstep-mark": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "radiant-crown": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "capability-radar": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "budget-mosaic": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "distance-pins": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "net-sentiment": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "run-total": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "seat-distribution": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "wind-rose": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "plan-and-actual": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "session-clocks": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "unit-census": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "effort-return": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "quota-tracks": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "density-bins": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "position-shift": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "share-stream": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "span-windows": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "portfolio-bubbles": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "percentile-stair": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "cost-balance": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "volume-ribbon": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "alpine-relief": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "satin-hem": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "wire-bridge": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "eclipse-chain": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "paper-fringe": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "sound-ribbon": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "rail-junction": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "wheat-border": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "mechanical-teeth": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "beacon-chain": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "contour-stitch": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "kite-festival": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "falling-facets": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "harbour-wake": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ribbon-splice": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "spring-tide-pools": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "fabric-selvedge": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "comet-passage": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "window-arcade": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "survey-datum": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "estuary-almanac": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "carbon-editions": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pith-tea-house": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "lintel-works": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "night-shift-radio": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "minute-hand": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "draft-cycling": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "fired-earth-studio": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "loopline-transit": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "reverb-refills": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "windborne-school": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "blue-forest": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "dialled-coffee": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "twin-lens-atelier": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "traverse-club": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "helio-grid": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "kern-foundry": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "selvedge-mill": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "cut-stem": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "bright-tank": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "seasonal-menu": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "venue-floorplan": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "shipping-zones": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "curriculum-path": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "hotel-suites": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "service-radius": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "archive-decades": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "energy-tariffs": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "artist-residency": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "outreach-projects": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "clinic-journey": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "material-passport": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "podcast-seasons": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "travel-itinerary": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "craft-process": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "team-disciplines": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "bakery-collection": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "membership-benefits": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "product-roadtest": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "museum-levels": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "specimen-card": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "recipe-yield": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "care-calendar": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "listening-notes": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "illustrated-glossary": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "evidence-quote": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "trail-profile": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "cinema-seat-guide": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ingredient-layers": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "pattern-key": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "service-hours": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "changelog-diff": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "travel-allowance": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "drawing-detail": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "editors-picks": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "commute-card": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "light-study": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "cutaway-caption": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "attribution-map": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "training-interval": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "constructivist-signal": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "marbled-endpaper": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "woodblock-crest": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "calder-balance": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "chromatic-offset": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "bargello-flame": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "monumental-type": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "newspaper-cutup": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "enamel-inlay": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "field-notebook": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "colour-field": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "gouache-still-life": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "screenprint-hills": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "radial-letterpress": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "charcoal-measure": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "isometric-pavement": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "cut-glass-window": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "jazz-record-sleeve": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "kinetic-stencil": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ceramic-orbit": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "rolling-cycloid": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "escapement-train": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "probability-pins": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "hanging-cable": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "soap-junctions": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "variable-focus": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "crosshead-drive": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "counterweight": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "wing-tunnel": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "vortex-street": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "diffraction-gate": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "chassis-travel": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "harbour-buoy": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "gimbal-lock": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "rotating-table": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "sand-regulator": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "hinged-lattice": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "convection-cells": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "resonant-plate": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
+  ],
+  "ballistic-range": [
+   "speed",
+   "intensity",
+   "colour",
+   "personality",
+   "brand"
   ]
  }
 }

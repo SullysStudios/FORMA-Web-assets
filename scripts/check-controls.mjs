@@ -28,7 +28,7 @@ assert.deepEqual(lacking('colour'),['bauhaus-beat','blueprint','deco-sunburst','
 assert.deepEqual(lacking('speed'),['product-status','programme-ledger'],'subtle motion below the speed measurement threshold')
 for(const k of ['intensity','personality','brand'])assert.deepEqual(lacking(k),[],k+' applies to every template')
 const shaped=web.templates.filter(t=>t.controls.includes('shape'))
-assert.equal(shaped.length,28,'shape: every mesh template and no other')
+assert.equal(shaped.length,48,'shape: every mesh template and no other')
 assert.deepEqual(shaped.map(t=>t.slug).sort(),web.templates.filter(t=>P.usesMesh(t.id)).map(t=>t.slug).sort(),'shape matches usesMesh')
 // Spot checks of the shape of the data a consumer sees.
 const by=Object.fromEntries(web.templates.map(t=>[t.slug,t.controls]))

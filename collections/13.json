@@ -1,0 +1,22 @@
+[
+  ["Drafting Crosshair","#b5d9ff","Tick pitch","","Move to read canvas coordinates","A precision crosshair projects real coordinates onto short rulers, giving a layout or drawing demo an accurate sense of scale."],
+  ["Marquee Wheel","#ecfe83","Letter radius","VIEW PROJECT","Move to carry the caption","A rotating caption surrounds an angled arrow and keeps the project action next to the pointer on a portfolio cover."],
+  ["Echo Locator","#79efc3","Sweep range","","Move to scan the field","A travelling radar sweep lights individual returns at the pointer, offering an exploration cue for a map or location picker."],
+  ["Koi Guide","#ffb277","Tail length","","Move to guide the fish","A tapered articulated koi follows each turn with its fins a beat behind, making an aquarium or children’s exhibit feel inhabited."],
+  ["Vine Scribe","#aee885","Leaf span","","Trace a path to grow foliage","Alternating leaves unfurl along the actual pointer stroke, connecting a nursery identity to a visitor’s movement."],
+  ["Prismatic Pennant","#9fbcff","Sail width","","Sweep to unfold the facets","Alternating triangular faces pivot along the wake to suggest folded reflective material for a fashion or architecture cover."],
+  ["Ripple Finder","#9eeaff","Bend","","Move to refract the stripes","The pointer locally bends a bank of ruled lines like a liquid lens, drawing attention to an interactive scientific surface."],
+  ["Silk Suspension","#ecacff","Tension","","Pull the anchor to bend the cords","Suspended cords gather at a single fingertip-sized anchor, making a creative tool’s drag affordance visible from across a page."],
+  ["Tile Impression","#ffc677","Imprint size","","Sweep across the mosaic","Facets tip and glint under the cursor like embossed metal, turning a surface-finishing sample into a tactile swatch."],
+  ["Print Loupe","#b2caff","Magnification","DETAIL","Move over the letters","A circular magnifier enlarges the actual underlying word and its registration grid for a type foundry or print process page."],
+  ["Tailor Stitch","#f7abb8","Seam width","","Draw a seam across the canvas","Parallel dashed seams follow the trace and meet a moving needle, giving a tailoring service a recognisable browsing gesture."],
+  ["Vector Compass","#80f1dd","Capture radius","","Move to align the bearings","A field of tiny directional needles turns towards the pointer with a distance falloff, visualising influence across a network."],
+  ["Perforated Type","#e9f588","Hole size","FORM","Move to change the halftone","The pointer swells the dot screen within editable type so a campaign word can shift texture while retaining its shape."],
+  ["Chisel Stroke","#ffd4a1","Nib width","","Sweep to draw with the nib","A fixed nib angle produces broad downstrokes and narrow turns, making a lettering studio’s craft visible in the pointer response."],
+  ["Colour Split","#ee98fc","Separation","SPECTRUM","Move to separate colour plates","Three offset impressions come back into register at the cursor, inviting visitors to explore the mechanics of colour printing."],
+  ["Trail Typesetter","#94baff","Letter scale","FOLLOW ME","Move to set the words along your path","A moving baseline spaces individual letters by distance travelled, keeping a short invitation readable through changes in pointer speed."],
+  ["Contour Probe","#86f4b0","Relief","","Move to raise a summit","Nested survey contours deform around a moving summit, turning a cursor into a small interactive terrain study."],
+  ["Pressure Keys","#ec9b6a","Travel","","Move to depress the bed of keys","A cluster of solid keys sinks beneath a contact point and springs up behind it, previewing the feel of a hardware product."],
+  ["Orbiting Frames","#cca5ff","Frame spacing","","Move to pivot the nested frames","Successive rectangular apertures pivot towards a common focus, giving an architectural gallery a sense of moving perspective."],
+  ["Bezier Pen","#f78e9b","Handle length","","Move to steer the tangent handles","A pen node pulls two adjoining curves while tangent guides rotate together, showing how a smooth vector join is constructed."]
+]

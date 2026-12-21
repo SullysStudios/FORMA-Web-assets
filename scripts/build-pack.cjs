@@ -42,7 +42,16 @@ for(const base of ['.',root])fs.writeFileSync(path.join(base,'registry.json'),JS
 const readme='Open index.html to browse the '+presets.length+' previews. Each folder is independent.\n\nindex.html runs as a standalone page.\nembed.txt contains HTML and inline JavaScript with a transparent container. Paste into an HTML block that permits inline scripts.\nmotion.mjs is a JavaScript module for bundlers or a local development server.\npreset.json reopens in Lissome under Studio tools, then Import preset.\n\nModule example\n\nimport {mount} from "./liquid-knot/motion.mjs"\nconst scene = mount(document.querySelector("canvas"), { tint: "#46c6ee" })\nscene.set({speed: 0.7})\n// Call scene.destroy() when removing the canvas.\n\nGive the canvas parent a fixed or responsive height. For scroll effects, copy the two wrappers in embed.txt. The outer wrapper defines the scroll distance. Use one mount per canvas.\n\nChange text, colours, motion or images in Lissome, then export the customised component. A navigation item with no URL dispatches a forma:select event on the canvas. Listen for event.detail.label and event.detail.index, or supply urls when mounting. Set accessible headings and navigation in your HTML. Every component starts paused when reduced motion is requested.\n'
 fs.writeFileSync(path.join(root,'README.txt'),readme)
 fs.writeFileSync(path.join(root,'index.html'),'<!doctype html><html lang="en"><meta charset="utf-8"><title>Lissome | '+presets.length+' motion templates</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{background:#101014;color:white;font:16px system-ui;margin:5vw}h1{font-weight:600;letter-spacing:-.04em}main{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:30px}main a{border:1px solid #34343d;padding:18px;border-radius:16px;color:white;text-decoration:none;background:#1a1a21;font-size:19px}img{width:100%;height:160px;object-fit:contain}small{display:block;color:#bcb0eb;font-size:14px}a{color:#d0bbff}a:hover{border-color:#bea8ff}</style><h1>Lissome · Motion Library</h1><a href="README.txt">How to use these components</a><main>'+items+'</main></html>')
-execFileSync('python',['-c','import sys,shutil;shutil.make_archive(sys.argv[2],"zip",sys.argv[1])',root,'Lissome-'+presets.length])
+// Only the offline gallery needs smaller thumbnails. Full standalone renderers stay intact.
+execFileSync('mogrify',['-thumbnail','300x185>','-quality','75',...registry.templates.map(t=>path.join(root,t.slug,'cover.webp'))],{env:{...process.env,MAGICK_THREAD_LIMIT:'1'}})
+execFileSync('python',['-c',`import sys,zipfile,pathlib
+root=pathlib.Path(sys.argv[1])
+with zipfile.ZipFile(sys.argv[2]+'.zip','w') as pack:
+ for file in sorted(root.rglob('*')):
+  if file.is_file():
+   entry=zipfile.ZipInfo(file.relative_to(root).as_posix())
+   entry.external_attr=0o100644<<16
+   pack.writestr(entry,file.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)`,root,'Lissome-'+presets.length])
 // Keep only the current pack; older numbered packs are stale build output (about 30 MB each).
 // Point the homepage download at the current pack (it was hard-coded to an older one).
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(/Lissome-\d+\.zip/g,m=>'Lissome-'+presets.length+'.zip'))
