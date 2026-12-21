@@ -24,6 +24,15 @@ run(async({browser,url})=>{
     await page.keyboard.press('Escape')
     assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('aria-label')),'Recovery codes')
   }
+  // Real-size bench: four contexts on two surfaces, size control, contrast note.
+  assert.equal(await page.locator('#stages .stage').count(),2)
+  assert.equal(await page.locator('#stages .stage').first().locator('svg').count(),4)
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('#stages svg')).width),'24px')
+  await page.locator('.sizes button[data-size="16"]').click()
+  assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('#stages svg')).width),'16px')
+  assert.equal(await page.getAttribute('.sizes button[data-size="16"]','aria-pressed'),'true')
+  assert.match(await page.textContent('#contrast'),/ink 1\.1:1 on light|3:1/)
+  assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
   await page.click('#star')
   await page.locator('#duration').press('ArrowRight')
   await page.selectOption('#trigger','hover')

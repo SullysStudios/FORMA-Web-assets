@@ -51,6 +51,12 @@
 <label class="slider">Duration<input type="range" min="400" max="1800" step="50" id="duration" value="900"><output for="duration" id="time"></output></label>
 <label class="trigger">Export motion<select id="trigger"><option value="load">Once on load</option><option value="hover">Hover or focus</option><option value="still">Still image</option></select></label>
 <p id="hint"></p>
+<section class="bench" aria-labelledby="benchTitle">
+<h3 id="benchTitle">In an interface</h3>
+<div class="sizes" role="group" aria-label="Icon size"><button type="button" data-size="16" aria-pressed="false">16</button><button type="button" data-size="20" aria-pressed="false">20</button><button type="button" data-size="24" aria-pressed="true">24</button><button type="button" data-size="32" aria-pressed="false">32</button><span>px</span></div>
+<div id="stages"></div>
+<p id="contrast" role="status"></p>
+</section>
 <div class="actions"><button class="primary" id="copy">Copy SVG</button><button id="download">Download SVG ↓</button></div>
 <div class="bottom"><button id="share">Copy mix link</button><span id="status" role="status"></span></div>
 <textarea id="manual" hidden readonly aria-label="Copy manually"></textarea>
