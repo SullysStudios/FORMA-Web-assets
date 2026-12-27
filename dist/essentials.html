@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101012">
 <title>Lissome Essentials: working motion components</title>
-<link rel="icon" href="mark.svg"><link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="mark.svg"><link rel="preload" href="inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://lissome-sigma.vercel.app/essentials.html">
 <meta name="description" content="Interface components with motion that actually work: real HTML, keyboard ready, reduced-motion aware, no dependencies. Change one setting and every component follows.">
 <meta property="og:title" content="Lissome Essentials: working motion components">
 <meta property="og:description" content="Working interface components. Real HTML, keyboard ready, no dependencies, one shared motion system.">
 <meta property="og:image" content="https://lissome-sigma.vercel.app/social.jpg">
 <style>
-@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(inter.woff2) format('woff2');font-weight:100 900;font-display:optional;unicode-range:U+0100-024F,U+0370-03FF,U+0400-052F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;src:url(inter-latin.woff2) format('woff2');font-weight:100 900;font-display:optional;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--bg:#0e0e11;--panel:#17171b;--line:#2a2a31;--text:#f3f2f7;--muted:#a7a5b2;--accent:#bba3ff;font:100% Inter,Arial,sans-serif;letter-spacing:-.012em}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text)}
@@ -84,6 +84,15 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.5rem 4rem}
 .cli code{display:inline-block;padding:.75rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);font:500 .92rem ui-monospace,SFMono-Regular,Menlo,monospace}
 @media (max-width:640px){.top nav{gap:.8rem;font-size:.85rem}.readout{display:none}.dock{position:static}.dock-in{gap:.7rem 1rem}.size{flex-basis:100%}.hero{padding-top:2rem}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Keep the search field below the settings, even on a cold first load. */
+.top{flex-wrap:wrap;gap:8px 20px}
+.top nav{overflow-x:auto;white-space:nowrap}
+.top nav:not(.sitenav){min-height:38px}
+@media(max-width:600px){.top nav:not(.sitenav){width:100%}}
+.dock-in{min-height:7.5rem}
+@media(max-width:640px){.dock-in{min-height:13rem}}
+#groups:empty{min-height:5rem;flex-basis:100%}
+#grid:empty{min-height:100vh}
 </style>
 </head>
 <body>
@@ -93,7 +102,10 @@ main{max-width:1280px;margin:0 auto;padding:1rem 1.5rem 4rem}
 <p class="eyebrow">Lissome Essentials</p>
 <h1 id="title">Working motion, <em>not pictures of it.</em></h1>
 <p class="lede">Interface components that actually work on a real site: real HTML, keyboard ready, screen-reader friendly and a few kilobytes each, with no dependencies. They share one motion system, so change the feel below and every component changes with it.</p>
-<ul class="stats" id="stats"></ul>
+<ul class="stats" id="stats">
+<li><b>124</b> working components</li><li><b>14</b> groups</li><li><b>0</b> dependencies</li>
+<li><b>On demand</b> code previews</li><li><b>Built in</b> reduced motion</li>
+</ul>
 </section>
 <div class="dock" role="region" aria-label="Motion settings">
 <div class="dock-in">

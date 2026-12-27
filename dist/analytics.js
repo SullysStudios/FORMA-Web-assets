@@ -92,10 +92,9 @@
   return SURFACES.indexOf(f)>-1?f:f===''||f==='index'?'home':'other'
  }
 
- // Declarative hooks for static pages. Only pricing_view, checkout_start and waitlist_join can be fired from markup, so
- // user-supplied HTML rendered into a page cannot forge template views or exports. <button data-fx-event="checkout_start" data-fx-plan="pro"> fires on click;
- // <form data-fx-event="waitlist_join" data-fx-plan="pro"> fires on submit. Form fields and button text are never read.
- var HOOKS=['pricing_view','checkout_start','waitlist_join']
+ // A button click or form submission cannot confirm a saved subscription.
+ // Reserve waitlist_join for an explicit call after a real list confirms a new entry.
+ var HOOKS=['pricing_view','checkout_start']
  function fromAttrs(el){
   var name=el.getAttribute('data-fx-event'),props={},s=HOOKS.indexOf(name)>-1?spec(name):null,k,v
   if(!s)return
