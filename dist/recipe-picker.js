@@ -43,7 +43,7 @@ const RECIPE_CSS=`
 .rp-opt:hover{border-color:#807697}
 .rp-opt[aria-selected=true]{border-color:var(--accent,var(--tint,#a886ff));background:#352b4c;box-shadow:inset 0 0 0 1px var(--accent,var(--tint,#a886ff))}
 .rp-opt:focus-visible,.rp-actions button:focus-visible{outline:2px solid var(--accent,var(--tint,#a886ff));outline-offset:2px}
-.rp-opt canvas{width:100%;aspect-ratio:16/10;border-radius:8px;background:#0c0c10;display:block}
+.rp-opt canvas{position:static;width:100%;height:auto;aspect-ratio:16/10;border-radius:8px;background:#0c0c10;display:block}
 .rp-opt b{font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .rp-opt small{color:#c8c5d7;font-size:.74rem;line-height:1.35}
 .rp-opt .rp-tag{font-size:.7rem;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--accent,var(--tint,#a886ff));color:#151019}

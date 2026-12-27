@@ -394,4 +394,4 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 - 2026-12-21 · Codex · Integrated the canonical-domain switch in PR #129 with the release downloads and navigation. Regenerated site and MCP outputs from the combined catalogue, and kept both origin and download validation in the test suite.
 
-- 2026-12-27 · Claude · Library freeze (roadmap item 4): dist/recipe-picker.js now draws recipe thumbnails only when the picker is on or near the screen, one per task. scripts/recipes-browser.cjs fails if a hidden panel draws any. Renderer, registry and exports are untouched. Not tested on a real phone.
+- 2026-12-27 · Claude · Library freeze (roadmap item 4): dist/recipe-picker.js now draws recipe thumbnails only when the picker is on or near the screen, one per task. scripts/recipes-browser.cjs fails if a hidden panel draws any. The same PR stops the Library thumbnails covering the recipe names. Renderer, registry and exports are untouched. Not tested on a real phone.
