@@ -51,8 +51,13 @@ require('./browser.cjs').run(async ({browser, url, root}) => {
   await page.goto(url + '/pricing.html')
   await page.getByRole('button', {name: 'Save Pro interest on this device'}).click()
   assert.deepEqual(await page.evaluate(() => pricingEvents.map(event => [event.name, event.props.plan])), [
-    ['pricing_view', 'pro'], ['waitlist_join', 'pro']
+    ['pricing_view', 'pro']
   ])
+
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw Error('Storage denied') } })
+  await page.locator('#save-interest').click()
+  assert.match(await page.textContent('#waitlist-status'), /could not save/)
+  assert.deepEqual(await page.evaluate(() => pricingEvents.map(event => event.name)), ['pricing_view'])
 
   await page.route('**/pricing.js', route => route.fulfill({
     contentType: 'text/javascript',
