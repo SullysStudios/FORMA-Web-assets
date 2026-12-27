@@ -2,7 +2,7 @@ import {esc} from './util.mjs'
 import {field,submit} from './forms.mjs'
 export default {
  slug:'coming-soon',hero:true,title:'Coming soon',blurb:'A dark launch page: huge live countdown, a rising sun, and an email notify form.',
- chrome:'bare',inNav:false,dark:true,forms:true,essentials:['countdown','field-validate','submit-states','count-up'],
+ chrome:'bare',inNav:false,dark:true,forms:true,essentials:['countdown','field-validate','submit-states'],
  css:`.kit-coming-soon main{position:relative;isolation:isolate;min-height:calc(100vh - 5rem);display:flex;flex-direction:column;overflow:hidden}
 .cs-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.6rem clamp(1.25rem,5vw,4rem)}
 .cs-mark{font-weight:850;font-size:1.3rem;letter-spacing:-.04em;color:var(--fx-ink);text-decoration:none}
@@ -20,7 +20,6 @@ export default {
 .cs-stage{width:min(62rem,100%)}
 .cs-form .fx-submit-btn{min-width:9rem}
 .cs-count{margin:0;color:var(--fx-muted);font-size:.95rem}
-.cs-count [data-fx]{color:var(--fx-ink);font-weight:700}
 .cs-sun{position:absolute;z-index:-1;left:50%;bottom:-38vmin;width:112vmin;height:112vmin;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--k-accent) 70%,#fff) 0,var(--k-accent) 28%,color-mix(in srgb,var(--k-accent) 30%,transparent) 52%,transparent 70%);opacity:.55;filter:blur(8px);animation:cs-rise 2.2s cubic-bezier(.2,.7,.2,1) both,cs-breathe 8s ease-in-out 2.2s infinite}
 .cs-grain{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--fx-ink) 4%,transparent) 3px 4px);mask:linear-gradient(transparent 40%,#000)}
 @keyframes cs-rise{from{translate:-50% 30%;opacity:0}}
@@ -37,7 +36,7 @@ ${hero?`<div class="k-stage cs-stage">${hero}</div>`:''}
 <form class="k-form cs-form" data-kit-form data-endpoint="" data-thanks="You&rsquo;re on the list. We&rsquo;ll be in touch." novalidate>
 ${field('cs-email','Email address')}${submit('Notify me')}
 <p data-kit-result role="status" hidden></p></form>
-<p class="cs-count"><span data-fx="count-up" data-to="2184">2,184</span> people are already waiting</p>
+<p class="cs-count">Be among the first to know.</p>
 </div>
 </main>`
 }

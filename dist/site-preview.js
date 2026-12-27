@@ -79,7 +79,7 @@
  }
  // Next step: the command that puts it on a real site.
  $('copy').onclick=async()=>{
-  const slug=kind()==='hero'?$('template').value:$('essential').value,cmd='npx lissome add '+slug
+  const slug=kind()==='hero'?$('template').value:$('essential').value,cmd='node bin/lissome.mjs add '+slug
   try{await navigator.clipboard.writeText(cmd);tell('Copied: '+cmd)}catch(err){tell('Run: '+cmd)}
  }
  mode()

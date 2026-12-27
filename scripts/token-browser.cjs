@@ -25,7 +25,7 @@ require('./browser.cjs').run(async({browser,url})=>{
   const snippet=await style.locator('[data-token-snippet]').innerText()
   assert.match(snippet,/var\(--forma-playful-duration-medium\)/)
   for(const name of snippet.match(/--forma-[a-z-]+/g))assert(css.includes(name+':'),'snippet variable exists in the CSS: '+name)
-  assert.equal(await style.locator('[data-token-cli]').innerText(),'npx lissome tokens --format css --personality playful')
+  assert.equal(await style.locator('[data-token-cli]').innerText(),'node bin/lissome.mjs tokens --format css --personality playful')
   assert.match(await style.locator('.token-help').innerText(),/drops to 1 ms when the visitor prefers reduced motion/)
   await style.locator('[data-token-play]').click()
   const duration=await style.locator('.token-preview div').evaluate(el=>el.getAnimations()[0].effect.getTiming().duration)

@@ -1,6 +1,6 @@
 import {esc} from './util.mjs'
 export default {
- slug:'case-study',hero:true,title:'Case study',blurb:'A long-form portfolio case study: facts bar, count-up results, before and after slider, pull quote and next project.',
+ slug:'case-study',hero:true,title:'Case study',blurb:'A long-form portfolio case study: facts bar, count-up result placeholders, before and after slider, pull quote and next project.',
  chrome:'nav',inNav:true,essentials:['count-up','compare-slider','reveal'],
  css:`.kit-case-study main{padding-top:0}
 .cs2-hero{padding:clamp(3rem,9vw,8rem) clamp(1.25rem,5vw,4rem) clamp(2rem,5vw,4rem);max-width:80rem;margin:0 auto}
@@ -42,9 +42,9 @@ ${hero?`<div class="cs2-stage"><div class="k-stage">${hero}</div></div>`:''}
 <section class="cs2-chap" aria-labelledby="c1"><h2 id="c1"><b aria-hidden="true">01</b>The problem</h2><div><p>Customers loved the shop but couldn&rsquo;t find their way around the site.</p><p>Six overlapping menus, three product taxonomies and a checkout that asked for the same details twice. Returning visitors spent more time searching than buying.</p></div></section>
 <section class="cs2-chap" aria-labelledby="c2"><h2 id="c2"><b aria-hidden="true">02</b>The approach</h2><div><p>We started by deleting. One path, one language, one promise on every page.</p><p>Drag the handle to compare the old navigation with the new.</p>
 <div class="fx-cmp" data-fx="compare-slider" style="--pos:50%"><div class="fx-cmp-a" role="img" aria-label="Before: a dense page with six overlapping menus"></div><div class="fx-cmp-b" role="img" aria-label="After: a single clear path through the shop"></div><span class="fx-cmp-line" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div></div></section>
-<section class="cs2-chap" aria-labelledby="c3"><h2 id="c3"><b aria-hidden="true">03</b>The result</h2><div><p>Eight weeks after launch, the numbers moved the right way.</p>
-<ul class="cs2-stats"><li><p class="fx-count"><span data-fx="count-up" data-to="38" data-suffix="%">38%</span><small>more orders from returning visitors</small></p></li><li><p class="fx-count"><span data-fx="count-up" data-to="2.4" data-decimals="1" data-suffix="s">2.4s</span><small>faster to first product</small></p></li><li><p class="fx-count"><span data-fx="count-up" data-to="61" data-suffix="%">61%</span><small>fewer support questions</small></p></li></ul></div></section>
-<blockquote class="cs2-quote"><p>&ldquo;For the first time, people find what they came for before they&rsquo;ve finished their tea.&rdquo;</p><footer>Mara Quinn, founder of Saltmarsh Goods</footer></blockquote>
+<section class="cs2-chap" aria-labelledby="c3"><h2 id="c3"><b aria-hidden="true">03</b>The result</h2><div><p>Say what changed, and how you measured it.</p>
+<ul class="cs2-stats"><li><p class="fx-count"><span data-fx="count-up" data-to="0" data-suffix="%">0%</span><small>add your first measured result</small></p></li><li><p class="fx-count"><span data-fx="count-up" data-to="0" data-suffix="%">0%</span><small>add your second measured result</small></p></li><li><p class="fx-count"><span data-fx="count-up" data-to="0" data-suffix="%">0%</span><small>add your third measured result</small></p></li></ul></div></section>
+<blockquote class="cs2-quote"><p>&ldquo;Add a short quote from your client, with their permission.&rdquo;</p><footer>Client name, role</footer></blockquote>
 </div>
 <a class="cs2-next" href="index.html"><span><small>Next project</small><strong>Lantern &amp; Oak</strong></span><span aria-hidden="true">&rarr;</span></a>
 </main>`

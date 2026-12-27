@@ -52,7 +52,7 @@ assert.throws(()=>boot().A.configure({provider:'google'}))
  listeners.click({target:el({'data-fx-event':'checkout_start','data-fx-plan':'pro'})});assert.deepEqual(calls.pop().body.props,{plan:'pro'})
  listeners.submit({target:el({'data-fx-event':'waitlist_join','data-fx-plan':'free','data-fx-email':'a@b.c'},'FORM')});assert.deepEqual(calls.pop().body.props,{plan:'free'})
  listeners.click({target:el({'data-fx-event':'waitlist_join'},'FORM')});assert.equal(calls.length,0,'a form fires on submit, not click')
- ctx.getSelection=()=>'npx lissome add submit-states --out components';listeners.copy();assert.deepEqual(calls.pop().body.props,{command:'add'})
+ ctx.getSelection=()=>'node bin/lissome.mjs add submit-states --out components';listeners.copy();assert.deepEqual(calls.pop().body.props,{command:'add'})
  ctx.getSelection=()=>'lissome weird --token=abc';listeners.copy();assert.deepEqual(calls.pop().body.props,{command:'other'})
  ctx.getSelection=()=>'lissome-licence-secret';listeners.copy();assert.equal(calls.length,0)
  ctx.getSelection=()=>'some paragraph';listeners.copy();assert.equal(calls.length,0)}
