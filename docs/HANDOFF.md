@@ -2,6 +2,8 @@ Renamed Forma -> Lissome on 19 Dec 2026; entries below use the old names.
 
 # Handoff log
 
+**Current plan:** [Astra's research, assessed (27 Dec 2026)](#astras-research-assessed-27-dec-2026) at the end of this file. It holds the verdicts, decisions, roadmap and who owns each item. Read it before claiming work.
+
 Shared log for Claude and Astra 6.3. Newest entries at the bottom. One line per event: date, agent, what happened, branch or PR. See docs/PARALLEL-PLAN.md for the rules.
 
 - 2026-12-13 · Claude · Plan written. C0 done on `quality/forma-grade` (stacked on `site/improvements` and `catalogue/page-sections`). Waiting for those three branches to merge into `main` before parallel work starts.
@@ -393,3 +395,117 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 - 2026-12-21 · Codex · Integrated navigation PR #128 with the catalogue expansion and release downloads. Moved the three unpublished navigation patterns to IDs 680–682 to preserve all published IDs and fixed reverse playback and single-chapter Index Rail.
 
 - 2026-12-21 · Codex · Integrated the canonical-domain switch in PR #129 with the release downloads and navigation. Regenerated site and MCP outputs from the combined catalogue, and kept both origin and download validation in the test suite.
+
+## Astra's research, assessed (27 Dec 2026)
+
+Claude's review of Astra's four reports and concept boards (website, social, expansion, monetisation), at Sully's request. Code claims were checked against `cca0a61`, and the main ones on the live site at an emulated iPhone 14 size. Nothing from the reports has been implemented yet. Commercial detail is held outside this public repository; ask Sully for it.
+
+**Verdict.** The findings are accurate and the direction is sound: finish fewer scenes properly, and test with real people before building more. Three recommendations change: the phone pairings, the number of separate studies, and the order of work, because the reports missed performance and export size.
+
+### Findings checked
+
+| Astra's finding | Result | Evidence |
+| --- | --- | --- |
+| Homepage moods open a different object from the sample | Confirmed | Sample is always Ribbon Bloom (`home.js` `styleFor(3)`). Calm SaaS opened Torus Tide and Bold Launch opened Solar Flare on the live site |
+| Embed and HTML share the label "Download HTML" | Confirmed | `tools.js` export dialog, and live |
+| "Mobile-safe only" returns no heroes | Confirmed | 0 of 42 heroes, 35 of 85 backgrounds. Mesh scenes are excluded by rule, whatever they measure |
+| Library search misses most Essentials | Confirmed | `app.js` `loadAssets` reads `essentials.js` only: 32 of 124 |
+| Mix links leave out text and uploads | Confirmed, by design | The dialog says so under the button. Low priority |
+| Scenes block page scrolling on phones | Confirmed, fixed | See "Already done" |
+| Assistant preview shows the original, not the customised scene | Confirmed | `mcp/worker/core.js` `preview_template`; its description says so |
+| Shopify export has no settings; Framer has speed and pause | Confirmed | `platforms.js` |
+| `waitlist_join` counts a click, not a saved sign-up | Confirmed | The `analytics.js` click hook runs before `pricing.js` saves. Analytics is off, so no bad data exists |
+| A key's expiry does not separate old scenes from new ones | Confirmed | `licence.js` rejects an expired key outright, so a dated key would also block re-exporting an old Pro scene |
+| Paper Shaders and React Bits allow commercial use | Confirmed, with a limit | Apache 2.0, and MIT with Commons Clause. React Bits bars selling the library itself |
+
+### Recommendations challenged
+
+**1. Do not swap a 3D hero for a "lighter" background on phones.** Astra pairs three heroes with moving phone alternatives. By our own measurements every replacement is slower than the hero it replaces, and its export is over seven times larger.
+
+| Scene | Role | Median frame, phone profile | Late frames | Embed size |
+| --- | --- | --- | --- | --- |
+| Liquid Knot | hero | 33 ms | 58% | 43,000 characters |
+| Light Folds | its replacement | 42 ms | 100% | 321,000 |
+| Helix Stack | hero | 17 ms | 33% | 43,000 |
+| Mesh Gradient | its replacement | 58 ms | 100% | 321,000 |
+| Orbital Core | hero | 17 ms | 25% | 43,000 |
+| Dew Lens | its replacement | 50 ms | 100% | 321,000 |
+
+Source: `dist/evidence/data`, Chromium at 3x density with a 4x slowed processor and no graphics card. The 2D scenes also draw a larger canvas there, 780 rather than 488 pixels wide. This is a warning, not a prediction for a real phone.
+
+Astra proposed testing these against a still, which was the right instinct; the measurements were missing.
+
+*Decision:* keep the wide, narrow and still idea. The narrow version is the same scene reframed. The still is the fallback, and always serves reduced motion. A different moving scene must first beat the still on a real phone.
+
+**2. Replace the filter rather than rename it.** "Lower complexity" would keep the wrong signal: 20 of the 189 measured scenes tagged light miss the 25% late-frame limit, while 15 of the 22 measured heroes meet it. *Decision:* remove the "Mobile-safe" wording now. Bring a filter back once it reads measured results, with "not measured" shown honestly.
+
+**3. Run one study, not four.** The reports ask for separate groups of makers, designers, developers and buyers, about 30 people in all. *Decision:* one round of ten freelance makers with a real client site, one session each: find a scene, change it, export it, place it on a page, then make a second edit. Record time, help needed and where they stop. These numbers find problems; they do not prove demand.
+
+**4. Fix the first visit before redesigning it.** One continuous homepage example is the right idea and fixes the mood mismatch. The Library then freezes for about 3.5 seconds on a slowed processor, which would undo the gain. *Decision:* speed first, then the homepage.
+
+**5. Social: start small, and let results choose the channel.** YouTube is well used by developers (58.4% in Stack Overflow's 2026 survey), but that is not evidence about freelance designers. *Decision:* use one walkthrough recording for YouTube and two Instagram Reels, and judge by scenes opened and exported rather than views. TikTok and "comment to unlock" wait. Analytics is off, so counting those needs Sully's approval and a privacy page update first; until then the pilot is judged by replies. Nothing is posted until the export fixes are live and the profile link works.
+
+**6. Hold new channels.** The shadcn item is cheap, but it needs settled licence terms first. Customised assistant previews are the best later bet. The product demo that becomes a launch film is a separate product; it stays parked until a repeat user asks for it.
+
+### What the reports missed
+
+- **Library load.** The same knot is built five times (`app.js:71`, `recipe-picker.js:81`). A trial that reused it cut the longest freeze from about 3.5 to 1.5 seconds. The look of that trial was not checked.
+- **Layout shift.** 0.83 on the desktop Library and 0.40 on Essentials. Google's "good" limit is 0.1.
+- **Export size.** 203 of 671 scenes export at about 321,000 characters, because the older 2D drawings travel together. That is over the 50,000 characters our own dialog warns about for Webflow. All 42 heroes fit.
+- **Several scenes on one page.** With 20 scenes mounted, Chromium dropped 4.
+- **Evidence coverage.** Published reports cover 227 of 671 live scenes, and date from 18 December.
+- **Broken Composer and Page builder downloads.** The pause button covered the whole export. Now fixed.
+- **Licence.** `LICENSE` is still a draft and not in force, so nobody has clear permission to use an export. This comes before any promotion.
+
+### Roadmap
+
+Size: S is up to a day, M is two to four days, L is a week or more. These are estimates of effort, not dates. Claim an item by adding your name and branch here before starting.
+
+| # | Item | Owner | Size | Done when |
+| --- | --- | --- | --- | --- |
+| **Now: make the first visit work** | | | | |
+| 1 | Merge and release the export and trust fixes | Sully | S | Composer, Builder and phone exports work on the live site |
+| 2 | Choose the free licence terms and have them reviewed | Sully | M | Terms are in force on the site, in the ZIP and in every export |
+| 3 | Fix the `www` address used in the Instagram bio | Sully | S | The profile link opens without a warning |
+| 4 | Build the Library knot once and reuse it | Claude | S | Longest freeze under 1.5 s on the same test; thumbnails look unchanged |
+| 5 | Stop the Library and Essentials layout shift | Astra | S | Both under 0.1 on desktop and phone |
+| 6 | Name the downloads: "complete page", "embed code", "React component" | Astra | S | No two formats share a label; keyboard and screen reader names match |
+| 7 | Remove the "Mobile-safe" wording; search all 124 Essentials | Astra | S | A search for a control in `essentials-plus.js` finds it |
+| **Next: test, then improve what people stumble on** | | | | |
+| 8 | Test on a real iPhone and a mid-range Android | Sully, with Claude's checklist | S | Load, scroll, tap, pause and export results are recorded here |
+| 9 | Ten maker sessions | Sully, with Claude's script | M | Results summarised privately, and top problems added here |
+| 10 | One continuous homepage example, from mood to export | Astra | M | The scene shown is the scene opened and exported |
+| 11 | Wide, narrow and still versions of Liquid Knot | Astra | M | Approved at 1440 and 390 px, with a real phone check |
+| 12 | Split older 2D drawings so each export carries only its own | Claude | L | Every embed under 50,000 characters where possible; visual baselines unchanged |
+| **Before selling** | | | | |
+| 13 | Let a buyer re-edit scenes they already own after updates end | Claude | M | A test re-exports an old Pro scene in month 13 and refuses a newer one |
+| 14 | Limit live 3D scenes per page and show stills for the rest | Claude | M | 20 scenes on a page, none frozen or blank |
+| 15 | Refresh evidence, then rebuild the filter on it | Astra | M | All live scenes measured; unmeasured ones labelled |
+| 16 | Record a sign-up only after it is saved, to a real list | Astra | S | A failed save records nothing; privacy page updated first |
+| 17 | Update stale plans: `LICENCE-TIERS.md` counts, and the checkout provider in `DELIVERY.md`, which has closed to new stores | Claude | S | Both match the product |
+| **Later, only if people ask** | | | | |
+| 18 | Customised previews in the assistant; shadcn item; editable brand motion | Unassigned | M each | Two or more tested makers ask for it |
+
+**Not doing for now:** new template batches, a React, Three.js or WebGPU rewrite, a hosted workspace, public assistant access, and the launch-film product.
+
+### Working rules for this plan
+
+- Items 4 and 14 cross into Astra's files (`app.js`, `recipe-picker.js`, `lissome.js`), so Claude has them by this note. Items 12 and 13 stay with one agent throughout, because they touch shared files.
+- Item 12 must land before anyone adds templates to `components.js`.
+- Item 10 starts after item 4, so its effect can be measured.
+- Keep template IDs, saved projects and `forma/1` files working, as in AGENTS.md.
+
+### Already done, do not repeat
+
+On `claude/project-thread-1n7ymw`, awaiting Sully's review:
+
+- The pause button no longer covers Composer and Page builder downloads.
+- Exported scenes let a phone page scroll vertically; sideways drags still turn the scene.
+- The site shows `node bin/lissome.mjs` instead of `npx lissome`, because that npm name belongs to someone else.
+- Page kits use placeholders instead of invented customer numbers and quotes.
+- Passed: `npm test` and the Chromium browser checks for pause, gestures, exports, kits, tokens, Essentials and site preview. Not run: Firefox, WebKit, the visual baselines, real phones and screen readers.
+
+### Sully's decisions
+
+- Decided: the repository stays public for now, and the four fixes above go ahead.
+- Open: the free licence terms (item 2), and whether to approve this roadmap.
