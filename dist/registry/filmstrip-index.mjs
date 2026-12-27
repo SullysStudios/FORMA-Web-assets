@@ -90,7 +90,7 @@ function Studio(canvas,config,signal={}){
   if(!o.interactive){x=y=tx=ty=0;down=active=false;microPointer=holdKey=null;relAt=interactionTime}
   if(p.quality)size()
   if(p.images)load();if(p.detail!=null&&o.id===16)active=false
-  canvas.style.touchAction=o.interactive&&o.motion!==3&&!isIndexNavigation(o.id)?'none':'pan-y'
+  canvas.style.touchAction='pan-y'
   canvas.tabIndex=o.interactive?0:-1
   canvas.style.cursor=o.interactive?((o.id>=8&&o.id<=11)||o.id>=48?'pointer':'grab'):'default'
   canvas.setAttribute('aria-label',o.text.replaceAll('|',', ')||'Animated scene')

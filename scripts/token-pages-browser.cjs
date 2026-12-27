@@ -35,7 +35,7 @@ require('./browser.cjs').run(async({browser,url})=>{
    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),json)
    await panel.locator('[data-token-format]').selectOption('css')
    const help=await panel.locator('.token-help').innerText()
-   assert.match(help,/drops to 1 ms when the visitor prefers reduced motion/);assert.match(help,new RegExp('npx '+brand.cliCommand+' tokens --format css --personality bold'))
+   assert.match(help,/drops to 1 ms when the visitor prefers reduced motion/);assert.match(help,/node bin\/lissome\.mjs tokens --format css --personality bold/)
    // Layout: nothing wider than the screen; controls and the source box are usable at 390 px.
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,where+' no horizontal overflow')
    for(const sel of ['[data-token-copy]','[data-token-download]','[data-token-personality]']){const box=await panel.locator(sel).first().boundingBox();assert(box.height>=43,where+' '+sel+' is at least 44 px tall, got '+box.height)}

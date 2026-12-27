@@ -17,8 +17,8 @@ A name that matches a kit gets that kit's page. Any other name still gets the pl
 | link-in-bio | link-in-bio.html | no | Sticker cards with hard shadows, spinning avatar ring, copy link |
 | event | event.html | no | Poster dates, ticket-stub RSVP, tabbed schedule, line-up, calendar download |
 | menu | menu.html | no | Serif QR menu, sticky tabs, dotted leaders, dietary badges, allergen notes |
-| case-study | case-study.html | yes | Editorial long form, count-up results, before and after slider, quote |
-| waitlist | waitlist.html | no | Headline, email capture, queue position and share link, floating phone |
+| case-study | case-study.html | yes | Editorial long form, count-up result placeholders, before and after slider, quote |
+| waitlist | waitlist.html | no | Headline, email capture, confirmation and share link, floating phone |
 
 ## 3D hero (`--hero`)
 

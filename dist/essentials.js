@@ -56,7 +56,7 @@ const essentials=[
 {slug:'copy-confirm',name:'Copy with confirmation',group:'Feedback & forms',scope:'fx-copy',
  summary:'Copies text to the clipboard and morphs to "Copied", with a spoken confirmation.',
  api:'Set data-copy="text", or data-target="#id" to copy an element\'s text.',
- html:`<span class="fx-copy"><code class="fx-copy-code">npx lissome add liquid-knot</code><button type="button" class="fx-copy-btn" data-fx="copy-confirm" data-copy="npx lissome add liquid-knot"><span class="fx-copy-a">Copy</span><span class="fx-copy-b" aria-hidden="true">Copied</span></button><span class="fx-sr" role="status"></span></span>`,
+ html:`<span class="fx-copy"><code class="fx-copy-code">npm run dev</code><button type="button" class="fx-copy-btn" data-fx="copy-confirm" data-copy="npm run dev"><span class="fx-copy-a">Copy</span><span class="fx-copy-b" aria-hidden="true">Copied</span></button><span class="fx-sr" role="status"></span></span>`,
  css:SR+`.fx-copy{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .35rem .35rem .9rem;border:1px solid ${LINE};border-radius:12px;background:${PAPER};color:${INK}}
 .fx-copy-code{font:500 .9rem ui-monospace,SFMono-Regular,Menlo,monospace}
 .fx-copy-btn{position:relative;display:inline-grid;min-width:5.5rem;height:2.25rem;padding:0 .9rem;border:0;border-radius:9px;background:${INK};color:${PAPER};font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;overflow:hidden}

@@ -47,4 +47,34 @@ require('./browser.cjs').run(async({browser,url})=>{
   }
   await page.close()
  }
+ // Exported scenes: a finger swipe up must scroll the host page past a full-height canvas, a sideways drag must still reach the scene.
+ for(const id of [0,6]){
+  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true})
+  await page.goto(url+'/export?id='+id)
+  await page.evaluate(()=>{const below=document.createElement('div');below.style.height='2000px';document.body.append(below)})
+  const cdp=await page.context().newCDPSession(page)
+  const swipe=(type,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y==null?[]:[{x:195,y}]})
+  await swipe('touchStart',600);for(let y=580;y>=300;y-=20){await swipe('touchMove',y);await page.waitForTimeout(16)}await swipe('touchEnd')
+  await page.waitForTimeout(300)
+  assert(await page.evaluate(()=>scrollY)>150,'template '+id+': page scrolls when the swipe starts on the canvas')
+  await page.evaluate(()=>{scrollTo(0,0);window.moves=0;window.cancelled=0;const c=document.querySelector('canvas');c.addEventListener('pointermove',()=>moves++);c.addEventListener('pointercancel',()=>cancelled++)})
+  const touch=(type,x)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x==null?[]:[{x,y:400}]})
+  await touch('touchStart',120);for(let x=140;x<=280;x+=20)await touch('touchMove',x);await touch('touchEnd')
+  assert.deepEqual(await page.evaluate(()=>[moves>3,cancelled]),[true,0],'template '+id+': sideways drag reaches the scene')
+  await page.close()
+ }
+ // Composer and Page builder downloads: the pause button stays a small corner control.
+ for(const builder of [false,true])for(const width of [1440,390]){
+  const page=await browser.newPage({viewport:{width,height:844},acceptDownloads:true})
+  await page.goto(url+(builder?'/builder.html':'/composer.html'))
+  if(!builder)await page.click('#export')
+  const button=builder?page.getByText('Export page HTML'):page.locator('dialog[open],[role=dialog]').getByRole('button',{name:'Download'}).first()
+  const [download]=await Promise.all([page.waitForEvent('download'),button.click()])
+  await page.setContent(require('node:fs').readFileSync(await download.path(),'utf8'))
+  const pause=page.getByRole('button',{name:'Pause animation'}).first()
+  await pause.waitFor()
+  const box=await pause.boundingBox()
+  assert(box.width<220&&box.height>=44&&box.height<70,(builder?'builder':'composer')+' '+width+': pause button is '+Math.round(box.width)+'x'+Math.round(box.height))
+  await page.close()
+ }
 })
