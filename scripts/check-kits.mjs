@@ -54,6 +54,8 @@ try{
  assert(!existsSync(join(dir,'all','liquid-knot.webp')),'plain kits stay free of hero files')
  assert.equal(run('init','--pages','event','--hero','nope','--dir','h1').status,1);assert.equal(run('init','--pages','event','--hero','magnetic-cta','--dir','h2').status,1)
  r=run('init','--pages','menu','--hero','liquid-knot','--dir','h3');assert.equal(r.status,0);assert(/none of these pages has a hero slot/.test(r.stdout)&&!existsSync(join(dir,'h3','liquid-knot.webp')),'no stray files when no kit has a hero slot')
+ // Starter copy must not ship invented results or sign-up counts that could be published as real.
+ for(const s of slugs)for(const [,to] of readFileSync(join(dir,'all',s+'.html'),'utf8').matchAll(/data-fx="count-up" data-to="([^"]*)"/g))assert.equal(to,'0',s+': count-up figures ship as placeholders')
  // Overwrite protection and listing.
  r=run('init','--pages','404','--dir','all');assert.notEqual(r.status,0,'existing files need --force')
  r=run('kits');assert.equal(r.status,0);for(const s of slugs)assert(r.stdout.includes(s),'kits lists '+s)

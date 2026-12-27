@@ -2,6 +2,8 @@ Renamed Forma -> Lissome on 19 Dec 2026; entries below use the old names.
 
 # Parallel plan: Claude + Astra 6.3
 
+Current priorities and ownership are in the 27 Dec 2026 roadmap at the end of [HANDOFF.md](HANDOFF.md). The lanes and rules below still apply.
+
 Two agents work on Forma at the same time. This file is the contract between them. Read it with AGENTS.md, ARCHITECTURE.md and docs/FORMA-GRADE.md before starting.
 
 Goal for this phase: lift every template to Forma Grade, add design tokens and motion personalities, real 3D, more collections, and export to every platform.

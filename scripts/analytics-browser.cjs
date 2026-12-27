@@ -59,7 +59,7 @@ const storage=page=>page.evaluate(()=>JSON.stringify([Object.entries(localStorag
    assert.deepEqual(s.events.filter(e=>e.name==='export').map(e=>e.props),[{format:'json',action:'download',surface:'builder'}]);await s.context.close()}
   // Manual copy of the CLI command on Essentials.
   {const s=await open(browser);await s.page.goto(BASE+'/essentials.html');await s.page.waitForTimeout(800)
-   await s.page.evaluate(()=>{const c=[...document.querySelectorAll('code')].find(c=>/npx lissome add/.test(c.textContent));const r=document.createRange();r.selectNodeContents(c);getSelection().removeAllRanges();getSelection().addRange(r);document.dispatchEvent(new ClipboardEvent('copy',{bubbles:true}))})
+   await s.page.evaluate(()=>{const c=[...document.querySelectorAll('code')].find(c=>/node bin\/lissome\.mjs add/.test(c.textContent));const r=document.createRange();r.selectNodeContents(c);getSelection().removeAllRanges();getSelection().addRange(r);document.dispatchEvent(new ClipboardEvent('copy',{bubbles:true}))})
    await s.page.waitForTimeout(300);assert.deepEqual(s.events.map(e=>[e.name,e.props]),[['cli_copy',{command:'add'}]]);await s.context.close()}
   console.log('Analytics browser: default silent, DNT and GPC silent, events sanitised, no cookies or storage writes.')
  }finally{await browser.close();server.kill()}

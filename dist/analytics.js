@@ -106,10 +106,10 @@
  if(doc){
   doc.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-fx-event]');if(t&&t.tagName!=='FORM')fromAttrs(t)},true)
   doc.addEventListener('submit',function(e){var t=e.target;if(t&&t.hasAttribute&&t.hasAttribute('data-fx-event'))fromAttrs(t)},true)
-  // A manual copy of an `npx lissome ...` command. Only the sub-command is classified; the copied text is never sent.
+  // A manual copy of an `node bin/lissome.mjs ...` or `lissome ...` command. Only the sub-command is classified; the copied text is never sent.
   doc.addEventListener('copy',function(){
    try{
-    var m=/^\s*(?:npx\s+)?lissome\s+([a-z]+)/.exec(String(root.getSelection())),c=m&&m[1]
+    var m=/^\s*(?:(?:npx\s+)?lissome|node\s+bin\/lissome\.mjs)\s+([a-z]+)/.exec(String(root.getSelection())),c=m&&m[1]
     if(m)track('cli_copy',{command:EVENTS.cli_copy.command.indexOf(c)>-1?c:'other'})
    }catch(err){}
   })

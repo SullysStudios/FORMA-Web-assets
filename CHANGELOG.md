@@ -4,6 +4,12 @@ Lissome (pending trademark clearance). Nothing here has been published; Sully ap
 
 ## 1.0.0 (unreleased, pending Sully's go/no-go)
 
+### Export and trust fixes
+- Composer and Page builder downloads: the pause button no longer covers the scene.
+- Exported scenes on phones: a vertical swipe scrolls the page. Sideways drags and taps still reach the scene; vertical touch drags no longer rotate it.
+- Site commands use `node bin/lissome.mjs` from a checkout. The npm package called `lissome` belongs to someone else.
+- Page kits no longer ship invented sign-up counts, results or a client quote.
+
 ### Downloads
 - The template, scene and icon ZIPs are now GitHub release assets built in CI and served from a rolling `downloads` release (`Lissome-Templates.zip`, `Lissome-Scenes.zip`, `Lissome-icons.zip`), not files in the repo. GitHub rejects pushes over 100 MB and the template pack was near that. The template pack name no longer carries the count. See `docs/DOWNLOADS.md`.
 

@@ -633,7 +633,7 @@ function Forma(canvas,config,signal={}) {
   if(o.paused){vx=vy=0;tx=px;ty=py}
   if(p.quality)resize();if(geo||p.quality&&!gl)make()
   if(p.tint||'shape' in p||'model' in p||['material','finish','grain','angle','sheen'].some(key=>p[key]!=null))light()
-  canvas.style.touchAction=o.interactive&&o.motion!==3?'none':'pan-y';canvas.style.cursor=o.interactive?'grab':'default'
+  canvas.style.touchAction='pan-y';canvas.style.cursor=o.interactive?'grab':'default'
   canvas.tabIndex=o.interactive?0:-1;canvas.style.opacity=o.opacity==null?'':String(o.opacity);dirty=true
  }
  set({});resize();draw()

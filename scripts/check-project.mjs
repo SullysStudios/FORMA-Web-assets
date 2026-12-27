@@ -41,3 +41,8 @@ for(const {id} of web.templates){
  new Function(embed.split('<script>')[1].split('</script>')[0])
 }
 console.log('React module syntax and embed scripts passed for all '+web.templates.length+' templates.')
+// The npm package called lissome belongs to someone else, so the site must never tell visitors to run it.
+for(const file of (await import('node:fs')).readdirSync(new URL('../dist/',import.meta.url)).filter(f=>/\.(js|html)$/.test(f))){
+ const text=(await import('node:fs')).readFileSync(new URL('../dist/'+file,import.meta.url),'utf8')
+ assert(!/npx\s+(?:-\S+\s+)*lissome\b/.test(text),file+' must not suggest npx lissome')
+}

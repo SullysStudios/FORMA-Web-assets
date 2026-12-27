@@ -24,7 +24,7 @@ function mountTokenPanel(host,initialName){
    <h4>Use in your own CSS</h4>
    <pre tabindex="0" aria-label="CSS example"><code data-token-snippet></code></pre>
    <p>In the CSS file every duration drops to 1 ms when the visitor prefers reduced motion. The JSON keeps the full durations, so add your own reduced-motion rule when you use it.</p>
-   <p>From a terminal: <code data-token-cli></code></p>
+   <p>From a terminal, in a copy of the <a href="https://github.com/SullysStudios/FORMA-Web-assets">Lissome repository</a>: <code data-token-cli></code></p>
   </div>`
  const select=host.querySelector('[data-token-personality]')
  const format=host.querySelector('[data-token-format]')
@@ -45,7 +45,7 @@ function mountTokenPanel(host,initialName){
   status.textContent=''
   const scope=select.value||name
   host.querySelector('[data-token-snippet]').textContent='.card {\n  transition: transform\n    var(--forma-'+scope+'-duration-medium)\n    var(--forma-'+scope+'-easing);\n}'
-  host.querySelector('[data-token-cli]').textContent='npx lissome tokens --format '+(format.value==='css'?'css':'dtcg')+(select.value?' --personality '+select.value:'')
+  host.querySelector('[data-token-cli]').textContent='node bin/lissome.mjs tokens --format '+(format.value==='css'?'css':'dtcg')+(select.value?' --personality '+select.value:'')
  }
  function updatePersonality(name){
   if(!followPersonality)return

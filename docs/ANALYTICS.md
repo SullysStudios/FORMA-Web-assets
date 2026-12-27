@@ -19,7 +19,7 @@ Cookieless, privacy-first usage events. **Off by default.** Nothing is sent unti
 | `template_view` | `template` (id), `surface` | Library `loadPreset` |
 | `composer_open` | `source`: direct or home-demo | Composer start |
 | `export` | `format`, `action`: download or copy, `surface` | Library export dialog, PNG, GIF and video, motion tokens; Composer export; Builder HTML and JSON; homepage snippet |
-| `cli_copy` | `command`: add, init, list, mcp, licence or other | Manual copy of an `npx lissome ...` command anywhere on the site (only the sub-command is classified) |
+| `cli_copy` | `command`: add, init, list, mcp, licence or other | Manual copy of an `node bin/lissome.mjs ...` or `lissome ...` command anywhere on the site (only the sub-command is classified) |
 | `pricing_view` | `plan` | Call `LissomeAnalytics.track('pricing_view',{plan:'pro'})` from the pricing page (S2-A3) |
 | `checkout_start` | `plan` | `<a data-fx-event="checkout_start" data-fx-plan="pro">` |
 | `waitlist_join` | `plan` | `<button data-fx-event="waitlist_join" data-fx-plan="pro">` |
