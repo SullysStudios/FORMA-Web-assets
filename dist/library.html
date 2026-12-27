@@ -25,6 +25,15 @@
 <meta name="twitter:description" content="Browse customisable 3D and 2D motion templates. Filter by mood, use and colour, then share your mix or export it for your website.">
 <meta name="twitter:image" content="https://lissome-sigma.vercel.app/social.jpg">
 <link rel="stylesheet" href="access.css"><style>
+/* Match the collection row before deferred scripts insert its buttons. */
+#categories:empty::before{content:"";display:block;height:42px}
+#categories{min-width:0}
+#tiles:empty{min-height:100vh}
+@media(max-width:680px){#tiles:empty{min-height:137px}}
+/* The toolbar still has the same width while its SVGs are being added. */
+header nav [data-i]:not(:has(svg))::before{content:"";width:18px;height:18px;flex:none}
+header nav #export:not(:has(svg))::before{width:20px;margin-right:10px}
+@media(max-width:680px){header nav #export:not(:has(svg))::before{width:17px;margin-right:7px}}
 #editTabs{max-width:calc(100% - 40px);overflow-x:auto;scrollbar-width:thin}
 #editTabs button{flex:none;min-height:38px}
 #sectionPanel:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.45rem}
@@ -131,7 +140,7 @@
 </section></aside>
 </section>
 <section class="library">
-<div class="row"><h2><span id="collection">3D objects</span> <span class="count">6</span></h2><button id="browse" data-i="search" aria-label="Search and filter 154 templates"><span>Search &amp; filter</span></button><div class="keep"><label for="keep" title="Apply this look and motion to the next template">Keep style</label><button id="keep" role="switch" aria-label="Keep style" aria-checked="false"></button></div></div>
+<div class="row"><h2><span id="collection">3D objects</span> <span class="count">42</span></h2><button id="browse" data-i="search" aria-label="Browse templates, controls and icons"><span>Browse all 671</span></button><div class="keep"><label for="keep" title="Apply this look and motion to the next template">Keep style</label><button id="keep" role="switch" aria-label="Keep style" aria-checked="false"></button></div></div>
 <div id="tiles"></div>
 <nav id="resourceLinks" aria-label="Explore motion"><a href="t/liquid-knot.html" id="detailsLink">Template details</a><a href="gallery.html">Mix gallery</a><a href="brands.html">Brand templates</a><a href="essentials.html">Working components</a><details><summary>All template pages</summary><div id="pageIndex"></div></details></nav>
 <details id="licencePanel">

@@ -513,3 +513,5 @@ On `claude/project-thread-1n7ymw`, awaiting Sully's review:
 ### Astra claims · 27 Dec 2026
 
 - 2026-12-27 · Astra · `astra/first-visit-27-dec` from `56950b5`. Claiming 5, 6 and 7 now. Library layout and search edits avoid Claude's item 4 preview construction. Reserving 10 after 4, 11 for phone review, and 15 and 16 for the pre-sale phase. No live analytics, sign-up collection or deployment in this change.
+
+- In review on the same branch for 5–7. Check first paint at 1440 and 390 px, all 11 download names, and search for “system status”. Item 16 is partial. A local preference no longer reports a sign-up, even if storage fails. A real list, provider-specific privacy notice and confirmed save are still outstanding. No change to Claude’s knot construction.

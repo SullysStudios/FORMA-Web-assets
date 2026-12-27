@@ -17,6 +17,11 @@ run(async({browser,url})=>{
   const found=await groups()
   assert(found.some(t=>t.startsWith('Working controls')),String(found))
   assert.equal(await page.locator('#results .rcard[href="essentials.html#toast"]').count(),1)
+  assert.equal(await page.locator('#lightOnly').count(),0)
+  await page.fill('#query','system status')
+  await page.waitForSelector('#results .rcard[href="essentials.html#service-health"]')
+  await page.fill('#query','reduce motion switch')
+  await page.waitForSelector('#results .rcard[href="essentials.html#motionSlot"]')
   await page.fill('#query','backup')
   await page.waitForSelector('#results .rcard[href^="motion-icons.html?icon="]')
   assert.equal(await page.locator('#results .rcard[href^="motion-icons.html?icon="]').count(),2)
@@ -32,5 +37,6 @@ run(async({browser,url})=>{
   await page.close()
  }
  assert.deepEqual(errors,[])
+ await require('./first-visit.cjs').firstVisit(browser,url)
  console.log('Library unified search: templates, controls and icons, keyboard, 1440 and 390 px, reduced motion passed')
 })

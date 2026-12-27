@@ -172,7 +172,7 @@ function output(c,format='embed',bg=true,tokens){
 function current(){if(recording)stopRecording();let c=engine.state();delete c.restart;return c}
 $('export').onclick=()=>{
  let c=current(),format='embed',bg=true
- modal('Export '+presets[c.id][0],'<div class="tabs" id="formats"><button>Embed</button><button>HTML</button><button>Module</button><button>Preset</button><button>React</button></div><div class="row" id="bgrow"><label for="bg">Include background</label><button id="bg" role="switch" aria-label="Include background"></button></div><p id="note"></p><textarea id="code" aria-label="Exported code" spellcheck="false" readonly></textarea><div class="actions"><button class="action" id="copy">Copy code</button><button class="primary" id="download">Download HTML</button></div>')
+ modal('Export '+presets[c.id][0],'<div class="tabs" id="formats"><button>Embed</button><button>HTML</button><button>Module</button><button>Preset</button><button>React</button></div><div class="row" id="bgrow"><label for="bg">Include background</label><button id="bg" role="switch" aria-label="Include background"></button></div><p id="note"></p><textarea id="code" aria-label="Exported code" spellcheck="false" readonly></textarea><div class="actions"><button class="action" id="copy">Copy code</button><button class="primary" id="download">Download embed code</button></div>')
  const tokenSettings=document.createElement('details')
  $('inside').append(tokenSettings)
  mountTokenPanel(tokenSettings,motionChoice?.name)
@@ -218,6 +218,8 @@ $('export').onclick=()=>{
  touch.onclick=()=>{const tint=/^#[0-9a-f]{6}$/i.test(c.tint)?c.tint:'#a886ff';saveBlob(new Blob([encodePng(faviconPixels(180,tint,true),180)],{type:'image/png'}),'apple-touch-icon.png')}
  $('inside').append(card,fav,touch)
  addExtras(c)
+ const downloadNames={embed:'embed code',html:'complete page',module:'JavaScript module',json:'editable preset',react:'React component',
+  webflow:'Webflow embed',vue:'Vue component',svelte:'Svelte component',framer:'Framer component',wordpress:'WordPress block',shopify:'Shopify section'}
  const formats=['embed','html','module','json','react',...Object.keys(platformFormats)]
  for(const [name] of Object.values(platformFormats)){
   const button=document.createElement('button')
@@ -244,14 +246,14 @@ $('export').onclick=()=>{
   $('code').hidden=held;$('copy').disabled=$('download').disabled=held
   $('proLock').innerHTML=held?LissomeProLock.note(presets[c.id][0]):''
   $('copy').textContent='Copy code'
-  $('download').textContent=platform?'Download .'+platform[1]:['Download HTML','Download HTML','Download JS','Download JSON','Download JSX'][i]
+  $('download').textContent='Download '+(downloadNames[format]||platform[0])
   const help=platform?platform[2]:['Paste into a page that allows inline scripts.','Open this complete page directly in a browser.','Import mount and call mount(canvas) in a sized container. Call .destroy() on unmount.'+(c.motion===3?' Set the outer wrapper to 300vh and the inner one to sticky, top 0.':''),'Import this editable preset from Studio tools on another device.','Save as LissomeMotion.jsx and render <LissomeMotion />. React is the only dependency.'][i]
   $('note').textContent=help+(format==='webflow'&&$('code').value.length>50000?' Large embed. Host the module separately if the editor rejects it.':'')+(c.paused?' This version starts paused.':'')+(LissomePro.creditNote(format)?' '+LissomePro.creditNote(format):'')+(c.images.some(Boolean)?' Your images are embedded.':'')
  }
  Array.from($('formats').children).forEach((b,j)=>b.onclick=()=>{format=formats[j];update()})
  $('bg').onclick=()=>{bg=!bg;update()};update()
  $('copy').onclick=async()=>{window.LissomeAnalytics&&LissomeAnalytics.track('export',{format,action:'copy',surface:'library'});let field=$('code'),button=$('copy');try{await navigator.clipboard.writeText(field.value);button.textContent='Copied'}catch{field.select();button.textContent=document.execCommand('copy')?'Copied':'Select and copy'}window.lissomeCue?.(button.textContent==='Copied'?'Success':'Error')}
- $('download').onclick=()=>{window.LissomeAnalytics&&LissomeAnalytics.track('export',{format,action:'download',surface:'library'});let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Lissome'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):format==='json'?slug(presets[c.id][0]):'lissome-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.forma.json':format==='module'?'.mjs':'.html');a.click();window.lissomeCue?.('Tap');setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ $('download').onclick=()=>{window.LissomeAnalytics&&LissomeAnalytics.track('export',{format,action:'download',surface:'library'});let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').value],{type:platformFormats[format]?'text/plain':format==='json'?'application/json':format==='module'?'text/javascript':'text/html'}));a.download=(['vue','svelte','framer','react'].includes(format)?'Lissome'+presets[c.id][0].replace(/[^a-zA-Z0-9]/g,''):format==='json'?slug(presets[c.id][0]):'lissome-'+slug(presets[c.id][0]))+(format==='react'?'.jsx':platformFormats[format]?'.'+platformFormats[format][1]:format==='json'?'.forma.json':format==='module'?'.mjs':format==='embed'?'.embed.html':'.html');a.click();window.lissomeCue?.('Tap');setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 }
 function validate(c){
  if(!c||!Number.isInteger(c.id)||!presets[c.id])throw Error()

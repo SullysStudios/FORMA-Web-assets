@@ -162,20 +162,37 @@ function centreTile(){let el=$('tiles').querySelector('[aria-pressed=true]');if(
 let assets,assetsLoading
 function loadAssets(){
  if(assetsLoading)return assetsLoading
- const read=async(file,name)=>new Function((await(await fetch(file)).text())+'\nreturn '+name)()
- return assetsLoading=Promise.all([read('essentials.js','essentials'),read('motion-icons.js','MotionIcons')]).then(([controls,icons])=>{assets={controls,icons}}).catch(()=>{assets={controls:[],icons:{items:[],svg:()=>''}}})
+ // Both Essentials files share lexical scope on the gallery page. Keep that
+ // order here too, without leaking their short constant names into the editor.
+ const read=async file=>{
+  const response=await fetch(file)
+  if(!response.ok)throw Error(file)
+  return response.text()
+ }
+ const controls=Promise.all([read('essentials.js'),read('essentials-plus.js').catch(()=>'')])
+  .then(([base,plus])=>({items:new Function(base+'\n'+plus+'\nreturn essentials')(),partial:!plus}))
+  .catch(()=>({items:[],partial:true}))
+ const icons=read('motion-icons.js').then(src=>new Function(src+'\nreturn MotionIcons')()).catch(()=>null)
+ return assetsLoading=Promise.all([controls,icons]).then(([list,icons])=>{
+  assets={controls:list.items,icons,partial:list.partial||!icons}
+ })
 }
 function assetMatches(kind,words){
- if(!assets){loadAssets().then(()=>{if($('results'))$('query')?.dispatchEvent(new Event('input'))});return[]}
+ if(!assets)return[]
  const hit=(...fields)=>{const text=fields.join(' ').toLowerCase();return words.every(w=>text.includes(w))}
- if(kind==='controls')return assets.controls.filter(e=>hit(e.name,e.group,e.summary)).map(e=>({name:e.name,group:e.group,text:e.summary,href:'essentials.html#'+e.slug}))
+ if(kind==='controls')return assets.controls.filter(e=>hit(e.name,e.group,e.summary)).map(e=>({name:e.name,group:e.group,text:e.summary,href:'essentials.html#'+(e.slug==='motion-toggle'?'motionSlot':e.slug)}))
+ if(!assets.icons)return[]
  return assets.icons.items.filter(i=>hit(i.name,i.group,i.why)).map(i=>({name:i.name,group:i.group,text:i.why,href:'motion-icons.html?icon='+i.slug,art:assets.icons.svg(i,{trigger:'hover'})}))
 }
 $('browse').onclick=()=>{
- modal('Browse all '+liveCount()+' templates','<div class="row"><button id="downloadAll">Download all '+presets.length+'</button></div><input id="query" type="search" placeholder="Search by name, mood, colour or use" aria-label="Search templates"><div id="results"></div>',true)
+ modal('Browse all '+liveCount()+' templates','<div class="row"><button id="downloadAll">Download all '+presets.length+'</button></div><input id="query" type="search" placeholder="Search templates, controls and icons" aria-label="Search templates, controls and icons"><div id="results"></div>',true)
  const filters=document.createElement('div');filters.className='filters'
  $('query').after(filters)
- const meta=presets.map((_,i)=>metadata(i))
+ // The legacy complexity tag in the shared metadata is not a device test.
+ const meta=presets.map((_,i)=>{
+  const m=metadata(i)
+  return {...m,tags:m.tags.replace(/ mobile safe$/,'')}
+ })
  const fields=['mood','colour','use']
  const selects=fields.map((k,j)=>{
   const el=document.createElement('select'),title=['All moods','All colours','All uses'][j]
@@ -183,21 +200,21 @@ $('browse').onclick=()=>{
   for(const value of [...new Set(meta.filter(m=>!m.retired).map(m=>m[k]))].sort())el.add(new Option(value,value))
   filters.append(el);return el
  })
- filters.insertAdjacentHTML('afterend','<label><input type="checkbox" id="newOnly"> New additions</label><label><input type="checkbox" id="lightOnly"> Mobile-safe only · estimated by effect complexity</label>')
+ filters.insertAdjacentHTML('afterend','<label><input type="checkbox" id="newOnly"> New additions</label>')
  function show(){
   const q=$('query').value.toLowerCase().trim().split(/\s+/)
   $('results').replaceChildren()
   const heading=(text,n)=>{const h=document.createElement('h3');h.className='rgroup';h.textContent=text+' · '+n;$('results').append(h)}
   const templates=[]
   meta.forEach((m,i)=>{
-   if(m.retired||($('newOnly').checked&&i<240)||!q.every(t=>m.tags.includes(t))||($('lightOnly').checked&&!m.light)||selects.some((el,j)=>el.value&&m[fields[j]]!==el.value))return
+   if(m.retired||($('newOnly').checked&&i<240)||!q.every(t=>m.tags.includes(t))||selects.some((el,j)=>el.value&&m[fields[j]]!==el.value))return
    const item=tile(i),info=document.createElement('small')
-   info.textContent=m.use+' · '+m.colour+(m.light?' · Mobile-safe':'')
+   info.textContent=m.use+' · '+m.colour
    item.title=m.reason||m.tags;item.append(info);templates.push(item)
   })
   if(templates.length){heading('Templates',templates.length);$('results').append(...templates)}
   // Working controls and motion icons are separate libraries. Filters above apply to templates only.
-  const extra=!selects.some(el=>el.value)&&!$('lightOnly').checked&&!$('newOnly').checked&&q.join('')
+  const extra=!selects.some(el=>el.value)&&!$('newOnly').checked&&q.join('')
   const sets=extra?[['Working controls',assetMatches('controls',q),'Essentials'],['Motion icons',assetMatches('icons',q),'Motion icon']]:[]
   for(const [title,found,label] of sets)if(found.length){
    heading(title,found.length)
@@ -207,10 +224,15 @@ $('browse').onclick=()=>{
     $('results').append(a)
    }
   }
-  if(extra&&!assets)$('results').insertAdjacentHTML('beforeend','<p class="rgroup" role="status">Loading controls and icons…</p>')
+  if(extra&&!assets){
+   $('results').insertAdjacentHTML('beforeend','<p class="rgroup" role="status">Loading controls and icons…</p>')
+   if(!assetsLoading)loadAssets().then(()=>{if($('results'))$('query')?.dispatchEvent(new Event('input'))})
+  }else if(extra&&assets.partial){
+   $('results').insertAdjacentHTML('beforeend','<p class="rgroup" role="status">Some controls or icons could not load. Reload to try again.</p>')
+  }
   if(!$('results').childElementCount)$('results').textContent='No matching templates, controls or icons.'
  }
- filters.onchange=$('newOnly').onchange=$('lightOnly').onchange=show
+ filters.onchange=$('newOnly').onchange=show
  $('downloadAll').onclick=downloadPack;$('query').oninput=show;show();$('query').focus()
 }
 function fillSelect(el,values){values.forEach((v,i)=>{if(el.id==='behaviour'||!retired.has(i))el.add(new Option(v,i))})}
