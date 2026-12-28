@@ -106,6 +106,16 @@ const server=http.createServer((req,res)=>{
    for(let i=0;i<6;i++){await page.keyboard.press('Tab');const info=await page.evaluate(()=>{const e=document.activeElement;if(!e||e===document.body)return null;const c=getComputedStyle(e);return {id:e.outerHTML.slice(0,80),ring:(c.outlineStyle!=='none'&&parseFloat(c.outlineWidth)>0)||c.boxShadow!=='none'}});if(info){seen.add(info.id);assert(info.ring,slug+': focus indicator on '+info.id)}}
    assert(seen.size>=2,slug+': Tab reaches several controls')
   }
+  // Changing page cross-fades. Reduced motion skips the transition, and the site switch stops its animation.
+  for(const [motion,stored,want] of [['no-preference',null,'animated'],['reduce',null,'none'],['no-preference','reduce','still']]){
+   const c=await browser.newContext({viewport:{width:1440,height:880},reducedMotion:motion}),p=await c.newPage()
+   await p.addInitScript(()=>addEventListener('pagereveal',e=>{window.fxReveal=!e.viewTransition?'none':e.viewTransition.ready.then(()=>document.getAnimations().some(a=>String(a.effect.pseudoElement).startsWith('::view-transition'))?'animated':'still',()=>'skipped')}))
+   await p.goto(B+'menu.html')
+   if(stored)await p.evaluate(v=>localStorage.setItem('fx-motion',v),stored)
+   await p.locator('a[href="index.html"]').first().click();await p.waitForURL(/index\.html$/);await p.waitForFunction(()=>window.fxReveal!==undefined)
+   assert.equal(await p.evaluate(()=>window.fxReveal),want,'page change with motion '+motion+', switch '+stored)
+   await c.close()
+  }
   assert.deepEqual(errors,[],'page errors in behaviour pass')
   await ctx.close()
  }finally{await browser.close();server.close();fs.rmSync(dir,{recursive:true,force:true})}

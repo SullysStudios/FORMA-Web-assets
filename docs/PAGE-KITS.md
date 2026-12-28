@@ -7,6 +7,8 @@ lissome kits
 lissome init --pages home,404,coming-soon,event --site "Halden Studio" --brand brand.json --dir site
 ```
 
+Pages cross-fade into each other as visitors move between them, using cross-document view transitions. It is progressive: browsers without support, and anyone who asks for reduced motion (system setting or the site switch), get a normal page load.
+
 A name that matches a kit gets that kit's page. Any other name still gets the plain placeholder page, so kits and ordinary pages mix freely. `home` is always added first. `--brand` and `--force` behave as before, and the licence rules are the same as multi-page scaffolding.
 
 | Kit | File | Nav | Look |
