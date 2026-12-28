@@ -518,4 +518,5 @@ On `claude/project-thread-1n7ymw`, awaiting Sully's review:
 - Cursor, media and micro-interactions are already covered by existing Essentials, so nothing new was added for them.
 - Files with no owner in the lanes table: `dist/essentials*.js`, `bin/lissome.mjs`.
 - Passed: `npm run build`, `npm run sync:mcp`, `npm test`, the download build, and in CI's pinned Chromium 138: `essentials-browser`, `essentials-forms`, `essentials-states`, `plus-test`, `kits-browser`, `axe`, `unified-search-browser`, `analytics-browser`, `token-browser`, `site-preview`. New checks in `essentials-browser`, `essentials-forms` and `kits-browser` cover the five changes.
-- Not tested: Firefox, WebKit, visual baselines, real phones, screen readers.
+- Updated one screenshot baseline, `1440-essentials` in `test/baselines/catalogue.json`: two more cards move later ones along two places.
+- Not tested: these effects in Firefox or WebKit, real phones, screen readers.
