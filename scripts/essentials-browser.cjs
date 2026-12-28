@@ -77,6 +77,32 @@ require('./browser.cjs').run(async({browser,url})=>{
    const [shown,real]=await bar.evaluate(e=>[new DOMMatrix(getComputedStyle(e).transform).a,scrollY/(document.documentElement.scrollHeight-innerHeight)])
    assert(Math.abs(shown-real)<.03,tag+' reading bar shows '+shown.toFixed(2)+' at '+real.toFixed(2))
   }
+  // Parallax layers move with their own scroll box and hold still under reduced motion.
+  const plx=page.locator('[data-fx="parallax-layers"]'),plxBox=page.locator('[data-fx-scroller]').filter({has:plx})
+  const drift=async top=>{await plxBox.evaluate((b,t)=>b.scrollTop=t,top);await page.waitForTimeout(150);return plx.locator('svg').first().evaluate(e=>getComputedStyle(e).translate)}
+  await plx.scrollIntoViewIfNeeded();await page.waitForTimeout(250)
+  const low=await drift(0),high=await drift(9999)
+  if(reducedMotion==='reduce')assert.deepEqual([low,high],['none','none'],tag+' parallax is still')
+  else{
+   assert.notEqual(low,high,tag+' parallax moves')
+   // The gallery pauses a card that is off screen. Coming back must not leave the layers behind the scroll.
+   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(300)
+   await plx.scrollIntoViewIfNeeded();await page.waitForTimeout(300)
+   assert.deepEqual([await drift(0),await drift(9999)],[low,high],tag+' parallax resumes')
+  }
+  // Stacking sections: a later panel covers an earlier one, and keyboard focus is never left underneath.
+  const stack=page.locator('[data-fx="section-stack"]'),box=page.locator('[data-fx-scroller]').filter({has:stack}),panels=stack.locator(':scope>section')
+  await stack.scrollIntoViewIfNeeded();await page.waitForTimeout(250)
+  if(reducedMotion==='reduce')assert.equal(await panels.first().evaluate(e=>getComputedStyle(e).position),'relative',tag+' stack is a plain list')
+  else{
+   let covered=0
+   for(let top=0;top<=700&&covered<.9;top+=10){await box.evaluate((b,t)=>b.scrollTop=t,top);await page.waitForTimeout(40);covered=Number(await panels.first().evaluate(e=>e.style.getPropertyValue('--covered')))}
+   assert(covered>=.9,tag+' first panel gets covered: '+covered)
+   assert(await panels.first().evaluate(a=>{const r=a.getBoundingClientRect(),n=a.nextElementSibling.getBoundingClientRect(),y=(Math.max(r.top,n.top)+Math.min(r.bottom,n.bottom))/2;return a.nextElementSibling.contains(document.elementFromPoint(r.left+r.width/2,y))}),tag+' second panel is drawn over the first')
+   assert(await panels.first().evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).a)<1,tag+' covered panel eases back')
+   await box.focus();await page.keyboard.press('Tab');await page.waitForTimeout(150)
+   assert(await panels.first().locator('a').evaluate(a=>{const r=a.getBoundingClientRect();return document.activeElement===a&&a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}),tag+' focused link is not hidden under the next panel')
+  }
   // Search and group filters.
   await page.locator('#q').fill('password');assert.equal(await page.locator('.card:visible').count(),1);await page.locator('#q').fill('')
   await page.screenshot({path:path.join(out,tag+'.png'),fullPage:false})
@@ -101,6 +127,21 @@ require('./browser.cjs').run(async({browser,url})=>{
   await page.waitForFunction(()=>document.getAnimations().every(a=>a.playState!=='running'||a.effect.getTiming().iterations===Infinity),null,{timeout:4000}).catch(()=>{})
   await axeRun(page,e.slug)
  }
+ // On a real page parallax follows the page scroll, and the script takes over where a parent's overflow: hidden would freeze it.
+ const plx=essentials.find(e=>e.slug==='parallax-layers')
+ await page.setViewportSize({width:1200,height:700})
+ for(const wrap of ['','<div style="overflow:hidden">']){
+  await page.setContent('<!doctype html><html lang="en"><body><div style="height:900px"></div>'+wrap+essentialSource(plx)+(wrap?'</div>':'')+'<div style="height:900px"></div></body></html>')
+  const at=async y=>{await page.evaluate(v=>scrollTo(0,v),y);await page.waitForTimeout(150);return page.locator('.fx-plx svg').first().evaluate(e=>getComputedStyle(e).translate)}
+  assert.notEqual(await at(400),await at(1000),'parallax on a page'+(wrap?' inside overflow hidden':''))
+  assert.equal(await page.locator('.fx-plx').evaluate(e=>e.classList.contains('is-js')),!!wrap,'parallax uses CSS alone where it can')
+ }
+ // A panel that grows taller than the screen, say when an image arrives, sticks later so its last lines can still be read.
+ await page.setContent('<!doctype html><html lang="en"><body>'+essentialSource(essentials.find(e=>e.slug==='section-stack'))+'</body></html>')
+ const first=page.locator('.fx-stack>section').first(),sticksAt=()=>first.evaluate(e=>parseFloat(getComputedStyle(e).top))
+ assert(await sticksAt()>=0,'short panel sticks at the top')
+ await first.evaluate(e=>e.style.minHeight='900px');await page.waitForTimeout(200)
+ assert(await sticksAt()<0,'grown panel sticks below its end')
  await page.close()
  console.log('Essentials: All gallery cards checked at 1440 and 390 px and with reduced motion; all standalone snippets run without errors; dark surface and every snippet pass WCAG 2.2 AA axe rules.')
 })

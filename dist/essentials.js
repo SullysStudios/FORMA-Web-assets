@@ -15,6 +15,11 @@ const OK='var(--fx-success,#1f9d61)',BAD='var(--fx-danger,#d23c3c)'
 const OKT=`color-mix(in srgb,${OK} 70%,${INK})`
 const SR='.fx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}\n'
 const FOCUS=`outline:3px solid ${A};outline-offset:3px`
+// Scroll effects are shown inside their own scroll box in the gallery. Components find it by data-fx-scroller.
+const scrollDemo=(label,inner)=>`<div class="fx-demo-scroll" data-fx-scroller tabindex="0" role="region" aria-label="Scrollable demo: ${label}"><p>Scroll this box.</p>${inner}<p style="height:12rem"></p></div>`
+const stackHTML=`<div class="fx-stack" data-fx="section-stack"><section><small>Step 1</small><h3>Discover</h3><p>Ask the people who will use it what they need.</p><a href="#">Read about research</a></section><section><small>Step 2</small><h3>Design</h3><p>Sketch the flow and try it on a phone.</p><a href="#">See the sketches</a></section><section><small>Step 3</small><h3>Launch</h3><p>Ship a small version, then improve it.</p><a href="#">Read the plan</a></section></div>`
+const parallaxHTML=`<div class="fx-plx" data-fx="parallax-layers"><svg style="--depth:-.8" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="240" fill="#2b2765"/><circle cx="292" cy="96" r="24" fill="#ffd27a"/></svg><svg style="--depth:-.35" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 164Q70 116 150 152T300 134T400 148V240H0Z" fill="#45409a"/></svg><svg style="--depth:.2" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 200Q90 160 190 192T400 184V240H0Z" fill="#17153b"/></svg><div style="--depth:.6"><h3>Depth in layers</h3><p>Three speeds, one scene.</p></div></div>`
+
 const essentials=[
 // ───────────── Feedback & forms
 {slug:'submit-states',name:'Submit button states',group:'Feedback & forms',scope:'fx-submit',
@@ -441,6 +446,86 @@ document.querySelectorAll('[data-fx="toast"]').forEach(function(b){if(b.fxReady)
  Array.prototype.forEach.call(l.children,function(c,i){c.style.setProperty('--i',i)})
  if(calm())return
  l.classList.add('is-armed');inView(l,function(){l.classList.add('is-in')})
+})`},
+
+{slug:'section-stack',name:'Stacking sections',group:'Reveal & content',scope:'fx-stack',
+ summary:'Each section slides up over the one before, which eases back as it is covered. With reduced motion it is a plain list.',
+ api:'Put your panels inside data-fx="section-stack". Optional --fx-stack-top, --fx-stack-peek, --fx-stack-gap and --fx-stack-height. Use overflow: clip, not overflow: hidden, on parents.',
+ html:stackHTML,
+ demo:scrollDemo('stacking sections',stackHTML.replace('data-fx="section-stack"','data-fx="section-stack" style="--fx-stack-height:9rem;--fx-stack-gap:5rem;--fx-stack-top:.5rem;--fx-stack-peek:.4rem;--fx-card-pad:1rem;width:calc(100% - 1.5rem);margin:0 auto"')),
+ css:`.fx-stack{display:flex;flex-direction:column;gap:var(--fx-stack-gap,35vh);width:var(--fx-stack-width,min(100%,32rem));color:${INK}}
+.fx-stack>*{position:sticky;top:calc(var(--fx-stack-top,1rem) + var(--i,0)*var(--fx-stack-peek,.75rem));display:grid;align-content:start;gap:.5rem;box-sizing:border-box;min-height:var(--fx-stack-height,16rem);margin:0;padding:var(--fx-card-pad,1.5rem);border:1px solid ${LINE};border-radius:var(--fx-radius,20px);background:${PAPER};box-shadow:0 -10px 30px -18px rgba(0,0,0,.45);transform-origin:50% 0;transform:scale(calc(1 - var(--covered,0)*.06))}
+.fx-stack>*::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:#000;opacity:calc(var(--covered,0)*.16);pointer-events:none}
+.fx-stack h3{margin:0;font-size:1.4rem;letter-spacing:-.02em}
+.fx-stack p{margin:0}
+.fx-stack small{color:${MUTED};font-weight:700}
+.fx-stack a{justify-self:start;color:inherit;font-weight:600}
+.fx-stack a:focus-visible{${FOCUS}}
+@media (prefers-reduced-motion:reduce){.fx-stack{gap:1rem}.fx-stack>*{position:relative;top:auto!important;transform:none}.fx-stack>*::after{display:none}}
+:root[data-motion="reduce"] .fx-stack{gap:1rem}
+:root[data-motion="reduce"] .fx-stack>*{position:relative;top:auto!important;transform:none}
+:root[data-motion="reduce"] .fx-stack>*::after{display:none}`,
+ js:`document.querySelectorAll('[data-fx="section-stack"]').forEach(function(w){
+ if(w.fxReady)return;w.fxReady=1
+ var panels=Array.prototype.slice.call(w.children),box=w.closest('[data-fx-scroller]'),queued=false
+ var view=function(){return box?box.clientHeight:innerHeight}
+ var fit=function(){panels.forEach(function(p,i){
+  p.style.setProperty('--i',i);p.style.top=''
+  // A panel taller than the screen sticks later, so its last lines can still be read.
+  var room=view()-p.offsetHeight-8
+  if(!calm()&&(parseFloat(getComputedStyle(p).top)||0)>room)p.style.top=room+'px'})}
+ var paint=function(){queued=false
+  panels.forEach(function(p,i){
+   var next=panels[i+1],k=next&&!calm()?(p.getBoundingClientRect().top+p.offsetHeight-next.getBoundingClientRect().top)/p.offsetHeight:0
+   p.style.setProperty('--covered',Math.max(0,Math.min(1,k)).toFixed(3))})}
+ var ask=function(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+ var redo=function(){fit();ask()}
+ ;(box||window).addEventListener('scroll',ask,{passive:true})
+ addEventListener('resize',redo);addEventListener('fx:motion',redo)
+ // Images or fonts that arrive later change a panel's height, and with it where the panel has to stick.
+ if(window.ResizeObserver){var watch=new ResizeObserver(redo);panels.forEach(function(p){watch.observe(p)})}
+ // Keyboard users must never land on something a later section is hiding.
+ w.addEventListener('focusin',function(e){
+  var i=panels.findIndex(function(p){return p.contains(e.target)}),p=panels[i],next=panels[i+1]
+  if(!next||calm()||!e.target.matches(':focus-visible')||next.getBoundingClientRect().top>=e.target.getBoundingClientRect().bottom)return
+  var natural=w.getBoundingClientRect().top,gap=parseFloat(getComputedStyle(w).rowGap)||0
+  for(var j=0;j<i;j++)natural+=panels[j].offsetHeight+gap
+  var offset=e.target.getBoundingClientRect().top-p.getBoundingClientRect().top
+  var want=Math.min(parseFloat(getComputedStyle(p).top)||0,view()/2-offset)
+  ;(box||window).scrollBy({top:natural-(box?box.getBoundingClientRect().top+box.clientTop:0)-want,behavior:'instant'})
+ })
+ fit();paint()
+})`},
+
+{slug:'parallax-layers',name:'Parallax layers',group:'Reveal & content',scope:'fx-plx',
+ summary:'Layers drift at different speeds as the scene scrolls past, which reads as depth. A still picture with reduced motion.',
+ api:'Give each layer style="--depth:.5", between -1 and 1. Positive moves faster than the page, negative slower. Optional --fx-plx-travel and --fx-plx-height.',
+ html:parallaxHTML,
+ demo:scrollDemo('parallax layers','<p style="height:5rem"></p>'+parallaxHTML.replace('data-fx="parallax-layers"','data-fx="parallax-layers" style="--fx-plx-height:9rem;width:calc(100% - 1.5rem);margin:0 auto"')),
+ css:`.fx-plx{position:relative;overflow:clip;isolation:isolate;width:var(--fx-plx-width,min(100%,32rem));height:var(--fx-plx-height,18rem);border-radius:var(--fx-radius,20px);background:#2b2765;color:#fff;view-timeline:--fx-plx block}
+.fx-plx>*{position:absolute;left:0;top:calc(var(--fx-plx-travel,40px)*-1);width:100%;height:calc(100% + var(--fx-plx-travel,40px)*2);margin:0}
+.fx-plx>div{display:grid;place-content:center;gap:.4rem;box-sizing:border-box;padding:1rem;text-align:center}
+.fx-plx h3,.fx-plx p{margin:0}
+.fx-plx h3{font-size:1.6rem;letter-spacing:-.02em}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.fx-plx>*{animation:fx-plx-drift linear both;animation-timeline:--fx-plx}}}
+@keyframes fx-plx-drift{from{translate:0 calc(var(--depth,0)*var(--fx-plx-travel,40px))}to{translate:0 calc(var(--depth,0)*var(--fx-plx-travel,40px)*-1)}}
+.fx-plx.is-js>*{animation:none;translate:0 calc(var(--p,0)*var(--depth,0)*var(--fx-plx-travel,40px))}
+@media (prefers-reduced-motion:reduce){.fx-plx>*{animation:none!important;translate:none!important}}
+:root[data-motion="reduce"] .fx-plx>*{animation:none!important;translate:none!important}`,
+ js:`document.querySelectorAll('[data-fx="parallax-layers"]').forEach(function(w){
+ if(w.fxReady)return;w.fxReady=1
+ var box=w.closest('[data-fx-scroller]'),native=!!window.CSS&&CSS.supports('animation-timeline: view()'),queued=false
+ // A parent with overflow: hidden would become the timeline's scroller and freeze it, so the script takes over there.
+ for(var p=w.parentElement;p&&p!==box&&p!==document.body&&p!==document.documentElement;p=p.parentElement){var o=getComputedStyle(p).overflowY;if(o==='hidden')native=false;if(o!=='visible'&&o!=='clip')break}
+ if(native)return
+ w.classList.add('is-js')
+ var paint=function(){queued=false
+  var r=w.getBoundingClientRect(),edge=box?box.getBoundingClientRect().top+box.clientTop:0,h=box?box.clientHeight:innerHeight
+  var k=calm()?.5:(r.top-edge+r.height)/(h+r.height)
+  w.style.setProperty('--p',(Math.max(0,Math.min(1,k))*2-1).toFixed(3))}
+ var ask=function(){if(!queued){queued=true;requestAnimationFrame(paint)}}
+ ;(box||window).addEventListener('scroll',ask,{passive:true})
+ addEventListener('resize',ask);addEventListener('fx:motion',ask);paint()
 })`},
 
 {slug:'accordion',name:'Smooth accordion',group:'Reveal & content',scope:'fx-acc',

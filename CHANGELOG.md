@@ -23,8 +23,9 @@ Lissome (pending trademark clearance). Nothing here has been published; Sully ap
 - Data & stats: all 12 stat templates redrawn (glass dashboard cards, isometric columns, dotted globe, funnel, donut, heatmap, waterfall, goal tracker, stepped ladder). Posters and reduced motion show the finished figures; charts idle gently and follow the pointer. Same IDs and the same `Title|values|labels` content format.
 
 ### Essentials (working components)
-- 124 real HTML/CSS/JS components in 14 groups, each under 9 KB, with automated keyboard and accessibility checks.
+- 126 real HTML/CSS/JS components in 14 groups, each under 9 KB, with automated keyboard and accessibility checks.
 - New groups: Forms & app states, Commerce & media.
+- New: stacking sections (`section-stack`) and parallax layers (`parallax-layers`), both still under reduced motion.
 - The reading bar runs on a CSS scroll timeline where the browser has one, and the image lightbox grows out of its thumbnail and back.
 - 11 canvas "UI picture" templates now point to their working Essentials (`dist/pairs.json`); template pages, `lissome show` and the MCP `get_template` show the working version.
 
