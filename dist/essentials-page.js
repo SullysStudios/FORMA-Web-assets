@@ -58,7 +58,7 @@
    card.classList.toggle('demo-away',!entry.isIntersecting)
   }
  },{rootMargin:'180px'})
- style.textContent+=' .demo-away .stage *{animation-play-state:paused!important}'
+ style.textContent+=' .demo-away .stage *:not(.fx-prog){animation-play-state:paused!important}'
  for(const type of ['focusin','pointerdown','click','change','input','keydown'])grid.addEventListener(type,event=>mountCard(event.target.closest('article.card')),true)
 
  for(const e of essentials){

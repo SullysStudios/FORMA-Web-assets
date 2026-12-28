@@ -70,6 +70,13 @@ require('./browser.cjs').run(async({browser,url})=>{
    await page.reload();assert.equal(await page.evaluate(()=>document.documentElement.dataset.motion),'reduce')
    await page.locator('[data-fx="motion-toggle"]').click();assert.equal(await page.evaluate(()=>document.documentElement.dataset.motion),undefined)
   }
+  // Reading bar: a true readout of the page scroll, with or without motion.
+  const bar=page.locator('[data-fx="scroll-progress"]')
+  for(const part of [.5,1]){
+   await page.evaluate(p=>scrollTo({top:(document.documentElement.scrollHeight-innerHeight)*p,behavior:'instant'}),part);await page.waitForTimeout(150)
+   const [shown,real]=await bar.evaluate(e=>[new DOMMatrix(getComputedStyle(e).transform).a,scrollY/(document.documentElement.scrollHeight-innerHeight)])
+   assert(Math.abs(shown-real)<.03,tag+' reading bar shows '+shown.toFixed(2)+' at '+real.toFixed(2))
+  }
   // Search and group filters.
   await page.locator('#q').fill('password');assert.equal(await page.locator('.card:visible').count(),1);await page.locator('#q').fill('')
   await page.screenshot({path:path.join(out,tag+'.png'),fullPage:false})

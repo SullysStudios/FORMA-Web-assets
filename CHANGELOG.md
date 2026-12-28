@@ -25,6 +25,7 @@ Lissome (pending trademark clearance). Nothing here has been published; Sully ap
 ### Essentials (working components)
 - 124 real HTML/CSS/JS components in 14 groups, each under 9 KB, with automated keyboard and accessibility checks.
 - New groups: Forms & app states, Commerce & media.
+- The reading bar runs on a CSS scroll timeline where the browser has one, and the image lightbox grows out of its thumbnail and back.
 - 11 canvas "UI picture" templates now point to their working Essentials (`dist/pairs.json`); template pages, `lissome show` and the MCP `get_template` show the working version.
 
 ### Tooling

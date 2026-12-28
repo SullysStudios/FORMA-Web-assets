@@ -15,7 +15,6 @@ const OK='var(--fx-success,#1f9d61)',BAD='var(--fx-danger,#d23c3c)'
 const OKT=`color-mix(in srgb,${OK} 70%,${INK})`
 const SR='.fx-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}\n'
 const FOCUS=`outline:3px solid ${A};outline-offset:3px`
-
 const essentials=[
 // ───────────── Feedback & forms
 {slug:'submit-states',name:'Submit button states',group:'Feedback & forms',scope:'fx-submit',
@@ -344,9 +343,13 @@ document.querySelectorAll('[data-fx="toast"]').forEach(function(b){if(b.fxReady)
  api:'Optional data-target="#article" to measure one element instead of the whole page.',
  html:`<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>`,
  demo:`<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div><p class="fx-demo-note">Scroll the page. The bar along the very top of your screen is this component.</p>`,
- css:`.fx-prog{position:fixed;z-index:2147482999;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,${A},color-mix(in srgb,${A} 55%,#fff));transform:scaleX(0);transform-origin:left}`,
+ css:`.fx-prog{position:fixed;z-index:2147482999;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,${A},color-mix(in srgb,${A} 55%,#fff));transform:scaleX(0);transform-origin:left}
+@supports (animation-timeline:scroll()){.fx-prog:not([data-target]){animation:fx-prog-fill linear both;animation-timeline:scroll(root)}}
+@keyframes fx-prog-fill{to{transform:scaleX(1)}}`,
  js:`document.querySelectorAll('[data-fx="scroll-progress"]').forEach(function(bar){
  if(bar.fxReady)return;bar.fxReady=1
+ // Browsers with scroll-driven animations fill the whole-page bar from the CSS alone, off the main thread.
+ if(!bar.dataset.target&&window.CSS&&CSS.supports('animation-timeline: scroll()'))return
  var target=bar.dataset.target&&document.querySelector(bar.dataset.target),queued=false
  var up=function(){queued=false
   var k
