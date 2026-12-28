@@ -116,3 +116,10 @@ body:has(dialog[open]){overflow:hidden}
 .stage.dark small{color:#bdbbc9}
 #contrast{margin:8px 0 0;font-size:.79rem;color:var(--muted);line-height:1.4}
 @media (max-width:520px){#stages{grid-template-columns:1fr}}
+.ship{border-top:1px solid var(--line);margin:6px 0 14px;padding-top:10px}
+.ship h3{margin:0 0 6px;font-size:.86rem;font-weight:600}
+.ship p{margin:0 0 8px;font-size:.8rem;color:var(--muted,#bdbbc9)}
+.ship .kit{display:grid;gap:4px;font-size:.8rem;margin-bottom:8px}
+.ship .kit input{max-width:100%;font-size:.8rem}
+.ship #ship{width:100%;min-height:40px}
+.ship #ship:disabled{opacity:.55}
