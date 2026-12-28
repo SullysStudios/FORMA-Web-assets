@@ -31,6 +31,7 @@ Lissome (pending trademark clearance). Nothing here has been published; Sully ap
 ### Tooling
 - CLI commands: list, show, essentials, init (with `--pages` and `--hero`), kits, add (html, embed, module, react, preset, vue, svelte, webflow, framer, wordpress, shopify), brand, poster, social, favicon, variations, compose, tokens, validate, licence, mcp.
 - 8 page kits (`kits/`).
+- Pages from `init --pages` cross-fade between each other where the browser supports it; reduced motion gets a normal page load.
 - MCP: 11 tools (search_templates, get_template, preview_template, mix_template, generate_variations, get_motion_tokens, compose_scene, validate_file, search_essentials, get_essential, export_component).
 - Social card and favicon exports.
 - "See it on your site" preview (`dist/site-preview.html`): try a template or component over a screenshot or sample page, locally, with no upload.

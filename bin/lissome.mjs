@@ -189,6 +189,8 @@ async function brandFromLogo(a,file){
 
 // lissome init --pages home,about,work: a plain-HTML multi-page starter sharing one nav, one theme and the same Essentials. Pro.
 const SCAFFOLD_PARTS=['scroll-progress','shrink-header','split-heading','reveal','motion-toggle']
+// Apply a visitor's saved "Reduce motion" choice before first paint, so the page-to-page fade respects it too.
+const CALM_FIRST='<script>try{if(localStorage.getItem("fx-motion")==="reduce")document.documentElement.dataset.motion="reduce"}catch(e){}</script>'
 // lissome init --pages ... --hero liquid-knot: embed one 3D hero template, with its still poster, in every kit that has a hero slot.
 function heroFor(a,pl,dir){
  const template=String(a.hero),t=catalogue.templates.find(x=>x.slug===template)
@@ -233,6 +235,9 @@ a{color:inherit}nav a[aria-current=page]{text-decoration:underline;text-underlin
 .pg-card{display:grid;gap:.4rem;height:100%;box-sizing:border-box;padding:1.4rem;border:1px solid var(--fx-line,#e4e4ea);border-radius:18px;text-decoration:none;position:relative}
 .pg-card strong{font-size:1.15rem}.pg-card span{color:var(--fx-muted,#6b6b78)}.pg-card i{position:absolute;right:1.2rem;top:1.2rem;font-style:normal}
 a.pg-card:hover{border-color:var(--fx-accent,#6d4aff)}
+/* Pages cross-fade into each other where the browser supports cross-document view transitions. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+:root[data-motion="reduce"]::view-transition-group(*),:root[data-motion="reduce"]::view-transition-old(*),:root[data-motion="reduce"]::view-transition-new(*){animation:none!important}
 `+pick('.css')+(used.length?'\n'+KIT_BASE+used.map(k=>'\n/* kit: '+k.slug+' */\n'+k.css).join('\n'):'')
  const js=pick('.js')+'\n'+used.map(k=>k.js?k.js+';':'').join('\n')+(used.some(k=>k.forms)?'\n'+FORM_JS:'')+'\n'
  const links=names.filter(n=>!kit(n)||kit(n).inNav)
@@ -241,7 +246,7 @@ a.pg-card:hover{border-color:var(--fx-accent,#6d4aff)}
  const nav=(cur,pre)=>'<header class="fx-head" data-fx="shrink-header"><a href="'+pre+'index.html" class="fx-head-logo">'+site+'</a><nav aria-label="Main">'+links.map(n=>'<a href="'+pre+file(n)+'"'+(n===cur?' aria-current="page"':'')+'>'+title(n)+'</a>').join('')+'</nav></header>'
  const shell=(n,k)=>{
   const pre=k&&k.root?base:'',bare=k&&k.chrome==='bare'
-  return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title(n)+' · '+site+'</title><link rel="stylesheet" href="'+pre+'site.css"></head>\n<body'+(k?' class="kit kit-'+k.slug+(k.dark?' kit-dark':'')+'"':'')+'>\n<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>\n'+(bare?'':nav(n,pre)+'\n')+
+  return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title(n)+' · '+site+'</title><link rel="stylesheet" href="'+pre+'site.css">'+CALM_FIRST+'</head>\n<body'+(k?' class="kit kit-'+k.slug+(k.dark?' kit-dark':'')+'"':'')+'>\n<div class="fx-prog" data-fx="scroll-progress" aria-hidden="true"></div>\n'+(bare?'':nav(n,pre)+'\n')+
   (k?k.body({site,until,base,hero:k.hero&&hero?hero.source:'',pages:links.filter(x=>x!==n).map(x=>({href:file(x),title:title(x)}))}):plain(n,site,links.filter(x=>x!==n&&x!=='home'),title,file))+
   '\n<footer><span>'+site+'</span><button type="button" class="fx-motion" data-fx="motion-toggle" role="switch" aria-checked="false"><i aria-hidden="true"></i>Reduce motion</button></footer>\n<script src="'+pre+'site.js"></script>\n</body></html>\n'
  }
