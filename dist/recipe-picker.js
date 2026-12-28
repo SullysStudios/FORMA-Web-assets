@@ -43,7 +43,7 @@ const RECIPE_CSS=`
 .rp-opt:hover{border-color:#807697}
 .rp-opt[aria-selected=true]{border-color:var(--accent,var(--tint,#a886ff));background:#352b4c;box-shadow:inset 0 0 0 1px var(--accent,var(--tint,#a886ff))}
 .rp-opt:focus-visible,.rp-actions button:focus-visible{outline:2px solid var(--accent,var(--tint,#a886ff));outline-offset:2px}
-.rp-opt canvas{width:100%;aspect-ratio:16/10;border-radius:8px;background:#0c0c10;display:block}
+.rp-opt canvas{position:static;width:100%;height:auto;aspect-ratio:16/10;border-radius:8px;background:#0c0c10;display:block}
 .rp-opt b{font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .rp-opt small{color:#c8c5d7;font-size:.74rem;line-height:1.35}
 .rp-opt .rp-tag{font-size:.7rem;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--accent,var(--tint,#a886ff));color:#151019}
@@ -58,7 +58,7 @@ function recipePicker(host,adapter,options={}){
  if(!document.getElementById('rp-style')){const s=document.createElement('style');s.id='rp-style';s.textContent=RECIPE_CSS;document.head.append(s)}
  const uid='rp'+(++recipePickerSeq),keys=Object.keys(recipes)
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- let applied=null,baseline=null,engines=[],templateId=null,drawn='',timer=null,redraw=false
+ let applied=null,baseline=null,engines=[],templateId=null,drawn='',timer=null,redraw=false,waiting=[],pending=0,seen=false
  const el=(tag,attrs={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);n.append(...kids);return n}
  const head=el('h3',{id:uid+'-h'},options.title||'Recipes')
  const undoBtn=el('button',{type:'button'},'Undo recipe'),redoBtn=el('button',{type:'button'},'Redo recipe')
@@ -82,11 +82,20 @@ function recipePicker(host,adapter,options={}){
    engines.push(eng);return eng
   }catch{}
  }
+ // Building a mesh takes most of a second on a slow phone, so thumbnails wait until the picker is on or near the screen
+ // and are drawn one per task, leaving gaps for scrolling and taps. A hidden panel draws nothing.
+ function drawNext(){
+  if(!seen||!waiting.length)return
+  waiting.shift()()
+  pending=setTimeout(drawNext,30)
+ }
+ function schedule(){clearTimeout(pending);pending=setTimeout(drawNext,30)}
+ const watcher=new IntersectionObserver(entries=>{seen=entries.at(-1).isIntersecting;if(seen)schedule()},{rootMargin:'200px'})
  function build(){
   const id=adapter.templateId()
   templateId=id
   const focused=list.contains(document.activeElement)&&document.activeElement.dataset.recipe
-  stopEngines();list.replaceChildren()
+  stopEngines();waiting=[];list.replaceChildren()
   root.querySelector('.rp-empty').hidden=id!=null
   list.hidden=id==null
   if(id==null){drawn=id;update();return}
@@ -98,13 +107,17 @@ function recipePicker(host,adapter,options={}){
    const opt=el('div',{class:'rp-opt',role:'option',id:uid+'-'+key,'aria-selected':String(isApplied),tabindex:isApplied||(!applied&&i===0)?'0':'-1','data-recipe':key},canvas,name,el('small',{},r.hint),...notes.map(n=>el('small',{class:'rp-note'},n)))
    opt.setAttribute('aria-describedby',uid+'-s')
    list.append(opt)
-   const eng=thumb(canvas,applyRecipeFor(base?{...current,...base}:current,key))
-   if(eng){
+   const config=applyRecipeFor(base?{...current,...base}:current,key)
+   waiting.push(()=>{
+    const eng=thumb(canvas,config)
+    if(!eng)return
     const on=()=>{if(!reduced.matches)eng.set?.({paused:false})}
     const off=()=>eng.set?.({paused:true})
     opt.addEventListener('pointerenter',on);opt.addEventListener('pointerleave',off);opt.addEventListener('focus',on);opt.addEventListener('blur',off)
-   }
+    if(opt.matches(':hover')||opt===document.activeElement)on()
+   })
   })
+  schedule()
   if(focused){
    const option=[...list.children].find(el=>el.dataset.recipe===focused)
    if(option){for(const el of list.children)el.tabIndex=el===option?0:-1;option.focus({preventScroll:true})}
@@ -180,9 +193,10 @@ function recipePicker(host,adapter,options={}){
  }
  reduced.addEventListener('change',build)
  build()
+ watcher.observe(root)
  return {
   refresh,selection,loadSelection,
   reset(){loadSelection(null)},
-  destroy(){reduced.removeEventListener('change',build);clearTimeout(timer);stopEngines();host.replaceChildren()}
+  destroy(){reduced.removeEventListener('change',build);clearTimeout(timer);clearTimeout(pending);watcher.disconnect();stopEngines();host.replaceChildren()}
  }
 }

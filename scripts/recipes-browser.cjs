@@ -25,7 +25,17 @@ require('./browser.cjs').run(async({browser,url})=>{
    assert.deepEqual(violations,[])
   }
   await go('library')
+  // A canvas keeps its default 300 × 150 size until its thumbnail is drawn. A hidden panel must not build any: on a slow phone that froze the page for seconds.
+  const drawnThumbs=()=>page.locator('.rp-opt canvas').evaluateAll(all=>all.filter(c=>c.width!==300||c.height!==150).length)
+  await page.waitForTimeout(400)
+  assert.equal(await drawnThumbs(),0,'Recipe thumbnails must wait until the Style panel is open')
   await action('Style')
+  await page.waitForFunction(()=>[...document.querySelectorAll('.rp-opt canvas')].every(c=>c.width!==300||c.height!==150))
+  // Library styles position every canvas absolutely, which once laid the thumbnail over the recipe's name.
+  assert.deepEqual(await page.locator('.rp-opt').evaluateAll(all=>all.filter(o=>{
+   const c=o.querySelector('canvas').getBoundingClientRect()
+   return [...o.querySelectorAll('b,small')].some(t=>{const r=t.getBoundingClientRect();return r.left<c.right-1&&r.right>c.left+1&&r.top<c.bottom-1&&r.bottom>c.top+1})
+  }).map(o=>o.dataset.recipe)),[],'A thumbnail must not cover its recipe name')
   for(const id of width===390?[35]:ids){
    await page.evaluate(id=>loadPreset(defaults(id)),id)
    for(const key of recipeKeys){
