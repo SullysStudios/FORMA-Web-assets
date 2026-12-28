@@ -470,7 +470,7 @@ Size: S is up to a day, M is two to four days, L is a week or more. These are es
 | 4 | Build the Library knot once and reuse it | Claude | S | Longest freeze under 1.5 s on the same test; thumbnails look unchanged |
 | 5 | Stop the Library and Essentials layout shift | Astra | S | Both under 0.1 on desktop and phone |
 | 6 | Name the downloads: "complete page", "embed code", "React component" | Astra | S | No two formats share a label; keyboard and screen reader names match |
-| 7 | Remove the "Mobile-safe" wording; search all 124 Essentials | Astra | S | A search for a control in `essentials-plus.js` finds it |
+| 7 | Remove the "Mobile-safe" wording; search every Essential (126 since 28 Dec) | Astra | S | A search for a control in `essentials-plus.js` finds it |
 | **Next: test, then improve what people stumble on** | | | | |
 | 8 | Test on a real iPhone and a mid-range Android | Sully, with Claude's checklist | S | Load, scroll, tap, pause and export results are recorded here |
 | 9 | Ten maker sessions | Sully, with Claude's script | M | Results summarised privately, and top problems added here |
@@ -511,3 +511,15 @@ Merged and live since 27 Dec (pull request 135):
 - Decided 27 Dec: people may use the free scenes commercially, client work included, with a small "Made with Lissome" credit. This replaces personal-only free use in `LICENCE-TIERS.md` and `STRATEGY.md`. A solicitor checks the wording first. Until Sully confirms, neither agent changes `LICENSE`, the pricing page or the credit code.
 - Approved 27 Dec: this roadmap, by merging pull request 135.
 - Open: the final licence wording, after the solicitor's review (item 2).
+
+### Motion pieces from a reference reel (Claude, 28 Dec 2026)
+
+- Sully asked in chat for a reel's effects (section and page transitions, parallax, scroll, cursor, media and micro-interactions) to be brought into this repository.
+- Upgraded what existed: `scroll-progress` fills from a CSS scroll timeline where available, `lightbox` grows out of its thumbnail, and multi-page `init` output cross-fades between pages.
+- Added the two with no equivalent: `section-stack` and `parallax-layers` (126 Essentials). The roadmap says no new template batches. These are two Essentials, not templates, in their own commit so they can be reverted (then `npm run sync:mcp`).
+- Cursor, media and micro-interactions are already covered by existing Essentials, so nothing new was added for them.
+- Files with no owner in the lanes table: `dist/essentials*.js`, `bin/lissome.mjs`.
+- Passed: `npm run build`, `npm run sync:mcp`, `npm test`, the download build, and in CI's pinned Chromium 138: `essentials-browser`, `essentials-forms`, `essentials-states`, `plus-test`, `kits-browser`, `axe`, `unified-search-browser`, `analytics-browser`, `token-browser`, `site-preview`. New checks in `essentials-browser`, `essentials-forms` and `kits-browser` cover the five changes.
+- Updated one screenshot baseline, `1440-essentials` in `test/baselines/catalogue.json`: two more cards move later ones along two places.
+- Touched `.github/workflows/browser.yml` (shared): the browser job limit is 20 minutes, up from 15. Earlier successful runs already took 11 to 15 minutes, the last run on `main` was cut off, and the new checks add about half a minute.
+- Not tested: these effects in Firefox or WebKit, real phones, screen readers.

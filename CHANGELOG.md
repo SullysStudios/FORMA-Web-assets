@@ -23,13 +23,16 @@ Lissome (pending trademark clearance). Nothing here has been published; Sully ap
 - Data & stats: all 12 stat templates redrawn (glass dashboard cards, isometric columns, dotted globe, funnel, donut, heatmap, waterfall, goal tracker, stepped ladder). Posters and reduced motion show the finished figures; charts idle gently and follow the pointer. Same IDs and the same `Title|values|labels` content format.
 
 ### Essentials (working components)
-- 124 real HTML/CSS/JS components in 14 groups, each under 9 KB, with automated keyboard and accessibility checks.
+- 126 real HTML/CSS/JS components in 14 groups, each under 9 KB, with automated keyboard and accessibility checks.
 - New groups: Forms & app states, Commerce & media.
+- New: stacking sections (`section-stack`) and parallax layers (`parallax-layers`), both still under reduced motion.
+- The reading bar runs on a CSS scroll timeline where the browser has one, and the image lightbox grows out of its thumbnail and back.
 - 11 canvas "UI picture" templates now point to their working Essentials (`dist/pairs.json`); template pages, `lissome show` and the MCP `get_template` show the working version.
 
 ### Tooling
 - CLI commands: list, show, essentials, init (with `--pages` and `--hero`), kits, add (html, embed, module, react, preset, vue, svelte, webflow, framer, wordpress, shopify), brand, poster, social, favicon, variations, compose, tokens, validate, licence, mcp.
 - 8 page kits (`kits/`).
+- Pages from `init --pages` cross-fade between each other where the browser supports it; reduced motion gets a normal page load.
 - MCP: 11 tools (search_templates, get_template, preview_template, mix_template, generate_variations, get_motion_tokens, compose_scene, validate_file, search_essentials, get_essential, export_component).
 - Social card and favicon exports.
 - "See it on your site" preview (`dist/site-preview.html`): try a template or component over a screenshot or sample page, locally, with no upload.

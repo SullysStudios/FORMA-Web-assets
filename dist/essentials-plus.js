@@ -769,13 +769,24 @@ ${quiet?S+' output{position:absolute;clip-path:inset(50%);width:1px;height:1px;o
   })
   say('')
  },'& table{border-collapse:collapse;width:100%}& th,& td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid currentColor}& th button{border:0;padding:0;min-height:44px;background:transparent}& th[aria-sort=ascending] button::after{content:" ▲"}& th[aria-sort=descending] button::after{content:" ▼"}& tr[data-top] td{background:color-mix(in srgb,var(--fx-accent,#7452ef) 18%,transparent)}& .fx-cap{text-align:left;font-weight:650;margin-bottom:.3rem}')
- add(6,'lightbox','Image lightbox','A thumbnail opens a larger view in a modal dialog. Escape closes it and focus returns to the thumbnail.','<button type="button" class="fx-thumb" aria-label="Open image: Harbour at dusk"><svg viewBox="0 0 120 80" role="img" aria-label="Harbour at dusk"><rect width="120" height="80" fill="#3b3f6b"/><circle cx="90" cy="22" r="10" fill="#ffd27a"/><path d="M0 60 Q30 48 60 60 T120 58 V80 H0Z" fill="#1f2347"/></svg></button><dialog aria-label="Harbour at dusk, enlarged"><svg viewBox="0 0 120 80" role="img" aria-label="Harbour at dusk, enlarged"><rect width="120" height="80" fill="#3b3f6b"/><circle cx="90" cy="22" r="10" fill="#ffd27a"/><path d="M0 60 Q30 48 60 60 T120 58 V80 H0Z" fill="#1f2347"/></svg><button type="button">Close</button></dialog>',({one,b,say})=>{
-  const dlg=one('dialog'),thumb=b[0],close=one('dialog button')
-  thumb.onclick=()=>{dlg.showModal();say('Image opened')}
-  close.onclick=()=>dlg.close()
-  dlg.onclose=()=>{thumb.focus();say('Image closed')}
-  dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
- },'& .fx-thumb{width:9rem;padding:0;overflow:hidden;border-radius:12px}& .fx-thumb svg{width:100%;display:block;transition:transform .25s}& .fx-thumb:hover svg{transform:scale(1.06)}& dialog{width:min(90vw,32rem)}& dialog svg{width:100%;border-radius:12px;display:block;margin-bottom:.8rem}')
+ add(6,'lightbox','Image lightbox','A thumbnail grows into a larger view in a modal dialog. Escape closes it and focus returns to the thumbnail.','<button type="button" class="fx-thumb" aria-label="Open image: Harbour at dusk"><svg viewBox="0 0 120 80" role="img" aria-label="Harbour at dusk"><rect width="120" height="80" fill="#3b3f6b"/><circle cx="90" cy="22" r="10" fill="#ffd27a"/><path d="M0 60 Q30 48 60 60 T120 58 V80 H0Z" fill="#1f2347"/></svg></button><dialog aria-label="Harbour at dusk, enlarged"><svg viewBox="0 0 120 80" role="img" aria-label="Harbour at dusk, enlarged"><rect width="120" height="80" fill="#3b3f6b"/><circle cx="90" cy="22" r="10" fill="#ffd27a"/><path d="M0 60 Q30 48 60 60 T120 58 V80 H0Z" fill="#1f2347"/></svg><button type="button">Close</button></dialog>',({one,b,say})=>{
+  const dlg=one('dialog'),thumb=b[0],close=one('dialog button'),small=thumb.querySelector('svg,img'),big=dlg.querySelector('svg,img')
+  // The picture grows out of its thumbnail and shrinks back into it. Reduced motion, and Escape, skip the trip.
+  const moving=()=>small&&big&&big.animate&&!calm()
+  const rest=()=>{if(big&&big.getAnimations)big.getAnimations().forEach(a=>a.cancel());dlg.style.overflow=''}
+  function fly(back){
+   const a=small.getBoundingClientRect(),z=big.getBoundingClientRect()
+   const frames=[{transformOrigin:'0 0',transform:'translate('+(a.left-z.left)+'px,'+(a.top-z.top)+'px) scale('+a.width/z.width+')'},{transformOrigin:'0 0',transform:'none'}]
+   dlg.style.overflow='visible'
+   return big.animate(back?frames.reverse():frames,{duration:320,easing:'cubic-bezier(.2,0,0,1)',fill:back?'forwards':'none'})
+  }
+  let leaving=false
+  const shut=()=>{if(!moving())return dlg.close();if(leaving)return;leaving=true;rest();fly(true).onfinish=()=>dlg.close()}
+  thumb.onclick=()=>{rest();dlg.showModal();if(moving())fly().onfinish=rest;say('Image opened')}
+  close.onclick=shut
+  dlg.onclose=()=>{leaving=false;rest();thumb.focus();say('Image closed')}
+  dlg.onclick=e=>{if(e.target===dlg)shut()}
+ },'& .fx-thumb{width:9rem;padding:0;overflow:hidden;border-radius:12px}& .fx-thumb svg{width:100%;display:block;transition:transform .25s}& .fx-thumb:hover svg{transform:scale(1.06)}& dialog{width:min(90vw,32rem)}& dialog svg{width:100%;border-radius:12px;display:block;margin-bottom:.8rem}@media (prefers-reduced-motion:no-preference){& dialog[open]::backdrop{animation:fx-lb-dim .32s both}}@keyframes fx-lb-dim{from{opacity:0}}')
  add(6,'mega-menu','Mega menu','A disclosure menu that opens on hover with intent delay or on Enter. Escape closes and returns focus.','<nav aria-label="Products"><button type="button" aria-expanded="false" aria-controls="fx-mega-p">Products</button><div id="fx-mega-p" hidden><a href="#templates">Templates</a><a href="#essentials">Essentials</a><a href="#composer">Composer</a><a href="#cli">CLI</a></div></nav>',({one,b,say})=>{
   const btn=b[0],panel=one('#fx-mega-p'),nav=one('nav');let t
   const set=on=>{clearTimeout(t);btn.setAttribute('aria-expanded',on);panel.hidden=!on;say(on?'Products menu open':'')}
