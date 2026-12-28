@@ -398,7 +398,7 @@ Rebuilt eight brand journeys with individual layouts, palettes, tasks and live e
 
 ## Astra's research, assessed (27 Dec 2026)
 
-Claude's review of Astra's four reports and concept boards (website, social, expansion, monetisation), at Sully's request. Code claims were checked against `cca0a61`, and the main ones on the live site at an emulated iPhone 14 size. Nothing from the reports has been implemented yet. Commercial detail is held outside this public repository; ask Sully for it.
+Claude's review of Astra's four reports and concept boards (website, social, expansion, monetisation), at Sully's request. Code claims were checked against `cca0a61`, and the main ones on the live site at an emulated iPhone 14 size. At the time of writing, nothing from the reports had been implemented. Commercial detail is held outside this public repository; ask Sully for it.
 
 **Verdict.** The findings are accurate and the direction is sound: finish fewer scenes properly, and test with real people before building more. Three recommendations change: the phone pairings, the number of separate studies, and the order of work, because the reports missed performance and export size.
 
@@ -464,13 +464,13 @@ Size: S is up to a day, M is two to four days, L is a week or more. These are es
 | # | Item | Owner | Size | Done when |
 | --- | --- | --- | --- | --- |
 | **Now: make the first visit work** | | | | |
-| 1 | Merge and release the export and trust fixes | Sully | S | Composer, Builder and phone exports work on the live site |
+| 1 | ~~Merge and release the export and trust fixes~~ Done, pull request 135 | Sully | S | Live since 27 Dec |
 | 2 | Choose the free licence terms and have them reviewed | Sully | M | Terms are in force on the site, in the ZIP and in every export |
 | 3 | Fix the `www` address used in the Instagram bio | Sully | S | The profile link opens without a warning |
 | 4 | Build the Library knot once and reuse it | Claude | S | Longest freeze under 1.5 s on the same test; thumbnails look unchanged |
 | 5 | Stop the Library and Essentials layout shift | Astra | S | Both under 0.1 on desktop and phone |
 | 6 | Name the downloads: "complete page", "embed code", "React component" | Astra | S | No two formats share a label; keyboard and screen reader names match |
-| 7 | Remove the "Mobile-safe" wording; search all 124 Essentials | Astra | S | A search for a control in `essentials-plus.js` finds it |
+| 7 | Remove the "Mobile-safe" wording; search every Essential (126 since 28 Dec) | Astra | S | A search for a control in `essentials-plus.js` finds it |
 | **Next: test, then improve what people stumble on** | | | | |
 | 8 | Test on a real iPhone and a mid-range Android | Sully, with Claude's checklist | S | Load, scroll, tap, pause and export results are recorded here |
 | 9 | Ten maker sessions | Sully, with Claude's script | M | Results summarised privately, and top problems added here |
@@ -497,7 +497,7 @@ Size: S is up to a day, M is two to four days, L is a week or more. These are es
 
 ### Already done, do not repeat
 
-On `claude/project-thread-1n7ymw`, awaiting Sully's review:
+Merged and live since 27 Dec (pull request 135):
 
 - The pause button no longer covers Composer and Page builder downloads.
 - Exported scenes let a phone page scroll vertically; sideways drags still turn the scene.
@@ -508,7 +508,9 @@ On `claude/project-thread-1n7ymw`, awaiting Sully's review:
 ### Sully's decisions
 
 - Decided: the repository stays public for now, and the four fixes above go ahead.
-- Open: the free licence terms (item 2), and whether to approve this roadmap.
+- Decided 27 Dec: people may use the free scenes commercially, client work included, with a small "Made with Lissome" credit. This replaces personal-only free use in `LICENCE-TIERS.md` and `STRATEGY.md`. A solicitor checks the wording first. Until Sully confirms, neither agent changes `LICENSE`, the pricing page or the credit code.
+- Approved 27 Dec: this roadmap, by merging pull request 135.
+- Open: the final licence wording, after the solicitor's review (item 2).
 
 ### Motion pieces from a reference reel (Claude, 28 Dec 2026)
 
