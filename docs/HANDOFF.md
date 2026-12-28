@@ -509,3 +509,13 @@ On `claude/project-thread-1n7ymw`, awaiting Sully's review:
 
 - Decided: the repository stays public for now, and the four fixes above go ahead.
 - Open: the free licence terms (item 2), and whether to approve this roadmap.
+
+### Motion pieces from a reference reel (Claude, 28 Dec 2026)
+
+- Sully asked in chat for a reel's effects (section and page transitions, parallax, scroll, cursor, media and micro-interactions) to be brought into this repository.
+- Upgraded what existed: `scroll-progress` fills from a CSS scroll timeline where available, `lightbox` grows out of its thumbnail, and multi-page `init` output cross-fades between pages.
+- Added the two with no equivalent: `section-stack` and `parallax-layers` (126 Essentials). The roadmap says no new template batches. These are two Essentials, not templates, in their own commit so they can be reverted (then `npm run sync:mcp`).
+- Cursor, media and micro-interactions are already covered by existing Essentials, so nothing new was added for them.
+- Files with no owner in the lanes table: `dist/essentials*.js`, `bin/lissome.mjs`.
+- Passed: `npm run build`, `npm run sync:mcp`, `npm test`, the download build, and in CI's pinned Chromium 138: `essentials-browser`, `essentials-forms`, `essentials-states`, `plus-test`, `kits-browser`, `axe`, `unified-search-browser`, `analytics-browser`, `token-browser`, `site-preview`. New checks in `essentials-browser`, `essentials-forms` and `kits-browser` cover the five changes.
+- Not tested: Firefox, WebKit, visual baselines, real phones, screen readers.
